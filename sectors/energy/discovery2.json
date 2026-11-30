@@ -77,6 +77,14 @@
   "results": [],
   "unsupported": []
  },
+ "Cenovus Energy": {
+  "hosts": [
+   "www.cenovus.com",
+   "cenovus.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "ChampionX": {
   "hosts": [
    "www.championx.com",
@@ -157,6 +165,13 @@
   "results": [],
   "unsupported": []
  },
+ "ENEOS Holdings": {
+  "hosts": [
+   "www.eneos.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "ENGIE": {
   "hosts": [
    "jobs.engie.com"
@@ -174,11 +189,44 @@
   ],
   "unsupported": []
  },
+ "Enbridge": {
+  "hosts": [
+   "careers.enbridge.com",
+   "jobs.enbridge.com",
+   "www.enbridge.com",
+   "enbridge.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Enbridge",
+     "host": "enbridge.wd3.myworkdayjobs.com",
+     "tenant": "enbridge",
+     "site": "enbridge_careers"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.enbridge.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Enel": {
   "hosts": [
    "jobs.enel.com",
    "www.enel.com",
    "enel.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Energy Transfer": {
+  "hosts": [
+   "www.energytransfer.com",
+   "energytransfer.com",
+   "www.energy-transfer.com",
+   "energy-transfer.com",
+   "www.energy.com"
   ],
   "results": [],
   "unsupported": []
@@ -217,6 +265,14 @@
     "found_on": "www.equinor.com"
    }
   ],
+  "unsupported": []
+ },
+ "Exelon": {
+  "hosts": [
+   "www.exelon.com",
+   "exelon.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Expro": {
@@ -296,6 +352,25 @@
   "results": [],
   "unsupported": []
  },
+ "Fortum": {
+  "hosts": [
+   "jobs.fortum.com",
+   "www.fortum.com",
+   "fortum.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Fortum",
+     "host": "jobs.fortum.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.fortum.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Gazprom": {
   "hosts": [
    "www.gazprom.com",
@@ -364,6 +439,15 @@
   "results": [],
   "unsupported": []
  },
+ "Idemitsu Kosan": {
+  "hosts": [
+   "www.idemitsukosan.com",
+   "www.idemitsu.com",
+   "idemitsu.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "JA Solar": {
   "hosts": [
    "www.jasolar.com",
@@ -388,6 +472,14 @@
    "kongsbergdigital.com",
    "www.kongsberg.com",
    "kongsberg.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Korea Electric Power": {
+  "hosts": [
+   "www.korea.com",
+   "korea.com"
   ],
   "results": [],
   "unsupported": []
@@ -431,6 +523,17 @@
  },
  "MAN Energy Solutions": {
   "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Marathon Petroleum": {
+  "hosts": [
+   "jobs.marathonpetroleum.com",
+   "www.marathonpetroleum.com",
+   "marathonpetroleum.com",
+   "www.marathon.com",
+   "marathon.com"
+  ],
   "results": [],
   "unsupported": []
  },
@@ -500,6 +603,16 @@
   "results": [],
   "unsupported": []
  },
+ "OMV Group": {
+  "hosts": [
+   "careers.omvgroup.com",
+   "jobs.omvgroup.com",
+   "www.omvgroup.com",
+   "omvgroup.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Occidental Petroleum": {
   "hosts": [
    "careers.occidentalpetroleum.com",
@@ -517,6 +630,16 @@
    "jobs.oceaneering.com",
    "www.oceaneering.com",
    "oceaneering.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "PKN ORLEN Group": {
+  "hosts": [
+   "www.pknorlen.com",
+   "pknorlen.com",
+   "www.pkn-orlen.com",
+   "pkn-orlen.com"
   ],
   "results": [],
   "unsupported": []
@@ -547,6 +670,27 @@
    "petronas.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Phillips 66": {
+  "hosts": [
+   "careers.phillips66.com",
+   "jobs.phillips66.com",
+   "www.phillips66.com",
+   "phillips66.com",
+   "careers.phillips-66.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Phillips 66",
+     "host": "careers.phillips66.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.phillips66.com"
+   }
+  ],
   "unsupported": []
  },
  "Plug Power": {
@@ -645,6 +789,15 @@
   "results": [],
   "unsupported": []
  },
+ "Suncor Energy": {
+  "hosts": [
+   "careers.suncor.com",
+   "www.suncor.com",
+   "suncor.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Sungrow": {
   "hosts": [
    "careers.sungrow.com",
@@ -677,6 +830,25 @@
   "results": [],
   "unsupported": []
  },
+ "Trafigura Group": {
+  "hosts": [
+   "www.trafigura.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Trafigura Group",
+     "host": "trafigura.wd3.myworkdayjobs.com",
+     "tenant": "trafigura",
+     "site": "TrafiguraCareerSite"
+    },
+    "india_jobs": 3,
+    "found_on": "www.trafigura.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Trina Solar": {
   "hosts": [
    "careers.trinasolar.com",
@@ -695,6 +867,17 @@
    "www.tullowoil.com",
    "tullowoil.com",
    "www.tullow-oil.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Valero Energy": {
+  "hosts": [
+   "careers.valeroenergy.com",
+   "jobs.valeroenergy.com",
+   "www.valeroenergy.com",
+   "valeroenergy.com",
+   "www.valero-energy.com"
   ],
   "results": [],
   "unsupported": []

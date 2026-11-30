@@ -206,6 +206,7 @@
  "Harman": [],
  "Honda": [],
  "Hyundai": [],
+ "Hyundai Mobis": [],
  "Isuzu": [],
  "Jaguar Land Rover": [
   {
@@ -298,6 +299,7 @@
   }
  ],
  "Subaru": [],
+ "Sumitomo Electric Industries": [],
  "Suzuki": [],
  "Tenneco": [],
  "Tesla": [],
@@ -334,5 +336,6 @@
  ],
  "Volvo Group": [],
  "ZF": [],
+ "Zhejiang Geely Holding Group": [],
  "Škoda": []
 }

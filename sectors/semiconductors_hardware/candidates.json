@@ -15,17 +15,7 @@
    "subgroup": "Space, satellite and geospatial"
   },
   {
-   "name": "NXP Semiconductors",
-   "section": 7,
-   "subgroup": "Chip design, processors, memory and semiconductor companies"
-  },
-  {
    "name": "Renesas",
-   "section": 7,
-   "subgroup": "Chip design, processors, memory and semiconductor companies"
-  },
-  {
-   "name": "STMicroelectronics",
    "section": 7,
    "subgroup": "Chip design, processors, memory and semiconductor companies"
   },
@@ -36,11 +26,6 @@
   },
   {
    "name": "Arm",
-   "section": 7,
-   "subgroup": "Chip design, processors, memory and semiconductor companies"
-  },
-  {
-   "name": "Microchip Technology",
    "section": 7,
    "subgroup": "Chip design, processors, memory and semiconductor companies"
   },
@@ -70,11 +55,6 @@
    "subgroup": "Chip design, processors, memory and semiconductor companies"
   },
   {
-   "name": "ASML",
-   "section": 7,
-   "subgroup": "Semiconductor manufacturing equipment and materials"
-  },
-  {
    "name": "Tokyo Electron",
    "section": 7,
    "subgroup": "Semiconductor manufacturing equipment and materials"
@@ -91,11 +71,6 @@
   },
   {
    "name": "Entegris",
-   "section": 7,
-   "subgroup": "Semiconductor manufacturing equipment and materials"
-  },
-  {
-   "name": "Teradyne",
    "section": 7,
    "subgroup": "Semiconductor manufacturing equipment and materials"
   },
@@ -120,22 +95,12 @@
    "subgroup": "Semiconductor manufacturing equipment and materials"
   },
   {
-   "name": "Synopsys",
-   "section": 7,
-   "subgroup": "Electronic design automation, IP and engineering tools"
-  },
-  {
    "name": "Cadence Design Systems",
    "section": 7,
    "subgroup": "Electronic design automation, IP and engineering tools"
   },
   {
    "name": "Supermicro",
-   "section": 7,
-   "subgroup": "AI, GPU systems and data-centre hardware"
-  },
-  {
-   "name": "Lenovo",
    "section": 7,
    "subgroup": "AI, GPU systems and data-centre hardware"
   },
@@ -170,11 +135,6 @@
    "subgroup": "fortune1000"
   },
   {
-   "name": "Super Micro Computer",
-   "section": null,
-   "subgroup": "fortune1000"
-  },
-  {
    "name": "Amkor Technology",
    "section": null,
    "subgroup": "fortune1000"
@@ -183,6 +143,51 @@
    "name": "Mettler-Toledo",
    "section": null,
    "subgroup": "fortune1000"
+  },
+  {
+   "name": "Taiwan Semiconductor Manufacturing",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "SK Hynix",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "LG Electronics",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Xiaomi",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Canon",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Panasonic Holdings",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Compal Electronics",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Quanta Computer",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Wistron",
+   "section": null,
+   "subgroup": "fortune_global_500"
   }
  ],
  "configured_elsewhere": [
@@ -253,6 +258,24 @@
    "configured_in": "semiconductors_hardware"
   },
   {
+   "name": "NXP Semiconductors",
+   "section": 7,
+   "subgroup": "Chip design, processors, memory and semiconductor companies",
+   "configured_in": "semiconductors_hardware"
+  },
+  {
+   "name": "STMicroelectronics",
+   "section": 7,
+   "subgroup": "Chip design, processors, memory and semiconductor companies",
+   "configured_in": "semiconductors_hardware"
+  },
+  {
+   "name": "Microchip Technology",
+   "section": 7,
+   "subgroup": "Chip design, processors, memory and semiconductor companies",
+   "configured_in": "semiconductors_hardware"
+  },
+  {
    "name": "Western Digital",
    "section": 7,
    "subgroup": "Chip design, processors, memory and semiconductor companies",
@@ -262,6 +285,12 @@
    "name": "Monolithic Power Systems",
    "section": 7,
    "subgroup": "Chip design, processors, memory and semiconductor companies",
+   "configured_in": "semiconductors_hardware"
+  },
+  {
+   "name": "ASML",
+   "section": 7,
+   "subgroup": "Semiconductor manufacturing equipment and materials",
    "configured_in": "semiconductors_hardware"
   },
   {
@@ -283,6 +312,24 @@
    "configured_in": "semiconductors_hardware"
   },
   {
+   "name": "Teradyne",
+   "section": 7,
+   "subgroup": "Semiconductor manufacturing equipment and materials",
+   "configured_in": "semiconductors_hardware"
+  },
+  {
+   "name": "Synopsys",
+   "section": 7,
+   "subgroup": "Electronic design automation, IP and engineering tools",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Lenovo",
+   "section": 7,
+   "subgroup": "AI, GPU systems and data-centre hardware",
+   "configured_in": "semiconductors_hardware"
+  },
+  {
    "name": "Corning",
    "section": null,
    "subgroup": "forbes2000_2026",
@@ -292,6 +339,24 @@
    "name": "ON Semiconductor",
    "section": null,
    "subgroup": "fortune1000",
+   "configured_in": "semiconductors_hardware"
+  },
+  {
+   "name": "Super Micro Computer",
+   "section": null,
+   "subgroup": "fortune1000",
+   "configured_in": "semiconductors_hardware"
+  },
+  {
+   "name": "Arrow Electronics",
+   "section": null,
+   "subgroup": "fortune_global_500",
+   "configured_in": "semiconductors_hardware"
+  },
+  {
+   "name": "TD Synnex",
+   "section": null,
+   "subgroup": "fortune_global_500",
    "configured_in": "semiconductors_hardware"
   }
  ]

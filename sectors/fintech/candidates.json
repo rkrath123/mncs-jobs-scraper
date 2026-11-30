@@ -15,27 +15,7 @@
    "subgroup": "Global banks and investment banks"
   },
   {
-   "name": "RBC",
-   "section": 2,
-   "subgroup": "Global banks and investment banks"
-  },
-  {
-   "name": "Scotiabank",
-   "section": 2,
-   "subgroup": "Global banks and investment banks"
-  },
-  {
-   "name": "Mizuho",
-   "section": 2,
-   "subgroup": "Global banks and investment banks"
-  },
-  {
    "name": "SMBC",
-   "section": 2,
-   "subgroup": "Global banks and investment banks"
-  },
-  {
-   "name": "Nomura",
    "section": 2,
    "subgroup": "Global banks and investment banks"
   },
@@ -165,17 +145,7 @@
    "subgroup": ""
   },
   {
-   "name": "Zurich Insurance Group",
-   "section": 4,
-   "subgroup": ""
-  },
-  {
    "name": "AIG",
-   "section": 4,
-   "subgroup": ""
-  },
-  {
-   "name": "MetLife",
    "section": 4,
    "subgroup": ""
   },
@@ -240,14 +210,149 @@
    "subgroup": "Payments, identity and fraud prevention"
   },
   {
-   "name": "Paychex",
+   "name": "Euronet",
    "section": null,
    "subgroup": "fortune1000"
   },
   {
-   "name": "Euronet",
+   "name": "Banco Santander",
    "section": null,
-   "subgroup": "fortune1000"
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Banco Bilbao Vizcaya Argentaria",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Intesa Sanpaolo",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Industrial & Commercial Bank of China",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Bank of China",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "CITIC Group",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Aviva",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Aegon",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Legal & General Group",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Talanx",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "AIA Group",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Manulife Financial",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Nippon Life Insurance",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Dai-ichi Life Holdings",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Meiji Yasuda Life Insurance",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Assicurazioni Generali",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Progressive",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "State Farm Insurance",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "New York Life Insurance",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Massachusetts Mutual Life Insurance",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Northwestern Mutual",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "United Services Automobile Assn.",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Hanwha Life Insurance",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "MS&AD Insurance Group Holdings",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "KB Financial Group",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Itaú Unibanco",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "DZ Bank",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Groupe BPCE",
+   "section": null,
+   "subgroup": "fortune_global_500"
   }
  ],
  "configured_elsewhere": [
@@ -330,7 +435,19 @@
    "configured_in": "fintech"
   },
   {
+   "name": "RBC",
+   "section": 2,
+   "subgroup": "Global banks and investment banks",
+   "configured_in": "fintech"
+  },
+  {
    "name": "TD",
+   "section": 2,
+   "subgroup": "Global banks and investment banks",
+   "configured_in": "fintech"
+  },
+  {
+   "name": "Scotiabank",
    "section": 2,
    "subgroup": "Global banks and investment banks",
    "configured_in": "fintech"
@@ -348,7 +465,19 @@
    "configured_in": "fintech"
   },
   {
+   "name": "Mizuho",
+   "section": 2,
+   "subgroup": "Global banks and investment banks",
+   "configured_in": "fintech"
+  },
+  {
    "name": "MUFG",
+   "section": 2,
+   "subgroup": "Global banks and investment banks",
+   "configured_in": "fintech"
+  },
+  {
+   "name": "Nomura",
    "section": 2,
    "subgroup": "Global banks and investment banks",
    "configured_in": "fintech"
@@ -606,9 +735,27 @@
    "configured_in": "fintech"
   },
   {
+   "name": "Zurich Insurance Group",
+   "section": 4,
+   "subgroup": "",
+   "configured_in": "fintech"
+  },
+  {
+   "name": "MetLife",
+   "section": 4,
+   "subgroup": "",
+   "configured_in": "fintech"
+  },
+  {
    "name": "Chubb",
    "section": 4,
    "subgroup": "",
+   "configured_in": "fintech"
+  },
+  {
+   "name": "Paychex",
+   "section": null,
+   "subgroup": "fortune1000",
    "configured_in": "fintech"
   },
   {

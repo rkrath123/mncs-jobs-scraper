@@ -243,6 +243,16 @@
   "results": [],
   "unsupported": []
  },
+ "Hyundai Mobis": {
+  "hosts": [
+   "www.hyundai-mobis.com",
+   "hyundai-mobis.com",
+   "www.hyundai.com",
+   "hyundai.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Isuzu": {
   "hosts": [
    "www.isuzu.com",
@@ -465,6 +475,13 @@
   ],
   "unsupported": []
  },
+ "Sumitomo Electric Industries": {
+  "hosts": [
+   "www.sumitomo.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Suzuki": {
   "hosts": [
    "www.suzuki.com",
@@ -586,6 +603,14 @@
     "found_on": "jobs.zf.com"
    }
   ],
+  "unsupported": []
+ },
+ "Zhejiang Geely Holding Group": {
+  "hosts": [
+   "www.zhejiang.com",
+   "zhejiang.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Škoda": {

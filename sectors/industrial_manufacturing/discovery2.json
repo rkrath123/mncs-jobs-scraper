@@ -55,6 +55,17 @@
   ],
   "unsupported": []
  },
+ "CRRC Group": {
+  "hosts": [
+   "www.crrc.com",
+   "careers.crrcgroup.com",
+   "jobs.crrcgroup.com",
+   "www.crrcgroup.com",
+   "crrcgroup.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Crane": {
   "hosts": [
    "www.crane.com",
@@ -146,6 +157,17 @@
   "results": [],
   "unsupported": []
  },
+ "Gree Electric Appliances": {
+  "hosts": [
+   "careers.greeelectricappliances.com",
+   "jobs.greeelectricappliances.com",
+   "www.greeelectricappliances.com",
+   "greeelectricappliances.com",
+   "www.gree.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Grundfos": {
   "hosts": [
    "jobs.grundfos.com"
@@ -161,6 +183,17 @@
     "found_on": "jobs.grundfos.com"
    }
   ],
+  "unsupported": []
+ },
+ "Haier Smart Home": {
+  "hosts": [
+   "careers.haiersmarthome.com",
+   "jobs.haiersmarthome.com",
+   "www.haiersmarthome.com",
+   "haiersmarthome.com",
+   "www.haier.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Hasbro": {
@@ -198,6 +231,25 @@
     },
     "india_jobs": 0,
     "found_on": "careers.hexagon.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Hitachi": {
+  "hosts": [
+   "careers.hitachi.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Hitachi",
+     "host": "hitachi.wd1.myworkdayjobs.com",
+     "tenant": "hitachi",
+     "site": "hitachi"
+    },
+    "india_jobs": 100,
+    "found_on": "careers.hitachi.com"
    }
   ],
   "unsupported": []
@@ -342,6 +394,17 @@
    "jobs.mattel.com",
    "www.mattel.com",
    "mattel.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Midea Group": {
+  "hosts": [
+   "careers.midea.com",
+   "www.midea.com",
+   "midea.com",
+   "careers.mideagroup.com",
+   "jobs.mideagroup.com"
   ],
   "results": [],
   "unsupported": []

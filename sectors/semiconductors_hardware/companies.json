@@ -95,6 +95,12 @@
    "tenant": "vishay",
    "site": "VishayCareers",
    "name": "Vishay"
+  },
+  {
+   "host": "arrow.wd1.myworkdayjobs.com",
+   "tenant": "arrow",
+   "site": "ec",
+   "name": "Arrow Electronics"
   }
  ],
  "smartrecruiters": [
@@ -180,6 +186,13 @@
    "page_id": "page4",
    "region": "us/en",
    "country_value": "India"
+  },
+  {
+   "name": "TD Synnex",
+   "host": "careers.tdsynnex.com",
+   "lang": "en_us",
+   "page_id": "page9",
+   "region": "global/en"
   }
  ],
  "sf_rss": [

@@ -290,11 +290,32 @@
    "icims"
   ]
  },
+ "Fresenius": {
+  "hosts": [
+   "careers.fresenius.com",
+   "jobs.fresenius.com",
+   "www.fresenius.com",
+   "fresenius.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Fujifilm": {
   "hosts": [
    "careers.fujifilm.com",
    "www.fujifilm.com",
    "fujifilm.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "HCA Healthcare": {
+  "hosts": [
+   "careers.hcahealthcare.com",
+   "jobs.hcahealthcare.com",
+   "www.hcahealthcare.com",
+   "hcahealthcare.com",
+   "careers.hca-healthcare.com"
   ],
   "results": [],
   "unsupported": []
@@ -507,6 +528,19 @@
   ],
   "results": [],
   "unsupported": []
+ },
+ "Walgreens Boots Alliance": {
+  "hosts": [
+   "www.walgreensbootsalliance.com",
+   "walgreensbootsalliance.com",
+   "careers.walgreens.com",
+   "jobs.walgreens.com",
+   "www.walgreens.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "brassring"
+  ]
  },
  "Waters Corporation": {
   "hosts": [

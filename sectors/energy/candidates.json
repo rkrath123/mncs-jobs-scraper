@@ -130,16 +130,6 @@
    "subgroup": "Oilfield services, drilling, subsea and reservoir technology"
   },
   {
-   "name": "Linde",
-   "section": 1,
-   "subgroup": "Oil, gas, LNG, chemicals and energy engineering / EPC"
-  },
-  {
-   "name": "Air Liquide",
-   "section": 1,
-   "subgroup": "Oil, gas, LNG, chemicals and energy engineering / EPC"
-  },
-  {
    "name": "Mitsubishi Electric",
    "section": 1,
    "subgroup": "Energy equipment, turbines, power generation and grid"
@@ -280,11 +270,6 @@
    "subgroup": "Renewable energy, solar, wind, storage and hydrogen"
   },
   {
-   "name": "Bloom Energy",
-   "section": 1,
-   "subgroup": "Renewable energy, solar, wind, storage and hydrogen"
-  },
-  {
    "name": "Plug Power",
    "section": 1,
    "subgroup": "Renewable energy, solar, wind, storage and hydrogen"
@@ -338,6 +323,81 @@
    "name": "National Grid",
    "section": 30,
    "subgroup": ""
+  },
+  {
+   "name": "Fortum",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Exelon",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Idemitsu Kosan",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Phillips 66",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Marathon Petroleum",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Valero Energy",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "OMV Group",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Enbridge",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Cenovus Energy",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Suncor Energy",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Energy Transfer",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "PKN ORLEN Group",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Trafigura Group",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Korea Electric Power",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "ENEOS Holdings",
+   "section": null,
+   "subgroup": "fortune_global_500"
   }
  ],
  "configured_elsewhere": [
@@ -406,6 +466,18 @@
    "section": 1,
    "subgroup": "Oilfield services, drilling, subsea and reservoir technology",
    "configured_in": "energy"
+  },
+  {
+   "name": "Linde",
+   "section": 1,
+   "subgroup": "Oil, gas, LNG, chemicals and energy engineering / EPC",
+   "configured_in": "chemicals_materials"
+  },
+  {
+   "name": "Air Liquide",
+   "section": 1,
+   "subgroup": "Oil, gas, LNG, chemicals and energy engineering / EPC",
+   "configured_in": "chemicals_materials"
   },
   {
    "name": "Siemens Energy",
@@ -523,6 +595,12 @@
   },
   {
    "name": "ENGIE",
+   "section": 1,
+   "subgroup": "Renewable energy, solar, wind, storage and hydrogen",
+   "configured_in": "energy"
+  },
+  {
+   "name": "Bloom Energy",
    "section": 1,
    "subgroup": "Renewable energy, solar, wind, storage and hydrogen",
    "configured_in": "energy"

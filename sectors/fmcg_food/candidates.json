@@ -5,22 +5,7 @@
  "rule": "product_based_only",
  "candidates": [
   {
-   "name": "Nestlé",
-   "section": 19,
-   "subgroup": "Consumer goods and personal care"
-  },
-  {
-   "name": "Coca-Cola",
-   "section": 19,
-   "subgroup": "Consumer goods and personal care"
-  },
-  {
    "name": "Mondelez International",
-   "section": 19,
-   "subgroup": "Consumer goods and personal care"
-  },
-  {
-   "name": "Colgate-Palmolive",
    "section": 19,
    "subgroup": "Consumer goods and personal care"
   },
@@ -31,11 +16,6 @@
   },
   {
    "name": "Beiersdorf",
-   "section": 19,
-   "subgroup": "Consumer goods and personal care"
-  },
-  {
-   "name": "Henkel",
    "section": 19,
    "subgroup": "Consumer goods and personal care"
   },
@@ -80,37 +60,12 @@
    "subgroup": "Food, agriculture commodities and ingredients"
   },
   {
-   "name": "Bunge",
-   "section": 19,
-   "subgroup": "Food, agriculture commodities and ingredients"
-  },
-  {
-   "name": "Olam Group",
-   "section": 19,
-   "subgroup": "Food, agriculture commodities and ingredients"
-  },
-  {
    "name": "Kerry Group",
    "section": 19,
    "subgroup": "Food, agriculture commodities and ingredients"
   },
   {
    "name": "Tate & Lyle",
-   "section": 19,
-   "subgroup": "Food, agriculture commodities and ingredients"
-  },
-  {
-   "name": "Barry Callebaut",
-   "section": 19,
-   "subgroup": "Food, agriculture commodities and ingredients"
-  },
-  {
-   "name": "McCormick",
-   "section": 19,
-   "subgroup": "Food, agriculture commodities and ingredients"
-  },
-  {
-   "name": "General Mills",
    "section": 19,
    "subgroup": "Food, agriculture commodities and ingredients"
   },
@@ -148,11 +103,6 @@
    "name": "Fonterra",
    "section": 19,
    "subgroup": "Food, agriculture commodities and ingredients"
-  },
-  {
-   "name": "McDonald’s",
-   "section": 19,
-   "subgroup": "Restaurant and food-service chains"
   },
   {
    "name": "Starbucks",
@@ -278,6 +228,36 @@
    "name": "Lamb Weston",
    "section": null,
    "subgroup": "fortune1000"
+  },
+  {
+   "name": "Wilmar International",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "JBS",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Albertsons",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Sysco",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "CJ Corp",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Woolworths Group",
+   "section": null,
+   "subgroup": "fortune_global_500"
   }
  ],
  "configured_elsewhere": [
@@ -294,7 +274,25 @@
    "configured_in": "fmcg_food"
   },
   {
+   "name": "Nestlé",
+   "section": 19,
+   "subgroup": "Consumer goods and personal care",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "Coca-Cola",
+   "section": 19,
+   "subgroup": "Consumer goods and personal care",
+   "configured_in": "fmcg_food"
+  },
+  {
    "name": "PepsiCo",
+   "section": 19,
+   "subgroup": "Consumer goods and personal care",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "Colgate-Palmolive",
    "section": 19,
    "subgroup": "Consumer goods and personal care",
    "configured_in": "fmcg_food"
@@ -310,6 +308,12 @@
    "section": 19,
    "subgroup": "Consumer goods and personal care",
    "configured_in": "fmcg_food"
+  },
+  {
+   "name": "Henkel",
+   "section": 19,
+   "subgroup": "Consumer goods and personal care",
+   "configured_in": "chemicals_materials"
   },
   {
    "name": "Mars",
@@ -342,7 +346,19 @@
    "configured_in": "fmcg_food"
   },
   {
+   "name": "Bunge",
+   "section": 19,
+   "subgroup": "Food, agriculture commodities and ingredients",
+   "configured_in": "fmcg_food"
+  },
+  {
    "name": "Louis Dreyfus Company",
+   "section": 19,
+   "subgroup": "Food, agriculture commodities and ingredients",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "Olam Group",
    "section": 19,
    "subgroup": "Food, agriculture commodities and ingredients",
    "configured_in": "fmcg_food"
@@ -352,6 +368,30 @@
    "section": 19,
    "subgroup": "Food, agriculture commodities and ingredients",
    "configured_in": "fmcg_food"
+  },
+  {
+   "name": "Barry Callebaut",
+   "section": 19,
+   "subgroup": "Food, agriculture commodities and ingredients",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "McCormick",
+   "section": 19,
+   "subgroup": "Food, agriculture commodities and ingredients",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "General Mills",
+   "section": 19,
+   "subgroup": "Food, agriculture commodities and ingredients",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "McDonald’s",
+   "section": 19,
+   "subgroup": "Restaurant and food-service chains",
+   "configured_in": "hospitality"
   },
   {
    "name": "Diageo",

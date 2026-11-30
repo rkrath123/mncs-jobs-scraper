@@ -608,5 +608,107 @@
    "Euronet",
    "Bread Financial"
   ]
+ },
+ "additions_fortune_global_500": {
+  "_note": "Product companies from the Fortune Global 500 list (EatMoreOranges/Fortune-500-Dataset global-fortune-500-data.csv) that were not in the repo at all and may have India jobs. Chinese state groups, India-origin, EPC, staffing and trading houses are left out.",
+  "fintech": [
+   "Banco Santander",
+   "Banco Bilbao Vizcaya Argentaria",
+   "Intesa Sanpaolo",
+   "Industrial & Commercial Bank of China",
+   "Bank of China",
+   "CITIC Group",
+   "Aviva",
+   "Aegon",
+   "Legal & General Group",
+   "Talanx",
+   "AIA Group",
+   "Manulife Financial",
+   "Nippon Life Insurance",
+   "Dai-ichi Life Holdings",
+   "Meiji Yasuda Life Insurance",
+   "Assicurazioni Generali",
+   "Progressive",
+   "State Farm Insurance",
+   "New York Life Insurance",
+   "Massachusetts Mutual Life Insurance",
+   "Northwestern Mutual",
+   "United Services Automobile Assn.",
+   "Hanwha Life Insurance",
+   "MS&AD Insurance Group Holdings",
+   "KB Financial Group",
+   "Itaú Unibanco",
+   "DZ Bank",
+   "Groupe BPCE"
+  ],
+  "semiconductors_hardware": [
+   "Taiwan Semiconductor Manufacturing",
+   "SK Hynix",
+   "LG Electronics",
+   "Xiaomi",
+   "Canon",
+   "Panasonic Holdings",
+   "Compal Electronics",
+   "Quanta Computer",
+   "Wistron",
+   "Arrow Electronics",
+   "TD Synnex"
+  ],
+  "automotive": [
+   "Hyundai Mobis",
+   "Sumitomo Electric Industries",
+   "Zhejiang Geely Holding Group"
+  ],
+  "industrial_manufacturing": [
+   "Hitachi",
+   "Midea Group",
+   "Haier Smart Home",
+   "Gree Electric Appliances",
+   "CRRC Group"
+  ],
+  "healthcare_pharma": [
+   "Fresenius",
+   "HCA Healthcare",
+   "Walgreens Boots Alliance"
+  ],
+  "chemicals_materials": [
+   "LG Chem",
+   "Saint-Gobain",
+   "CRH",
+   "Holcim"
+  ],
+  "fmcg_food": [
+   "Wilmar International",
+   "JBS",
+   "Albertsons",
+   "Sysco",
+   "CJ Corp",
+   "Woolworths Group"
+  ],
+  "ecommerce_retail": [
+   "Costco Wholesale"
+  ],
+  "energy": [
+   "Fortum",
+   "Exelon",
+   "Idemitsu Kosan",
+   "Phillips 66",
+   "Marathon Petroleum",
+   "Valero Energy",
+   "OMV Group",
+   "Enbridge",
+   "Cenovus Energy",
+   "Suncor Energy",
+   "Energy Transfer",
+   "PKN ORLEN Group",
+   "Trafigura Group",
+   "Korea Electric Power",
+   "ENEOS Holdings"
+  ],
+  "mining_metals": [
+   "China Minmetals",
+   "Amer International Group",
+   "Heraeus Holding"
+  ]
  }
 }

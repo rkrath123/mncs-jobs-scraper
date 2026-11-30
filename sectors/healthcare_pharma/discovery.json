@@ -516,6 +516,7 @@
    "site_total": 7
   }
  ],
+ "Fresenius": [],
  "Fujifilm": [
   {
    "platform": "workday",
@@ -672,6 +673,38 @@
    "india_jobs": 0,
    "site_total": 214,
    "facet": false
+  }
+ ],
+ "HCA Healthcare": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "hcahealthcare.wd3.myworkdayjobs.com",
+    "tenant": "hcahealthcare",
+    "site": "hcacareers",
+    "name": "HCA Healthcare"
+   },
+   "india_jobs": 0,
+   "site_total": 130,
+   "facet": false
+  },
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "healthcare",
+    "name": "HCA Healthcare"
+   },
+   "india_jobs": 0,
+   "site_total": 5
+  },
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "healthcare",
+    "name": "HCA Healthcare"
+   },
+   "india_jobs": 0,
+   "site_total": 1
   }
  ],
  "Henry Schein": [
@@ -1264,6 +1297,17 @@
    "india_jobs": 0,
    "site_total": 3,
    "facet": false
+  }
+ ],
+ "Walgreens Boots Alliance": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "alliance",
+    "name": "Walgreens Boots Alliance"
+   },
+   "india_jobs": 0,
+   "site_total": 2
   }
  ],
  "Waters Corporation": [],

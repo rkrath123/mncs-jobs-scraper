@@ -5,17 +5,7 @@
  "rule": "product_based_only",
  "candidates": [
   {
-   "name": "BASF",
-   "section": 23,
-   "subgroup": ""
-  },
-  {
    "name": "SABIC",
-   "section": 23,
-   "subgroup": ""
-  },
-  {
-   "name": "Covestro",
    "section": 23,
    "subgroup": ""
   },
@@ -56,16 +46,6 @@
   },
   {
    "name": "PPG",
-   "section": 23,
-   "subgroup": ""
-  },
-  {
-   "name": "AkzoNobel",
-   "section": 23,
-   "subgroup": ""
-  },
-  {
-   "name": "Sika",
    "section": 23,
    "subgroup": ""
   },
@@ -128,9 +108,35 @@
    "name": "Carlisle",
    "section": null,
    "subgroup": "fortune1000"
+  },
+  {
+   "name": "LG Chem",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Saint-Gobain",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "CRH",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Holcim",
+   "section": null,
+   "subgroup": "fortune_global_500"
   }
  ],
  "configured_elsewhere": [
+  {
+   "name": "BASF",
+   "section": 23,
+   "subgroup": "",
+   "configured_in": "chemicals_materials"
+  },
   {
    "name": "Dow",
    "section": 23,
@@ -145,6 +151,12 @@
   },
   {
    "name": "LyondellBasell",
+   "section": 23,
+   "subgroup": "",
+   "configured_in": "chemicals_materials"
+  },
+  {
+   "name": "Covestro",
    "section": 23,
    "subgroup": "",
    "configured_in": "chemicals_materials"
@@ -186,7 +198,19 @@
    "configured_in": "chemicals_materials"
   },
   {
+   "name": "AkzoNobel",
+   "section": 23,
+   "subgroup": "",
+   "configured_in": "chemicals_materials"
+  },
+  {
    "name": "Sherwin-Williams",
+   "section": 23,
+   "subgroup": "",
+   "configured_in": "chemicals_materials"
+  },
+  {
+   "name": "Sika",
    "section": 23,
    "subgroup": "",
    "configured_in": "chemicals_materials"

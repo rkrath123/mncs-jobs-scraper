@@ -44,6 +44,32 @@
  "Ansys": [],
  "Applied Materials": [],
  "Arm": [],
+ "Arrow Electronics": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "arrow.wd1.myworkdayjobs.com",
+    "tenant": "arrow",
+    "site": "AC",
+    "name": "Arrow Electronics"
+   },
+   "india_jobs": 43,
+   "site_total": 495,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "arrow.wd1.myworkdayjobs.com",
+    "tenant": "arrow",
+    "site": "ec",
+    "name": "Arrow Electronics"
+   },
+   "india_jobs": 136,
+   "site_total": 161,
+   "facet": true
+  }
+ ],
  "Broadcom": [
   {
    "platform": "workday",
@@ -108,8 +134,10 @@
    "facet": false
   }
  ],
+ "Canon": [],
  "Cerebras Systems": [],
  "Coherent": [],
+ "Compal Electronics": [],
  "Corning": [],
  "Entegris": [
   {
@@ -193,6 +221,17 @@
  ],
  "Keysight Technologies": [],
  "Kulicke & Soffa": [],
+ "LG Electronics": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "lgelectronics",
+    "name": "LG Electronics"
+   },
+   "india_jobs": 0,
+   "site_total": 125
+  }
+ ],
  "Lam Research": [],
  "Lenovo": [],
  "Lumentum": [
@@ -306,11 +345,14 @@
    "facet": false
   }
  ],
+ "Panasonic Holdings": [],
  "Qorvo": [],
+ "Quanta Computer": [],
  "Rambus": [],
  "Realtek": [],
  "Renesas": [],
  "SCREEN Semiconductor Solutions": [],
+ "SK Hynix": [],
  "STMicroelectronics": [],
  "Samsung": [],
  "SanDisk": [],
@@ -387,6 +429,31 @@
  ],
  "Supermicro": [],
  "Synopsys": [],
+ "TD Synnex": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "td.wd3.myworkdayjobs.com",
+    "tenant": "td",
+    "site": "TD_Bank_Careers",
+    "name": "TD Synnex"
+   },
+   "india_jobs": 0,
+   "site_total": 1385,
+   "facet": false
+  }
+ ],
+ "Taiwan Semiconductor Manufacturing": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "taiwan",
+    "name": "Taiwan Semiconductor Manufacturing"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "Teradyne": [],
  "Texas Instruments": [],
  "Tokyo Electron": [],
@@ -400,6 +467,18 @@
    },
    "india_jobs": 2,
    "site_total": 327
+  }
+ ],
+ "Wistron": [],
+ "Xiaomi": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "xiaomi",
+    "name": "Xiaomi"
+   },
+   "india_jobs": 0,
+   "site_total": 1
   }
  ],
  "onsemi": []

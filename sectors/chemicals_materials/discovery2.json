@@ -81,6 +81,11 @@
   "results": [],
   "unsupported": []
  },
+ "CRH": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Cabot": {
   "hosts": [
    "www.cabot.com",
@@ -221,6 +226,14 @@
   "results": [],
   "unsupported": []
  },
+ "Holcim": {
+  "hosts": [
+   "www.holcim.com",
+   "holcim.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "INEOS": {
   "hosts": [
    "careers.ineos.com",
@@ -238,6 +251,16 @@
    "jobs.internationalpaper.com",
    "www.internationalpaper.com",
    "internationalpaper.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "LG Chem": {
+  "hosts": [
+   "www.lgchem.com",
+   "lgchem.com",
+   "www.lg-chem.com",
+   "lg-chem.com"
   ],
   "results": [],
   "unsupported": []
@@ -326,6 +349,17 @@
     "found_on": "jobs.sabic.com"
    }
   ],
+  "unsupported": []
+ },
+ "Saint-Gobain": {
+  "hosts": [
+   "www.saintgobain.com",
+   "saintgobain.com",
+   "jobs.saint-gobain.com",
+   "www.saint-gobain.com",
+   "saint-gobain.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Sealed Air": {

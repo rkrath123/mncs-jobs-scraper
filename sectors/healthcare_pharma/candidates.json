@@ -120,11 +120,6 @@
    "subgroup": "forbes2000_2026"
   },
   {
-   "name": "EssilorLuxottica",
-   "section": null,
-   "subgroup": "forbes2000_2026"
-  },
-  {
    "name": "Humana",
    "section": null,
    "subgroup": "fortune1000"
@@ -168,6 +163,21 @@
    "name": "Bio-Rad Laboratories",
    "section": null,
    "subgroup": "fortune1000"
+  },
+  {
+   "name": "Fresenius",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "HCA Healthcare",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Walgreens Boots Alliance",
+   "section": null,
+   "subgroup": "fortune_global_500"
   }
  ],
  "configured_elsewhere": [
@@ -425,6 +435,12 @@
   },
   {
    "name": "Lonza",
+   "section": null,
+   "subgroup": "forbes2000_2026",
+   "configured_in": "healthcare_pharma"
+  },
+  {
+   "name": "EssilorLuxottica",
    "section": null,
    "subgroup": "forbes2000_2026",
    "configured_in": "healthcare_pharma"

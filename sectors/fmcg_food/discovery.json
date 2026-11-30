@@ -1,5 +1,6 @@
 {
  "ADM": [],
+ "Albertsons": [],
  "Altria": [],
  "Anheuser-Busch InBev": [
   {
@@ -80,6 +81,7 @@
   }
  ],
  "Bunge": [],
+ "CJ Corp": [],
  "Campbell": [
   {
    "platform": "workday",
@@ -333,6 +335,7 @@
    "facet": false
   }
  ],
+ "JBS": [],
  "Kellogg / Kellanova": [],
  "Kenvue": [
   {
@@ -605,6 +608,7 @@
  "Shiseido": [],
  "Starbucks": [],
  "Subway": [],
+ "Sysco": [],
  "Tate & Lyle": [],
  "Tyson Foods": [
   {
@@ -707,5 +711,7 @@
   }
  ],
  "Wendy’s": [],
+ "Wilmar International": [],
+ "Woolworths Group": [],
  "Yum! Brands": []
 }

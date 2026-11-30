@@ -48,6 +48,41 @@
   "results": [],
   "unsupported": []
  },
+ "Arrow Electronics": {
+  "hosts": [
+   "www.arrowelectronics.com",
+   "arrowelectronics.com",
+   "www.arrow-electronics.com",
+   "arrow-electronics.com",
+   "careers.arrow.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Arrow Electronics",
+     "host": "arrow.wd1.myworkdayjobs.com",
+     "tenant": "arrow",
+     "site": "AC"
+    },
+    "india_jobs": 38,
+    "found_on": "careers.arrow.com"
+   },
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Arrow Electronics",
+     "host": "careers.arrow.com",
+     "lang": "en_us",
+     "page_id": "page12",
+     "region": "us/en"
+    },
+    "india_jobs": 27,
+    "found_on": "careers.arrow.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Cadence Design Systems": {
   "hosts": [
    "www.cadencedesign.com",
@@ -55,6 +90,14 @@
    "www.cadence-design.com",
    "cadence-design.com",
    "jobs.cadence.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Canon": {
+  "hosts": [
+   "www.canon.com",
+   "canon.com"
   ],
   "results": [],
   "unsupported": []
@@ -74,6 +117,17 @@
   "hosts": [
    "www.coherent.com",
    "coherent.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Compal Electronics": {
+  "hosts": [
+   "careers.compalelectronics.com",
+   "jobs.compalelectronics.com",
+   "www.compalelectronics.com",
+   "compalelectronics.com",
+   "www.compal.com"
   ],
   "results": [],
   "unsupported": []
@@ -134,6 +188,14 @@
    "kulickesoffa.com",
    "www.kulicke.com",
    "kulicke.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "LG Electronics": {
+  "hosts": [
+   "www.lgelectronics.com",
+   "lgelectronics.com"
   ],
   "results": [],
   "unsupported": []
@@ -221,11 +283,30 @@
   "results": [],
   "unsupported": []
  },
+ "Panasonic Holdings": {
+  "hosts": [
+   "www.panasonic.com",
+   "panasonic.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Qorvo": {
   "hosts": [
    "careers.qorvo.com",
    "www.qorvo.com",
    "qorvo.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Quanta Computer": {
+  "hosts": [
+   "careers.quantacomputer.com",
+   "jobs.quantacomputer.com",
+   "www.quantacomputer.com",
+   "quantacomputer.com",
+   "careers.quanta.com"
   ],
   "results": [],
   "unsupported": []
@@ -263,6 +344,14 @@
    "jobs.screen.com",
    "www.screen.com",
    "screen.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "SK Hynix": {
+  "hosts": [
+   "www.skhynix.com",
+   "skhynix.com"
   ],
   "results": [],
   "unsupported": []
@@ -365,6 +454,36 @@
    "avature"
   ]
  },
+ "TD Synnex": {
+  "hosts": [
+   "careers.tdsynnex.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "TD Synnex",
+     "host": "careers.tdsynnex.com",
+     "lang": "en_us",
+     "page_id": "page9",
+     "region": "global/en"
+    },
+    "india_jobs": 16,
+    "found_on": "careers.tdsynnex.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Taiwan Semiconductor Manufacturing": {
+  "hosts": [
+   "careers.taiwan.com",
+   "jobs.taiwan.com",
+   "www.taiwan.com",
+   "taiwan.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Teradyne": {
   "hosts": [
    "careers.teradyne.com",
@@ -387,6 +506,22 @@
   "hosts": [
    "careers.veeco.com",
    "www.veeco.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Wistron": {
+  "hosts": [
+   "jobs.wistron.com",
+   "www.wistron.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Xiaomi": {
+  "hosts": [
+   "www.xiaomi.com",
+   "xiaomi.com"
   ],
   "results": [],
   "unsupported": []

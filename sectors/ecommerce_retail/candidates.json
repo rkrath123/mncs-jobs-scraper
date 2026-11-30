@@ -5,11 +5,6 @@
  "rule": "product_based_only",
  "candidates": [
   {
-   "name": "Walmart",
-   "section": 14,
-   "subgroup": ""
-  },
-  {
    "name": "IKEA",
    "section": 14,
    "subgroup": ""
@@ -50,22 +45,12 @@
    "subgroup": ""
   },
   {
-   "name": "Tesco",
-   "section": 14,
-   "subgroup": ""
-  },
-  {
    "name": "Metro AG",
    "section": 14,
    "subgroup": ""
   },
   {
    "name": "Costco",
-   "section": 14,
-   "subgroup": ""
-  },
-  {
-   "name": "Adidas",
    "section": 14,
    "subgroup": ""
   },
@@ -185,16 +170,6 @@
    "subgroup": "fortune1000"
   },
   {
-   "name": "AutoZone",
-   "section": null,
-   "subgroup": "fortune1000"
-  },
-  {
-   "name": "Williams-Sonoma",
-   "section": null,
-   "subgroup": "fortune1000"
-  },
-  {
    "name": "Chewy",
    "section": null,
    "subgroup": "fortune1000"
@@ -208,9 +183,20 @@
    "name": "Dick's Sporting Goods",
    "section": null,
    "subgroup": "fortune1000"
+  },
+  {
+   "name": "Costco Wholesale",
+   "section": null,
+   "subgroup": "fortune_global_500"
   }
  ],
  "configured_elsewhere": [
+  {
+   "name": "Walmart",
+   "section": 14,
+   "subgroup": "",
+   "configured_in": "ecommerce_retail"
+  },
   {
    "name": "eBay",
    "section": 14,
@@ -224,10 +210,22 @@
    "configured_in": "ecommerce_retail"
   },
   {
+   "name": "Tesco",
+   "section": 14,
+   "subgroup": "",
+   "configured_in": "ecommerce_retail"
+  },
+  {
    "name": "Nike",
    "section": 14,
    "subgroup": "",
    "configured_in": "ecommerce_retail"
+  },
+  {
+   "name": "Adidas",
+   "section": 14,
+   "subgroup": "",
+   "configured_in": "fashion_lifestyle"
   },
   {
    "name": "LEGO",
@@ -267,6 +265,18 @@
   },
   {
    "name": "Gap",
+   "section": null,
+   "subgroup": "fortune1000",
+   "configured_in": "ecommerce_retail"
+  },
+  {
+   "name": "AutoZone",
+   "section": null,
+   "subgroup": "fortune1000",
+   "configured_in": "ecommerce_retail"
+  },
+  {
+   "name": "Williams-Sonoma",
    "section": null,
    "subgroup": "fortune1000",
    "configured_in": "ecommerce_retail"

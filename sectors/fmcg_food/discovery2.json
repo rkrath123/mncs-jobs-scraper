@@ -10,6 +10,26 @@
    "brassring"
   ]
  },
+ "Albertsons": {
+  "hosts": [
+   "jobs.albertsons.com",
+   "www.albertsons.com",
+   "albertsons.com"
+  ],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Albertsons",
+     "host": "eofd.fa.us6.oraclecloud.com",
+     "site": "CX_1001"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.albertsons.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Altria": {
   "hosts": [
    "careers.altria.com",
@@ -91,6 +111,16 @@
    "jobs.bunge.com",
    "www.bunge.com",
    "bunge.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "CJ Corp": {
+  "hosts": [
+   "careers.cjcorp.com",
+   "jobs.cjcorp.com",
+   "www.cjcorp.com",
+   "cjcorp.com"
   ],
   "results": [],
   "unsupported": []
@@ -373,6 +403,11 @@
    "www.jmsmucker.com",
    "jmsmucker.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "JBS": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -700,6 +735,16 @@
   "results": [],
   "unsupported": []
  },
+ "Sysco": {
+  "hosts": [
+   "careers.sysco.com",
+   "jobs.sysco.com",
+   "www.sysco.com",
+   "sysco.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Tate & Lyle": {
   "hosts": [
    "www.tatelyle.com",
@@ -717,6 +762,26 @@
    "www.wendys.com",
    "wendys.com",
    "www.wendy.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Wilmar International": {
+  "hosts": [
+   "www.wilmar.com",
+   "wilmar.com",
+   "www.wilmarinternational.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Woolworths Group": {
+  "hosts": [
+   "careers.woolworths.com",
+   "jobs.woolworths.com",
+   "www.woolworths.com",
+   "woolworths.com",
+   "careers.woolworthsgroup.com"
   ],
   "results": [],
   "unsupported": []

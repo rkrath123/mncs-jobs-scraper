@@ -1,5 +1,13 @@
 {
+ "AIA Group": [],
+ "Aegon": [],
+ "Assicurazioni Generali": [],
+ "Aviva": [],
+ "Banco Bilbao Vizcaya Argentaria": [],
+ "Banco Santander": [],
+ "Bank of China": [],
  "Bread Financial": [],
+ "CITIC Group": [],
  "Corpay": [
   {
    "platform": "workday",
@@ -14,6 +22,190 @@
    "facet": true
   }
  ],
+ "DZ Bank": [],
+ "Dai-ichi Life Holdings": [
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "life",
+    "name": "Dai-ichi Life Holdings"
+   },
+   "india_jobs": 0,
+   "site_total": 43
+  }
+ ],
  "Euronet": [],
- "Paychex": []
+ "Groupe BPCE": [],
+ "Hanwha Life Insurance": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "insurance",
+    "name": "Hanwha Life Insurance"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  },
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "life",
+    "name": "Hanwha Life Insurance"
+   },
+   "india_jobs": 0,
+   "site_total": 43
+  }
+ ],
+ "Industrial & Commercial Bank of China": [],
+ "Intesa Sanpaolo": [],
+ "Itaú Unibanco": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "itauunibanco",
+    "name": "Itaú Unibanco"
+   },
+   "india_jobs": 0,
+   "site_total": 136
+  }
+ ],
+ "KB Financial Group": [],
+ "Legal & General Group": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "general",
+    "name": "Legal & General Group"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "MS&AD Insurance Group Holdings": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "insurance",
+    "name": "MS&AD Insurance Group Holdings"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  }
+ ],
+ "Manulife Financial": [],
+ "Massachusetts Mutual Life Insurance": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "insurance",
+    "name": "Massachusetts Mutual Life Insurance"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  },
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "life",
+    "name": "Massachusetts Mutual Life Insurance"
+   },
+   "india_jobs": 0,
+   "site_total": 43
+  }
+ ],
+ "Meiji Yasuda Life Insurance": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "insurance",
+    "name": "Meiji Yasuda Life Insurance"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  },
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "life",
+    "name": "Meiji Yasuda Life Insurance"
+   },
+   "india_jobs": 0,
+   "site_total": 43
+  }
+ ],
+ "New York Life Insurance": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "new",
+    "name": "New York Life Insurance"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "insurance",
+    "name": "New York Life Insurance"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  },
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "life",
+    "name": "New York Life Insurance"
+   },
+   "india_jobs": 0,
+   "site_total": 43
+  }
+ ],
+ "Nippon Life Insurance": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "insurance",
+    "name": "Nippon Life Insurance"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  },
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "life",
+    "name": "Nippon Life Insurance"
+   },
+   "india_jobs": 0,
+   "site_total": 43
+  }
+ ],
+ "Northwestern Mutual": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "northwesternmutual",
+    "name": "Northwestern Mutual"
+   },
+   "india_jobs": 0,
+   "site_total": 69
+  }
+ ],
+ "Paychex": [],
+ "Progressive": [],
+ "State Farm Insurance": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "insurance",
+    "name": "State Farm Insurance"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  }
+ ],
+ "Talanx": [],
+ "United Services Automobile Assn.": []
 }

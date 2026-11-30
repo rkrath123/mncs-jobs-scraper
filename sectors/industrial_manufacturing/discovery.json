@@ -56,6 +56,7 @@
  "Atlas Copco": [],
  "Belden": [],
  "Bosch": [],
+ "CRRC Group": [],
  "Carrier Global": [
   {
    "platform": "workday",
@@ -167,7 +168,19 @@
    "facet": false
   }
  ],
+ "Gree Electric Appliances": [],
  "Grundfos": [],
+ "Haier Smart Home": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "smart",
+    "name": "Haier Smart Home"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "Hasbro": [
   {
    "platform": "greenhouse",
@@ -180,6 +193,20 @@
   }
  ],
  "Hexagon": [],
+ "Hitachi": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "hitachi.wd1.myworkdayjobs.com",
+    "tenant": "hitachi",
+    "site": "hitachi",
+    "name": "Hitachi"
+   },
+   "india_jobs": 694,
+   "site_total": 2000,
+   "facet": true
+  }
+ ],
  "Hubbell": [],
  "ITT Inc.": [
   {
@@ -301,6 +328,7 @@
   }
  ],
  "Mattel": [],
+ "Midea Group": [],
  "Molex": [],
  "Newell Brands": [],
  "Nordson": [],

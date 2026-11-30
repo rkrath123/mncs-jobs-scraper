@@ -98,6 +98,30 @@
    "taleo"
   ]
  },
+ "Costco Wholesale": {
+  "hosts": [
+   "www.costcowholesale.com",
+   "costcowholesale.com",
+   "careers.costco.com",
+   "www.costco.com",
+   "costco.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "Costco Wholesale",
+     "host": "careers.costco.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.costco.com"
+   }
+  ],
+  "unsupported": [
+   "icims",
+   "taleo"
+  ]
+ },
  "Currys": {
   "hosts": [
    "careers.currys.com",

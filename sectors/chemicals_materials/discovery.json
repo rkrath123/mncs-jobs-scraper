@@ -69,6 +69,7 @@
    "facet": false
   }
  ],
+ "CRH": [],
  "Cabot": [],
  "Carlisle": [
   {
@@ -252,6 +253,7 @@
    "facet": false
   }
  ],
+ "Holcim": [],
  "Huntsman": [
   {
    "platform": "workday",
@@ -295,6 +297,7 @@
    "facet": false
   }
  ],
+ "LG Chem": [],
  "Lubrizol": [],
  "LyondellBasell": [],
  "Mitsubishi Chemical Group": [
@@ -388,6 +391,17 @@
   }
  ],
  "SABIC": [],
+ "Saint-Gobain": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "saintgobain",
+    "name": "Saint-Gobain"
+   },
+   "india_jobs": 0,
+   "site_total": 18
+  }
+ ],
  "Sealed Air": [
   {
    "platform": "greenhouse",

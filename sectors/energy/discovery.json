@@ -1,0 +1,27 @@
+{
+ "Cenovus Energy": [],
+ "ENEOS Holdings": [],
+ "Enbridge": [],
+ "Energy Transfer": [],
+ "Exelon": [],
+ "Fortum": [],
+ "Idemitsu Kosan": [],
+ "Korea Electric Power": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "korea",
+    "name": "Korea Electric Power"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Marathon Petroleum": [],
+ "OMV Group": [],
+ "PKN ORLEN Group": [],
+ "Phillips 66": [],
+ "Suncor Energy": [],
+ "Trafigura Group": [],
+ "Valero Energy": []
+}

@@ -10,11 +10,6 @@
    "subgroup": "Energy software, industrial automation and operational technology"
   },
   {
-   "name": "Atlas Copco",
-   "section": 9,
-   "subgroup": ""
-  },
-  {
    "name": "SKF",
    "section": 9,
    "subgroup": ""
@@ -55,17 +50,7 @@
    "subgroup": ""
   },
   {
-   "name": "Ingersoll Rand",
-   "section": 9,
-   "subgroup": ""
-  },
-  {
    "name": "ITT Inc.",
-   "section": 9,
-   "subgroup": ""
-  },
-  {
-   "name": "Flex",
    "section": 9,
    "subgroup": ""
   },
@@ -85,11 +70,6 @@
    "subgroup": ""
   },
   {
-   "name": "TE Connectivity",
-   "section": 9,
-   "subgroup": ""
-  },
-  {
    "name": "Molex",
    "section": 9,
    "subgroup": ""
@@ -100,19 +80,9 @@
    "subgroup": ""
   },
   {
-   "name": "Ametek",
-   "section": null,
-   "subgroup": "forbes2000_2026"
-  },
-  {
    "name": "Illinois Tool Works",
    "section": null,
    "subgroup": "forbes2000_2026"
-  },
-  {
-   "name": "Hubbell",
-   "section": null,
-   "subgroup": "fortune1000"
   },
   {
    "name": "Lennox",
@@ -145,11 +115,6 @@
    "subgroup": "fortune1000"
   },
   {
-   "name": "Masco",
-   "section": null,
-   "subgroup": "fortune1000"
-  },
-  {
    "name": "Mattel",
    "section": null,
    "subgroup": "fortune1000"
@@ -168,6 +133,31 @@
    "name": "Crane",
    "section": null,
    "subgroup": "fortune1000"
+  },
+  {
+   "name": "Hitachi",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Midea Group",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Haier Smart Home",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Gree Electric Appliances",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "CRRC Group",
+   "section": null,
+   "subgroup": "fortune_global_500"
   }
  ],
  "configured_elsewhere": [
@@ -194,6 +184,12 @@
    "section": 9,
    "subgroup": "",
    "configured_in": "energy"
+  },
+  {
+   "name": "Atlas Copco",
+   "section": 9,
+   "subgroup": "",
+   "configured_in": "industrial_manufacturing"
   },
   {
    "name": "Sandvik",
@@ -250,6 +246,12 @@
    "configured_in": "industrial_manufacturing"
   },
   {
+   "name": "Ingersoll Rand",
+   "section": 9,
+   "subgroup": "",
+   "configured_in": "industrial_manufacturing"
+  },
+  {
    "name": "Xylem",
    "section": 9,
    "subgroup": "",
@@ -286,15 +288,33 @@
    "configured_in": "industrial_manufacturing"
   },
   {
+   "name": "Flex",
+   "section": 9,
+   "subgroup": "",
+   "configured_in": "semiconductors_hardware"
+  },
+  {
    "name": "Celestica",
    "section": 9,
    "subgroup": "",
    "configured_in": "industrial_manufacturing"
   },
   {
+   "name": "TE Connectivity",
+   "section": 9,
+   "subgroup": "",
+   "configured_in": "semiconductors_hardware"
+  },
+  {
    "name": "Samsara",
    "section": 33,
    "subgroup": "",
+   "configured_in": "industrial_manufacturing"
+  },
+  {
+   "name": "Ametek",
+   "section": null,
+   "subgroup": "forbes2000_2026",
    "configured_in": "industrial_manufacturing"
   },
   {
@@ -322,6 +342,12 @@
    "configured_in": "industrial_manufacturing"
   },
   {
+   "name": "Hubbell",
+   "section": null,
+   "subgroup": "fortune1000",
+   "configured_in": "industrial_manufacturing"
+  },
+  {
    "name": "Lincoln Electric",
    "section": null,
    "subgroup": "fortune1000",
@@ -335,6 +361,12 @@
   },
   {
    "name": "Stanley Black & Decker",
+   "section": null,
+   "subgroup": "fortune1000",
+   "configured_in": "industrial_manufacturing"
+  },
+  {
+   "name": "Masco",
    "section": null,
    "subgroup": "fortune1000",
    "configured_in": "industrial_manufacturing"
