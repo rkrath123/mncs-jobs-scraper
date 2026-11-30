@@ -377,5 +377,12 @@
    "company_id": "veeva",
    "name": "Veeva"
   }
+ ],
+ "radancy": [
+  {
+   "name": "UnitedHealth Group",
+   "host": "careers.unitedhealthgroup.com",
+   "path": "search-jobs"
+  }
  ]
 }

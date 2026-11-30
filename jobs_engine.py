@@ -606,7 +606,7 @@ def fetch_radancy(c, a):
                                  frag, re.S):
                 href, jid, inner = m.groups()
                 t = re.search(r"<h2[^>]*>(.*?)</h2>", inner, re.S)
-                l = re.search(r'class="job-location"[^>]*>(.*?)</span>', inner, re.S)
+                l = re.search(r'class="job-location[^"]*"[^>]*>(.*?)</span>', inner, re.S)
                 d = re.search(r'class="job-date-posted"[^>]*>(.*?)</span>', inner, re.S)
                 loc = strip_tags(l.group(1)) if l else ""
                 if not loc_ok(loc, a, c.get("location_hints", [])):
