@@ -433,6 +433,17 @@
   "results": [],
   "unsupported": []
  },
+ "Tractor Supply": {
+  "hosts": [
+   "www.tractorsupply.com",
+   "tractorsupply.com",
+   "careers.tractor-supply.com",
+   "jobs.tractor-supply.com",
+   "www.tractor-supply.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Ulta Beauty": {
   "hosts": [
    "careers.ultabeauty.com",

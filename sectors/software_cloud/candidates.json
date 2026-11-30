@@ -20,11 +20,6 @@
    "subgroup": "Electronic design automation, IP and engineering tools"
   },
   {
-   "name": "Dell Technologies",
-   "section": 7,
-   "subgroup": "AI, GPU systems and data-centre hardware"
-  },
-  {
    "name": "Hewlett Packard Enterprise",
    "section": 7,
    "subgroup": "AI, GPU systems and data-centre hardware"
@@ -35,24 +30,9 @@
    "subgroup": "AI, GPU systems and data-centre hardware"
   },
   {
-   "name": "Equinix",
-   "section": 7,
-   "subgroup": "AI, GPU systems and data-centre hardware"
-  },
-  {
    "name": "Digital Realty",
    "section": 7,
    "subgroup": "AI, GPU systems and data-centre hardware"
-  },
-  {
-   "name": "Google",
-   "section": 11,
-   "subgroup": "Hyperscalers and cloud platforms"
-  },
-  {
-   "name": "IBM",
-   "section": 11,
-   "subgroup": "Hyperscalers and cloud platforms"
   },
   {
    "name": "Alibaba",
@@ -63,16 +43,6 @@
    "name": "Tencent",
    "section": 11,
    "subgroup": "Hyperscalers and cloud platforms"
-  },
-  {
-   "name": "SAP",
-   "section": 11,
-   "subgroup": "Hyperscalers and cloud platforms"
-  },
-  {
-   "name": "Autodesk",
-   "section": 11,
-   "subgroup": "Enterprise software, SaaS and business applications"
   },
   {
    "name": "Infor",
@@ -96,11 +66,6 @@
   },
   {
    "name": "Dropbox",
-   "section": 11,
-   "subgroup": "Enterprise software, SaaS and business applications"
-  },
-  {
-   "name": "Zoom",
    "section": 11,
    "subgroup": "Enterprise software, SaaS and business applications"
   },
@@ -130,19 +95,9 @@
    "subgroup": "Infrastructure, servers, storage and data centres"
   },
   {
-   "name": "Cohesity",
-   "section": 11,
-   "subgroup": "Infrastructure, servers, storage and data centres"
-  },
-  {
    "name": "Veritas",
    "section": 11,
    "subgroup": "Infrastructure, servers, storage and data centres"
-  },
-  {
-   "name": "Apple",
-   "section": 14,
-   "subgroup": ""
   },
   {
    "name": "Canva",
@@ -198,6 +153,71 @@
    "name": "Lyft",
    "section": null,
    "subgroup": "fortune1000"
+  },
+  {
+   "name": "OpenAI",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Cohere",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Mistral AI",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Perplexity AI",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Scale AI",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Groq",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Hugging Face",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "dbt Labs",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Confluent",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "HashiCorp",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "GitHub",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Teradata",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "SAS",
+   "section": null,
+   "subgroup": "india_mnc_audit"
   }
  ],
  "configured_elsewhere": [
@@ -208,6 +228,12 @@
    "configured_in": "energy"
   },
   {
+   "name": "Dell Technologies",
+   "section": 7,
+   "subgroup": "AI, GPU systems and data-centre hardware",
+   "configured_in": "semiconductors_hardware"
+  },
+  {
    "name": "Pure Storage",
    "section": 7,
    "subgroup": "AI, GPU systems and data-centre hardware",
@@ -215,6 +241,12 @@
   },
   {
    "name": "NetApp",
+   "section": 7,
+   "subgroup": "AI, GPU systems and data-centre hardware",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Equinix",
    "section": 7,
    "subgroup": "AI, GPU systems and data-centre hardware",
    "configured_in": "software_cloud"
@@ -232,7 +264,25 @@
    "configured_in": "software_cloud"
   },
   {
+   "name": "Google",
+   "section": 11,
+   "subgroup": "Hyperscalers and cloud platforms",
+   "configured_in": "software_cloud"
+  },
+  {
    "name": "Oracle",
+   "section": 11,
+   "subgroup": "Hyperscalers and cloud platforms",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "IBM",
+   "section": 11,
+   "subgroup": "Hyperscalers and cloud platforms",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "SAP",
    "section": 11,
    "subgroup": "Hyperscalers and cloud platforms",
    "configured_in": "software_cloud"
@@ -274,7 +324,19 @@
    "configured_in": "fintech"
   },
   {
+   "name": "Autodesk",
+   "section": 11,
+   "subgroup": "Enterprise software, SaaS and business applications",
+   "configured_in": "software_cloud"
+  },
+  {
    "name": "DocuSign",
+   "section": 11,
+   "subgroup": "Enterprise software, SaaS and business applications",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Zoom",
    "section": 11,
    "subgroup": "Enterprise software, SaaS and business applications",
    "configured_in": "software_cloud"
@@ -314,6 +376,18 @@
    "section": 11,
    "subgroup": "Infrastructure, servers, storage and data centres",
    "configured_in": "software_cloud"
+  },
+  {
+   "name": "Cohesity",
+   "section": 11,
+   "subgroup": "Infrastructure, servers, storage and data centres",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Apple",
+   "section": 14,
+   "subgroup": "",
+   "configured_in": "semiconductors_hardware"
   },
   {
    "name": "Criteo",
@@ -373,6 +447,24 @@
    "name": "Zebra Technologies",
    "section": null,
    "subgroup": "fortune1000",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Anthropic",
+   "section": null,
+   "subgroup": "india_mnc_audit",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "SambaNova Systems",
+   "section": null,
+   "subgroup": "india_mnc_audit",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Fivetran",
+   "section": null,
+   "subgroup": "india_mnc_audit",
    "configured_in": "software_cloud"
   }
  ]

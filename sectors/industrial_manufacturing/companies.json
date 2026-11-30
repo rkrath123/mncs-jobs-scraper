@@ -206,6 +206,10 @@
   {
    "name": "Bosch",
    "company_id": "BoschGroup"
+  },
+  {
+   "company_id": "konecranes",
+   "name": "Konecranes"
   }
  ],
  "jibe": [

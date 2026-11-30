@@ -471,6 +471,14 @@
   "results": [],
   "unsupported": []
  },
+ "Terumo": {
+  "hosts": [
+   "www.terumo.com",
+   "terumo.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Teva": {
   "hosts": [
    "www.tevapharm.com",

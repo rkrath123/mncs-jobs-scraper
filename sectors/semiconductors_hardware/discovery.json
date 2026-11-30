@@ -1,5 +1,6 @@
 {
  "AMD": [],
+ "ASE Technology Holding": [],
  "ASM International": [
   {
    "platform": "greenhouse",
@@ -248,6 +249,7 @@
    "facet": false
   }
  ],
+ "MKS Instruments": [],
  "Marvell": [
   {
    "platform": "workday",
@@ -458,6 +460,7 @@
  "Texas Instruments": [],
  "Tokyo Electron": [],
  "Veeco": [],
+ "Veeco Instruments": [],
  "Western Digital": [
   {
    "platform": "smartrecruiters",

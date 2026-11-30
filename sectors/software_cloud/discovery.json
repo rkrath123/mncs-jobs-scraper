@@ -31,6 +31,17 @@
  ],
  "Altair": [],
  "Amazon": [],
+ "Anthropic": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "anthropic",
+    "name": "Anthropic"
+   },
+   "india_jobs": 7,
+   "site_total": 628
+  }
+ ],
  "Apple": [],
  "AppsFlyer": [
   {
@@ -83,6 +94,7 @@
    "site_total": 33
   }
  ],
+ "Cohere": [],
  "Cohesity": [],
  "Commvault": [
   {
@@ -95,6 +107,7 @@
    "site_total": 55
   }
  ],
+ "Confluent": [],
  "Criteo": [
   {
    "platform": "workday",
@@ -125,6 +138,18 @@
   }
  ],
  "Equinix": [],
+ "Fivetran": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "fivetran",
+    "name": "Fivetran"
+   },
+   "india_jobs": 25,
+   "site_total": 199
+  }
+ ],
+ "GitHub": [],
  "GoDaddy": [
   {
    "platform": "greenhouse",
@@ -150,6 +175,7 @@
    "facet": false
   }
  ],
+ "Groq": [],
  "HP": [
   {
    "platform": "workday",
@@ -223,6 +249,7 @@
    "facet": false
   }
  ],
+ "HashiCorp": [],
  "Hewlett Packard Enterprise": [
   {
    "platform": "workday",
@@ -262,6 +289,7 @@
   }
  ],
  "HubSpot": [],
+ "Hugging Face": [],
  "IBM": [],
  "Infor": [],
  "Lyft": [
@@ -278,6 +306,7 @@
  "Magnite": [],
  "MathWorks": [],
  "Microsoft": [],
+ "Mistral AI": [],
  "NCR": [
   {
    "platform": "workday",
@@ -318,9 +347,11 @@
  ],
  "NetApp": [],
  "Nutanix": [],
+ "OpenAI": [],
  "OpenText": [],
  "Oracle": [],
  "Pegasystems": [],
+ "Perplexity AI": [],
  "Pitney Bowes": [
   {
    "platform": "workday",
@@ -370,6 +401,17 @@
   }
  ],
  "SAP": [],
+ "SAS": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "sas",
+    "name": "SAS"
+   },
+   "india_jobs": 0,
+   "site_total": 3
+  }
+ ],
  "SUSE": [
   {
    "platform": "workday",
@@ -435,6 +477,28 @@
    "facet": false
   }
  ],
+ "SambaNova Systems": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "sambanovasystems",
+    "name": "SambaNova Systems"
+   },
+   "india_jobs": 8,
+   "site_total": 90
+  }
+ ],
+ "Scale AI": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "scaleai",
+    "name": "Scale AI"
+   },
+   "india_jobs": 1,
+   "site_total": 158
+  }
+ ],
  "ServiceNow": [
   {
    "platform": "smartrecruiters",
@@ -473,6 +537,7 @@
    "facet": false
   }
  ],
+ "Teradata": [],
  "The Trade Desk": [
   {
    "platform": "smartrecruiters",
@@ -624,5 +689,6 @@
    "facet": false
   }
  ],
- "Zoom": []
+ "Zoom": [],
+ "dbt Labs": []
 }

@@ -420,6 +420,17 @@
   "results": [],
   "unsupported": []
  },
+ "Kellogg Company": {
+  "hosts": [
+   "jobs.kellogg.com",
+   "www.kellogg.com",
+   "kellogg.com",
+   "careers.kelloggcompany.com",
+   "jobs.kelloggcompany.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Kerry Group": {
   "hosts": [
    "jobs.kerry.com",

@@ -1,4 +1,11 @@
 {
+ "ASE Technology Holding": {
+  "hosts": [
+   "www.aseholding.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "ASM International": {
   "hosts": [
    "www.asminternational.com",
@@ -214,6 +221,11 @@
    "www.lumentum.com",
    "lumentum.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "MKS Instruments": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -508,6 +520,26 @@
    "www.veeco.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Veeco Instruments": {
+  "hosts": [
+   "www.veecoinstruments.com",
+   "veecoinstruments.com",
+   "careers.veeco.com",
+   "www.veeco.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Veeco Instruments",
+     "host": "careers.veeco.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.veeco.com"
+   }
+  ],
   "unsupported": []
  },
  "Wistron": {

@@ -70,11 +70,6 @@
    "subgroup": "fortune1000"
   },
   {
-   "name": "Ball Corporation",
-   "section": null,
-   "subgroup": "fortune1000"
-  },
-  {
    "name": "Crown Holdings",
    "section": null,
    "subgroup": "fortune1000"
@@ -235,6 +230,12 @@
   },
   {
    "name": "Avery Dennison",
+   "section": null,
+   "subgroup": "fortune1000",
+   "configured_in": "chemicals_materials"
+  },
+  {
+   "name": "Ball Corporation",
    "section": null,
    "subgroup": "fortune1000",
    "configured_in": "chemicals_materials"

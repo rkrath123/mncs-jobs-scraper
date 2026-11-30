@@ -38,6 +38,23 @@
   "results": [],
   "unsupported": []
  },
+ "Anthropic": {
+  "hosts": [
+   "www.anthropic.com"
+  ],
+  "results": [
+   {
+    "platform": "greenhouse",
+    "config": {
+     "name": "Anthropic",
+     "board": "anthropic"
+    },
+    "india_jobs": 4,
+    "found_on": "www.anthropic.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Apple": {
   "hosts": [
    "careers.apple.com",
@@ -118,11 +135,31 @@
   "results": [],
   "unsupported": []
  },
+ "Cohere": {
+  "hosts": [
+   "www.cohere.com",
+   "cohere.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "ashby"
+  ]
+ },
  "Cohesity": {
   "hosts": [
    "careers.cohesity.com",
    "www.cohesity.com",
    "cohesity.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Confluent": {
+  "hosts": [
+   "careers.confluent.com",
+   "jobs.confluent.com",
+   "www.confluent.com",
+   "confluent.com"
   ],
   "results": [],
   "unsupported": []
@@ -198,6 +235,25 @@
   "results": [],
   "unsupported": []
  },
+ "Fivetran": {
+  "hosts": [
+   "www.fivetran.com",
+   "fivetran.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "GitHub": {
+  "hosts": [
+   "jobs.github.com",
+   "www.github.com",
+   "github.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "icims"
+  ]
+ },
  "GoDaddy": {
   "hosts": [
    "careers.godaddy.com",
@@ -214,6 +270,22 @@
    "jobs.google.com",
    "www.google.com",
    "google.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Groq": {
+  "hosts": [
+   "www.groq.com",
+   "groq.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "HashiCorp": {
+  "hosts": [
+   "www.hashicorp.com",
+   "hashicorp.com"
   ],
   "results": [],
   "unsupported": []
@@ -237,6 +309,19 @@
   ],
   "results": [],
   "unsupported": []
+ },
+ "Hugging Face": {
+  "hosts": [
+   "careers.huggingface.com",
+   "jobs.huggingface.com",
+   "www.huggingface.com",
+   "huggingface.com",
+   "hugging-face.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "workable"
+  ]
  },
  "IBM": {
   "hosts": [],
@@ -277,6 +362,17 @@
   "results": [],
   "unsupported": []
  },
+ "Mistral AI": {
+  "hosts": [
+   "www.mistralai.com",
+   "mistralai.com",
+   "www.mistral-ai.com",
+   "mistral-ai.com",
+   "www.mistral.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "NCR": {
   "hosts": [],
   "results": [],
@@ -288,6 +384,14 @@
    "jobs.nutanix.com",
    "www.nutanix.com",
    "nutanix.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "OpenAI": {
+  "hosts": [
+   "www.openai.com",
+   "openai.com"
   ],
   "results": [],
   "unsupported": []
@@ -322,6 +426,17 @@
   "results": [],
   "unsupported": []
  },
+ "Perplexity AI": {
+  "hosts": [
+   "perplexityai.com",
+   "careers.perplexity-ai.com",
+   "jobs.perplexity-ai.com",
+   "www.perplexity-ai.com",
+   "perplexity-ai.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Roper Technologies": {
   "hosts": [
    "www.roper.com",
@@ -338,10 +453,33 @@
   "results": [],
   "unsupported": []
  },
+ "SAS": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Sage": {
   "hosts": [
    "www.sage.com",
    "sage.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "SambaNova Systems": {
+  "hosts": [
+   "www.sambanovasystems.com",
+   "sambanovasystems.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Scale AI": {
+  "hosts": [
+   "www.scale-ai.com",
+   "scale-ai.com",
+   "www.scale.com",
+   "scale.com"
   ],
   "results": [],
   "unsupported": []
@@ -352,6 +490,16 @@
    "jobs.tencent.com",
    "www.tencent.com",
    "tencent.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Teradata": {
+  "hosts": [
+   "careers.teradata.com",
+   "jobs.teradata.com",
+   "www.teradata.com",
+   "teradata.com"
   ],
   "results": [],
   "unsupported": []
@@ -418,6 +566,15 @@
   "hosts": [
    "www.zoom.com",
    "zoom.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "dbt Labs": {
+  "hosts": [
+   "www.dbtlabs.com",
+   "dbtlabs.com",
+   "dbt-labs.com"
   ],
   "results": [],
   "unsupported": []

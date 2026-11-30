@@ -188,6 +188,21 @@
    "name": "Wistron",
    "section": null,
    "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "ASE Technology Holding",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "MKS Instruments",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Veeco Instruments",
+   "section": null,
+   "subgroup": "india_mnc_audit"
   }
  ],
  "configured_elsewhere": [

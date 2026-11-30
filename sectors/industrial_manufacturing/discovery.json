@@ -97,6 +97,20 @@
  ],
  "Celestica": [],
  "Crane": [],
+ "Daikin Industries": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "daikin.wd12.myworkdayjobs.com",
+    "tenant": "daikin",
+    "site": "DaikinManufacturing_External",
+    "name": "Daikin Industries"
+   },
+   "india_jobs": 0,
+   "site_total": 48,
+   "facet": false
+  }
+ ],
  "Dover": [
   {
    "platform": "workday",
@@ -276,6 +290,18 @@
   }
  ],
  "KUKA": [],
+ "Keyence": [],
+ "Konecranes": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "konecranes",
+    "name": "Konecranes"
+   },
+   "india_jobs": 65,
+   "site_total": 420
+  }
+ ],
  "Legrand": [],
  "Lennox": [],
  "Lincoln Electric": [

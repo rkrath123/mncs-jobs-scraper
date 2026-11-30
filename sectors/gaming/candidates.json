@@ -30,11 +30,6 @@
    "subgroup": ""
   },
   {
-   "name": "Zynga",
-   "section": 18,
-   "subgroup": ""
-  },
-  {
    "name": "Unity Technologies",
    "section": 18,
    "subgroup": ""
@@ -99,6 +94,12 @@
   },
   {
    "name": "Rockstar Games",
+   "section": 18,
+   "subgroup": "",
+   "configured_in": "gaming"
+  },
+  {
+   "name": "Zynga",
    "section": 18,
    "subgroup": "",
    "configured_in": "gaming"

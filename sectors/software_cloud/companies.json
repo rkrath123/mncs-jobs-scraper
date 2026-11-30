@@ -151,6 +151,18 @@
   {
    "board": "mongodb",
    "name": "MongoDB"
+  },
+  {
+   "board": "anthropic",
+   "name": "Anthropic"
+  },
+  {
+   "board": "sambanovasystems",
+   "name": "SambaNova Systems"
+  },
+  {
+   "board": "fivetran",
+   "name": "Fivetran"
   }
  ],
  "smartrecruiters": [

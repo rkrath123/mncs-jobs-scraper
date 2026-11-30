@@ -260,6 +260,14 @@
   "results": [],
   "unsupported": []
  },
+ "FM Global": {
+  "hosts": [
+   "www.fmglobal.com",
+   "fmglobal.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Featurespace": {
   "hosts": [
    "www.featurespace.com",
@@ -372,6 +380,17 @@
   "hosts": [
    "www.industrial.com",
    "industrial.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Interactive Brokers Group": {
+  "hosts": [
+   "www.interactivebrokers.com",
+   "interactivebrokers.com",
+   "www.interactive-brokers.com",
+   "interactive-brokers.com",
+   "careers.interactive.com"
   ],
   "results": [],
   "unsupported": []

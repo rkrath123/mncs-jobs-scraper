@@ -710,5 +710,55 @@
    "Amer International Group",
    "Heraeus Holding"
   ]
+ },
+ "additions_india_mnc_audit": {
+  "_note": "Product companies from india_mnc_audit_bundle (priority_companies_to_add_or_verify.csv, india_jobs_found_but_not_verified_in_repo.csv) that are not in the repo under any name. Consultancies, EPC and trading houses left out.",
+  "software_cloud": [
+   "Anthropic",
+   "OpenAI",
+   "Cohere",
+   "Mistral AI",
+   "Perplexity AI",
+   "Scale AI",
+   "SambaNova Systems",
+   "Groq",
+   "Hugging Face",
+   "dbt Labs",
+   "Fivetran",
+   "Confluent",
+   "HashiCorp",
+   "GitHub",
+   "Teradata",
+   "SAS"
+  ],
+  "semiconductors_hardware": [
+   "ASE Technology Holding",
+   "MKS Instruments",
+   "Veeco Instruments"
+  ],
+  "ecommerce_retail": [
+   "Tractor Supply"
+  ],
+  "industrial_manufacturing": [
+   "Konecranes",
+   "Daikin Industries",
+   "Keyence"
+  ],
+  "healthcare_pharma": [
+   "Terumo"
+  ],
+  "fmcg_food": [
+   "Kellogg Company"
+  ],
+  "energy": [
+   "LONGi Green Energy"
+  ],
+  "fintech": [
+   "Interactive Brokers Group",
+   "FM Global"
+  ],
+  "gaming": [
+   "Sony Interactive Entertainment"
+  ]
  }
 }

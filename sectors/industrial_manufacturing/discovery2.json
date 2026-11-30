@@ -74,6 +74,17 @@
   "results": [],
   "unsupported": []
  },
+ "Daikin Industries": {
+  "hosts": [
+   "careers.daikinindustries.com",
+   "jobs.daikinindustries.com",
+   "www.daikinindustries.com",
+   "daikinindustries.com",
+   "www.daikin-industries.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Endress+Hauser": {
   "hosts": [
    "careers.endresshauser.com",
@@ -328,6 +339,33 @@
     "found_on": "jobs.kuka.com"
    }
   ],
+  "unsupported": []
+ },
+ "Keyence": {
+  "hosts": [
+   "careers.keyence.com",
+   "www.keyence.com",
+   "keyence.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Keyence",
+     "host": "careers.keyence.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.keyence.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Konecranes": {
+  "hosts": [
+   "www.konecranes.com",
+   "konecranes.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Legrand": {

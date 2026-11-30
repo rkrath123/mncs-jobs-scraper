@@ -158,6 +158,16 @@
    "name": "CRRC Group",
    "section": null,
    "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Daikin Industries",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Keyence",
+   "section": null,
+   "subgroup": "india_mnc_audit"
   }
  ],
  "configured_elsewhere": [
@@ -369,6 +379,12 @@
    "name": "Masco",
    "section": null,
    "subgroup": "fortune1000",
+   "configured_in": "industrial_manufacturing"
+  },
+  {
+   "name": "Konecranes",
+   "section": null,
+   "subgroup": "india_mnc_audit",
    "configured_in": "industrial_manufacturing"
   }
  ]

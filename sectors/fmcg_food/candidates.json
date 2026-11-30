@@ -258,6 +258,11 @@
    "name": "Woolworths Group",
    "section": null,
    "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Kellogg Company",
+   "section": null,
+   "subgroup": "india_mnc_audit"
   }
  ],
  "configured_elsewhere": [
