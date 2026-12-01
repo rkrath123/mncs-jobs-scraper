@@ -10,6 +10,7 @@
    "site_total": 67
   }
  ],
+ "Abercrombie & Fitch": [],
  "Adidas": [],
  "Advance Auto Parts": [
   {
@@ -25,7 +26,10 @@
    "facet": true
   }
  ],
+ "Ahold Delhaize": [],
+ "American Eagle Outfitters": [],
  "AutoZone": [],
+ "Bath & Body Works": [],
  "Best Buy": [],
  "Carrefour": [],
  "Carvana": [
@@ -66,6 +70,7 @@
   }
  ],
  "Costco": [],
+ "Costco Wholesale": [],
  "Coupang": [
   {
    "platform": "greenhouse",
@@ -104,6 +109,7 @@
    "site_total": 1
   }
  ],
+ "Dollar Tree": [],
  "Etsy": [
   {
    "platform": "workday",
@@ -273,6 +279,7 @@
  "Kering": [],
  "Kingfisher": [],
  "Kohl's": [],
+ "Kroger": [],
  "LEGO": [
   {
    "platform": "workday",
@@ -310,6 +317,7 @@
    "site_total": 4
   }
  ],
+ "Lidl": [],
  "Lowe’s": [
   {
    "platform": "workday",
@@ -325,6 +333,7 @@
   }
  ],
  "Lululemon": [],
+ "MINISO": [],
  "Macy's": [],
  "Marks & Spencer": [
   {
@@ -422,6 +431,17 @@
    "facet": false
   }
  ],
+ "Office Depot": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "officedepot",
+    "name": "Office Depot"
+   },
+   "india_jobs": 0,
+   "site_total": 87
+  }
+ ],
  "Otto Group": [],
  "Pandora": [],
  "Rakuten": [
@@ -500,6 +520,8 @@
    "site_total": 17
   }
  ],
+ "Sainsbury's": [],
+ "Staples": [],
  "TJX": [
   {
    "platform": "workday",
@@ -542,8 +564,12 @@
  ],
  "Temu": [],
  "Tesco": [],
+ "Tractor Supply": [],
  "Ulta Beauty": [],
  "Uniqlo": [],
+ "Urban Outfitters": [],
+ "Victoria's Secret": [],
+ "Vistaprint": [],
  "Walmart": [],
  "Wayfair": [
   {

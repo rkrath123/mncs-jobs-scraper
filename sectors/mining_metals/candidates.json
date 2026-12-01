@@ -40,11 +40,6 @@
    "subgroup": ""
   },
   {
-   "name": "ArcelorMittal",
-   "section": 24,
-   "subgroup": ""
-  },
-  {
    "name": "Nippon Steel",
    "section": 24,
    "subgroup": ""
@@ -103,11 +98,32 @@
    "name": "Aurubis",
    "section": 24,
    "subgroup": ""
+  },
+  {
+   "name": "China Minmetals",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Amer International Group",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Heraeus Holding",
+   "section": null,
+   "subgroup": "fortune_global_500"
   }
  ],
  "configured_elsewhere": [
   {
    "name": "Rio Tinto",
+   "section": 24,
+   "subgroup": "",
+   "configured_in": "mining_metals"
+  },
+  {
+   "name": "ArcelorMittal",
    "section": 24,
    "subgroup": "",
    "configured_in": "mining_metals"

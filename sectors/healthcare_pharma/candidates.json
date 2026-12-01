@@ -105,22 +105,12 @@
    "subgroup": "Clinical research, CRO, laboratory and healthcare data"
   },
   {
-   "name": "UnitedHealth Group",
-   "section": 8,
-   "subgroup": "Clinical research, CRO, laboratory and healthcare data"
-  },
-  {
    "name": "IDEXX Laboratories",
    "section": null,
    "subgroup": "forbes2000_2026"
   },
   {
    "name": "CVS Health",
-   "section": null,
-   "subgroup": "forbes2000_2026"
-  },
-  {
-   "name": "EssilorLuxottica",
    "section": null,
    "subgroup": "forbes2000_2026"
   },
@@ -168,6 +158,161 @@
    "name": "Bio-Rad Laboratories",
    "section": null,
    "subgroup": "fortune1000"
+  },
+  {
+   "name": "Fresenius",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "HCA Healthcare",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Walgreens Boots Alliance",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Terumo",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "CooperCompanies",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Viatris",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Hikma",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Bausch Health",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Bausch + Lomb",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Nobel Biocare",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Straumann",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Integra LifeSciences",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "CONMED",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Ipsen",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Servier",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Grifols",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Octapharma",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Smith & Nephew",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Sysmex",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Coloplast",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Ambu",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Demant",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Envista",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Organon",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Ascension",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Waystar",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Insulet",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Perrigo",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Molina Healthcare",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Tenet Healthcare",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "CommonSpirit Health",
+   "section": null,
+   "subgroup": "gcc_parents"
   }
  ],
  "configured_elsewhere": [
@@ -400,6 +545,12 @@
    "configured_in": "healthcare_pharma"
   },
   {
+   "name": "UnitedHealth Group",
+   "section": 8,
+   "subgroup": "Clinical research, CRO, laboratory and healthcare data",
+   "configured_in": "healthcare_pharma"
+  },
+  {
    "name": "McKesson",
    "section": null,
    "subgroup": "forbes2000_2026",
@@ -425,6 +576,12 @@
   },
   {
    "name": "Lonza",
+   "section": null,
+   "subgroup": "forbes2000_2026",
+   "configured_in": "healthcare_pharma"
+  },
+  {
+   "name": "EssilorLuxottica",
    "section": null,
    "subgroup": "forbes2000_2026",
    "configured_in": "healthcare_pharma"
@@ -469,6 +626,18 @@
    "name": "Revvity",
    "section": null,
    "subgroup": "fortune1000",
+   "configured_in": "healthcare_pharma"
+  },
+  {
+   "name": "Evolent Health",
+   "section": null,
+   "subgroup": "gcc_parents",
+   "configured_in": "healthcare_pharma"
+  },
+  {
+   "name": "Teladoc Health",
+   "section": null,
+   "subgroup": "gcc_parents",
    "configured_in": "healthcare_pharma"
   }
  ]

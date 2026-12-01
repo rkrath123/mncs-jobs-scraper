@@ -415,6 +415,36 @@
    "tenant": "circle",
    "site": "circle",
    "name": "Circle"
+  },
+  {
+   "name": "Apollo Global Management",
+   "host": "athene.wd5.myworkdayjobs.com",
+   "tenant": "athene",
+   "site": "Apollo_Careers"
+  },
+  {
+   "host": "thehartford.wd5.myworkdayjobs.com",
+   "tenant": "thehartford",
+   "site": "Careers_External",
+   "name": "The Hartford"
+  },
+  {
+   "name": "AllianceBernstein",
+   "host": "abglobal.wd1.myworkdayjobs.com",
+   "tenant": "abglobal",
+   "site": "alliancebernsteincareers"
+  },
+  {
+   "name": "Encore Capital Group",
+   "host": "encore.wd1.myworkdayjobs.com",
+   "tenant": "encore",
+   "site": "externalnew"
+  },
+  {
+   "name": "Flywire",
+   "host": "flywire.wd108.myworkdayjobs.com",
+   "tenant": "flywire",
+   "site": "flywirecareers"
   }
  ],
  "oracle": [
@@ -556,6 +586,10 @@
   {
    "name": "Principal Financial Group",
    "host": "careers.principal.com"
+  },
+  {
+   "name": "H&R Block",
+   "host": "careers.hrblock.com"
   }
  ],
  "sf_rss": [
@@ -758,6 +792,10 @@
   {
    "company_id": "Ally1",
    "name": "Ally Financial"
+  },
+  {
+   "company_id": "coface",
+   "name": "Coface"
   }
  ],
  "lever": [

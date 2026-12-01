@@ -126,6 +126,36 @@
    "host": "nvent.wd5.myworkdayjobs.com",
    "tenant": "nvent",
    "site": "nvent"
+  },
+  {
+   "host": "hysteryale.wd1.myworkdayjobs.com",
+   "tenant": "hysteryale",
+   "site": "Hyster-YaleCareers",
+   "name": "Hyster-Yale Materials Handling"
+  },
+  {
+   "name": "Herman Miller",
+   "host": "millerknoll.wd1.myworkdayjobs.com",
+   "tenant": "millerknoll",
+   "site": "MillerKnoll"
+  },
+  {
+   "host": "matthey.wd3.myworkdayjobs.com",
+   "tenant": "matthey",
+   "site": "Ext_Career_Site",
+   "name": "Johnson Matthey"
+  },
+  {
+   "name": "Donaldson",
+   "host": "donaldson.wd115.myworkdayjobs.com",
+   "tenant": "donaldson",
+   "site": "DonaldsonCareers"
+  },
+  {
+   "name": "Signify",
+   "host": "lighting.wd3.myworkdayjobs.com",
+   "tenant": "lighting",
+   "site": "jobs-and-careers"
   }
  ],
  "greenhouse": [
@@ -186,6 +216,38 @@
   {
    "name": "Ingersoll Rand",
    "host": "careers.irco.com"
+  },
+  {
+   "name": "Acuity Brands",
+   "host": "careers.acuitybrands.com"
+  },
+  {
+   "name": "Andritz",
+   "host": "careers.andritz.com"
+  },
+  {
+   "name": "Gestamp",
+   "host": "jobs.gestamp.com"
+  },
+  {
+   "name": "Mahle",
+   "host": "careers.mahle.com"
+  },
+  {
+   "name": "Bekaert",
+   "host": "jobs.bekaert.com"
+  },
+  {
+   "name": "Liebherr",
+   "host": "careers.liebherr.com"
+  },
+  {
+   "name": "Leggett & Platt",
+   "host": "careers.leggett.com"
+  },
+  {
+   "name": "Kennametal",
+   "host": "jobs.kennametal.com"
   }
  ],
  "eightfold": [
@@ -206,6 +268,10 @@
   {
    "name": "Bosch",
    "company_id": "BoschGroup"
+  },
+  {
+   "company_id": "konecranes",
+   "name": "Konecranes"
   }
  ],
  "jibe": [

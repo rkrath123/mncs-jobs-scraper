@@ -8,6 +8,16 @@
   "results": [],
   "unsupported": []
  },
+ "Amer International Group": {
+  "hosts": [
+   "www.amer.com",
+   "amer.com",
+   "www.amerinternationalgroup.com",
+   "amerinternationalgroup.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Anglo American": {
   "hosts": [
    "jobs.angloamerican.com",
@@ -56,6 +66,17 @@
   "results": [],
   "unsupported": []
  },
+ "China Minmetals": {
+  "hosts": [
+   "careers.chinaminmetals.com",
+   "jobs.chinaminmetals.com",
+   "www.chinaminmetals.com",
+   "chinaminmetals.com",
+   "careers.china.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Epiroc": {
   "hosts": [
    "www.epiroc.com",
@@ -79,6 +100,16 @@
   "hosts": [
    "www.glencore.com",
    "glencore.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Heraeus Holding": {
+  "hosts": [
+   "careers.heraeus.com",
+   "jobs.heraeus.com",
+   "www.heraeus.com",
+   "heraeus.com"
   ],
   "results": [],
   "unsupported": []

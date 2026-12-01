@@ -5,22 +5,7 @@
  "rule": "product_based_only",
  "candidates": [
   {
-   "name": "Nestlé",
-   "section": 19,
-   "subgroup": "Consumer goods and personal care"
-  },
-  {
-   "name": "Coca-Cola",
-   "section": 19,
-   "subgroup": "Consumer goods and personal care"
-  },
-  {
    "name": "Mondelez International",
-   "section": 19,
-   "subgroup": "Consumer goods and personal care"
-  },
-  {
-   "name": "Colgate-Palmolive",
    "section": 19,
    "subgroup": "Consumer goods and personal care"
   },
@@ -31,11 +16,6 @@
   },
   {
    "name": "Beiersdorf",
-   "section": 19,
-   "subgroup": "Consumer goods and personal care"
-  },
-  {
-   "name": "Henkel",
    "section": 19,
    "subgroup": "Consumer goods and personal care"
   },
@@ -80,37 +60,12 @@
    "subgroup": "Food, agriculture commodities and ingredients"
   },
   {
-   "name": "Bunge",
-   "section": 19,
-   "subgroup": "Food, agriculture commodities and ingredients"
-  },
-  {
-   "name": "Olam Group",
-   "section": 19,
-   "subgroup": "Food, agriculture commodities and ingredients"
-  },
-  {
    "name": "Kerry Group",
    "section": 19,
    "subgroup": "Food, agriculture commodities and ingredients"
   },
   {
    "name": "Tate & Lyle",
-   "section": 19,
-   "subgroup": "Food, agriculture commodities and ingredients"
-  },
-  {
-   "name": "Barry Callebaut",
-   "section": 19,
-   "subgroup": "Food, agriculture commodities and ingredients"
-  },
-  {
-   "name": "McCormick",
-   "section": 19,
-   "subgroup": "Food, agriculture commodities and ingredients"
-  },
-  {
-   "name": "General Mills",
    "section": 19,
    "subgroup": "Food, agriculture commodities and ingredients"
   },
@@ -148,11 +103,6 @@
    "name": "Fonterra",
    "section": 19,
    "subgroup": "Food, agriculture commodities and ingredients"
-  },
-  {
-   "name": "McDonald’s",
-   "section": 19,
-   "subgroup": "Restaurant and food-service chains"
   },
   {
    "name": "Starbucks",
@@ -278,6 +228,141 @@
    "name": "Lamb Weston",
    "section": null,
    "subgroup": "fortune1000"
+  },
+  {
+   "name": "Wilmar International",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "JBS",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Albertsons",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Sysco",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "CJ Corp",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Woolworths Group",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Kellogg Company",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Perfetti Van Melle",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Herbalife",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Groupe Lactalis",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Firmenich",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Symrise",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Red Bull",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Beam Suntory",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Heineken",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Carlsberg",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Kao",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Amway",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Forever Living",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Avon",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Papa John's",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Pizza Hut",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Archer Daniels Midland",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Kellanova",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "AB InBev",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Japan Tobacco International",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Royal Caribbean Group",
+   "section": null,
+   "subgroup": "gcc_parents"
   }
  ],
  "configured_elsewhere": [
@@ -294,7 +379,25 @@
    "configured_in": "fmcg_food"
   },
   {
+   "name": "Nestlé",
+   "section": 19,
+   "subgroup": "Consumer goods and personal care",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "Coca-Cola",
+   "section": 19,
+   "subgroup": "Consumer goods and personal care",
+   "configured_in": "fmcg_food"
+  },
+  {
    "name": "PepsiCo",
+   "section": 19,
+   "subgroup": "Consumer goods and personal care",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "Colgate-Palmolive",
    "section": 19,
    "subgroup": "Consumer goods and personal care",
    "configured_in": "fmcg_food"
@@ -310,6 +413,12 @@
    "section": 19,
    "subgroup": "Consumer goods and personal care",
    "configured_in": "fmcg_food"
+  },
+  {
+   "name": "Henkel",
+   "section": 19,
+   "subgroup": "Consumer goods and personal care",
+   "configured_in": "chemicals_materials"
   },
   {
    "name": "Mars",
@@ -342,7 +451,19 @@
    "configured_in": "fmcg_food"
   },
   {
+   "name": "Bunge",
+   "section": 19,
+   "subgroup": "Food, agriculture commodities and ingredients",
+   "configured_in": "fmcg_food"
+  },
+  {
    "name": "Louis Dreyfus Company",
+   "section": 19,
+   "subgroup": "Food, agriculture commodities and ingredients",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "Olam Group",
    "section": 19,
    "subgroup": "Food, agriculture commodities and ingredients",
    "configured_in": "fmcg_food"
@@ -354,6 +475,30 @@
    "configured_in": "fmcg_food"
   },
   {
+   "name": "Barry Callebaut",
+   "section": 19,
+   "subgroup": "Food, agriculture commodities and ingredients",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "McCormick",
+   "section": 19,
+   "subgroup": "Food, agriculture commodities and ingredients",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "General Mills",
+   "section": 19,
+   "subgroup": "Food, agriculture commodities and ingredients",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "McDonald’s",
+   "section": 19,
+   "subgroup": "Restaurant and food-service chains",
+   "configured_in": "hospitality"
+  },
+  {
    "name": "Diageo",
    "section": null,
    "subgroup": "forbes2000_2026",
@@ -363,6 +508,24 @@
    "name": "Tyson Foods",
    "section": null,
    "subgroup": "fortune1000",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "McCain Foods",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "Glanbia",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "Bacardi",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
    "configured_in": "fmcg_food"
   }
  ]

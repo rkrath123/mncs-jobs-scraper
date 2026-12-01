@@ -65,11 +65,6 @@
    "subgroup": "fortune1000"
   },
   {
-   "name": "Tapestry",
-   "section": null,
-   "subgroup": "fortune1000"
-  },
-  {
    "name": "Hanesbrands",
    "section": null,
    "subgroup": "fortune1000"
@@ -83,6 +78,11 @@
    "name": "Deckers",
    "section": null,
    "subgroup": "fortune1000"
+  },
+  {
+   "name": "Levi Strauss",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
   }
  ],
  "configured_elsewhere": [
@@ -103,6 +103,12 @@
    "section": 27,
    "subgroup": "",
    "configured_in": "fashion_lifestyle"
+  },
+  {
+   "name": "Tapestry",
+   "section": null,
+   "subgroup": "fortune1000",
+   "configured_in": "ecommerce_retail"
   },
   {
    "name": "Skechers",

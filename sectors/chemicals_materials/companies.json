@@ -66,6 +66,12 @@
    "tenant": "airliquidehr",
    "site": "airliquideexternalcareer",
    "name": "Air Liquide"
+  },
+  {
+   "host": "momentive.wd1.myworkdayjobs.com",
+   "tenant": "momentive",
+   "site": "MC",
+   "name": "Momentive"
   }
  ],
  "sf_rss": [
@@ -88,6 +94,10 @@
   {
    "name": "Eastman",
    "host": "jobs.eastman.com"
+  },
+  {
+   "name": "Ball Corporation",
+   "host": "jobs.ball.com"
   }
  ],
  "smartrecruiters": [

@@ -5,11 +5,6 @@
  "rule": "product_based_only",
  "candidates": [
   {
-   "name": "FedEx",
-   "section": 15,
-   "subgroup": ""
-  },
-  {
    "name": "UPS",
    "section": 15,
    "subgroup": ""
@@ -165,11 +160,6 @@
    "subgroup": ""
   },
   {
-   "name": "Knorr-Bremse",
-   "section": 28,
-   "subgroup": ""
-  },
-  {
    "name": "Kapsch",
    "section": 28,
    "subgroup": ""
@@ -208,11 +198,42 @@
    "name": "Avis Budget",
    "section": null,
    "subgroup": "fortune1000"
+  },
+  {
+   "name": "Hertz Global Holdings",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "DHL Supply Chain",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "CH Robinson",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Uber Freight",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "BNSF Railway",
+   "section": null,
+   "subgroup": "gcc_parents"
   }
  ],
  "configured_elsewhere": [
   {
    "name": "DHL",
+   "section": 15,
+   "subgroup": "",
+   "configured_in": "logistics_transport"
+  },
+  {
+   "name": "FedEx",
    "section": 15,
    "subgroup": "",
    "configured_in": "logistics_transport"
@@ -276,6 +297,12 @@
    "section": 15,
    "subgroup": "",
    "configured_in": "logistics_transport"
+  },
+  {
+   "name": "Knorr-Bremse",
+   "section": 28,
+   "subgroup": "",
+   "configured_in": "industrial_manufacturing"
   },
   {
    "name": "Wabtec",

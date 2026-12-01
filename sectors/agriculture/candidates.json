@@ -15,11 +15,6 @@
    "subgroup": ""
   },
   {
-   "name": "AGCO",
-   "section": 25,
-   "subgroup": ""
-  },
-  {
    "name": "Kubota",
    "section": 25,
    "subgroup": ""
@@ -46,6 +41,12 @@
   }
  ],
  "configured_elsewhere": [
+  {
+   "name": "AGCO",
+   "section": 25,
+   "subgroup": "",
+   "configured_in": "industrial_manufacturing"
+  },
   {
    "name": "Yara International",
    "section": 25,

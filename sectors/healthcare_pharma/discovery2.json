@@ -10,6 +10,33 @@
   "results": [],
   "unsupported": []
  },
+ "Ambu": {
+  "hosts": [
+   "jobs.ambu.com",
+   "www.ambu.com",
+   "ambu.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Ambu",
+     "host": "jobs.ambu.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.ambu.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Ascension": {
+  "hosts": [
+   "www.ascension.com",
+   "ascension.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Astellas Pharma": {
   "hosts": [
    "careers.astellas.com",
@@ -40,6 +67,48 @@
     },
     "india_jobs": 13,
     "found_on": "jobs.bbraun.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Bausch + Lomb": {
+  "hosts": [
+   "careers.bauschlomb.com",
+   "jobs.bauschlomb.com",
+   "www.bauschlomb.com",
+   "careers.bausch-lomb.com",
+   "jobs.bausch-lomb.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Bausch + Lomb",
+     "host": "careers.bauschlomb.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.bauschlomb.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Bausch Health": {
+  "hosts": [
+   "careers.bauschhealth.com",
+   "www.bauschhealth.com",
+   "bauschhealth.com",
+   "www.bausch-health.com",
+   "bausch-health.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Bausch Health",
+     "host": "careers.bauschhealth.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.bauschhealth.com"
    }
   ],
   "unsupported": []
@@ -133,6 +202,28 @@
    "icims"
   ]
  },
+ "CONMED": {
+  "hosts": [
+   "careers.conmed.com",
+   "www.conmed.com",
+   "conmed.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "CONMED",
+     "host": "careers.conmed.com",
+     "lang": "en_global",
+     "page_id": "page7",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.conmed.com"
+   }
+  ],
+  "unsupported": []
+ },
  "CSL": {
   "hosts": [
    "jobs.csl.com",
@@ -196,6 +287,41 @@
   "results": [],
   "unsupported": []
  },
+ "Coloplast": {
+  "hosts": [
+   "careers.coloplast.com",
+   "jobs.coloplast.com",
+   "www.coloplast.com",
+   "coloplast.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Coloplast",
+     "host": "careers.coloplast.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.coloplast.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "CommonSpirit Health": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "CooperCompanies": {
+  "hosts": [
+   "careers.coopercompanies.com",
+   "jobs.coopercompanies.com",
+   "www.coopercompanies.com",
+   "coopercompanies.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Daiichi Sankyo": {
   "hosts": [
    "careers.daiichisankyo.com",
@@ -213,6 +339,25 @@
     },
     "india_jobs": 0,
     "found_on": "careers.daiichisankyo.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Demant": {
+  "hosts": [
+   "careers.demant.com",
+   "www.demant.com",
+   "demant.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Demant",
+     "host": "careers.demant.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.demant.com"
    }
   ],
   "unsupported": []
@@ -267,6 +412,14 @@
   "results": [],
   "unsupported": []
  },
+ "Envista": {
+  "hosts": [
+   "www.envista.com",
+   "envista.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "EssilorLuxottica": {
   "hosts": [
    "careers.essilorluxottica.com",
@@ -290,11 +443,61 @@
    "icims"
   ]
  },
+ "Evolent Health": {
+  "hosts": [
+   "www.evolenthealth.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Evolent Health",
+     "host": "evolent.wd1.myworkdayjobs.com",
+     "tenant": "evolent",
+     "site": "External"
+    },
+    "india_jobs": 7,
+    "found_on": "www.evolenthealth.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Fresenius": {
+  "hosts": [
+   "careers.fresenius.com",
+   "jobs.fresenius.com",
+   "www.fresenius.com",
+   "fresenius.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Fujifilm": {
   "hosts": [
    "careers.fujifilm.com",
    "www.fujifilm.com",
    "fujifilm.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Grifols": {
+  "hosts": [
+   "careers.grifols.com",
+   "jobs.grifols.com",
+   "www.grifols.com",
+   "grifols.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "HCA Healthcare": {
+  "hosts": [
+   "careers.hcahealthcare.com",
+   "jobs.hcahealthcare.com",
+   "www.hcahealthcare.com",
+   "hcahealthcare.com",
+   "careers.hca-healthcare.com"
   ],
   "results": [],
   "unsupported": []
@@ -306,6 +509,15 @@
    "www.henry-schein.com",
    "www.henry.com",
    "henry.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Hikma": {
+  "hosts": [
+   "careers.hikma.com",
+   "www.hikma.com",
+   "hikma.com"
   ],
   "results": [],
   "unsupported": []
@@ -353,6 +565,58 @@
   "results": [],
   "unsupported": []
  },
+ "Insulet": {
+  "hosts": [
+   "www.insulet.com",
+   "insulet.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Insulet",
+     "host": "insulet.wd5.myworkdayjobs.com",
+     "tenant": "insulet",
+     "site": "insuletcareers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.insulet.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Integra LifeSciences": {
+  "hosts": [
+   "careers.integralifesciences.com",
+   "jobs.integralifesciences.com",
+   "www.integralifesciences.com",
+   "integralifesciences.com",
+   "www.integra.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Ipsen": {
+  "hosts": [
+   "careers.ipsen.com",
+   "www.ipsen.com",
+   "ipsen.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Ipsen",
+     "host": "ipsen.wd103.myworkdayjobs.com",
+     "tenant": "ipsen",
+     "site": "Ipsen_Careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.ipsen.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Lundbeck": {
   "hosts": [
    "www.lundbeck.com",
@@ -392,6 +656,60 @@
   "results": [],
   "unsupported": []
  },
+ "Molina Healthcare": {
+  "hosts": [
+   "careers.molinahealthcare.com",
+   "www.molinahealthcare.com",
+   "molinahealthcare.com",
+   "www.molina.com",
+   "molina.com"
+  ],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Molina Healthcare",
+     "host": "hckd.fa.us2.oraclecloud.com",
+     "site": "CX_1"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.molinahealthcare.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Nobel Biocare": {
+  "hosts": [
+   "www.nobelbiocare.com",
+   "nobelbiocare.com",
+   "careers.nobel-biocare.com",
+   "jobs.nobel-biocare.com",
+   "www.nobel-biocare.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Octapharma": {
+  "hosts": [
+   "careers.octapharma.com",
+   "www.octapharma.com",
+   "octapharma.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Octapharma",
+     "host": "careers.octapharma.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.octapharma.com"
+   }
+  ],
+  "unsupported": [
+   "successfactors-page"
+  ]
+ },
  "Olympus": {
   "hosts": [
    "www.olympus.com",
@@ -413,12 +731,73 @@
    "taleo"
   ]
  },
+ "Organon": {
+  "hosts": [
+   "jobs.organon.com",
+   "www.organon.com",
+   "organon.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Organon",
+     "host": "jobs.organon.com",
+     "lang": "en_us",
+     "page_id": "page2",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.organon.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Otsuka": {
   "hosts": [
    "www.otsuka.com",
    "otsuka.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Perrigo": {
+  "hosts": [
+   "careers.perrigo.com",
+   "www.perrigo.com",
+   "perrigo.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Perrigo",
+     "host": "careers.perrigo.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.perrigo.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Servier": {
+  "hosts": [
+   "careers.servier.com",
+   "jobs.servier.com",
+   "www.servier.com",
+   "servier.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Servier",
+     "host": "jobs.servier.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.servier.com"
+   }
+  ],
   "unsupported": []
  },
  "Siemens Healthineers": {
@@ -441,11 +820,102 @@
   ],
   "unsupported": []
  },
+ "Smith & Nephew": {
+  "hosts": [
+   "www.smithnephew.com",
+   "smithnephew.com",
+   "careers.smith-nephew.com",
+   "www.smith-nephew.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Smith & Nephew",
+     "host": "smithnephew.wd5.myworkdayjobs.com",
+     "tenant": "smithnephew",
+     "site": "External"
+    },
+    "india_jobs": 8,
+    "found_on": "www.smith-nephew.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Straumann": {
+  "hosts": [
+   "careers.straumann.com",
+   "www.straumann.com",
+   "straumann.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Straumann",
+     "host": "careers.straumann.com",
+     "lang": "en_global",
+     "page_id": "page1",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.straumann.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Sysmex": {
+  "hosts": [
+   "www.sysmex.com",
+   "sysmex.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "icims"
+  ]
+ },
+ "Teladoc Health": {
+  "hosts": [
+   "careers.teladochealth.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Teladoc Health",
+     "host": "teladoc.wd503.myworkdayjobs.com",
+     "tenant": "teladoc",
+     "site": "teladochealth_is_hiring"
+    },
+    "india_jobs": 6,
+    "found_on": "careers.teladochealth.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Teleflex": {
   "hosts": [
    "careers.teleflex.com",
    "www.teleflex.com",
    "teleflex.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Tenet Healthcare": {
+  "hosts": [
+   "www.tenethealthcare.com",
+   "tenethealthcare.com",
+   "www.tenet.com",
+   "tenet.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Terumo": {
+  "hosts": [
+   "www.terumo.com",
+   "terumo.com"
   ],
   "results": [],
   "unsupported": []
@@ -508,6 +978,39 @@
   "results": [],
   "unsupported": []
  },
+ "Viatris": {
+  "hosts": [
+   "www.viatris.com",
+   "viatris.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Viatris",
+     "host": "viatris.wd5.myworkdayjobs.com",
+     "tenant": "viatris",
+     "site": "External"
+    },
+    "india_jobs": 0,
+    "found_on": "www.viatris.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Walgreens Boots Alliance": {
+  "hosts": [
+   "www.walgreensbootsalliance.com",
+   "walgreensbootsalliance.com",
+   "careers.walgreens.com",
+   "jobs.walgreens.com",
+   "www.walgreens.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "brassring"
+  ]
+ },
  "Waters Corporation": {
   "hosts": [
    "www.waters.com",
@@ -515,6 +1018,15 @@
    "careers.waterscorporation.com",
    "jobs.waterscorporation.com",
    "www.waterscorporation.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Waystar": {
+  "hosts": [
+   "careers.waystar.com",
+   "www.waystar.com",
+   "waystar.com"
   ],
   "results": [],
   "unsupported": []

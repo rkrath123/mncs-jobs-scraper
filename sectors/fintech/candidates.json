@@ -15,27 +15,7 @@
    "subgroup": "Global banks and investment banks"
   },
   {
-   "name": "RBC",
-   "section": 2,
-   "subgroup": "Global banks and investment banks"
-  },
-  {
-   "name": "Scotiabank",
-   "section": 2,
-   "subgroup": "Global banks and investment banks"
-  },
-  {
-   "name": "Mizuho",
-   "section": 2,
-   "subgroup": "Global banks and investment banks"
-  },
-  {
    "name": "SMBC",
-   "section": 2,
-   "subgroup": "Global banks and investment banks"
-  },
-  {
-   "name": "Nomura",
    "section": 2,
    "subgroup": "Global banks and investment banks"
   },
@@ -165,17 +145,7 @@
    "subgroup": ""
   },
   {
-   "name": "Zurich Insurance Group",
-   "section": 4,
-   "subgroup": ""
-  },
-  {
    "name": "AIG",
-   "section": 4,
-   "subgroup": ""
-  },
-  {
-   "name": "MetLife",
    "section": 4,
    "subgroup": ""
   },
@@ -240,14 +210,904 @@
    "subgroup": "Payments, identity and fraud prevention"
   },
   {
-   "name": "Paychex",
+   "name": "Euronet",
    "section": null,
    "subgroup": "fortune1000"
   },
   {
-   "name": "Euronet",
+   "name": "Banco Santander",
    "section": null,
-   "subgroup": "fortune1000"
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Banco Bilbao Vizcaya Argentaria",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Intesa Sanpaolo",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Industrial & Commercial Bank of China",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Bank of China",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "CITIC Group",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Aviva",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Aegon",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Legal & General Group",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Talanx",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "AIA Group",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Manulife Financial",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Nippon Life Insurance",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Dai-ichi Life Holdings",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Meiji Yasuda Life Insurance",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Assicurazioni Generali",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Progressive",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "State Farm Insurance",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "New York Life Insurance",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Massachusetts Mutual Life Insurance",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Northwestern Mutual",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "United Services Automobile Assn.",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Hanwha Life Insurance",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "MS&AD Insurance Group Holdings",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "KB Financial Group",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Itaú Unibanco",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "DZ Bank",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Groupe BPCE",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Interactive Brokers Group",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "FM Global",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Discover Financial Services",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Primerica",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Guardian Life Insurance",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Edward Jones",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Pacific Life",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Securian Financial Group",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Rocket Companies",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Mutual of Omaha Insurance",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Euler Hermes",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Aflac",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Bupa",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Travelers",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "SCOR",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Charles Schwab",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "PNC Financial Services",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "KKR",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Truist",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Fifth Third Bancorp",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "M&T Bank",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Huntington Bancshares",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Raymond James",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Ares Management",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Capital Group",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "LPL Financial",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Regions Financial",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "KeyCorp",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Tradeweb",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "SoFi",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "PIMCO",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "TPG",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "The Carlyle Group",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Ryan Specialty",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Santander Consumer USA",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Corebridge Financial",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Unum Group",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Equitable Holdings",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "CNA Financial",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Fidelity National Financial",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "SEI Investments",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Stifel",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Evercore",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Jackson Financial",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Lincoln Financial",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "OneMain Financial",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Freddie Mac",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Genworth",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Brighthouse Financial",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Federated Hermes",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "MarketAxess",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Houlihan Lokey",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Moelis",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Navient",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "PRA Group",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Green Dot",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Enova",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Kemper",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Donnelley Financial Solutions",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Lemonade",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "LendingTree",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Robinhood",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Chime",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Upstart",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "BGC Partners",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Hamilton Lane",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "StepStone",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "GCM Grosvenor",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Blue Owl",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Brown & Brown",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Reinsurance Group of America",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Voya Financial",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "UniCredit",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "BMO Financial Group",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "CIBC",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "CaixaBank",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Westpac",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Nordea",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "HKEX",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Commerzbank",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "DNB",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Danske Bank",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "SEB",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Swedbank",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "EQT",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "ABN AMRO",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "3i Group",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "QBE Insurance",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "NN Group",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Partners Group",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Singapore Exchange",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Julius Baer",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "CVC Capital Partners",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "DWS Group",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Computershare",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Admiral Group",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Suncorp",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Insurance Australia Group",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Hiscox",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "M&G plc",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Beazley",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Investec",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "St. James's Place",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Edenred",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Athene",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "AXIS Capital",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Aberdeen Group",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Lazard",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "TP ICAP",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "eToro",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Intertrust",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Flow Traders",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Intermediate Capital Group",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "RenaissanceRe",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Sun Life Financial",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Intact Financial",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Fairfax Financial",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Klarna",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Paysafe",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Shift4",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Affirm",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Bill.com",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Brex",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Ramp",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Plaid",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Betterment",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Wealthfront",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Carta",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Addepar",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "AssetMark",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Clearwater",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "nCino",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Q2",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Jack Henry",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Alkami",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Remitly",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "WEX",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Fleetcor",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Majesco",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Sapiens",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Insurity",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Vertafore",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Applied Systems",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "Zywave",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "CCC Intelligent Solutions",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "EIS",
+   "section": null,
+   "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "KeyBank",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Fannie Mae",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "CNO Financial",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "FNZ",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Self Financial",
+   "section": null,
+   "subgroup": "flexiple_gcc"
   }
  ],
  "configured_elsewhere": [
@@ -330,7 +1190,19 @@
    "configured_in": "fintech"
   },
   {
+   "name": "RBC",
+   "section": 2,
+   "subgroup": "Global banks and investment banks",
+   "configured_in": "fintech"
+  },
+  {
    "name": "TD",
+   "section": 2,
+   "subgroup": "Global banks and investment banks",
+   "configured_in": "fintech"
+  },
+  {
+   "name": "Scotiabank",
    "section": 2,
    "subgroup": "Global banks and investment banks",
    "configured_in": "fintech"
@@ -348,7 +1220,19 @@
    "configured_in": "fintech"
   },
   {
+   "name": "Mizuho",
+   "section": 2,
+   "subgroup": "Global banks and investment banks",
+   "configured_in": "fintech"
+  },
+  {
    "name": "MUFG",
+   "section": 2,
+   "subgroup": "Global banks and investment banks",
+   "configured_in": "fintech"
+  },
+  {
+   "name": "Nomura",
    "section": 2,
    "subgroup": "Global banks and investment banks",
    "configured_in": "fintech"
@@ -606,9 +1490,27 @@
    "configured_in": "fintech"
   },
   {
+   "name": "Zurich Insurance Group",
+   "section": 4,
+   "subgroup": "",
+   "configured_in": "fintech"
+  },
+  {
+   "name": "MetLife",
+   "section": 4,
+   "subgroup": "",
+   "configured_in": "fintech"
+  },
+  {
    "name": "Chubb",
    "section": 4,
    "subgroup": "",
+   "configured_in": "fintech"
+  },
+  {
+   "name": "Paychex",
+   "section": null,
+   "subgroup": "fortune1000",
    "configured_in": "fintech"
   },
   {
@@ -621,6 +1523,48 @@
    "name": "Bread Financial",
    "section": null,
    "subgroup": "fortune1000",
+   "configured_in": "fintech"
+  },
+  {
+   "name": "H&R Block",
+   "section": null,
+   "subgroup": "india_mnc_audit_external",
+   "configured_in": "fintech"
+  },
+  {
+   "name": "Apollo Global Management",
+   "section": null,
+   "subgroup": "financial_services_value_today",
+   "configured_in": "fintech"
+  },
+  {
+   "name": "The Hartford",
+   "section": null,
+   "subgroup": "financial_services_value_today",
+   "configured_in": "fintech"
+  },
+  {
+   "name": "AllianceBernstein",
+   "section": null,
+   "subgroup": "financial_services_value_today",
+   "configured_in": "fintech"
+  },
+  {
+   "name": "Encore Capital Group",
+   "section": null,
+   "subgroup": "financial_services_value_today",
+   "configured_in": "fintech"
+  },
+  {
+   "name": "Coface",
+   "section": null,
+   "subgroup": "financial_services_value_today",
+   "configured_in": "fintech"
+  },
+  {
+   "name": "Flywire",
+   "section": null,
+   "subgroup": "financial_services_value_today",
    "configured_in": "fintech"
   }
  ]

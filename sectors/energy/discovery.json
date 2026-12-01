@@ -1,0 +1,49 @@
+{
+ "AES Corporation": [],
+ "Castrol": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "castrol",
+    "name": "Castrol"
+   },
+   "india_jobs": 25,
+   "site_total": 126
+  }
+ ],
+ "Cenovus Energy": [],
+ "Dominion Energy": [],
+ "Duke Energy": [],
+ "ENEOS Holdings": [],
+ "Enbridge": [],
+ "Energy Transfer": [],
+ "Exelon": [],
+ "Fortum": [],
+ "Idemitsu Kosan": [],
+ "Jinko Solar": [],
+ "Korea Electric Power": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "korea",
+    "name": "Korea Electric Power"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "LM Wind Power": [],
+ "LONGi Green Energy": [],
+ "Marathon Petroleum": [],
+ "NextEra Energy": [],
+ "OMV Group": [],
+ "Orsted": [],
+ "PKN ORLEN Group": [],
+ "Petroleum Geo-Services": [],
+ "Phillips 66": [],
+ "SBM Offshore": [],
+ "Southern Company": [],
+ "Suncor Energy": [],
+ "Trafigura Group": [],
+ "Valero Energy": []
+}

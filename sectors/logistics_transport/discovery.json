@@ -41,6 +41,7 @@
    "facet": false
   }
  ],
+ "BNSF Railway": [],
  "C.H. Robinson": [
   {
    "platform": "workday",
@@ -81,6 +82,7 @@
  ],
  "CAF": [],
  "CEVA Logistics": [],
+ "CH Robinson": [],
  "CMA CGM": [
   {
    "platform": "workday",
@@ -162,6 +164,7 @@
   }
  ],
  "DHL": [],
+ "DHL Supply Chain": [],
  "DP World": [],
  "DSV": [],
  "Deutsche Bahn": [],
@@ -245,6 +248,7 @@
   }
  ],
  "Hertz": [],
+ "Hertz Global Holdings": [],
  "Hitachi Rail": [
   {
    "platform": "workday",
@@ -269,7 +273,7 @@
     "name": "J.B. Hunt"
    },
    "india_jobs": 0,
-   "site_total": 438,
+   "site_total": 407,
    "facet": false
   }
  ],
@@ -385,6 +389,26 @@
  "SNCF": [],
  "Stadler Rail": [],
  "UPS": [],
+ "Uber Freight": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "uberfreight",
+    "name": "Uber Freight"
+   },
+   "india_jobs": 0,
+   "site_total": 82
+  },
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "uber",
+    "name": "Uber Freight"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "Union Pacific": [],
  "Wabtec": [
   {

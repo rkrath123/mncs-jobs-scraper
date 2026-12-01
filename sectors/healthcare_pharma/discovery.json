@@ -75,6 +75,7 @@
   }
  ],
  "Align Technology": [],
+ "Ambu": [],
  "Amgen": [
   {
    "platform": "workday",
@@ -101,6 +102,7 @@
    "facet": true
   }
  ],
+ "Ascension": [],
  "Astellas Pharma": [],
  "AstraZeneca": [
   {
@@ -154,6 +156,21 @@
  ],
  "Avantor": [],
  "B. Braun": [],
+ "Bausch + Lomb": [],
+ "Bausch Health": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "health.wd105.myworkdayjobs.com",
+    "tenant": "health",
+    "site": "External",
+    "name": "Bausch Health"
+   },
+   "india_jobs": 0,
+   "site_total": 8,
+   "facet": false
+  }
+ ],
  "Baxter": [
   {
    "platform": "workday",
@@ -229,69 +246,9 @@
   }
  ],
  "Bruker": [],
- "CSL": [
-  {
-   "platform": "workday",
-   "config": {
-    "host": "csl.wd1.myworkdayjobs.com",
-    "tenant": "csl",
-    "site": "CSL_External",
-    "name": "CSL"
-   },
-   "india_jobs": 0,
-   "site_total": 174,
-   "facet": false
-  },
-  {
-   "platform": "workday",
-   "config": {
-    "host": "csl.wd1.myworkdayjobs.com",
-    "tenant": "csl",
-    "site": "Paradox_External",
-    "name": "CSL"
-   },
-   "india_jobs": 0,
-   "site_total": 1119,
-   "facet": false
-  }
- ],
+ "CONMED": [],
+ "CSL": [],
  "CVS Health": [
-  {
-   "platform": "workday",
-   "config": {
-    "host": "cvshealth.wd1.myworkdayjobs.com",
-    "tenant": "cvshealth",
-    "site": "CVS_Health_Careers",
-    "name": "CVS Health"
-   },
-   "india_jobs": 0,
-   "site_total": 18500,
-   "facet": false
-  },
-  {
-   "platform": "workday",
-   "config": {
-    "host": "cvshealth.wd1.myworkdayjobs.com",
-    "tenant": "cvshealth",
-    "site": "Private_Postings_Intern_Conversion_ONLY",
-    "name": "CVS Health"
-   },
-   "india_jobs": 0,
-   "site_total": 10,
-   "facet": false
-  },
-  {
-   "platform": "workday",
-   "config": {
-    "host": "cvshealth.wd1.myworkdayjobs.com",
-    "tenant": "cvshealth",
-    "site": "Private_Postings_Mergers_and_Acquisitions_ONLY",
-    "name": "CVS Health"
-   },
-   "india_jobs": 0,
-   "site_total": 1,
-   "facet": false
-  },
   {
    "platform": "workday",
    "config": {
@@ -301,7 +258,7 @@
     "name": "CVS Health"
    },
    "india_jobs": 0,
-   "site_total": 14,
+   "site_total": 8,
    "facet": false
   }
  ],
@@ -355,20 +312,7 @@
    "facet": true
   }
  ],
- "Catalent": [
-  {
-   "platform": "workday",
-   "config": {
-    "host": "catalent.wd1.myworkdayjobs.com",
-    "tenant": "catalent",
-    "site": "External",
-    "name": "Catalent"
-   },
-   "india_jobs": 0,
-   "site_total": 317,
-   "facet": false
-  }
- ],
+ "Catalent": [],
  "Cencora": [
   {
    "platform": "smartrecruiters",
@@ -390,7 +334,7 @@
     "name": "Centene"
    },
    "india_jobs": 0,
-   "site_total": 385,
+   "site_total": 418,
    "facet": false
   }
  ],
@@ -408,6 +352,22 @@
    "facet": true
   }
  ],
+ "Coloplast": [],
+ "CommonSpirit Health": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "health.wd105.myworkdayjobs.com",
+    "tenant": "health",
+    "site": "External",
+    "name": "CommonSpirit Health"
+   },
+   "india_jobs": 0,
+   "site_total": 8,
+   "facet": false
+  }
+ ],
+ "CooperCompanies": [],
  "Daiichi Sankyo": [],
  "Danaher": [
   {
@@ -423,6 +383,7 @@
    "facet": true
   }
  ],
+ "Demant": [],
  "Dentsply Sirona": [],
  "Edwards Lifesciences": [
   {
@@ -438,20 +399,7 @@
    "facet": true
   }
  ],
- "Eisai": [
-  {
-   "platform": "workday",
-   "config": {
-    "host": "eisai.wd5.myworkdayjobs.com",
-    "tenant": "eisai",
-    "site": "eisai",
-    "name": "Eisai"
-   },
-   "india_jobs": 0,
-   "site_total": 59,
-   "facet": false
-  }
- ],
+ "Eisai": [],
  "Elanco": [
   {
    "platform": "workday",
@@ -505,6 +453,7 @@
   }
  ],
  "Eli Lilly": [],
+ "Envista": [],
  "EssilorLuxottica": [
   {
    "platform": "smartrecruiters",
@@ -516,56 +465,22 @@
    "site_total": 7
   }
  ],
- "Fujifilm": [
+ "Evolent Health": [
   {
    "platform": "workday",
    "config": {
-    "host": "fujifilm.wd3.myworkdayjobs.com",
-    "tenant": "fujifilm",
-    "site": "CH_HC_ES",
-    "name": "Fujifilm"
+    "host": "health.wd105.myworkdayjobs.com",
+    "tenant": "health",
+    "site": "External",
+    "name": "Evolent Health"
    },
    "india_jobs": 0,
-   "site_total": 1,
-   "facet": false
-  },
-  {
-   "platform": "workday",
-   "config": {
-    "host": "fujifilm.wd3.myworkdayjobs.com",
-    "tenant": "fujifilm",
-    "site": "FFME_HCME_CS",
-    "name": "Fujifilm"
-   },
-   "india_jobs": 0,
-   "site_total": 2,
-   "facet": false
-  },
-  {
-   "platform": "workday",
-   "config": {
-    "host": "fujifilm.wd3.myworkdayjobs.com",
-    "tenant": "fujifilm",
-    "site": "FLB_CS",
-    "name": "Fujifilm"
-   },
-   "india_jobs": 0,
-   "site_total": 30,
-   "facet": false
-  },
-  {
-   "platform": "workday",
-   "config": {
-    "host": "fujifilm.wd3.myworkdayjobs.com",
-    "tenant": "fujifilm",
-    "site": "Regional_External_Career",
-    "name": "Fujifilm"
-   },
-   "india_jobs": 0,
-   "site_total": 3,
+   "site_total": 8,
    "facet": false
   }
  ],
+ "Fresenius": [],
+ "Fujifilm": [],
  "GE HealthCare": [
   {
    "platform": "workday",
@@ -674,19 +589,28 @@
    "facet": false
   }
  ],
- "Henry Schein": [
+ "Grifols": [],
+ "HCA Healthcare": [
   {
-   "platform": "workday",
+   "platform": "lever",
    "config": {
-    "host": "henryschein.wd1.myworkdayjobs.com",
-    "tenant": "henryschein",
-    "site": "External_Careers",
-    "name": "Henry Schein"
+    "company_id": "healthcare",
+    "name": "HCA Healthcare"
    },
    "india_jobs": 0,
-   "site_total": 243,
-   "facet": false
+   "site_total": 5
   },
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "healthcare",
+    "name": "HCA Healthcare"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Henry Schein": [
   {
    "platform": "smartrecruiters",
    "config": {
@@ -697,33 +621,9 @@
    "site_total": 3
   }
  ],
+ "Hikma": [],
  "Hologic": [],
- "Humana": [
-  {
-   "platform": "workday",
-   "config": {
-    "host": "humana.wd5.myworkdayjobs.com",
-    "tenant": "humana",
-    "site": "Humana_External_Career_Site",
-    "name": "Humana"
-   },
-   "india_jobs": 0,
-   "site_total": 301,
-   "facet": false
-  },
-  {
-   "platform": "workday",
-   "config": {
-    "host": "humana.wd5.myworkdayjobs.com",
-    "tenant": "humana",
-    "site": "CenterWell_External_Career_Site",
-    "name": "Humana"
-   },
-   "india_jobs": 0,
-   "site_total": 1824,
-   "facet": false
-  }
- ],
+ "Humana": [],
  "IDEXX Laboratories": [],
  "IQVIA": [
   {
@@ -753,6 +653,18 @@
    "facet": true
   }
  ],
+ "Insulet": [],
+ "Integra LifeSciences": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "integra",
+    "name": "Integra LifeSciences"
+   },
+   "india_jobs": 0,
+   "site_total": 12
+  }
+ ],
  "Intuitive": [
   {
    "platform": "workday",
@@ -776,6 +688,7 @@
    "site_total": 889
   }
  ],
+ "Ipsen": [],
  "Johnson & Johnson": [],
  "Labcorp": [
   {
@@ -894,20 +807,28 @@
   }
  ],
  "Merck KGaA": [],
- "Moderna": [
+ "Moderna": [],
+ "Molina Healthcare": [
   {
-   "platform": "workday",
+   "platform": "lever",
    "config": {
-    "host": "modernatx.wd1.myworkdayjobs.com",
-    "tenant": "modernatx",
-    "site": "M_tx",
-    "name": "Moderna"
+    "company_id": "healthcare",
+    "name": "Molina Healthcare"
    },
    "india_jobs": 0,
-   "site_total": 233,
-   "facet": false
+   "site_total": 5
+  },
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "healthcare",
+    "name": "Molina Healthcare"
+   },
+   "india_jobs": 0,
+   "site_total": 1
   }
  ],
+ "Nobel Biocare": [],
  "Novartis": [
   {
    "platform": "workday",
@@ -947,9 +868,12 @@
   }
  ],
  "Novo Nordisk": [],
+ "Octapharma": [],
  "Olympus": [],
  "Optum": [],
+ "Organon": [],
  "Otsuka": [],
+ "Perrigo": [],
  "Pfizer": [
   {
    "platform": "workday",
@@ -1166,7 +1090,22 @@
    "facet": true
   }
  ],
+ "Servier": [],
  "Siemens Healthineers": [],
+ "Smith & Nephew": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "smithnephew.wd5.myworkdayjobs.com",
+    "tenant": "smithnephew",
+    "site": "External",
+    "name": "Smith & Nephew"
+   },
+   "india_jobs": 17,
+   "site_total": 369,
+   "facet": true
+  }
+ ],
  "Smith+Nephew": [
   {
    "platform": "workday",
@@ -1181,6 +1120,7 @@
    "facet": true
   }
  ],
+ "Straumann": [],
  "Stryker": [
   {
    "platform": "workday",
@@ -1195,6 +1135,7 @@
    "facet": true
   }
  ],
+ "Sysmex": [],
  "Takeda": [
   {
    "platform": "workday",
@@ -1209,7 +1150,63 @@
    "facet": true
   }
  ],
+ "Teladoc Health": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "teladochealth",
+    "name": "Teladoc Health"
+   },
+   "india_jobs": 0,
+   "site_total": 2
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "health.wd105.myworkdayjobs.com",
+    "tenant": "health",
+    "site": "External",
+    "name": "Teladoc Health"
+   },
+   "india_jobs": 0,
+   "site_total": 8,
+   "facet": false
+  }
+ ],
  "Teleflex": [],
+ "Tenet Healthcare": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "healthcare.wd1.myworkdayjobs.com",
+    "tenant": "healthcare",
+    "site": "Search",
+    "name": "Tenet Healthcare"
+   },
+   "india_jobs": 102,
+   "site_total": 399,
+   "facet": true
+  },
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "healthcare",
+    "name": "Tenet Healthcare"
+   },
+   "india_jobs": 0,
+   "site_total": 5
+  },
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "healthcare",
+    "name": "Tenet Healthcare"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Terumo": [],
  "Teva": [],
  "Thermo Fisher Scientific": [
   {
@@ -1238,7 +1235,7 @@
     "name": "Vertex Pharmaceuticals"
    },
    "india_jobs": 0,
-   "site_total": 286,
+   "site_total": 239,
    "facet": false
   },
   {
@@ -1250,7 +1247,19 @@
     "name": "Vertex Pharmaceuticals"
    },
    "india_jobs": 0,
-   "site_total": 24,
+   "site_total": 11,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "vrtx.wd501.myworkdayjobs.com",
+    "tenant": "vrtx",
+    "site": "vertex_physician_investigator",
+    "name": "Vertex Pharmaceuticals"
+   },
+   "india_jobs": 0,
+   "site_total": 1,
    "facet": false
   },
   {
@@ -1262,11 +1271,24 @@
     "name": "Vertex Pharmaceuticals"
    },
    "india_jobs": 0,
-   "site_total": 3,
+   "site_total": 6,
    "facet": false
   }
  ],
+ "Viatris": [],
+ "Walgreens Boots Alliance": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "alliance",
+    "name": "Walgreens Boots Alliance"
+   },
+   "india_jobs": 0,
+   "site_total": 2
+  }
+ ],
  "Waters Corporation": [],
+ "Waystar": [],
  "Zimmer Biomet": [],
  "Zoetis": [
   {

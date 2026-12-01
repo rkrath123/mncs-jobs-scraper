@@ -84,6 +84,12 @@
    "host": "genmills.wd1.myworkdayjobs.com",
    "tenant": "genmills",
    "site": "GMI_External_Careers"
+  },
+  {
+   "host": "bacardi.wd3.myworkdayjobs.com",
+   "tenant": "bacardi",
+   "site": "Jobs_Bacardi",
+   "name": "Bacardi"
   }
  ],
  "smartrecruiters": [
@@ -138,6 +144,19 @@
   {
    "name": "Bunge",
    "host": "jobs.bunge.com"
+  },
+  {
+   "name": "Glanbia",
+   "host": "careers.glanbia.com"
+  }
+ ],
+ "phenom": [
+  {
+   "name": "McCain Foods",
+   "host": "careers.mccain.com",
+   "lang": "en_us",
+   "page_id": "page9",
+   "region": "global/en"
   }
  ]
 }

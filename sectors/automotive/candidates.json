@@ -5,11 +5,6 @@
  "rule": "product_based_only",
  "candidates": [
   {
-   "name": "Mercedes-Benz",
-   "section": 10,
-   "subgroup": "Global automobile manufacturers"
-  },
-  {
    "name": "BMW",
    "section": 10,
    "subgroup": "Global automobile manufacturers"
@@ -36,11 +31,6 @@
   },
   {
    "name": "Honda",
-   "section": 10,
-   "subgroup": "Global automobile manufacturers"
-  },
-  {
-   "name": "Nissan",
    "section": 10,
    "subgroup": "Global automobile manufacturers"
   },
@@ -160,11 +150,6 @@
    "subgroup": "Automotive suppliers, electronics and engineering"
   },
   {
-   "name": "Forvia",
-   "section": 10,
-   "subgroup": "Automotive suppliers, electronics and engineering"
-  },
-  {
    "name": "Lear Corporation",
    "section": 10,
    "subgroup": "Automotive suppliers, electronics and engineering"
@@ -190,16 +175,6 @@
    "subgroup": "Automotive suppliers, electronics and engineering"
   },
   {
-   "name": "Tenneco",
-   "section": null,
-   "subgroup": "fortune1000"
-  },
-  {
-   "name": "Dana",
-   "section": null,
-   "subgroup": "fortune1000"
-  },
-  {
    "name": "Allison Transmission",
    "section": null,
    "subgroup": "fortune1000"
@@ -213,9 +188,61 @@
    "name": "Modine",
    "section": null,
    "subgroup": "fortune1000"
+  },
+  {
+   "name": "Hyundai Mobis",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Sumitomo Electric Industries",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Zhejiang Geely Holding Group",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Ford Motor Company",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "LKQ",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "ZF LIFETEC",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Yamaha Motor",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "MANN+HUMMEL",
+   "section": null,
+   "subgroup": "flexiple_gcc"
   }
  ],
  "configured_elsewhere": [
+  {
+   "name": "Mercedes-Benz",
+   "section": 10,
+   "subgroup": "Global automobile manufacturers",
+   "configured_in": "automotive"
+  },
+  {
+   "name": "Nissan",
+   "section": 10,
+   "subgroup": "Global automobile manufacturers",
+   "configured_in": "automotive"
+  },
   {
    "name": "Volvo Group",
    "section": 10,
@@ -283,6 +310,12 @@
    "configured_in": "automotive"
   },
   {
+   "name": "Forvia",
+   "section": 10,
+   "subgroup": "Automotive suppliers, electronics and engineering",
+   "configured_in": "automotive"
+  },
+  {
    "name": "Marelli",
    "section": 10,
    "subgroup": "Automotive suppliers, electronics and engineering",
@@ -290,6 +323,18 @@
   },
   {
    "name": "Goodyear",
+   "section": null,
+   "subgroup": "fortune1000",
+   "configured_in": "automotive"
+  },
+  {
+   "name": "Tenneco",
+   "section": null,
+   "subgroup": "fortune1000",
+   "configured_in": "automotive"
+  },
+  {
+   "name": "Dana",
    "section": null,
    "subgroup": "fortune1000",
    "configured_in": "automotive"

@@ -5,17 +5,7 @@
  "rule": "product_based_only",
  "candidates": [
   {
-   "name": "BASF",
-   "section": 23,
-   "subgroup": ""
-  },
-  {
    "name": "SABIC",
-   "section": 23,
-   "subgroup": ""
-  },
-  {
-   "name": "Covestro",
    "section": 23,
    "subgroup": ""
   },
@@ -60,16 +50,6 @@
    "subgroup": ""
   },
   {
-   "name": "AkzoNobel",
-   "section": 23,
-   "subgroup": ""
-  },
-  {
-   "name": "Sika",
-   "section": 23,
-   "subgroup": ""
-  },
-  {
    "name": "H.B. Fuller",
    "section": 23,
    "subgroup": ""
@@ -86,11 +66,6 @@
   },
   {
    "name": "Mosaic",
-   "section": null,
-   "subgroup": "fortune1000"
-  },
-  {
-   "name": "Ball Corporation",
    "section": null,
    "subgroup": "fortune1000"
   },
@@ -128,9 +103,110 @@
    "name": "Carlisle",
    "section": null,
    "subgroup": "fortune1000"
+  },
+  {
+   "name": "LG Chem",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Saint-Gobain",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "CRH",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Holcim",
+   "section": null,
+   "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "PPG Industries",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "RPM International",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "SI Group",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Sasol",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "O-I Glass",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "UBE",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Kuraray",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Toray",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Teijin",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Asahi Kasei",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Sumitomo Chemical",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Shin-Etsu",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Novelis",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Cemex",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Heidelberg Materials",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
   }
  ],
  "configured_elsewhere": [
+  {
+   "name": "BASF",
+   "section": 23,
+   "subgroup": "",
+   "configured_in": "chemicals_materials"
+  },
   {
    "name": "Dow",
    "section": 23,
@@ -145,6 +221,12 @@
   },
   {
    "name": "LyondellBasell",
+   "section": 23,
+   "subgroup": "",
+   "configured_in": "chemicals_materials"
+  },
+  {
+   "name": "Covestro",
    "section": 23,
    "subgroup": "",
    "configured_in": "chemicals_materials"
@@ -186,7 +268,19 @@
    "configured_in": "chemicals_materials"
   },
   {
+   "name": "AkzoNobel",
+   "section": 23,
+   "subgroup": "",
+   "configured_in": "chemicals_materials"
+  },
+  {
    "name": "Sherwin-Williams",
+   "section": 23,
+   "subgroup": "",
+   "configured_in": "chemicals_materials"
+  },
+  {
+   "name": "Sika",
    "section": 23,
    "subgroup": "",
    "configured_in": "chemicals_materials"
@@ -216,9 +310,21 @@
    "configured_in": "chemicals_materials"
   },
   {
+   "name": "Ball Corporation",
+   "section": null,
+   "subgroup": "fortune1000",
+   "configured_in": "chemicals_materials"
+  },
+  {
    "name": "Chemours",
    "section": null,
    "subgroup": "fortune1000",
+   "configured_in": "chemicals_materials"
+  },
+  {
+   "name": "Momentive",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
    "configured_in": "chemicals_materials"
   }
  ]

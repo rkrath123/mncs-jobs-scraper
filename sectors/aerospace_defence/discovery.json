@@ -53,6 +53,7 @@
   }
  ],
  "Bombardier": [],
+ "CAE": [],
  "Dassault Aviation": [],
  "Elbit Systems": [],
  "Embraer": [],
@@ -96,6 +97,7 @@
  ],
  "Gulfstream": [],
  "HEICO": [],
+ "Hexcel": [],
  "Huntington Ingalls Industries": [
   {
    "platform": "workday",
@@ -426,6 +428,7 @@
    "site_total": 2
   }
  ],
+ "Triumph Group": [],
  "Viasat": [],
  "Woodward": [
   {

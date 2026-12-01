@@ -96,6 +96,10 @@
   {
    "name": "Tenneco",
    "host": "jobs.tenneco.com"
+  },
+  {
+   "name": "MANN+HUMMEL",
+   "host": "careers.mann-hummel.com"
   }
  ],
  "oracle": [

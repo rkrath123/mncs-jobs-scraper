@@ -28,6 +28,7 @@
  ],
  "AptarGroup": [],
  "Arkema": [],
+ "Asahi Kasei": [],
  "Ashland": [
   {
    "platform": "workday",
@@ -69,6 +70,7 @@
    "facet": false
   }
  ],
+ "CRH": [],
  "Cabot": [],
  "Carlisle": [
   {
@@ -92,6 +94,7 @@
    "site_total": 5
   }
  ],
+ "Cemex": [],
  "Chemours": [
   {
    "platform": "workday",
@@ -252,6 +255,33 @@
    "facet": false
   }
  ],
+ "Heidelberg Materials": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "heidelbergmaterials.wd3.myworkdayjobs.com",
+    "tenant": "heidelbergmaterials",
+    "site": "Global_HM_Career_Site",
+    "name": "Heidelberg Materials"
+   },
+   "india_jobs": 0,
+   "site_total": 763,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "heidelberg.wd502.myworkdayjobs.com",
+    "tenant": "heidelberg",
+    "site": "careersHEIDELBERG",
+    "name": "Heidelberg Materials"
+   },
+   "india_jobs": 4,
+   "site_total": 73,
+   "facet": true
+  }
+ ],
+ "Holcim": [],
  "Huntsman": [
   {
    "platform": "workday",
@@ -295,6 +325,8 @@
    "facet": false
   }
  ],
+ "Kuraray": [],
+ "LG Chem": [],
  "Lubrizol": [],
  "LyondellBasell": [],
  "Mitsubishi Chemical Group": [
@@ -309,6 +341,20 @@
    "india_jobs": 3,
    "site_total": 121,
    "facet": true
+  }
+ ],
+ "Momentive": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "momentive.wd1.myworkdayjobs.com",
+    "tenant": "momentive",
+    "site": "MC",
+    "name": "Momentive"
+   },
+   "india_jobs": 14,
+   "site_total": 102,
+   "facet": false
   }
  ],
  "Mosaic": [
@@ -347,6 +393,8 @@
   }
  ],
  "Nouryon": [],
+ "Novelis": [],
+ "O-I Glass": [],
  "Owens Corning": [
   {
    "platform": "workday",
@@ -387,7 +435,32 @@
    "facet": false
   }
  ],
+ "PPG Industries": [],
+ "RPM International": [],
  "SABIC": [],
+ "SI Group": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "si",
+    "name": "SI Group"
+   },
+   "india_jobs": 0,
+   "site_total": 4
+  }
+ ],
+ "Saint-Gobain": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "saintgobain",
+    "name": "Saint-Gobain"
+   },
+   "india_jobs": 0,
+   "site_total": 18
+  }
+ ],
+ "Sasol": [],
  "Sealed Air": [
   {
    "platform": "greenhouse",
@@ -425,8 +498,13 @@
    "facet": false
   }
  ],
+ "Shin-Etsu": [],
  "Sika": [],
  "Solvay": [],
+ "Sumitomo Chemical": [],
  "Syensqo": [],
+ "Teijin": [],
+ "Toray": [],
+ "UBE": [],
  "Wacker Chemie": []
 }

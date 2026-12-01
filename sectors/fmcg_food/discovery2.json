@@ -1,4 +1,14 @@
 {
+ "AB InBev": {
+  "hosts": [
+   "www.abinbev.com",
+   "abinbev.com",
+   "www.ab-inbev.com",
+   "ab-inbev.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "ADM": {
   "hosts": [
    "careers.adm.com",
@@ -10,6 +20,26 @@
    "brassring"
   ]
  },
+ "Albertsons": {
+  "hosts": [
+   "jobs.albertsons.com",
+   "www.albertsons.com",
+   "albertsons.com"
+  ],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Albertsons",
+     "host": "eofd.fa.us6.oraclecloud.com",
+     "site": "CX_1001"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.albertsons.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Altria": {
   "hosts": [
    "careers.altria.com",
@@ -20,6 +50,25 @@
   "results": [],
   "unsupported": []
  },
+ "Amway": {
+  "hosts": [
+   "jobs.amway.com",
+   "www.amway.com",
+   "amway.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Amway",
+     "host": "jobs.amway.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.amway.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Anheuser-Busch InBev": {
   "hosts": [
    "www.abinbev.com",
@@ -27,6 +76,17 @@
    "www.ab-inbev.com",
    "ab-inbev.com",
    "www.anheuserbuschinbev.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Archer Daniels Midland": {
+  "hosts": [
+   "www.archerdanielsmidland.com",
+   "archerdanielsmidland.com",
+   "careers.archer.com",
+   "www.archer.com",
+   "archer.com"
   ],
   "results": [],
   "unsupported": []
@@ -42,6 +102,22 @@
   "results": [],
   "unsupported": []
  },
+ "Avon": {
+  "hosts": [
+   "www.avon.com",
+   "avon.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Bacardi": {
+  "hosts": [
+   "www.bacardi.com",
+   "bacardi.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Barry Callebaut": {
   "hosts": [
    "www.barrycallebaut.com",
@@ -51,6 +127,27 @@
    "www.barry-callebaut.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Beam Suntory": {
+  "hosts": [
+   "careers.beamsuntory.com",
+   "www.beamsuntory.com",
+   "beamsuntory.com",
+   "www.beam-suntory.com",
+   "beam-suntory.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Beam Suntory",
+     "host": "careers.beamsuntory.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.beamsuntory.com"
+   }
+  ],
   "unsupported": []
  },
  "Beiersdorf": {
@@ -95,6 +192,16 @@
   "results": [],
   "unsupported": []
  },
+ "CJ Corp": {
+  "hosts": [
+   "careers.cjcorp.com",
+   "jobs.cjcorp.com",
+   "www.cjcorp.com",
+   "cjcorp.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Campbell": {
   "hosts": [
    "www.campbells.com",
@@ -120,6 +227,26 @@
     },
     "india_jobs": 20,
     "found_on": "jobs.cargill.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Carlsberg": {
+  "hosts": [
+   "careers.carlsberg.com",
+   "jobs.carlsberg.com",
+   "www.carlsberg.com",
+   "carlsberg.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Carlsberg",
+     "host": "careers.carlsberg.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.carlsberg.com"
    }
   ],
   "unsupported": []
@@ -307,6 +434,14 @@
   ],
   "unsupported": []
  },
+ "Firmenich": {
+  "hosts": [
+   "www.firmenich.com",
+   "firmenich.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Fonterra": {
   "hosts": [
    "careers.fonterra.com",
@@ -317,6 +452,17 @@
   "unsupported": [
    "avature"
   ]
+ },
+ "Forever Living": {
+  "hosts": [
+   "www.foreverliving.com",
+   "foreverliving.com",
+   "www.forever-living.com",
+   "forever-living.com",
+   "jobs.forever.com"
+  ],
+  "results": [],
+  "unsupported": []
  },
  "FrieslandCampina": {
   "hosts": [
@@ -338,12 +484,60 @@
   "results": [],
   "unsupported": []
  },
+ "Glanbia": {
+  "hosts": [
+   "careers.glanbia.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Glanbia",
+     "host": "careers.glanbia.com"
+    },
+    "india_jobs": 3,
+    "found_on": "careers.glanbia.com"
+   }
+  ],
+  "unsupported": [
+   "successfactors-page"
+  ]
+ },
+ "Groupe Lactalis": {
+  "hosts": [
+   "www.groupelactalis.com",
+   "groupelactalis.com",
+   "www.groupe-lactalis.com",
+   "groupe-lactalis.com",
+   "careers.groupe.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Heineken": {
+  "hosts": [
+   "www.heineken.com",
+   "heineken.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Henkel": {
   "hosts": [
    "careers.henkel.com",
    "jobs.henkel.com",
    "www.henkel.com",
    "henkel.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Herbalife": {
+  "hosts": [
+   "careers.herbalife.com",
+   "jobs.herbalife.com",
+   "www.herbalife.com",
+   "herbalife.com"
   ],
   "results": [],
   "unsupported": []
@@ -376,11 +570,60 @@
   "results": [],
   "unsupported": []
  },
+ "JBS": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Japan Tobacco International": {
+  "hosts": [
+   "japan-tobacco.com",
+   "www.japan.com",
+   "japan.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Kao": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Kellanova": {
+  "hosts": [
+   "jobs.kellanova.com",
+   "www.kellanova.com",
+   "kellanova.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Kellanova",
+     "host": "jobs.kellanova.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.kellanova.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Kellogg / Kellanova": {
   "hosts": [
    "jobs.kellogg.com",
    "www.kellogg.com",
    "kellogg.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Kellogg Company": {
+  "hosts": [
+   "jobs.kellogg.com",
+   "www.kellogg.com",
+   "kellogg.com",
+   "careers.kelloggcompany.com",
+   "jobs.kelloggcompany.com"
   ],
   "results": [],
   "unsupported": []
@@ -469,6 +712,29 @@
    "loreal.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "McCain Foods": {
+  "hosts": [
+   "www.mccainfoods.com",
+   "mccainfoods.com",
+   "mccain-foods.com",
+   "careers.mccain.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "McCain Foods",
+     "host": "careers.mccain.com",
+     "lang": "en_us",
+     "page_id": "page9",
+     "region": "global/en"
+    },
+    "india_jobs": 10,
+    "found_on": "careers.mccain.com"
+   }
+  ],
   "unsupported": []
  },
  "McCormick": {
@@ -576,6 +842,17 @@
   ],
   "unsupported": []
  },
+ "Papa John's": {
+  "hosts": [
+   "jobs.papajohns.com",
+   "www.papajohns.com",
+   "papajohns.com",
+   "www.papa.com",
+   "papa.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Papa Johns": {
   "hosts": [
    "jobs.papajohns.com",
@@ -587,6 +864,27 @@
   "results": [],
   "unsupported": []
  },
+ "Perfetti Van Melle": {
+  "hosts": [
+   "jobs.perfettivanmelle.com",
+   "www.perfettivanmelle.com",
+   "perfettivanmelle.com",
+   "www.perfetti.com",
+   "perfetti.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Perfetti Van Melle",
+     "host": "jobs.perfettivanmelle.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.perfettivanmelle.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Philip Morris International": {
   "hosts": [
    "www.pmi.com",
@@ -594,6 +892,16 @@
    "www.philipmorris.com",
    "philipmorris.com",
    "www.philip-morris.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Pizza Hut": {
+  "hosts": [
+   "jobs.pizzahut.com",
+   "www.pizzahut.com",
+   "pizzahut.com",
+   "pizza.com"
   ],
   "results": [],
   "unsupported": []
@@ -617,6 +925,17 @@
    "successfactors-page"
   ]
  },
+ "Red Bull": {
+  "hosts": [
+   "jobs.redbull.com",
+   "www.redbull.com",
+   "redbull.com",
+   "careers.red-bull.com",
+   "jobs.red-bull.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Restaurant Brands International": {
   "hosts": [
    "www.restaurantbrands.com",
@@ -624,6 +943,17 @@
    "careers.restaurant.com",
    "jobs.restaurant.com",
    "www.restaurant.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Royal Caribbean Group": {
+  "hosts": [
+   "www.royalcaribbean.com",
+   "royalcaribbean.com",
+   "www.royal-caribbean.com",
+   "www.royal.com",
+   "royal.com"
   ],
   "results": [],
   "unsupported": []
@@ -700,6 +1030,26 @@
   "results": [],
   "unsupported": []
  },
+ "Symrise": {
+  "hosts": [
+   "careers.symrise.com",
+   "jobs.symrise.com",
+   "www.symrise.com",
+   "symrise.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Sysco": {
+  "hosts": [
+   "careers.sysco.com",
+   "jobs.sysco.com",
+   "www.sysco.com",
+   "sysco.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Tate & Lyle": {
   "hosts": [
    "www.tatelyle.com",
@@ -717,6 +1067,26 @@
    "www.wendys.com",
    "wendys.com",
    "www.wendy.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Wilmar International": {
+  "hosts": [
+   "www.wilmar.com",
+   "wilmar.com",
+   "www.wilmarinternational.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Woolworths Group": {
+  "hosts": [
+   "careers.woolworths.com",
+   "jobs.woolworths.com",
+   "www.woolworths.com",
+   "woolworths.com",
+   "careers.woolworthsgroup.com"
   ],
   "results": [],
   "unsupported": []

@@ -8,10 +8,43 @@
   "results": [],
   "unsupported": []
  },
+ "Abercrombie & Fitch": {
+  "hosts": [
+   "careers.abercrombiefitch.com",
+   "jobs.abercrombiefitch.com",
+   "www.abercrombiefitch.com",
+   "abercrombiefitch.com",
+   "careers.abercrombie-fitch.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Adidas": {
   "hosts": [
    "www.adidas.com",
    "adidas.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Ahold Delhaize": {
+  "hosts": [
+   "careers.aholddelhaize.com",
+   "jobs.aholddelhaize.com",
+   "www.aholddelhaize.com",
+   "aholddelhaize.com",
+   "www.ahold-delhaize.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "American Eagle Outfitters": {
+  "hosts": [
+   "careers.americaneagleoutfitters.com",
+   "jobs.americaneagleoutfitters.com",
+   "www.americaneagleoutfitters.com",
+   "americaneagleoutfitters.com",
+   "careers.american-eagle-outfitters.com"
   ],
   "results": [],
   "unsupported": []
@@ -22,6 +55,16 @@
    "jobs.autozone.com",
    "www.autozone.com",
    "autozone.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Bath & Body Works": {
+  "hosts": [
+   "www.bathbodyworks.com",
+   "bathbodyworks.com",
+   "www.bath.com",
+   "bath.com"
   ],
   "results": [],
   "unsupported": []
@@ -98,6 +141,30 @@
    "taleo"
   ]
  },
+ "Costco Wholesale": {
+  "hosts": [
+   "www.costcowholesale.com",
+   "costcowholesale.com",
+   "careers.costco.com",
+   "www.costco.com",
+   "costco.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "Costco Wholesale",
+     "host": "careers.costco.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.costco.com"
+   }
+  ],
+  "unsupported": [
+   "icims",
+   "taleo"
+  ]
+ },
  "Currys": {
   "hosts": [
    "careers.currys.com",
@@ -151,6 +218,30 @@
     },
     "india_jobs": 1,
     "found_on": "careers.dollargeneral.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Dollar Tree": {
+  "hosts": [
+   "careers.dollartree.com",
+   "www.dollartree.com",
+   "dollartree.com",
+   "careers.dollar.com",
+   "jobs.dollar.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Dollar Tree",
+     "host": "careers.dollartree.com",
+     "lang": "en_us",
+     "page_id": "page1",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.dollartree.com"
    }
   ],
   "unsupported": []
@@ -261,6 +352,15 @@
   ],
   "unsupported": []
  },
+ "Kroger": {
+  "hosts": [
+   "jobs.kroger.com",
+   "www.kroger.com",
+   "kroger.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "LVMH": {
   "hosts": [
    "www.lvmh.com",
@@ -269,11 +369,31 @@
   "results": [],
   "unsupported": []
  },
+ "Lidl": {
+  "hosts": [
+   "careers.lidl.com",
+   "jobs.lidl.com",
+   "www.lidl.com",
+   "lidl.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "successfactors-page"
+  ]
+ },
  "Lululemon": {
   "hosts": [
    "careers.lululemon.com",
    "www.lululemon.com",
    "lululemon.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "MINISO": {
+  "hosts": [
+   "www.miniso.com",
+   "miniso.com"
   ],
   "results": [],
   "unsupported": []
@@ -342,6 +462,17 @@
   ],
   "unsupported": []
  },
+ "Office Depot": {
+  "hosts": [
+   "careers.officedepot.com",
+   "jobs.officedepot.com",
+   "www.officedepot.com",
+   "officedepot.com",
+   "careers.office-depot.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Otto Group": {
   "hosts": [
    "www.otto.com",
@@ -390,6 +521,34 @@
   "results": [],
   "unsupported": []
  },
+ "Sainsbury's": {
+  "hosts": [
+   "www.sainsburys.com",
+   "sainsburys.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Staples": {
+  "hosts": [
+   "careers.staples.com",
+   "www.staples.com",
+   "staples.com"
+  ],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Staples",
+     "host": "fa-exhh-saasfaprod1.fa.ocs.oraclecloud.com",
+     "site": "StaplesInc"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.staples.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Temu": {
   "hosts": [
    "careers.temu.com",
@@ -405,6 +564,17 @@
    "careers.tesco.com",
    "www.tesco.com",
    "tesco.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Tractor Supply": {
+  "hosts": [
+   "www.tractorsupply.com",
+   "tractorsupply.com",
+   "careers.tractor-supply.com",
+   "jobs.tractor-supply.com",
+   "www.tractor-supply.com"
   ],
   "results": [],
   "unsupported": []
@@ -494,6 +664,38 @@
     "found_on": "www.uniqlo.com"
    }
   ],
+  "unsupported": []
+ },
+ "Urban Outfitters": {
+  "hosts": [
+   "www.urbanoutfitters.com",
+   "urbanoutfitters.com",
+   "www.urban-outfitters.com",
+   "urban-outfitters.com",
+   "careers.urban.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Victoria's Secret": {
+  "hosts": [
+   "careers.victoriassecret.com",
+   "www.victoriassecret.com",
+   "victoriassecret.com",
+   "www.victoria.com",
+   "victoria.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Vistaprint": {
+  "hosts": [
+   "careers.vistaprint.com",
+   "jobs.vistaprint.com",
+   "www.vistaprint.com",
+   "vistaprint.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Walmart": {

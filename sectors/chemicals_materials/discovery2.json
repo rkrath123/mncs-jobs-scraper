@@ -48,6 +48,15 @@
   ],
   "unsupported": []
  },
+ "Asahi Kasei": {
+  "hosts": [
+   "www.asahi-kasei.com",
+   "www.asahi.com",
+   "asahi.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "BASF": {
   "hosts": [
    "careers.basf.com",
@@ -78,6 +87,11 @@
    "www.berry.com",
    "berry.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "CRH": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -119,6 +133,27 @@
   ],
   "results": [],
   "unsupported": []
+ },
+ "Cemex": {
+  "hosts": [
+   "jobs.cemex.com",
+   "www.cemex.com",
+   "cemex.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Cemex",
+     "host": "jobs.cemex.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.cemex.com"
+   }
+  ],
+  "unsupported": [
+   "successfactors-page"
+  ]
  },
  "Clariant": {
   "hosts": [
@@ -221,6 +256,25 @@
   "results": [],
   "unsupported": []
  },
+ "Heidelberg Materials": {
+  "hosts": [
+   "jobs.heidelbergmaterials.com",
+   "www.heidelbergmaterials.com",
+   "heidelbergmaterials.com",
+   "www.heidelberg-materials.com",
+   "heidelberg-materials.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Holcim": {
+  "hosts": [
+   "www.holcim.com",
+   "holcim.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "INEOS": {
   "hosts": [
    "careers.ineos.com",
@@ -242,6 +296,24 @@
   "results": [],
   "unsupported": []
  },
+ "Kuraray": {
+  "hosts": [
+   "www.kuraray.com",
+   "kuraray.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "LG Chem": {
+  "hosts": [
+   "www.lgchem.com",
+   "lgchem.com",
+   "www.lg-chem.com",
+   "lg-chem.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Lubrizol": {
   "hosts": [
    "jobs.lubrizol.com",
@@ -249,6 +321,25 @@
    "lubrizol.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Momentive": {
+  "hosts": [
+   "www.momentive.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Momentive",
+     "host": "momentive.wd1.myworkdayjobs.com",
+     "tenant": "momentive",
+     "site": "MC"
+    },
+    "india_jobs": 5,
+    "found_on": "www.momentive.com"
+   }
+  ],
   "unsupported": []
  },
  "Mosaic": {
@@ -272,6 +363,24 @@
   "unsupported": [
    "successfactors-page"
   ]
+ },
+ "Novelis": {
+  "hosts": [
+   "careers.novelis.com",
+   "www.novelis.com",
+   "novelis.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "icims"
+  ]
+ },
+ "O-I Glass": {
+  "hosts": [
+   "o-i-glass.com"
+  ],
+  "results": [],
+  "unsupported": []
  },
  "Owens Corning": {
   "hosts": [
@@ -308,6 +417,27 @@
   ],
   "unsupported": []
  },
+ "PPG Industries": {
+  "hosts": [
+   "www.ppgindustries.com",
+   "ppgindustries.com",
+   "careers.ppg-industries.com",
+   "jobs.ppg-industries.com",
+   "www.ppg-industries.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "RPM International": {
+  "hosts": [
+   "careers.rpminternational.com",
+   "jobs.rpminternational.com",
+   "www.rpminternational.com",
+   "rpminternational.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "SABIC": {
   "hosts": [
    "jobs.sabic.com",
@@ -324,6 +454,46 @@
     },
     "india_jobs": 0,
     "found_on": "jobs.sabic.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "SI Group": {
+  "hosts": [
+   "careers.sigroup.com",
+   "jobs.sigroup.com",
+   "www.sigroup.com",
+   "sigroup.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Saint-Gobain": {
+  "hosts": [
+   "www.saintgobain.com",
+   "saintgobain.com",
+   "jobs.saint-gobain.com",
+   "www.saint-gobain.com",
+   "saint-gobain.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Sasol": {
+  "hosts": [
+   "jobs.sasol.com",
+   "www.sasol.com",
+   "sasol.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Sasol",
+     "host": "jobs.sasol.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.sasol.com"
    }
   ],
   "unsupported": []
@@ -357,6 +527,17 @@
   ],
   "unsupported": []
  },
+ "Shin-Etsu": {
+  "hosts": [
+   "careers.shinetsu.com",
+   "jobs.shinetsu.com",
+   "www.shinetsu.com",
+   "shinetsu.com",
+   "www.shin-etsu.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Sika": {
   "hosts": [
    "www.sika.com",
@@ -385,6 +566,15 @@
   ],
   "unsupported": []
  },
+ "Sumitomo Chemical": {
+  "hosts": [
+   "www.sumitomochemical.com",
+   "sumitomochemical.com",
+   "www.sumitomo.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Syensqo": {
   "hosts": [
    "careers.syensqo.com"
@@ -400,6 +590,27 @@
     "found_on": "careers.syensqo.com"
    }
   ],
+  "unsupported": []
+ },
+ "Teijin": {
+  "hosts": [
+   "careers.teijin.com",
+   "www.teijin.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Toray": {
+  "hosts": [
+   "www.toray.com",
+   "toray.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "UBE": {
+  "hosts": [],
+  "results": [],
   "unsupported": []
  },
  "Wacker Chemie": {

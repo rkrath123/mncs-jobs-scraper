@@ -95,6 +95,48 @@
    "tenant": "vishay",
    "site": "VishayCareers",
    "name": "Vishay"
+  },
+  {
+   "host": "arrow.wd1.myworkdayjobs.com",
+   "tenant": "arrow",
+   "site": "ec",
+   "name": "Arrow Electronics"
+  },
+  {
+   "host": "avnet.wd1.myworkdayjobs.com",
+   "tenant": "avnet",
+   "site": "External",
+   "name": "Avnet"
+  },
+  {
+   "host": "ingrammicro.wd5.myworkdayjobs.com",
+   "tenant": "ingrammicro",
+   "site": "IngramMicro",
+   "name": "Ingram Micro Holding"
+  },
+  {
+   "host": "cochlear.wd3.myworkdayjobs.com",
+   "tenant": "cochlear",
+   "site": "Cochlear_Careers",
+   "name": "Cochlear"
+  },
+  {
+   "name": "Semtech",
+   "host": "semtech.wd1.myworkdayjobs.com",
+   "tenant": "semtech",
+   "site": "SemtechCareers"
+  },
+  {
+   "name": "Cognex",
+   "host": "cognex.wd1.myworkdayjobs.com",
+   "tenant": "cognex",
+   "site": "External_Career_Site"
+  },
+  {
+   "host": "gn.wd3.myworkdayjobs.com",
+   "tenant": "gn",
+   "site": "GN-Careers",
+   "name": "GN Store Nord"
   }
  ],
  "smartrecruiters": [
@@ -180,6 +222,13 @@
    "page_id": "page4",
    "region": "us/en",
    "country_value": "India"
+  },
+  {
+   "name": "TD Synnex",
+   "host": "careers.tdsynnex.com",
+   "lang": "en_us",
+   "page_id": "page9",
+   "region": "global/en"
   }
  ],
  "sf_rss": [
@@ -194,6 +243,22 @@
   {
    "name": "Super Micro Computer",
    "host": "jobs.supermicro.com"
+  },
+  {
+   "name": "Barco",
+   "host": "jobs.barco.com"
+  },
+  {
+   "name": "HUBER+SUHNER",
+   "host": "careers.hubersuhner.com"
+  },
+  {
+   "name": "Murata",
+   "host": "jobs.murata.com"
+  },
+  {
+   "name": "Dolby",
+   "host": "careers.dolby.com"
   }
  ],
  "greenhouse": [

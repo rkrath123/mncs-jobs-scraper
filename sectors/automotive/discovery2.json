@@ -161,6 +161,38 @@
   ],
   "unsupported": []
  },
+ "Ford Motor Company": {
+  "hosts": [
+   "www.ford-motor.com",
+   "ford-motor.com",
+   "careers.ford.com",
+   "jobs.ford.com"
+  ],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Ford Motor Company",
+     "host": "efds.fa.em5.oraclecloud.com",
+     "site": "CX_1"
+    },
+    "india_jobs": 13,
+    "found_on": "jobs.ford.com"
+   },
+   {
+    "platform": "eightfold",
+    "config": {
+     "name": "Ford Motor Company",
+     "host": "ford.eightfold.ai",
+     "domain": "ford.com",
+     "api": "pcsx"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.ford.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Forvia": {
   "hosts": [
    "www.forvia.com",
@@ -243,6 +275,16 @@
   "results": [],
   "unsupported": []
  },
+ "Hyundai Mobis": {
+  "hosts": [
+   "www.hyundai-mobis.com",
+   "hyundai-mobis.com",
+   "www.hyundai.com",
+   "hyundai.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Isuzu": {
   "hosts": [
    "www.isuzu.com",
@@ -264,6 +306,11 @@
   "unsupported": []
  },
  "Kia": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "LKQ": {
   "hosts": [],
   "results": [],
   "unsupported": []
@@ -300,6 +347,25 @@
  "MAN Truck & Bus": {
   "hosts": [],
   "results": [],
+  "unsupported": []
+ },
+ "MANN+HUMMEL": {
+  "hosts": [
+   "www.mannhummel.com",
+   "mannhummel.com",
+   "careers.mann-hummel.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "MANN+HUMMEL",
+     "host": "careers.mann-hummel.com"
+    },
+    "india_jobs": 7,
+    "found_on": "careers.mann-hummel.com"
+   }
+  ],
   "unsupported": []
  },
  "Marelli": {
@@ -465,6 +531,13 @@
   ],
   "unsupported": []
  },
+ "Sumitomo Electric Industries": {
+  "hosts": [
+   "www.sumitomo.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Suzuki": {
   "hosts": [
    "www.suzuki.com",
@@ -571,6 +644,17 @@
   ],
   "unsupported": []
  },
+ "Yamaha Motor": {
+  "hosts": [
+   "careers.yamahamotor.com",
+   "jobs.yamahamotor.com",
+   "www.yamahamotor.com",
+   "yamahamotor.com",
+   "careers.yamaha-motor.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "ZF": {
   "hosts": [
    "jobs.zf.com"
@@ -586,6 +670,25 @@
     "found_on": "jobs.zf.com"
    }
   ],
+  "unsupported": []
+ },
+ "ZF LIFETEC": {
+  "hosts": [
+   "careers.zflifetec.com",
+   "jobs.zflifetec.com",
+   "www.zflifetec.com",
+   "zflifetec.com",
+   "careers.zf-lifetec.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Zhejiang Geely Holding Group": {
+  "hosts": [
+   "www.zhejiang.com",
+   "zhejiang.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Škoda": {

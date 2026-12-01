@@ -20,11 +20,6 @@
    "subgroup": "Electronic design automation, IP and engineering tools"
   },
   {
-   "name": "Dell Technologies",
-   "section": 7,
-   "subgroup": "AI, GPU systems and data-centre hardware"
-  },
-  {
    "name": "Hewlett Packard Enterprise",
    "section": 7,
    "subgroup": "AI, GPU systems and data-centre hardware"
@@ -35,24 +30,9 @@
    "subgroup": "AI, GPU systems and data-centre hardware"
   },
   {
-   "name": "Equinix",
-   "section": 7,
-   "subgroup": "AI, GPU systems and data-centre hardware"
-  },
-  {
    "name": "Digital Realty",
    "section": 7,
    "subgroup": "AI, GPU systems and data-centre hardware"
-  },
-  {
-   "name": "Google",
-   "section": 11,
-   "subgroup": "Hyperscalers and cloud platforms"
-  },
-  {
-   "name": "IBM",
-   "section": 11,
-   "subgroup": "Hyperscalers and cloud platforms"
   },
   {
    "name": "Alibaba",
@@ -63,16 +43,6 @@
    "name": "Tencent",
    "section": 11,
    "subgroup": "Hyperscalers and cloud platforms"
-  },
-  {
-   "name": "SAP",
-   "section": 11,
-   "subgroup": "Hyperscalers and cloud platforms"
-  },
-  {
-   "name": "Autodesk",
-   "section": 11,
-   "subgroup": "Enterprise software, SaaS and business applications"
   },
   {
    "name": "Infor",
@@ -96,11 +66,6 @@
   },
   {
    "name": "Dropbox",
-   "section": 11,
-   "subgroup": "Enterprise software, SaaS and business applications"
-  },
-  {
-   "name": "Zoom",
    "section": 11,
    "subgroup": "Enterprise software, SaaS and business applications"
   },
@@ -130,19 +95,9 @@
    "subgroup": "Infrastructure, servers, storage and data centres"
   },
   {
-   "name": "Cohesity",
-   "section": 11,
-   "subgroup": "Infrastructure, servers, storage and data centres"
-  },
-  {
    "name": "Veritas",
    "section": 11,
    "subgroup": "Infrastructure, servers, storage and data centres"
-  },
-  {
-   "name": "Apple",
-   "section": 14,
-   "subgroup": ""
   },
   {
    "name": "Canva",
@@ -198,6 +153,621 @@
    "name": "Lyft",
    "section": null,
    "subgroup": "fortune1000"
+  },
+  {
+   "name": "OpenAI",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Cohere",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Mistral AI",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Perplexity AI",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Scale AI",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Groq",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Hugging Face",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "dbt Labs",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Confluent",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "HashiCorp",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "GitHub",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Teradata",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "SAS",
+   "section": null,
+   "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Akamai Technologies",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Insight Enterprises",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Groupon",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Software AG",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Basware",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Endurance International",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Qlik",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Progress Software",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "CSG Systems",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Barracuda Networks",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "TiVo",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "UKG",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Tyler Technologies",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Manhattan Associates",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Aspen Technology",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Fair Isaac",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Unit4",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Genesys",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "8x8",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Dynatrace",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Splunk",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Couchbase",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Informatica",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Domo",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "MicroStrategy",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Indeed",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Yahoo",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "PagerDuty",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Rivian",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Shopify",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "6sense",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "ABC Fitness",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "ADP",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Abacus.AI",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Agilysys",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Anthology",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Arcadia",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Arcesium",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Assent",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Aurus",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Avalara",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Backbase",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "BMC Software",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Blue Yonder",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Bottomline",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "CDK Global",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "ChargePoint",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "ConnectWise",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Cornerstone OnDemand",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Cotiviti",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Cvent",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Deepwatch",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Ellucian",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Epsilon",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Eventbrite",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "HERE Technologies",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "HighLevel",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Hudl",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "ION Investment Group",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Ivanti",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "JAGGAER",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "JumpCloud",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Landis+Gyr",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "MRI Software",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Mobileum",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "NCR Atleos",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "NCR Voyix",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Netgear",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "NielsenIQ",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Numerator",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Poshmark",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "PowerSchool",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Precisely",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Redwood Software",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Rippling",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Riverbed",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "RealPage",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Scribd",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Sinch",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Solera",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Sonatype",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "SOTI",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Sprinklr",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "SymphonyAI",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "ThoughtSpot",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "TomTom",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "TraceLink",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Veradigm",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Verint",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "WiseTech Global",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "XMOS",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Yardi",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "ZoomInfo",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Zeta Global",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Zinnia",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Altera Digital Health",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Greenway Health",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Fareportal",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Fastenal",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Cimpress",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Clean Harbors",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Light & Wonder",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Entain",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "DAZN",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Deliveroo",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Civica",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "IDP Education",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "GlobalData",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Ipsos",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Newfold Digital",
+   "section": null,
+   "subgroup": "flexiple_gcc"
   }
  ],
  "configured_elsewhere": [
@@ -208,6 +778,12 @@
    "configured_in": "energy"
   },
   {
+   "name": "Dell Technologies",
+   "section": 7,
+   "subgroup": "AI, GPU systems and data-centre hardware",
+   "configured_in": "semiconductors_hardware"
+  },
+  {
    "name": "Pure Storage",
    "section": 7,
    "subgroup": "AI, GPU systems and data-centre hardware",
@@ -215,6 +791,12 @@
   },
   {
    "name": "NetApp",
+   "section": 7,
+   "subgroup": "AI, GPU systems and data-centre hardware",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Equinix",
    "section": 7,
    "subgroup": "AI, GPU systems and data-centre hardware",
    "configured_in": "software_cloud"
@@ -232,7 +814,25 @@
    "configured_in": "software_cloud"
   },
   {
+   "name": "Google",
+   "section": 11,
+   "subgroup": "Hyperscalers and cloud platforms",
+   "configured_in": "software_cloud"
+  },
+  {
    "name": "Oracle",
+   "section": 11,
+   "subgroup": "Hyperscalers and cloud platforms",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "IBM",
+   "section": 11,
+   "subgroup": "Hyperscalers and cloud platforms",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "SAP",
    "section": 11,
    "subgroup": "Hyperscalers and cloud platforms",
    "configured_in": "software_cloud"
@@ -274,7 +874,19 @@
    "configured_in": "fintech"
   },
   {
+   "name": "Autodesk",
+   "section": 11,
+   "subgroup": "Enterprise software, SaaS and business applications",
+   "configured_in": "software_cloud"
+  },
+  {
    "name": "DocuSign",
+   "section": 11,
+   "subgroup": "Enterprise software, SaaS and business applications",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Zoom",
    "section": 11,
    "subgroup": "Enterprise software, SaaS and business applications",
    "configured_in": "software_cloud"
@@ -314,6 +926,18 @@
    "section": 11,
    "subgroup": "Infrastructure, servers, storage and data centres",
    "configured_in": "software_cloud"
+  },
+  {
+   "name": "Cohesity",
+   "section": 11,
+   "subgroup": "Infrastructure, servers, storage and data centres",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Apple",
+   "section": 14,
+   "subgroup": "",
+   "configured_in": "semiconductors_hardware"
   },
   {
    "name": "Criteo",
@@ -373,6 +997,126 @@
    "name": "Zebra Technologies",
    "section": null,
    "subgroup": "fortune1000",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Anthropic",
+   "section": null,
+   "subgroup": "india_mnc_audit",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "SambaNova Systems",
+   "section": null,
+   "subgroup": "india_mnc_audit",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Fivetran",
+   "section": null,
+   "subgroup": "india_mnc_audit",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Aptean",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Epicor",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "ACI Worldwide",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Duck Creek Technologies",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Rackspace Technology",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Skillsoft",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Blackbaud",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Mitel",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Five9",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "RingCentral",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "JFrog",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "New Relic",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Alteryx",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "athenahealth",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Cloudera",
+   "section": null,
+   "subgroup": "gcc_parents",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Sumo Logic",
+   "section": null,
+   "subgroup": "gcc_parents",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Forcepoint",
+   "section": null,
+   "subgroup": "gcc_parents",
    "configured_in": "software_cloud"
   }
  ]

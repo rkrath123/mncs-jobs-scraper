@@ -75,6 +75,17 @@
    "facet": false
   }
  ],
+ "Iron Mountain": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "ironmountain",
+    "name": "Iron Mountain"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "LexisNexis": [],
  "RELX": [
   {
