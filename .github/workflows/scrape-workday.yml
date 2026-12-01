@@ -1,0 +1,90 @@
+name: scrape_workday
+
+# Manual only (no schedule): Actions tab -> scrape_workday -> Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      keywords:
+        description: "Keywords (comma separated; 'a|b' = alternative spellings of one keyword)"
+        type: string
+        default: "Reliability Manager,Lead SRE,sre,devops,kubernetes,mlops,ai platform,ai infrastructure,langchain,langgraph,RAG,FDE,Forward Deployed Engineer"
+
+permissions:
+  contents: write
+
+# Same group as scrape.yml and ats-report.yml: all three publish to gh-pages, so they must not run at the same time.
+concurrency:
+  group: scrape
+  cancel-in-progress: false
+
+jobs:
+  workday:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      TZ: Asia/Kolkata  # report times and "today" use IST
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python3 -m pip install httpx
+
+      # Posting details (description, location, date) are cached by the script; keep that cache between runs
+      # so a repeat run only fetches postings it has not seen.
+      - name: Restore details cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/mncs-jobs-scraper
+          key: workday-details-${{ github.run_id }}
+          restore-keys: workday-details-
+
+      # The gh-pages branch holds the published site (the other reports live in it too).
+      - name: Restore previous site
+        run: |
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git clone --depth 1 --branch gh-pages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site
+            rm -rf site/.git
+          else
+            mkdir site
+          fi
+
+      - name: Build Workday report
+        working-directory: ATS/workday-india-jobs
+        env:
+          KEYWORDS: ${{ inputs.keywords }}
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --open
+
+      - name: Add report to site
+        run: |
+          report=$(ls -t ATS/workday-india-jobs/output/*/workday_india_jobs_*.html | head -n 1)
+          day=$(date +%F)
+          mkdir -p site/workday/reports/$day
+          cp "$report" site/workday/index.html
+          cp "$report" site/workday/reports/$day/workday_india_jobs.html
+          # keep the last 30 days
+          ls -d site/workday/reports/*/ | sort | head -n -30 | xargs -r rm -rf
+          {
+            echo '<!doctype html><meta charset="utf-8"><title>Workday reports</title>'
+            echo '<body style="font-family:sans-serif;max-width:640px;margin:2em auto"><h1>Workday reports</h1>'
+            echo '<p><a href="../">Latest Workday report</a></p><ul>'
+            for d in $(ls site/workday/reports | grep -v index.html | sort -r); do
+              echo "<li><a href=\"$d/workday_india_jobs.html\">$d</a></li>"
+            done
+            echo '</ul></body>'
+          } > site/workday/reports/index.html
+          touch site/.nojekyll
+
+      # Single commit, force-pushed, so the branch does not grow with every run.
+      - name: Publish to gh-pages
+        working-directory: site
+        run: |
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Workday report $(date +'%Y-%m-%d %H:%M %Z')"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
