@@ -467,6 +467,12 @@
    "domain": "microsoft.com",
    "api": "pcsx",
    "delay": 5
+  },
+  {
+   "name": "UKG",
+   "host": "apply.ukg.com",
+   "domain": "ukg.com",
+   "api": "pcsx"
   }
  ],
  "lever": [
