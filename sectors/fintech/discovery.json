@@ -1,15 +1,325 @@
 {
+ "3i Group": [],
+ "ABN AMRO": [],
  "AIA Group": [],
+ "AXIS Capital": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "axiscapital.wd1.myworkdayjobs.com",
+    "tenant": "axiscapital",
+    "site": "axiscareers",
+    "name": "AXIS Capital"
+   },
+   "india_jobs": 0,
+   "site_total": 72,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "axiscapital.wd1.myworkdayjobs.com",
+    "tenant": "axiscapital",
+    "site": "confidentialaxiscareers",
+    "name": "AXIS Capital"
+   },
+   "india_jobs": 0,
+   "site_total": 21,
+   "facet": false
+  },
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "capital",
+    "name": "AXIS Capital"
+   },
+   "india_jobs": 0,
+   "site_total": 32
+  }
+ ],
+ "Aberdeen Group": [],
+ "Addepar": [],
+ "Admiral Group": [],
  "Aegon": [],
+ "Affirm": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "affirm",
+    "name": "Affirm"
+   },
+   "india_jobs": 0,
+   "site_total": 214
+  }
+ ],
  "Aflac": [],
+ "Alkami": [],
+ "AllianceBernstein": [],
+ "Apollo Global Management": [],
+ "Applied Systems": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "applied.wd501.myworkdayjobs.com",
+    "tenant": "applied",
+    "site": "Applied",
+    "name": "Applied Systems"
+   },
+   "india_jobs": 0,
+   "site_total": 414,
+   "facet": false
+  }
+ ],
+ "Ares Management": [],
+ "AssetMark": [],
  "Assicurazioni Generali": [],
+ "Athene": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "athene",
+    "name": "Athene"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "Aviva": [],
+ "BGC Partners": [],
+ "BMO Financial Group": [],
  "Banco Bilbao Vizcaya Argentaria": [],
  "Banco Santander": [],
  "Bank of China": [],
+ "Beazley": [],
+ "Betterment": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "betterment",
+    "name": "Betterment"
+   },
+   "india_jobs": 0,
+   "site_total": 22
+  }
+ ],
+ "Bill.com": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "billcom",
+    "name": "Bill.com"
+   },
+   "india_jobs": 0,
+   "site_total": 42
+  }
+ ],
+ "Blue Owl": [
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "blue",
+    "name": "Blue Owl"
+   },
+   "india_jobs": 0,
+   "site_total": 12
+  }
+ ],
  "Bread Financial": [],
+ "Brex": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "brex",
+    "name": "Brex"
+   },
+   "india_jobs": 0,
+   "site_total": 271
+  }
+ ],
+ "Brighthouse Financial": [],
+ "Brown & Brown": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "brownbrown",
+    "name": "Brown & Brown"
+   },
+   "india_jobs": 0,
+   "site_total": 2
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "brown.wd5.myworkdayjobs.com",
+    "tenant": "brown",
+    "site": "staff-careers-brown",
+    "name": "Brown & Brown"
+   },
+   "india_jobs": 0,
+   "site_total": 112,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "brown.wd5.myworkdayjobs.com",
+    "tenant": "brown",
+    "site": "brown-staff-waiver",
+    "name": "Brown & Brown"
+   },
+   "india_jobs": 0,
+   "site_total": 5,
+   "facet": false
+  }
+ ],
  "Bupa": [],
+ "CCC Intelligent Solutions": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "ccc.wd5.myworkdayjobs.com",
+    "tenant": "ccc",
+    "site": "ccc_External",
+    "name": "CCC Intelligent Solutions"
+   },
+   "india_jobs": 0,
+   "site_total": 260,
+   "facet": false
+  }
+ ],
+ "CIBC": [],
  "CITIC Group": [],
+ "CNA Financial": [],
+ "CVC Capital Partners": [
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "capital",
+    "name": "CVC Capital Partners"
+   },
+   "india_jobs": 0,
+   "site_total": 32
+  }
+ ],
+ "CaixaBank": [],
+ "Capital Group": [
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "capital",
+    "name": "Capital Group"
+   },
+   "india_jobs": 0,
+   "site_total": 32
+  }
+ ],
+ "Carta": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "carta",
+    "name": "Carta"
+   },
+   "india_jobs": 0,
+   "site_total": 82
+  }
+ ],
+ "Charles Schwab": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "charles",
+    "name": "Charles Schwab"
+   },
+   "india_jobs": 0,
+   "site_total": 3
+  }
+ ],
+ "Chime": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "chime",
+    "name": "Chime"
+   },
+   "india_jobs": 0,
+   "site_total": 78
+  }
+ ],
+ "Clearwater": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "clearwater",
+    "name": "Clearwater"
+   },
+   "india_jobs": 12,
+   "site_total": 16
+  }
+ ],
+ "Coface": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "coface",
+    "name": "Coface"
+   },
+   "india_jobs": 10,
+   "site_total": 223
+  }
+ ],
+ "Commerzbank": [],
+ "Computershare": [],
+ "Corebridge Financial": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "corebridgefinancial.wd1.myworkdayjobs.com",
+    "tenant": "corebridgefinancial",
+    "site": "CorebridgeFinancial",
+    "name": "Corebridge Financial"
+   },
+   "india_jobs": 0,
+   "site_total": 143,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "corebridgefinancial.wd1.myworkdayjobs.com",
+    "tenant": "corebridgefinancial",
+    "site": "early_careers",
+    "name": "Corebridge Financial"
+   },
+   "india_jobs": 0,
+   "site_total": 4,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "corebridgefinancial.wd1.myworkdayjobs.com",
+    "tenant": "corebridgefinancial",
+    "site": "valic",
+    "name": "Corebridge Financial"
+   },
+   "india_jobs": 0,
+   "site_total": 88,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "corebridgefinancial.wd1.myworkdayjobs.com",
+    "tenant": "corebridgefinancial",
+    "site": "laya",
+    "name": "Corebridge Financial"
+   },
+   "india_jobs": 0,
+   "site_total": 1,
+   "facet": false
+  }
+ ],
  "Corpay": [
   {
    "platform": "workday",
@@ -24,6 +334,18 @@
    "facet": true
   }
  ],
+ "DNB": [
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "dnb",
+    "name": "DNB"
+   },
+   "india_jobs": 19,
+   "site_total": 93
+  }
+ ],
+ "DWS Group": [],
  "DZ Bank": [],
  "Dai-ichi Life Holdings": [
   {
@@ -36,11 +358,138 @@
    "site_total": 43
   }
  ],
+ "Danske Bank": [],
  "Discover Financial Services": [],
+ "Donnelley Financial Solutions": [],
+ "EIS": [],
+ "EQT": [],
+ "Edenred": [],
  "Edward Jones": [],
+ "Encore Capital Group": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "encore",
+    "name": "Encore Capital Group"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  },
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "capital",
+    "name": "Encore Capital Group"
+   },
+   "india_jobs": 0,
+   "site_total": 32
+  }
+ ],
+ "Enova": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "enova",
+    "name": "Enova"
+   },
+   "india_jobs": 0,
+   "site_total": 35
+  }
+ ],
+ "Equitable Holdings": [],
  "Euler Hermes": [],
  "Euronet": [],
+ "Evercore": [],
  "FM Global": [],
+ "Fairfax Financial": [],
+ "Federated Hermes": [],
+ "Fidelity National Financial": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "national",
+    "name": "Fidelity National Financial"
+   },
+   "india_jobs": 0,
+   "site_total": 2
+  }
+ ],
+ "Fifth Third Bancorp": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "fifththird.wd5.myworkdayjobs.com",
+    "tenant": "fifththird",
+    "site": "53careers",
+    "name": "Fifth Third Bancorp"
+   },
+   "india_jobs": 0,
+   "site_total": 853,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "fifththird.wd5.myworkdayjobs.com",
+    "tenant": "fifththird",
+    "site": "Providecareers",
+    "name": "Fifth Third Bancorp"
+   },
+   "india_jobs": 0,
+   "site_total": 1,
+   "facet": false
+  }
+ ],
+ "Fleetcor": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "fleetcor",
+    "name": "Fleetcor"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Flow Traders": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "flowtraders",
+    "name": "Flow Traders"
+   },
+   "india_jobs": 0,
+   "site_total": 44
+  }
+ ],
+ "Flywire": [],
+ "Freddie Mac": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "freddiemac.wd5.myworkdayjobs.com",
+    "tenant": "freddiemac",
+    "site": "External",
+    "name": "Freddie Mac"
+   },
+   "india_jobs": 0,
+   "site_total": 62,
+   "facet": false
+  }
+ ],
+ "GCM Grosvenor": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "gcmgrosvenor",
+    "name": "GCM Grosvenor"
+   },
+   "india_jobs": 0,
+   "site_total": 19
+  }
+ ],
+ "Genworth": [],
+ "Green Dot": [],
  "Groupe BPCE": [],
  "Guardian Life Insurance": [
   {
@@ -73,6 +522,8 @@
    "site_total": 183
   }
  ],
+ "HKEX": [],
+ "Hamilton Lane": [],
  "Hanwha Life Insurance": [
   {
    "platform": "greenhouse",
@@ -93,9 +544,73 @@
    "site_total": 43
   }
  ],
+ "Hiscox": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "hiscox.wd3.myworkdayjobs.com",
+    "tenant": "hiscox",
+    "site": "Hiscox_External_Site",
+    "name": "Hiscox"
+   },
+   "india_jobs": 0,
+   "site_total": 94,
+   "facet": false
+  }
+ ],
+ "Houlihan Lokey": [],
+ "Huntington Bancshares": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "huntington.wd12.myworkdayjobs.com",
+    "tenant": "huntington",
+    "site": "HNBcareers",
+    "name": "Huntington Bancshares"
+   },
+   "india_jobs": 0,
+   "site_total": 749,
+   "facet": false
+  }
+ ],
  "Industrial & Commercial Bank of China": [],
+ "Insurance Australia Group": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "insurance",
+    "name": "Insurance Australia Group"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "australia",
+    "name": "Insurance Australia Group"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Insurity": [],
+ "Intact Financial": [],
  "Interactive Brokers Group": [],
+ "Intermediate Capital Group": [
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "capital",
+    "name": "Intermediate Capital Group"
+   },
+   "india_jobs": 0,
+   "site_total": 32
+  }
+ ],
+ "Intertrust": [],
  "Intesa Sanpaolo": [],
+ "Investec": [],
  "Itaú Unibanco": [
   {
    "platform": "smartrecruiters",
@@ -107,7 +622,26 @@
    "site_total": 136
   }
  ],
+ "Jack Henry": [],
+ "Jackson Financial": [],
+ "Julius Baer": [],
  "KB Financial Group": [],
+ "KKR": [],
+ "Kemper": [],
+ "KeyCorp": [],
+ "Klarna": [],
+ "LPL Financial": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "lpl",
+    "name": "LPL Financial"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Lazard": [],
  "Legal & General Group": [
   {
    "platform": "greenhouse",
@@ -119,6 +653,40 @@
    "site_total": 1
   }
  ],
+ "Lemonade": [],
+ "LendingTree": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "lendingtree",
+    "name": "LendingTree"
+   },
+   "india_jobs": 0,
+   "site_total": 20
+  },
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "lendingtree",
+    "name": "LendingTree"
+   },
+   "india_jobs": 0,
+   "site_total": 9
+  }
+ ],
+ "Lincoln Financial": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "lincoln",
+    "name": "Lincoln Financial"
+   },
+   "india_jobs": 0,
+   "site_total": 16
+  }
+ ],
+ "M&G plc": [],
+ "M&T Bank": [],
  "MS&AD Insurance Group Holdings": [
   {
    "platform": "greenhouse",
@@ -130,7 +698,9 @@
    "site_total": 10
   }
  ],
+ "Majesco": [],
  "Manulife Financial": [],
+ "MarketAxess": [],
  "Massachusetts Mutual Life Insurance": [
   {
    "platform": "greenhouse",
@@ -171,6 +741,7 @@
    "site_total": 43
   }
  ],
+ "Moelis": [],
  "Mutual of Omaha Insurance": [
   {
    "platform": "greenhouse",
@@ -182,6 +753,8 @@
    "site_total": 10
   }
  ],
+ "NN Group": [],
+ "Navient": [],
  "New York Life Insurance": [
   {
    "platform": "greenhouse",
@@ -231,6 +804,7 @@
    "site_total": 43
   }
  ],
+ "Nordea": [],
  "Northwestern Mutual": [
   {
    "platform": "smartrecruiters",
@@ -242,6 +816,48 @@
    "site_total": 69
   }
  ],
+ "OneMain Financial": [],
+ "PIMCO": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "pimco.wd1.myworkdayjobs.com",
+    "tenant": "pimco",
+    "site": "pimco-careers",
+    "name": "PIMCO"
+   },
+   "india_jobs": 0,
+   "site_total": 144,
+   "facet": false
+  }
+ ],
+ "PNC Financial Services": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "pnc.wd5.myworkdayjobs.com",
+    "tenant": "pnc",
+    "site": "External",
+    "name": "PNC Financial Services"
+   },
+   "india_jobs": 0,
+   "site_total": 1607,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "pnc.wd5.myworkdayjobs.com",
+    "tenant": "pnc",
+    "site": "HarrisWilliams",
+    "name": "PNC Financial Services"
+   },
+   "india_jobs": 0,
+   "site_total": 11,
+   "facet": false
+  }
+ ],
+ "PRA Group": [],
  "Pacific Life": [
   {
    "platform": "lever",
@@ -253,12 +869,118 @@
    "site_total": 42
   }
  ],
+ "Partners Group": [],
  "Paychex": [],
+ "Paysafe": [],
+ "Plaid": [],
  "Primerica": [],
  "Progressive": [],
+ "Q2": [],
+ "QBE Insurance": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "insurance",
+    "name": "QBE Insurance"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  }
+ ],
+ "Ramp": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "ramp",
+    "name": "Ramp"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Raymond James": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "raymondjames.wd1.myworkdayjobs.com",
+    "tenant": "raymondjames",
+    "site": "RaymondJamesEarlyCareers",
+    "name": "Raymond James"
+   },
+   "india_jobs": 0,
+   "site_total": 6,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "raymondjames.wd1.myworkdayjobs.com",
+    "tenant": "raymondjames",
+    "site": "RaymondJamesCareers",
+    "name": "Raymond James"
+   },
+   "india_jobs": 0,
+   "site_total": 302,
+   "facet": false
+  }
+ ],
+ "Regions Financial": [],
+ "Reinsurance Group of America": [],
+ "Remitly": [],
+ "RenaissanceRe": [],
+ "Robinhood": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "robinhood",
+    "name": "Robinhood"
+   },
+   "india_jobs": 0,
+   "site_total": 179
+  }
+ ],
  "Rocket Companies": [],
+ "Ryan Specialty": [],
  "SCOR": [],
+ "SEB": [],
+ "SEI Investments": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "sei",
+    "name": "SEI Investments"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Santander Consumer USA": [],
+ "Sapiens": [],
  "Securian Financial Group": [],
+ "Shift4": [],
+ "Singapore Exchange": [],
+ "SoFi": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "sofi",
+    "name": "SoFi"
+   },
+   "india_jobs": 0,
+   "site_total": 61
+  }
+ ],
+ "St. James's Place": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "place",
+    "name": "St. James's Place"
+   },
+   "india_jobs": 0,
+   "site_total": 16
+  }
+ ],
  "State Farm Insurance": [
   {
    "platform": "greenhouse",
@@ -270,7 +992,136 @@
    "site_total": 10
   }
  ],
+ "StepStone": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "stepstone",
+    "name": "StepStone"
+   },
+   "india_jobs": 0,
+   "site_total": 62
+  },
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "stepstone",
+    "name": "StepStone"
+   },
+   "india_jobs": 0,
+   "site_total": 3
+  }
+ ],
+ "Stifel": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "stifel",
+    "name": "Stifel"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Sun Life Financial": [
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "life",
+    "name": "Sun Life Financial"
+   },
+   "india_jobs": 0,
+   "site_total": 42
+  }
+ ],
+ "Suncorp": [],
+ "Swedbank": [],
+ "TP ICAP": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "tpicap",
+    "name": "TP ICAP"
+   },
+   "india_jobs": 0,
+   "site_total": 4
+  }
+ ],
+ "TPG": [],
  "Talanx": [],
+ "The Carlyle Group": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "carlyle.wd1.myworkdayjobs.com",
+    "tenant": "carlyle",
+    "site": "Carlyle",
+    "name": "The Carlyle Group"
+   },
+   "india_jobs": 0,
+   "site_total": 59,
+   "facet": false
+  }
+ ],
+ "The Hartford": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "thehartford.wd5.myworkdayjobs.com",
+    "tenant": "thehartford",
+    "site": "Careers_Restricted",
+    "name": "The Hartford"
+   },
+   "india_jobs": 21,
+   "site_total": 34,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "thehartford.wd5.myworkdayjobs.com",
+    "tenant": "thehartford",
+    "site": "Careers_External",
+    "name": "The Hartford"
+   },
+   "india_jobs": 55,
+   "site_total": 199,
+   "facet": true
+  }
+ ],
+ "Tradeweb": [],
  "Travelers": [],
- "United Services Automobile Assn.": []
+ "Truist": [],
+ "UniCredit": [],
+ "United Services Automobile Assn.": [],
+ "Unum Group": [],
+ "Upstart": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "upstart",
+    "name": "Upstart"
+   },
+   "india_jobs": 0,
+   "site_total": 71
+  }
+ ],
+ "Vertafore": [],
+ "Voya Financial": [],
+ "WEX": [],
+ "Wealthfront": [
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "wealthfront",
+    "name": "Wealthfront"
+   },
+   "india_jobs": 0,
+   "site_total": 18
+  }
+ ],
+ "Westpac": [],
+ "Zywave": [],
+ "eToro": [],
+ "nCino": []
 }

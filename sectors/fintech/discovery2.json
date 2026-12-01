@@ -1,4 +1,21 @@
 {
+ "3i Group": {
+  "hosts": [
+   "www.3igroup.com",
+   "3igroup.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "ABN AMRO": {
+  "hosts": [
+   "careers.abnamro.com",
+   "www.abnamro.com",
+   "abnamro.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "AIA Group": {
   "hosts": [
    "careers.aiagroup.com",
@@ -14,11 +31,69 @@
   "results": [],
   "unsupported": []
  },
+ "AXIS Capital": {
+  "hosts": [
+   "www.axiscapital.com",
+   "axiscapital.com",
+   "www.axis-capital.com",
+   "axis-capital.com",
+   "www.axis.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "AXIS Capital",
+     "host": "axiscapital.wd1.myworkdayjobs.com",
+     "tenant": "axiscapital",
+     "site": "axiscareers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.axiscapital.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Aberdeen Group": {
+  "hosts": [
+   "www.aberdeen.com",
+   "aberdeen.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Addepar": {
+  "hosts": [
+   "www.addepar.com",
+   "addepar.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Admiral Group": {
+  "hosts": [
+   "www.admiral.com",
+   "admiral.com",
+   "jobs.admiralgroup.com",
+   "www.admiralgroup.com",
+   "admiralgroup.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Aegon": {
   "hosts": [
    "careers.aegon.com",
    "www.aegon.com",
    "aegon.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Affirm": {
+  "hosts": [
+   "www.affirm.com",
+   "affirm.com"
   ],
   "results": [],
   "unsupported": []
@@ -42,6 +117,45 @@
   ],
   "unsupported": []
  },
+ "Alkami": {
+  "hosts": [
+   "www.alkami.com",
+   "alkami.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Alkami",
+     "host": "alkami.wd12.myworkdayjobs.com",
+     "tenant": "alkami",
+     "site": "Alkami"
+    },
+    "india_jobs": 0,
+    "found_on": "www.alkami.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "AllianceBernstein": {
+  "hosts": [
+   "www.alliancebernstein.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "AllianceBernstein",
+     "host": "abglobal.wd1.myworkdayjobs.com",
+     "tenant": "abglobal",
+     "site": "alliancebernsteincareers"
+    },
+    "india_jobs": 6,
+    "found_on": "www.alliancebernstein.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Amundi": {
   "hosts": [
    "jobs.amundi.com",
@@ -49,6 +163,86 @@
    "amundi.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Apollo Global Management": {
+  "hosts": [
+   "careers.apolloglobalmanagement.com",
+   "jobs.apolloglobalmanagement.com",
+   "www.apolloglobalmanagement.com",
+   "apolloglobalmanagement.com",
+   "www.apollo.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Apollo Global Management",
+     "host": "athene.wd5.myworkdayjobs.com",
+     "tenant": "athene",
+     "site": "Apollo_Careers"
+    },
+    "india_jobs": 6,
+    "found_on": "www.apollo.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Applied Systems": {
+  "hosts": [
+   "jobs.applied.com",
+   "www.applied.com",
+   "applied.com",
+   "www.appliedsystems.com",
+   "appliedsystems.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Applied Systems",
+     "host": "jobs.applied.com",
+     "lang": "en_us",
+     "page_id": "page9",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.applied.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
+ },
+ "Ares Management": {
+  "hosts": [
+   "www.aresmanagement.com",
+   "aresmanagement.com",
+   "ares-management.com",
+   "careers.ares.com",
+   "jobs.ares.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "AssetMark": {
+  "hosts": [
+   "www.assetmark.com",
+   "assetmark.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "AssetMark",
+     "host": "assetmark.wd5.myworkdayjobs.com",
+     "tenant": "assetmark",
+     "site": "AssetMark_Careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.assetmark.com"
+   }
+  ],
   "unsupported": []
  },
  "Assicurazioni Generali": {
@@ -60,10 +254,46 @@
   "results": [],
   "unsupported": []
  },
+ "Athene": {
+  "hosts": [
+   "www.athene.com",
+   "athene.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Athene",
+     "host": "athene.wd5.myworkdayjobs.com",
+     "tenant": "athene",
+     "site": "athene_careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.athene.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Aviva": {
   "hosts": [
    "www.aviva.com",
    "aviva.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "BGC Partners": {
+  "hosts": [
+   "www.bgcpartners.com",
+   "bgcpartners.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "BMO Financial Group": {
+  "hosts": [
+   "www.bmofinancialgroup.com",
+   "bmofinancialgroup.com"
   ],
   "results": [],
   "unsupported": []
@@ -96,6 +326,27 @@
   "results": [],
   "unsupported": []
  },
+ "Beazley": {
+  "hosts": [
+   "careers.beazley.com",
+   "www.beazley.com",
+   "beazley.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "Beazley",
+     "host": "careers.beazley.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.beazley.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
+ },
  "Berkshire Hathaway": {
   "hosts": [
    "careers.berkshirehathaway.com",
@@ -105,6 +356,35 @@
    "www.berkshire-hathaway.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Betterment": {
+  "hosts": [
+   "www.betterment.com",
+   "betterment.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Bill.com": {
+  "hosts": [
+   "careers.billcom.com",
+   "jobs.billcom.com",
+   "www.billcom.com",
+   "billcom.com",
+   "www.bill.com"
+  ],
+  "results": [
+   {
+    "platform": "greenhouse",
+    "config": {
+     "name": "Bill.com",
+     "board": "billcom"
+    },
+    "india_jobs": 0,
+    "found_on": "www.bill.com"
+   }
+  ],
   "unsupported": []
  },
  "Bloomberg": {
@@ -118,6 +398,29 @@
   "unsupported": [
    "avature"
   ]
+ },
+ "Blue Owl": {
+  "hosts": [
+   "www.blueowl.com",
+   "blueowl.com",
+   "careers.blue-owl.com",
+   "jobs.blue-owl.com",
+   "www.blue-owl.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Blue Owl",
+     "host": "blueowl.wd1.myworkdayjobs.com",
+     "tenant": "blueowl",
+     "site": "blueowl"
+    },
+    "india_jobs": 0,
+    "found_on": "www.blueowl.com"
+   }
+  ],
+  "unsupported": []
  },
  "Bread Financial": {
   "hosts": [
@@ -139,11 +442,53 @@
   ],
   "unsupported": []
  },
+ "Brex": {
+  "hosts": [
+   "careers.brex.com",
+   "jobs.brex.com",
+   "www.brex.com",
+   "brex.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Brighthouse Financial": {
+  "hosts": [
+   "jobs.brighthousefinancial.com",
+   "www.brighthousefinancial.com",
+   "brighthousefinancial.com",
+   "jobs.brighthouse.com",
+   "www.brighthouse.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Brighthouse Financial",
+     "host": "jobs.brighthousefinancial.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.brighthousefinancial.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Broadridge Financial Solutions": {
   "hosts": [
    "www.broadridgefinancialsolutions.com",
    "www.broadridge.com",
    "broadridge.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Brown & Brown": {
+  "hosts": [
+   "careers.brownbrown.com",
+   "jobs.brownbrown.com",
+   "www.brownbrown.com",
+   "brownbrown.com",
+   "www.brown.com"
   ],
   "results": [],
   "unsupported": []
@@ -167,10 +512,126 @@
   ],
   "unsupported": []
  },
+ "CCC Intelligent Solutions": {
+  "hosts": [
+   "careers.cccintelligentsolutions.com",
+   "jobs.cccintelligentsolutions.com",
+   "www.cccintelligentsolutions.com",
+   "cccintelligentsolutions.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "CIBC": {
+  "hosts": [
+   "www.cibc.com",
+   "cibc.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "CIBC",
+     "host": "cibc.wd3.myworkdayjobs.com",
+     "tenant": "cibc",
+     "site": "search"
+    },
+    "india_jobs": 0,
+    "found_on": "www.cibc.com"
+   },
+   {
+    "platform": "workday",
+    "config": {
+     "name": "CIBC",
+     "host": "cibc.wd3.myworkdayjobs.com",
+     "tenant": "cibc",
+     "site": "campus"
+    },
+    "india_jobs": 0,
+    "found_on": "www.cibc.com"
+   }
+  ],
+  "unsupported": []
+ },
  "CITIC Group": {
   "hosts": [
    "www.citic.com",
    "citic.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "CNA Financial": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "CVC Capital Partners": {
+  "hosts": [
+   "careers.cvc-capital-partners.com",
+   "jobs.cvc-capital-partners.com",
+   "www.cvc-capital-partners.com",
+   "cvc-capital-partners.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "CaixaBank": {
+  "hosts": [
+   "www.caixabank.com",
+   "caixabank.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Capital Group": {
+  "hosts": [
+   "careers.capital.com",
+   "www.capital.com",
+   "capital.com",
+   "jobs.capitalgroup.com",
+   "www.capitalgroup.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Capital Group",
+     "host": "capgroup.wd1.myworkdayjobs.com",
+     "tenant": "capgroup",
+     "site": "capitalgroupcareers"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.capitalgroup.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Carta": {
+  "hosts": [
+   "www.carta.com",
+   "carta.com"
+  ],
+  "results": [
+   {
+    "platform": "greenhouse",
+    "config": {
+     "name": "Carta",
+     "board": "carta"
+    },
+    "india_jobs": 0,
+    "found_on": "www.carta.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Charles Schwab": {
+  "hosts": [
+   "www.charlesschwab.com",
+   "charlesschwab.com",
+   "www.charles-schwab.com",
+   "charles-schwab.com",
+   "www.charles.com"
   ],
   "results": [],
   "unsupported": []
@@ -185,12 +646,99 @@
    "ashby"
   ]
  },
+ "Chime": {
+  "hosts": [
+   "careers.chime.com",
+   "www.chime.com",
+   "chime.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Clearstream": {
   "hosts": [
    "www.clearstream.com",
    "clearstream.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Clearwater": {
+  "hosts": [
+   "careers.clearwater.com",
+   "jobs.clearwater.com",
+   "www.clearwater.com",
+   "clearwater.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Coface": {
+  "hosts": [
+   "www.coface.com"
+  ],
+  "results": [
+   {
+    "platform": "smartrecruiters",
+    "config": {
+     "name": "Coface",
+     "company_id": "Coface"
+    },
+    "india_jobs": 3,
+    "found_on": "www.coface.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Commerzbank": {
+  "hosts": [
+   "jobs.commerzbank.com",
+   "www.commerzbank.com",
+   "commerzbank.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Computershare": {
+  "hosts": [
+   "careers.computershare.com",
+   "www.computershare.com",
+   "computershare.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Corebridge Financial": {
+  "hosts": [
+   "www.corebridgefinancial.com",
+   "corebridgefinancial.com",
+   "www.corebridge.com",
+   "corebridge.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Corebridge Financial",
+     "host": "corebridgefinancial.wd1.myworkdayjobs.com",
+     "tenant": "corebridgefinancial",
+     "site": "CorebridgeFinancial"
+    },
+    "india_jobs": 0,
+    "found_on": "www.corebridgefinancial.com"
+   },
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Corebridge Financial",
+     "host": "corebridgefinancial.wd1.myworkdayjobs.com",
+     "tenant": "corebridgefinancial",
+     "site": "early_careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.corebridgefinancial.com"
+   }
+  ],
   "unsupported": []
  },
  "Crédit Agricole": {
@@ -200,6 +748,19 @@
    "www.credit-agricole.com",
    "credit-agricole.com",
    "careers.credit.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "DNB": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "DWS Group": {
+  "hosts": [
+   "www.dwsgroup.com",
+   "dwsgroup.com"
   ],
   "results": [],
   "unsupported": []
@@ -219,6 +780,17 @@
    "jobs.dai-ichi-life.com",
    "www.dai-ichi-life.com",
    "dai-ichi-life.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Danske Bank": {
+  "hosts": [
+   "www.danskebank.com",
+   "danskebank.com",
+   "www.danske-bank.com",
+   "danske-bank.com",
+   "www.danske.com"
   ],
   "results": [],
   "unsupported": []
@@ -270,6 +842,35 @@
   "results": [],
   "unsupported": []
  },
+ "Donnelley Financial Solutions": {
+  "hosts": [
+   "www.donnelleyfinancialsolutions.com",
+   "careers.donnelley.com",
+   "jobs.donnelley.com",
+   "www.donnelley.com",
+   "donnelley.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "EIS": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "EQT": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Edenred": {
+  "hosts": [
+   "www.edenred.com",
+   "edenred.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Edward Jones": {
   "hosts": [
    "careers.edwardjones.com",
@@ -281,6 +882,43 @@
   "results": [],
   "unsupported": []
  },
+ "Encore Capital Group": {
+  "hosts": [
+   "careers.encorecapital.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Encore Capital Group",
+     "host": "encore.wd1.myworkdayjobs.com",
+     "tenant": "encore",
+     "site": "externalnew"
+    },
+    "india_jobs": 2,
+    "found_on": "careers.encorecapital.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Enova": {
+  "hosts": [
+   "www.enova.com",
+   "enova.com"
+  ],
+  "results": [
+   {
+    "platform": "greenhouse",
+    "config": {
+     "name": "Enova",
+     "board": "enova"
+    },
+    "india_jobs": 0,
+    "found_on": "www.enova.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Envestnet": {
   "hosts": [
    "careers.envestnet.com",
@@ -289,6 +927,18 @@
   ],
   "results": [],
   "unsupported": []
+ },
+ "Equitable Holdings": {
+  "hosts": [
+   "www.equitable.com",
+   "equitable.com",
+   "www.equitableholdings.com",
+   "equitableholdings.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "taleo"
+  ]
  },
  "Euler Hermes": {
   "hosts": [
@@ -319,6 +969,14 @@
   "results": [],
   "unsupported": []
  },
+ "Evercore": {
+  "hosts": [
+   "www.evercore.com",
+   "evercore.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Everest Group": {
   "hosts": [
    "www.everest.com",
@@ -337,10 +995,31 @@
   "results": [],
   "unsupported": []
  },
+ "Fairfax Financial": {
+  "hosts": [
+   "www.fairfaxfinancial.com",
+   "fairfaxfinancial.com",
+   "www.fairfax.com",
+   "fairfax.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Featurespace": {
   "hosts": [
    "www.featurespace.com",
    "featurespace.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Federated Hermes": {
+  "hosts": [
+   "careers.federatedhermes.com",
+   "www.federatedhermes.com",
+   "federatedhermes.com",
+   "www.federated.com",
+   "federated.com"
   ],
   "results": [],
   "unsupported": []
@@ -364,6 +1043,75 @@
    "workable"
   ]
  },
+ "Fidelity National Financial": {
+  "hosts": [
+   "jobs.fidelity.com",
+   "www.fidelity.com",
+   "fidelity.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Fifth Third Bancorp": {
+  "hosts": [
+   "careers.fifththirdbancorp.com",
+   "jobs.fifththirdbancorp.com",
+   "www.fifththirdbancorp.com",
+   "fifththirdbancorp.com",
+   "careers.fifth.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Fleetcor": {
+  "hosts": [
+   "careers.fleetcor.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Fleetcor",
+     "host": "corpay.wd103.myworkdayjobs.com",
+     "tenant": "corpay",
+     "site": "Ext_001"
+    },
+    "india_jobs": 4,
+    "found_on": "careers.fleetcor.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Flow Traders": {
+  "hosts": [
+   "www.flowtraders.com",
+   "flowtraders.com",
+   "www.flow-traders.com",
+   "flow-traders.com",
+   "www.flow.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Flywire": {
+  "hosts": [
+   "careers.flywire.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Flywire",
+     "host": "flywire.wd108.myworkdayjobs.com",
+     "tenant": "flywire",
+     "site": "flywirecareers"
+    },
+    "india_jobs": 14,
+    "found_on": "careers.flywire.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Franklin Templeton": {
   "hosts": [
    "careers.franklintempleton.com"
@@ -384,10 +1132,77 @@
   ],
   "unsupported": []
  },
+ "Freddie Mac": {
+  "hosts": [
+   "careers.freddiemac.com",
+   "www.freddiemac.com",
+   "freddiemac.com",
+   "careers.freddie-mac.com",
+   "jobs.freddie-mac.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Freddie Mac",
+     "host": "careers.freddiemac.com",
+     "lang": "en_us",
+     "page_id": "page8",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.freddiemac.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "GCM Grosvenor": {
+  "hosts": [
+   "www.gcmgrosvenor.com",
+   "gcmgrosvenor.com",
+   "www.gcm-grosvenor.com",
+   "gcm-grosvenor.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Generali": {
   "hosts": [
    "www.generali.com",
    "generali.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Genworth": {
+  "hosts": [
+   "careers.genworth.com",
+   "jobs.genworth.com",
+   "www.genworth.com",
+   "genworth.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Genworth",
+     "host": "gnw.wd1.myworkdayjobs.com",
+     "tenant": "gnw",
+     "site": "GNW"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.genworth.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Green Dot": {
+  "hosts": [
+   "careers.greendot.com",
+   "www.greendot.com",
+   "greendot.com",
+   "www.green-dot.com",
+   "green-dot.com"
   ],
   "results": [],
   "unsupported": []
@@ -433,6 +1248,26 @@
    "icims"
   ]
  },
+ "HKEX": {
+  "hosts": [
+   "careers.hkex.com",
+   "jobs.hkex.com",
+   "www.hkex.com",
+   "hkex.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Hamilton Lane": {
+  "hosts": [
+   "www.hamiltonlane.com",
+   "hamiltonlane.com",
+   "www.hamilton.com",
+   "hamilton.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Hannover Re": {
   "hosts": [
    "www.hannoverre.com",
@@ -462,6 +1297,48 @@
   "results": [],
   "unsupported": []
  },
+ "Hiscox": {
+  "hosts": [
+   "www.hiscox.com",
+   "hiscox.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Hiscox",
+     "host": "hiscox.wd3.myworkdayjobs.com",
+     "tenant": "hiscox",
+     "site": "Hiscox_External_Site"
+    },
+    "india_jobs": 0,
+    "found_on": "www.hiscox.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Houlihan Lokey": {
+  "hosts": [
+   "www.houlihanlokey.com",
+   "houlihanlokey.com",
+   "www.houlihan-lokey.com",
+   "houlihan-lokey.com",
+   "careers.houlihan.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Huntington Bancshares": {
+  "hosts": [
+   "www.huntingtonbancshares.com",
+   "huntingtonbancshares.com",
+   "careers.huntington.com",
+   "www.huntington.com",
+   "huntington.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "ING": {
   "hosts": [],
   "results": [],
@@ -483,6 +1360,33 @@
   "results": [],
   "unsupported": []
  },
+ "Insurance Australia Group": {
+  "hosts": [
+   "www.insurance.com",
+   "insurance.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Insurity": {
+  "hosts": [
+   "www.insurity.com",
+   "insurity.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Intact Financial": {
+  "hosts": [
+   "careers.intactfinancial.com",
+   "jobs.intactfinancial.com",
+   "www.intactfinancial.com",
+   "intactfinancial.com",
+   "www.intact-financial.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Interactive Brokers Group": {
   "hosts": [
    "www.interactivebrokers.com",
@@ -490,6 +1394,25 @@
    "www.interactive-brokers.com",
    "interactive-brokers.com",
    "careers.interactive.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Intermediate Capital Group": {
+  "hosts": [
+   "www.intermediatecapital.com",
+   "intermediatecapital.com",
+   "careers.intermediate.com",
+   "jobs.intermediate.com",
+   "www.intermediate.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Intertrust": {
+  "hosts": [
+   "www.intertrust.com",
+   "intertrust.com"
   ],
   "results": [],
   "unsupported": []
@@ -515,12 +1438,57 @@
   ],
   "unsupported": []
  },
+ "Investec": {
+  "hosts": [
+   "careers.investec.com",
+   "jobs.investec.com",
+   "www.investec.com",
+   "investec.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Itaú Unibanco": {
   "hosts": [
    "www.itau-unibanco.com",
    "itau-unibanco.com",
    "www.itau.com",
    "itau.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Jack Henry": {
+  "hosts": [
+   "careers.jackhenry.com",
+   "www.jackhenry.com",
+   "jackhenry.com",
+   "jack-henry.com",
+   "www.jack.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "avature"
+  ]
+ },
+ "Jackson Financial": {
+  "hosts": [
+   "jacksonfinancial.com",
+   "careers.jackson-financial.com",
+   "jobs.jackson-financial.com",
+   "www.jackson-financial.com",
+   "jackson-financial.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Julius Baer": {
+  "hosts": [
+   "www.juliusbaer.com",
+   "juliusbaer.com",
+   "careers.julius.com",
+   "jobs.julius.com",
+   "www.julius.com"
   ],
   "results": [],
   "unsupported": []
@@ -536,6 +1504,87 @@
   "results": [],
   "unsupported": []
  },
+ "KKR": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Kemper": {
+  "hosts": [
+   "careers.kemper.com",
+   "jobs.kemper.com",
+   "www.kemper.com",
+   "kemper.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Kemper",
+     "host": "kemper.wd5.myworkdayjobs.com",
+     "tenant": "kemper",
+     "site": "Kemper_Careers"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.kemper.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "KeyCorp": {
+  "hosts": [
+   "www.keycorp.com",
+   "keycorp.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Klarna": {
+  "hosts": [
+   "careers.klarna.com",
+   "www.klarna.com",
+   "klarna.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "LPL Financial": {
+  "hosts": [
+   "www.lplfinancial.com",
+   "lplfinancial.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Lazard": {
+  "hosts": [
+   "www.lazard.com",
+   "lazard.com"
+  ],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Lazard",
+     "host": "icbpjb.fa.ocs.oraclecloud.com",
+     "site": "LazardProfessionalCareers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.lazard.com"
+   },
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Lazard",
+     "host": "icbpjb.fa.ocs.oraclecloud.com",
+     "site": "LazardStudentCareers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.lazard.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Legal & General Group": {
   "hosts": [
    "careers.legalgeneral.com",
@@ -543,6 +1592,23 @@
    "www.legalgeneral.com",
    "legalgeneral.com",
    "www.legal.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Lemonade": {
+  "hosts": [
+   "www.lemonade.com",
+   "lemonade.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "LendingTree": {
+  "hosts": [
+   "careers.lendingtree.com",
+   "www.lendingtree.com",
+   "lendingtree.com"
   ],
   "results": [],
   "unsupported": []
@@ -558,12 +1624,61 @@
   "results": [],
   "unsupported": []
  },
+ "Lincoln Financial": {
+  "hosts": [
+   "jobs.lincolnfinancial.com",
+   "www.lincolnfinancial.com",
+   "lincolnfinancial.com",
+   "www.lincoln-financial.com",
+   "lincoln-financial.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Lincoln Financial",
+     "host": "jobs.lincolnfinancial.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.lincolnfinancial.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "M&G plc": {
+  "hosts": [
+   "careers.mgplc.com",
+   "jobs.mgplc.com",
+   "www.mgplc.com",
+   "mgplc.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "M&T Bank": {
+  "hosts": [
+   "careers.mtbank.com",
+   "jobs.mtbank.com",
+   "www.mtbank.com",
+   "mtbank.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "MS&AD Insurance Group Holdings": {
   "hosts": [
    "careers.msadinsurance.com",
    "jobs.msadinsurance.com",
    "www.msadinsurance.com",
    "msadinsurance.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Majesco": {
+  "hosts": [
+   "www.majesco.com",
+   "majesco.com"
   ],
   "results": [],
   "unsupported": []
@@ -596,6 +1711,14 @@
     "found_on": "jobs.mapfre.com"
    }
   ],
+  "unsupported": []
+ },
+ "MarketAxess": {
+  "hosts": [
+   "www.marketaxess.com",
+   "marketaxess.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Marqeta": {
@@ -637,6 +1760,26 @@
    "www.mizuho.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Moelis": {
+  "hosts": [
+   "www.moelis.com",
+   "moelis.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Moelis",
+     "host": "moelis.wd1.myworkdayjobs.com",
+     "tenant": "moelis",
+     "site": "Experienced-Hires"
+    },
+    "india_jobs": 0,
+    "found_on": "www.moelis.com"
+   }
+  ],
   "unsupported": []
  },
  "Munich Re": {
@@ -690,6 +1833,14 @@
   "results": [],
   "unsupported": []
  },
+ "NN Group": {
+  "hosts": [
+   "www.nngroup.com",
+   "nngroup.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "NatWest Group": {
   "hosts": [
    "jobs.natwest.com",
@@ -699,6 +1850,26 @@
    "www.natwestgroup.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Navient": {
+  "hosts": [
+   "www.navient.com",
+   "navient.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Navient",
+     "host": "navient.wd1.myworkdayjobs.com",
+     "tenant": "navient",
+     "site": "Navient_Jobs"
+    },
+    "india_jobs": 0,
+    "found_on": "www.navient.com"
+   }
+  ],
   "unsupported": []
  },
  "Network International": {
@@ -741,6 +1912,25 @@
   "results": [],
   "unsupported": []
  },
+ "Nordea": {
+  "hosts": [
+   "careers.nordea.com",
+   "www.nordea.com",
+   "nordea.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Nordea",
+     "host": "careers.nordea.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.nordea.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Northwestern Mutual": {
   "hosts": [
    "careers.northwesternmutual.com",
@@ -771,6 +1961,63 @@
    "taleo"
   ]
  },
+ "OneMain Financial": {
+  "hosts": [
+   "careers.onemainfinancial.com",
+   "jobs.onemainfinancial.com",
+   "www.onemainfinancial.com",
+   "onemainfinancial.com",
+   "www.onemain.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "OneMain Financial",
+     "host": "myhrhome.wd1.myworkdayjobs.com",
+     "tenant": "myhrhome",
+     "site": "OneMainCareers"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.onemainfinancial.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "PIMCO": {
+  "hosts": [
+   "careers.pimco.com",
+   "www.pimco.com",
+   "pimco.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "PNC Financial Services": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "PRA Group": {
+  "hosts": [
+   "www.pragroup.com",
+   "pragroup.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "PRA Group",
+     "host": "pra.wd1.myworkdayjobs.com",
+     "tenant": "pra",
+     "site": "PRA_Careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.pragroup.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Pacific Life": {
   "hosts": [
    "careers.pacificlife.com",
@@ -791,6 +2038,27 @@
     },
     "india_jobs": 0,
     "found_on": "careers.pacificlife.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Partners Group": {
+  "hosts": [
+   "www.partners.com",
+   "partners.com",
+   "jobs.partnersgroup.com",
+   "www.partnersgroup.com",
+   "partnersgroup.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Partners Group",
+     "host": "jobs.partnersgroup.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.partnersgroup.com"
    }
   ],
   "unsupported": []
@@ -823,6 +2091,24 @@
   "unsupported": [
    "icims"
   ]
+ },
+ "Paysafe": {
+  "hosts": [
+   "careers.paysafe.com",
+   "jobs.paysafe.com",
+   "www.paysafe.com",
+   "paysafe.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Plaid": {
+  "hosts": [
+   "www.plaid.com",
+   "plaid.com"
+  ],
+  "results": [],
+  "unsupported": []
  },
  "Primerica": {
   "hosts": [
@@ -876,6 +2162,21 @@
   ],
   "unsupported": []
  },
+ "Q2": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "QBE Insurance": {
+  "hosts": [
+   "careers.qbeinsurance.com",
+   "jobs.qbeinsurance.com",
+   "www.qbeinsurance.com",
+   "qbeinsurance.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "RBC": {
   "hosts": [],
   "results": [],
@@ -890,10 +2191,89 @@
   "results": [],
   "unsupported": []
  },
+ "Ramp": {
+  "hosts": [
+   "www.ramp.com",
+   "ramp.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Rapyd": {
   "hosts": [
    "www.rapyd.com",
    "rapyd.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Raymond James": {
+  "hosts": [
+   "jobs.raymondjames.com",
+   "www.raymondjames.com",
+   "raymondjames.com",
+   "careers.raymond-james.com",
+   "jobs.raymond-james.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Regions Financial": {
+  "hosts": [
+   "careers.regions.com",
+   "www.regions.com",
+   "regions.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Regions Financial",
+     "host": "careers.regions.com",
+     "lang": "en_us",
+     "page_id": "page14",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.regions.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Reinsurance Group of America": {
+  "hosts": [
+   "www.reinsurance.com",
+   "reinsurance.com",
+   "careers.reinsurancegroupofamerica.com",
+   "jobs.reinsurancegroupofamerica.com",
+   "www.reinsurancegroupofamerica.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Remitly": {
+  "hosts": [
+   "careers.remitly.com",
+   "www.remitly.com",
+   "remitly.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "RenaissanceRe": {
+  "hosts": [
+   "www.renaissancere.com",
+   "renaissancere.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Robinhood": {
+  "hosts": [
+   "careers.robinhood.com",
+   "jobs.robinhood.com",
+   "www.robinhood.com",
+   "robinhood.com"
   ],
   "results": [],
   "unsupported": []
@@ -907,6 +2287,28 @@
    "rocket.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Ryan Specialty": {
+  "hosts": [
+   "www.ryanspecialty.com",
+   "ryanspecialty.com",
+   "www.ryan.com",
+   "ryan.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Ryan Specialty",
+     "host": "ryansg.wd5.myworkdayjobs.com",
+     "tenant": "ryansg",
+     "site": "Ryan_Specialty_Career_Site"
+    },
+    "india_jobs": 0,
+    "found_on": "www.ryanspecialty.com"
+   }
+  ],
   "unsupported": []
  },
  "SCOR": {
@@ -928,6 +2330,16 @@
   ],
   "unsupported": []
  },
+ "SEB": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "SEI Investments": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "SIX Group": {
   "hosts": [
    "www.sixgroup.com",
@@ -940,6 +2352,38 @@
   "hosts": [
    "www.smbc.com",
    "smbc.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Santander Consumer USA": {
+  "hosts": [
+   "www.santanderconsumerusa.com",
+   "santanderconsumerusa.com",
+   "careers.santander.com",
+   "www.santander.com",
+   "santander.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Santander Consumer USA",
+     "host": "santander.wd3.myworkdayjobs.com",
+     "tenant": "santander",
+     "site": "SantanderCareers"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.santander.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Sapiens": {
+  "hosts": [
+   "careers.sapiens.com",
+   "www.sapiens.com",
+   "sapiens.com"
   ],
   "results": [],
   "unsupported": []
@@ -994,6 +2438,45 @@
   ],
   "unsupported": []
  },
+ "Shift4": {
+  "hosts": [
+   "www.shift4.com",
+   "shift4.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Shift4",
+     "host": "shift4payments.wd108.myworkdayjobs.com",
+     "tenant": "shift4payments",
+     "site": "Shift4_External_CareerSite"
+    },
+    "india_jobs": 0,
+    "found_on": "www.shift4.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Singapore Exchange": {
+  "hosts": [
+   "careers.singaporeexchange.com",
+   "jobs.singaporeexchange.com",
+   "www.singaporeexchange.com",
+   "singaporeexchange.com",
+   "www.singapore.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "SoFi": {
+  "hosts": [
+   "www.sofi.com",
+   "sofi.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Sompo": {
   "hosts": [
    "www.sompo.com",
@@ -1014,6 +2497,11 @@
   ],
   "unsupported": []
  },
+ "St. James's Place": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "State Farm Insurance": {
   "hosts": [
    "www.statefarminsurance.com",
@@ -1025,12 +2513,101 @@
   "results": [],
   "unsupported": []
  },
+ "StepStone": {
+  "hosts": [
+   "careers.stepstone.com",
+   "www.stepstone.com",
+   "stepstone.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Stifel": {
+  "hosts": [
+   "www.stifel.com",
+   "stifel.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "icims"
+  ]
+ },
+ "Sun Life Financial": {
+  "hosts": [
+   "www.sunlifefinancial.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Suncorp": {
+  "hosts": [
+   "www.suncorp.com",
+   "suncorp.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Swedbank": {
+  "hosts": [
+   "jobs.swedbank.com",
+   "www.swedbank.com",
+   "swedbank.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "TP ICAP": {
+  "hosts": [
+   "www.tpicap.com",
+   "tpicap.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "TPG": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Talanx": {
   "hosts": [
    "www.talanx.com",
    "talanx.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "The Carlyle Group": {
+  "hosts": [
+   "www.carlyle.com",
+   "carlyle.com",
+   "www.thecarlylegroup.com",
+   "thecarlylegroup.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "The Hartford": {
+  "hosts": [
+   "www.hartford.com",
+   "hartford.com",
+   "careers.thehartford.com",
+   "jobs.thehartford.com",
+   "www.thehartford.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "The Hartford",
+     "host": "thehartford.wd5.myworkdayjobs.com",
+     "tenant": "thehartford",
+     "site": "Careers_External"
+    },
+    "india_jobs": 53,
+    "found_on": "www.thehartford.com"
+   }
+  ],
   "unsupported": []
  },
  "Tokio Marine": {
@@ -1044,6 +2621,14 @@
   "results": [],
   "unsupported": []
  },
+ "Tradeweb": {
+  "hosts": [
+   "www.tradeweb.com",
+   "tradeweb.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Travelers": {
   "hosts": [
    "careers.travelers.com",
@@ -1053,7 +2638,34 @@
   "results": [],
   "unsupported": []
  },
+ "Truist": {
+  "hosts": [
+   "careers.truist.com",
+   "www.truist.com",
+   "truist.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Truist",
+     "host": "careers.truist.com",
+     "lang": "en_us",
+     "page_id": "page1",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.truist.com"
+   }
+  ],
+  "unsupported": []
+ },
  "UOB": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "UniCredit": {
   "hosts": [],
   "results": [],
   "unsupported": []
@@ -1078,6 +2690,101 @@
   ],
   "unsupported": []
  },
+ "Unum Group": {
+  "hosts": [
+   "careers.unum.com",
+   "www.unum.com",
+   "unum.com",
+   "www.unumgroup.com",
+   "unumgroup.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Unum Group",
+     "host": "unum.wd1.myworkdayjobs.com",
+     "tenant": "unum",
+     "site": "External"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.unum.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Upstart": {
+  "hosts": [
+   "careers.upstart.com",
+   "www.upstart.com",
+   "upstart.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Vertafore": {
+  "hosts": [
+   "www.vertafore.com",
+   "vertafore.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Voya Financial": {
+  "hosts": [
+   "www.voyafinancial.com",
+   "voyafinancial.com",
+   "careers.voya-financial.com",
+   "jobs.voya-financial.com",
+   "www.voya-financial.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Voya Financial",
+     "host": "godirect.wd5.myworkdayjobs.com",
+     "tenant": "godirect",
+     "site": "voya_jobs"
+    },
+    "india_jobs": 0,
+    "found_on": "www.voyafinancial.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "WEX": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Wealthfront": {
+  "hosts": [
+   "jobs.wealthfront.com",
+   "www.wealthfront.com",
+   "wealthfront.com"
+  ],
+  "results": [
+   {
+    "platform": "lever",
+    "config": {
+     "name": "Wealthfront",
+     "company_id": "wealthfront"
+    },
+    "india_jobs": 0,
+    "found_on": "www.wealthfront.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Westpac": {
+  "hosts": [
+   "www.westpac.com",
+   "westpac.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Zurich Insurance Group": {
   "hosts": [
    "www.zurichinsurance.com",
@@ -1087,6 +2794,43 @@
    "www.zurich.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Zywave": {
+  "hosts": [
+   "careers.zywave.com",
+   "www.zywave.com",
+   "zywave.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "eToro": {
+  "hosts": [
+   "careers.etoro.com",
+   "jobs.etoro.com",
+   "www.etoro.com",
+   "etoro.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "nCino": {
+  "hosts": [
+   "www.ncino.com",
+   "ncino.com"
+  ],
+  "results": [
+   {
+    "platform": "greenhouse",
+    "config": {
+     "name": "nCino",
+     "board": "ncinoinc"
+    },
+    "india_jobs": 0,
+    "found_on": "www.ncino.com"
+   }
+  ],
   "unsupported": []
  }
 }
