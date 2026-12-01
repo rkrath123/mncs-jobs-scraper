@@ -102,6 +102,7 @@
    "facet": true
   }
  ],
+ "Ascension": [],
  "Astellas Pharma": [],
  "AstraZeneca": [
   {
@@ -426,6 +427,20 @@
   }
  ],
  "Coloplast": [],
+ "CommonSpirit Health": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "health.wd105.myworkdayjobs.com",
+    "tenant": "health",
+    "site": "External",
+    "name": "CommonSpirit Health"
+   },
+   "india_jobs": 0,
+   "site_total": 8,
+   "facet": false
+  }
+ ],
  "CooperCompanies": [],
  "Daiichi Sankyo": [],
  "Danaher": [
@@ -535,6 +550,20 @@
    },
    "india_jobs": 0,
    "site_total": 7
+  }
+ ],
+ "Evolent Health": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "health.wd105.myworkdayjobs.com",
+    "tenant": "health",
+    "site": "External",
+    "name": "Evolent Health"
+   },
+   "india_jobs": 0,
+   "site_total": 8,
+   "facet": false
   }
  ],
  "Fresenius": [],
@@ -809,6 +838,7 @@
    "facet": true
   }
  ],
+ "Insulet": [],
  "Integra LifeSciences": [
   {
    "platform": "greenhouse",
@@ -989,6 +1019,26 @@
    "facet": false
   }
  ],
+ "Molina Healthcare": [
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "healthcare",
+    "name": "Molina Healthcare"
+   },
+   "india_jobs": 0,
+   "site_total": 5
+  },
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "healthcare",
+    "name": "Molina Healthcare"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "Nobel Biocare": [],
  "Novartis": [
   {
@@ -1032,7 +1082,9 @@
  "Octapharma": [],
  "Olympus": [],
  "Optum": [],
+ "Organon": [],
  "Otsuka": [],
+ "Perrigo": [],
  "Pfizer": [
   {
    "platform": "workday",
@@ -1309,7 +1361,50 @@
    "facet": true
   }
  ],
+ "Teladoc Health": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "teladochealth",
+    "name": "Teladoc Health"
+   },
+   "india_jobs": 0,
+   "site_total": 2
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "health.wd105.myworkdayjobs.com",
+    "tenant": "health",
+    "site": "External",
+    "name": "Teladoc Health"
+   },
+   "india_jobs": 0,
+   "site_total": 8,
+   "facet": false
+  }
+ ],
  "Teleflex": [],
+ "Tenet Healthcare": [
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "healthcare",
+    "name": "Tenet Healthcare"
+   },
+   "india_jobs": 0,
+   "site_total": 5
+  },
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "healthcare",
+    "name": "Tenet Healthcare"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "Terumo": [],
  "Teva": [],
  "Thermo Fisher Scientific": [
@@ -1380,6 +1475,20 @@
   }
  ],
  "Waters Corporation": [],
+ "Waystar": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "waystar.wd1.myworkdayjobs.com",
+    "tenant": "waystar",
+    "site": "Waystar",
+    "name": "Waystar"
+   },
+   "india_jobs": 0,
+   "site_total": 37,
+   "facet": false
+  }
+ ],
  "Zimmer Biomet": [],
  "Zoetis": [
   {

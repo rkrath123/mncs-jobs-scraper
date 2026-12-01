@@ -53,6 +53,11 @@
    "name": "News Corp",
    "section": null,
    "subgroup": "fortune1000"
+  },
+  {
+   "name": "Sky",
+   "section": null,
+   "subgroup": "gcc_parents"
   }
  ],
  "configured_elsewhere": [

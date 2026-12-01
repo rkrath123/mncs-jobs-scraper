@@ -8,10 +8,43 @@
   "results": [],
   "unsupported": []
  },
+ "Abercrombie & Fitch": {
+  "hosts": [
+   "careers.abercrombiefitch.com",
+   "jobs.abercrombiefitch.com",
+   "www.abercrombiefitch.com",
+   "abercrombiefitch.com",
+   "careers.abercrombie-fitch.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Adidas": {
   "hosts": [
    "www.adidas.com",
    "adidas.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Ahold Delhaize": {
+  "hosts": [
+   "careers.aholddelhaize.com",
+   "jobs.aholddelhaize.com",
+   "www.aholddelhaize.com",
+   "aholddelhaize.com",
+   "www.ahold-delhaize.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "American Eagle Outfitters": {
+  "hosts": [
+   "careers.americaneagleoutfitters.com",
+   "jobs.americaneagleoutfitters.com",
+   "www.americaneagleoutfitters.com",
+   "americaneagleoutfitters.com",
+   "careers.american-eagle-outfitters.com"
   ],
   "results": [],
   "unsupported": []
@@ -22,6 +55,16 @@
    "jobs.autozone.com",
    "www.autozone.com",
    "autozone.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Bath & Body Works": {
+  "hosts": [
+   "www.bathbodyworks.com",
+   "bathbodyworks.com",
+   "www.bath.com",
+   "bath.com"
   ],
   "results": [],
   "unsupported": []
@@ -309,6 +352,15 @@
   ],
   "unsupported": []
  },
+ "Kroger": {
+  "hosts": [
+   "jobs.kroger.com",
+   "www.kroger.com",
+   "kroger.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "LVMH": {
   "hosts": [
    "www.lvmh.com",
@@ -316,6 +368,18 @@
   ],
   "results": [],
   "unsupported": []
+ },
+ "Lidl": {
+  "hosts": [
+   "careers.lidl.com",
+   "jobs.lidl.com",
+   "www.lidl.com",
+   "lidl.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "successfactors-page"
+  ]
  },
  "Lululemon": {
   "hosts": [
@@ -398,6 +462,17 @@
   ],
   "unsupported": []
  },
+ "Office Depot": {
+  "hosts": [
+   "careers.officedepot.com",
+   "jobs.officedepot.com",
+   "www.officedepot.com",
+   "officedepot.com",
+   "careers.office-depot.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Otto Group": {
   "hosts": [
    "www.otto.com",
@@ -444,6 +519,34 @@
    "shein.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Sainsbury's": {
+  "hosts": [
+   "www.sainsburys.com",
+   "sainsburys.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Staples": {
+  "hosts": [
+   "careers.staples.com",
+   "www.staples.com",
+   "staples.com"
+  ],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Staples",
+     "host": "fa-exhh-saasfaprod1.fa.ocs.oraclecloud.com",
+     "site": "StaplesInc"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.staples.com"
+   }
+  ],
   "unsupported": []
  },
  "Temu": {
@@ -561,6 +664,28 @@
     "found_on": "www.uniqlo.com"
    }
   ],
+  "unsupported": []
+ },
+ "Urban Outfitters": {
+  "hosts": [
+   "www.urbanoutfitters.com",
+   "urbanoutfitters.com",
+   "www.urban-outfitters.com",
+   "urban-outfitters.com",
+   "careers.urban.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Victoria's Secret": {
+  "hosts": [
+   "careers.victoriassecret.com",
+   "www.victoriassecret.com",
+   "victoriassecret.com",
+   "www.victoria.com",
+   "victoria.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Vistaprint": {

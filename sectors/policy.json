@@ -1236,5 +1236,68 @@
    "CCC Intelligent Solutions",
    "EIS"
   ]
+ },
+ "additions_gcc_parents": {
+  "_note": "Parents of India Global Capability Centres (GCCs) not yet in the repo. Built from my own knowledge of the GCC universe (no public machine-readable GCC list was reachable; the GitHub GCC datasets found are samples or synthetic). Checked against the repo, ~91 of 668 known GCC parents were missing; this is the subset with a real India engineering/tech centre.",
+  "ecommerce_retail": [
+   "Kroger",
+   "Ahold Delhaize",
+   "Staples",
+   "Office Depot",
+   "Victoria's Secret",
+   "Bath & Body Works",
+   "American Eagle Outfitters",
+   "Abercrombie & Fitch",
+   "Urban Outfitters",
+   "Lidl",
+   "Sainsbury's"
+  ],
+  "fintech": [
+   "KeyBank",
+   "Fannie Mae",
+   "CNO Financial"
+  ],
+  "healthcare_pharma": [
+   "Organon",
+   "Ascension",
+   "Waystar",
+   "Evolent Health",
+   "Teladoc Health",
+   "Insulet",
+   "Perrigo",
+   "Molina Healthcare",
+   "Tenet Healthcare",
+   "CommonSpirit Health"
+  ],
+  "software_cloud": [
+   "Yahoo",
+   "Cloudera",
+   "Sumo Logic",
+   "PagerDuty",
+   "Rivian",
+   "Shopify",
+   "Forcepoint"
+  ],
+  "energy": [
+   "Duke Energy",
+   "Southern Company",
+   "Dominion Energy",
+   "NextEra Energy",
+   "AES Corporation"
+  ],
+  "fmcg_food": [
+   "Kellanova",
+   "AB InBev",
+   "Japan Tobacco International",
+   "Royal Caribbean Group"
+  ],
+  "logistics_transport": [
+   "J.B. Hunt",
+   "Uber Freight",
+   "BNSF Railway"
+  ],
+  "media_entertainment": [
+   "Sky"
+  ]
  }
 }

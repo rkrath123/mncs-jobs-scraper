@@ -261,6 +261,25 @@
   "results": [],
   "unsupported": []
  },
+ "Cloudera": {
+  "hosts": [
+   "www.cloudera.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Cloudera",
+     "host": "cloudera.wd5.myworkdayjobs.com",
+     "tenant": "cloudera",
+     "site": "External_Career"
+    },
+    "india_jobs": 2,
+    "found_on": "www.cloudera.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Cohere": {
   "hosts": [
    "www.cohere.com",
@@ -463,6 +482,47 @@
    "fivetran.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Forcepoint": {
+  "hosts": [
+   "www.forcepoint.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Forcepoint",
+     "host": "forcepoint.wd1.myworkdayjobs.com",
+     "tenant": "forcepoint",
+     "site": "external-careers"
+    },
+    "india_jobs": 1,
+    "found_on": "www.forcepoint.com"
+   },
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Forcepoint",
+     "host": "forcepoint.wd1.myworkdayjobs.com",
+     "tenant": "forcepoint",
+     "site": "sales-external-careers-1"
+    },
+    "india_jobs": 0,
+    "found_on": "www.forcepoint.com"
+   },
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Forcepoint",
+     "host": "forcepoint.wd1.myworkdayjobs.com",
+     "tenant": "forcepoint",
+     "site": "engineering-external-careers1"
+    },
+    "india_jobs": 4,
+    "found_on": "www.forcepoint.com"
+   }
+  ],
   "unsupported": []
  },
  "Genesys": {
@@ -744,6 +804,15 @@
   ],
   "unsupported": []
  },
+ "PagerDuty": {
+  "hosts": [
+   "careers.pagerduty.com",
+   "www.pagerduty.com",
+   "pagerduty.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Pegasystems": {
   "hosts": [
    "www.pegasystems.com",
@@ -821,6 +890,27 @@
   ],
   "unsupported": []
  },
+ "Rivian": {
+  "hosts": [
+   "careers.rivian.com",
+   "www.rivian.com",
+   "rivian.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "Rivian",
+     "host": "careers.rivian.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.rivian.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
+ },
  "Roper Technologies": {
   "hosts": [
    "www.roper.com",
@@ -868,6 +958,16 @@
   "results": [],
   "unsupported": []
  },
+ "Shopify": {
+  "hosts": [
+   "careers.shopify.com",
+   "jobs.shopify.com",
+   "www.shopify.com",
+   "shopify.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Skillsoft": {
   "hosts": [
    "careers.skillsoft.com",
@@ -893,6 +993,17 @@
    "jobs.splunk.com",
    "www.splunk.com",
    "splunk.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Sumo Logic": {
+  "hosts": [
+   "careers.sumologic.com",
+   "jobs.sumologic.com",
+   "www.sumologic.com",
+   "sumologic.com",
+   "www.sumo.com"
   ],
   "results": [],
   "unsupported": []
@@ -1006,6 +1117,16 @@
   "unsupported": [
    "avature"
   ]
+ },
+ "Yahoo": {
+  "hosts": [
+   "careers.yahoo.com",
+   "jobs.yahoo.com",
+   "www.yahoo.com",
+   "yahoo.com"
+  ],
+  "results": [],
+  "unsupported": []
  },
  "Zoom": {
   "hosts": [

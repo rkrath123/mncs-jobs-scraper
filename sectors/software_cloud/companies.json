@@ -137,6 +137,18 @@
    "host": "alteryx.wd108.myworkdayjobs.com",
    "tenant": "alteryx",
    "site": "AlteryxCareers"
+  },
+  {
+   "host": "cloudera.wd5.myworkdayjobs.com",
+   "tenant": "cloudera",
+   "site": "External_Career",
+   "name": "Cloudera"
+  },
+  {
+   "host": "forcepoint.wd1.myworkdayjobs.com",
+   "tenant": "forcepoint",
+   "site": "engineering-external-careers1",
+   "name": "Forcepoint"
   }
  ],
  "greenhouse": [
@@ -215,6 +227,10 @@
   {
    "board": "newrelic",
    "name": "New Relic"
+  },
+  {
+   "board": "sumologic",
+   "name": "Sumo Logic"
   }
  ],
  "smartrecruiters": [

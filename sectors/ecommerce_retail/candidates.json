@@ -208,6 +208,61 @@
    "name": "MINISO",
    "section": null,
    "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Kroger",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Ahold Delhaize",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Staples",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Office Depot",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Victoria's Secret",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Bath & Body Works",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "American Eagle Outfitters",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Abercrombie & Fitch",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Urban Outfitters",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Lidl",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Sainsbury's",
+   "section": null,
+   "subgroup": "gcc_parents"
   }
  ],
  "configured_elsewhere": [

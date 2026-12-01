@@ -25,6 +25,16 @@
   "results": [],
   "unsupported": []
  },
+ "AES Corporation": {
+  "hosts": [
+   "careers.aescorporation.com",
+   "jobs.aescorporation.com",
+   "www.aescorporation.com",
+   "aescorporation.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Air Liquide": {
   "hosts": [
    "jobs.airliquide.com",
@@ -131,6 +141,27 @@
   "results": [],
   "unsupported": []
  },
+ "Dominion Energy": {
+  "hosts": [
+   "careers.dominionenergy.com",
+   "www.dominionenergy.com",
+   "dominionenergy.com",
+   "www.dominion-energy.com",
+   "dominion-energy.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Dominion Energy",
+     "host": "careers.dominionenergy.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.dominionenergy.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Doosan Enerbility": {
   "hosts": [
    "www.doosanenerbility.com",
@@ -138,6 +169,17 @@
    "jobs.doosan.com",
    "www.doosan.com",
    "doosan.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Duke Energy": {
+  "hosts": [
+   "www.dukeenergy.com",
+   "dukeenergy.com",
+   "www.duke-energy.com",
+   "duke-energy.com",
+   "careers.duke.com"
   ],
   "results": [],
   "unsupported": []
@@ -621,6 +663,29 @@
   "results": [],
   "unsupported": []
  },
+ "NextEra Energy": {
+  "hosts": [
+   "jobs.nexteraenergy.com",
+   "www.nexteraenergy.com",
+   "nexteraenergy.com",
+   "www.nextera-energy.com",
+   "nextera-energy.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "NextEra Energy",
+     "host": "jobs.nexteraenergy.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.nexteraenergy.com"
+   }
+  ],
+  "unsupported": [
+   "avature"
+  ]
+ },
  "Niko Resources": {
   "hosts": [
    "www.nikoresources.com",
@@ -849,6 +914,17 @@
   "hosts": [
    "www.solaredge.com",
    "solaredge.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Southern Company": {
+  "hosts": [
+   "www.southern.com",
+   "southern.com",
+   "careers.southerncompany.com",
+   "jobs.southerncompany.com",
+   "www.southerncompany.com"
   ],
   "results": [],
   "unsupported": []

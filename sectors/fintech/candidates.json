@@ -445,22 +445,12 @@
    "subgroup": "financial_services_value_today"
   },
   {
-   "name": "Apollo Global Management",
-   "section": null,
-   "subgroup": "financial_services_value_today"
-  },
-  {
    "name": "Truist",
    "section": null,
    "subgroup": "financial_services_value_today"
   },
   {
    "name": "Fifth Third Bancorp",
-   "section": null,
-   "subgroup": "financial_services_value_today"
-  },
-  {
-   "name": "The Hartford",
    "section": null,
    "subgroup": "financial_services_value_today"
   },
@@ -610,11 +600,6 @@
    "subgroup": "financial_services_value_today"
   },
   {
-   "name": "AllianceBernstein",
-   "section": null,
-   "subgroup": "financial_services_value_today"
-  },
-  {
    "name": "Federated Hermes",
    "section": null,
    "subgroup": "financial_services_value_today"
@@ -641,11 +626,6 @@
   },
   {
    "name": "PRA Group",
-   "section": null,
-   "subgroup": "financial_services_value_today"
-  },
-  {
-   "name": "Encore Capital Group",
    "section": null,
    "subgroup": "financial_services_value_today"
   },
@@ -920,11 +900,6 @@
    "subgroup": "financial_services_value_today"
   },
   {
-   "name": "Coface",
-   "section": null,
-   "subgroup": "financial_services_value_today"
-  },
-  {
    "name": "eToro",
    "section": null,
    "subgroup": "financial_services_value_today"
@@ -1060,11 +1035,6 @@
    "subgroup": "financial_services_value_today"
   },
   {
-   "name": "Flywire",
-   "section": null,
-   "subgroup": "financial_services_value_today"
-  },
-  {
    "name": "WEX",
    "section": null,
    "subgroup": "financial_services_value_today"
@@ -1113,6 +1083,21 @@
    "name": "EIS",
    "section": null,
    "subgroup": "financial_services_value_today"
+  },
+  {
+   "name": "KeyBank",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Fannie Mae",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "CNO Financial",
+   "section": null,
+   "subgroup": "gcc_parents"
   }
  ],
  "configured_elsewhere": [
@@ -1534,6 +1519,42 @@
    "name": "H&R Block",
    "section": null,
    "subgroup": "india_mnc_audit_external",
+   "configured_in": "fintech"
+  },
+  {
+   "name": "Apollo Global Management",
+   "section": null,
+   "subgroup": "financial_services_value_today",
+   "configured_in": "fintech"
+  },
+  {
+   "name": "The Hartford",
+   "section": null,
+   "subgroup": "financial_services_value_today",
+   "configured_in": "fintech"
+  },
+  {
+   "name": "AllianceBernstein",
+   "section": null,
+   "subgroup": "financial_services_value_today",
+   "configured_in": "fintech"
+  },
+  {
+   "name": "Encore Capital Group",
+   "section": null,
+   "subgroup": "financial_services_value_today",
+   "configured_in": "fintech"
+  },
+  {
+   "name": "Coface",
+   "section": null,
+   "subgroup": "financial_services_value_today",
+   "configured_in": "fintech"
+  },
+  {
+   "name": "Flywire",
+   "section": null,
+   "subgroup": "financial_services_value_today",
    "configured_in": "fintech"
   }
  ]

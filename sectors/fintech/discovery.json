@@ -190,6 +190,7 @@
  "CIBC": [],
  "CITIC Group": [],
  "CNA Financial": [],
+ "CNO Financial": [],
  "CVC Capital Partners": [
   {
    "platform": "lever",
@@ -402,6 +403,7 @@
  "Evercore": [],
  "FM Global": [],
  "Fairfax Financial": [],
+ "Fannie Mae": [],
  "Federated Hermes": [],
  "Fidelity National Financial": [
   {
@@ -628,6 +630,7 @@
  "KB Financial Group": [],
  "KKR": [],
  "Kemper": [],
+ "KeyBank": [],
  "KeyCorp": [],
  "Klarna": [],
  "LPL Financial": [

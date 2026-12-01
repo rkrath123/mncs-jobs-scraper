@@ -428,6 +428,31 @@
    "name": "Jinko Solar",
    "section": null,
    "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Duke Energy",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Southern Company",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Dominion Energy",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "NextEra Energy",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "AES Corporation",
+   "section": null,
+   "subgroup": "gcc_parents"
   }
  ],
  "configured_elsewhere": [

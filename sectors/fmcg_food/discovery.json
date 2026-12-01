@@ -1,4 +1,15 @@
 {
+ "AB InBev": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "abinbev",
+    "name": "AB InBev"
+   },
+   "india_jobs": 0,
+   "site_total": 54
+  }
+ ],
  "ADM": [],
  "Albertsons": [],
  "Altria": [],
@@ -390,6 +401,17 @@
   }
  ],
  "JBS": [],
+ "Japan Tobacco International": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "japan",
+    "name": "Japan Tobacco International"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "Kao": [
   {
    "platform": "greenhouse",
@@ -401,6 +423,7 @@
    "site_total": 37
   }
  ],
+ "Kellanova": [],
  "Kellogg / Kellanova": [],
  "Kellogg Company": [],
  "Kenvue": [
@@ -672,6 +695,7 @@
   }
  ],
  "Restaurant Brands International": [],
+ "Royal Caribbean Group": [],
  "SC Johnson": [],
  "Shake Shack": [
   {

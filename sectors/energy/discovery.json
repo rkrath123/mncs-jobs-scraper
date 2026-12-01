@@ -1,4 +1,5 @@
 {
+ "AES Corporation": [],
  "Castrol": [
   {
    "platform": "greenhouse",
@@ -11,6 +12,8 @@
   }
  ],
  "Cenovus Energy": [],
+ "Dominion Energy": [],
+ "Duke Energy": [],
  "ENEOS Holdings": [],
  "Enbridge": [],
  "Energy Transfer": [],
@@ -32,12 +35,14 @@
  "LM Wind Power": [],
  "LONGi Green Energy": [],
  "Marathon Petroleum": [],
+ "NextEra Energy": [],
  "OMV Group": [],
  "Orsted": [],
  "PKN ORLEN Group": [],
  "Petroleum Geo-Services": [],
  "Phillips 66": [],
  "SBM Offshore": [],
+ "Southern Company": [],
  "Suncor Energy": [],
  "Trafigura Group": [],
  "Valero Energy": []

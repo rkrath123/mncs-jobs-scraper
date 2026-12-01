@@ -273,6 +273,56 @@
    "name": "Envista",
    "section": null,
    "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Organon",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Ascension",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Waystar",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Evolent Health",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Teladoc Health",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Insulet",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Perrigo",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Molina Healthcare",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Tenet Healthcare",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "CommonSpirit Health",
+   "section": null,
+   "subgroup": "gcc_parents"
   }
  ],
  "configured_elsewhere": [

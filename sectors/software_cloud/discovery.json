@@ -104,6 +104,20 @@
    "site_total": 33
   }
  ],
+ "Cloudera": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "cloudera.wd5.myworkdayjobs.com",
+    "tenant": "cloudera",
+    "site": "External_Career",
+    "name": "Cloudera"
+   },
+   "india_jobs": 2,
+   "site_total": 47,
+   "facet": true
+  }
+ ],
  "Cohere": [],
  "Cohesity": [],
  "Commvault": [
@@ -175,6 +189,44 @@
    },
    "india_jobs": 25,
    "site_total": 199
+  }
+ ],
+ "Forcepoint": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "forcepoint.wd1.myworkdayjobs.com",
+    "tenant": "forcepoint",
+    "site": "external-careers",
+    "name": "Forcepoint"
+   },
+   "india_jobs": 1,
+   "site_total": 4,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "forcepoint.wd1.myworkdayjobs.com",
+    "tenant": "forcepoint",
+    "site": "sales-external-careers-1",
+    "name": "Forcepoint"
+   },
+   "india_jobs": 0,
+   "site_total": 3,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "forcepoint.wd1.myworkdayjobs.com",
+    "tenant": "forcepoint",
+    "site": "engineering-external-careers1",
+    "name": "Forcepoint"
+   },
+   "india_jobs": 4,
+   "site_total": 5,
+   "facet": true
   }
  ],
  "Genesys": [],
@@ -450,6 +502,17 @@
  "OpenAI": [],
  "OpenText": [],
  "Oracle": [],
+ "PagerDuty": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "pagerduty",
+    "name": "PagerDuty"
+   },
+   "india_jobs": 0,
+   "site_total": 47
+  }
+ ],
  "Pegasystems": [],
  "Perplexity AI": [],
  "Pitney Bowes": [
@@ -492,6 +555,7 @@
  "Qlik": [],
  "Rackspace Technology": [],
  "RingCentral": [],
+ "Rivian": [],
  "Roper Technologies": [],
  "Rubrik": [
   {
@@ -614,6 +678,7 @@
    "site_total": 804
   }
  ],
+ "Shopify": [],
  "Skillsoft": [
   {
    "platform": "greenhouse",
@@ -650,6 +715,17 @@
   }
  ],
  "Splunk": [],
+ "Sumo Logic": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "sumologic",
+    "name": "Sumo Logic"
+   },
+   "india_jobs": 10,
+   "site_total": 26
+  }
+ ],
  "Tencent": [
   {
    "platform": "workday",
@@ -778,6 +854,7 @@
  ],
  "Workiva": [],
  "Xerox": [],
+ "Yahoo": [],
  "Zebra Technologies": [
   {
    "platform": "workday",

@@ -348,6 +348,41 @@
    "name": "Indeed",
    "section": null,
    "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Yahoo",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Cloudera",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Sumo Logic",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "PagerDuty",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Rivian",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Shopify",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Forcepoint",
+   "section": null,
+   "subgroup": "gcc_parents"
   }
  ],
  "configured_elsewhere": [

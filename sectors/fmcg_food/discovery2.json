@@ -1,4 +1,14 @@
 {
+ "AB InBev": {
+  "hosts": [
+   "www.abinbev.com",
+   "abinbev.com",
+   "www.ab-inbev.com",
+   "ab-inbev.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "ADM": {
   "hosts": [
    "careers.adm.com",
@@ -565,9 +575,37 @@
   "results": [],
   "unsupported": []
  },
+ "Japan Tobacco International": {
+  "hosts": [
+   "japan-tobacco.com",
+   "www.japan.com",
+   "japan.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Kao": {
   "hosts": [],
   "results": [],
+  "unsupported": []
+ },
+ "Kellanova": {
+  "hosts": [
+   "jobs.kellanova.com",
+   "www.kellanova.com",
+   "kellanova.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Kellanova",
+     "host": "jobs.kellanova.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.kellanova.com"
+   }
+  ],
   "unsupported": []
  },
  "Kellogg / Kellanova": {
@@ -905,6 +943,17 @@
    "careers.restaurant.com",
    "jobs.restaurant.com",
    "www.restaurant.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Royal Caribbean Group": {
+  "hosts": [
+   "www.royalcaribbean.com",
+   "royalcaribbean.com",
+   "www.royal-caribbean.com",
+   "www.royal.com",
+   "royal.com"
   ],
   "results": [],
   "unsupported": []

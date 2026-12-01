@@ -213,6 +213,16 @@
    "name": "CH Robinson",
    "section": null,
    "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Uber Freight",
+   "section": null,
+   "subgroup": "gcc_parents"
+  },
+  {
+   "name": "BNSF Railway",
+   "section": null,
+   "subgroup": "gcc_parents"
   }
  ],
  "configured_elsewhere": [

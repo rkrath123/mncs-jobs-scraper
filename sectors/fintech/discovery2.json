@@ -566,6 +566,11 @@
   "results": [],
   "unsupported": []
  },
+ "CNO Financial": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "CVC Capital Partners": {
   "hosts": [
    "careers.cvc-capital-partners.com",
@@ -1001,6 +1006,16 @@
    "fairfaxfinancial.com",
    "www.fairfax.com",
    "fairfax.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Fannie Mae": {
+  "hosts": [
+   "careers.fanniemae.com",
+   "jobs.fanniemae.com",
+   "www.fanniemae.com",
+   "fanniemae.com"
   ],
   "results": [],
   "unsupported": []
@@ -1529,6 +1544,14 @@
     "found_on": "careers.kemper.com"
    }
   ],
+  "unsupported": []
+ },
+ "KeyBank": {
+  "hosts": [
+   "www.keybank.com",
+   "keybank.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "KeyCorp": {

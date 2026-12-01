@@ -46,6 +46,28 @@
   "results": [],
   "unsupported": []
  },
+ "BNSF Railway": {
+  "hosts": [
+   "jobs.bnsf.com",
+   "www.bnsf.com",
+   "bnsf.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "BNSF Railway",
+     "host": "jobs.bnsf.com",
+     "lang": "en_us",
+     "page_id": "page19",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.bnsf.com"
+   }
+  ],
+  "unsupported": []
+ },
  "CAF": {
   "hosts": [],
   "results": [],
@@ -494,6 +516,35 @@
    "ups.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Uber Freight": {
+  "hosts": [
+   "www.uberfreight.com",
+   "uberfreight.com",
+   "jobs.uber.com"
+  ],
+  "results": [
+   {
+    "platform": "greenhouse",
+    "config": {
+     "name": "Uber Freight",
+     "board": "uberfreight"
+    },
+    "india_jobs": 0,
+    "found_on": "www.uberfreight.com"
+   },
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Uber Freight",
+     "host": "iaziqy.fa.ocs.oraclecloud.com",
+     "site": "UberCareers"
+    },
+    "india_jobs": 14,
+    "found_on": "jobs.uber.com"
+   }
+  ],
   "unsupported": []
  },
  "Union Pacific": {
