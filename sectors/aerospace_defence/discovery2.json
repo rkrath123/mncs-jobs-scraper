@@ -63,6 +63,11 @@
   ],
   "unsupported": []
  },
+ "CAE": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Dassault Aviation": {
   "hosts": [
    "www.dassaultaviation.com",
@@ -157,6 +162,14 @@
    "jobs.heico.com",
    "www.heico.com",
    "heico.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Hexcel": {
+  "hosts": [
+   "www.hexcel.com",
+   "hexcel.com"
   ],
   "results": [],
   "unsupported": []

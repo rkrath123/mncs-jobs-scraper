@@ -1,12 +1,14 @@
 {
  "AIA Group": [],
  "Aegon": [],
+ "Aflac": [],
  "Assicurazioni Generali": [],
  "Aviva": [],
  "Banco Bilbao Vizcaya Argentaria": [],
  "Banco Santander": [],
  "Bank of China": [],
  "Bread Financial": [],
+ "Bupa": [],
  "CITIC Group": [],
  "Corpay": [
   {
@@ -36,6 +38,7 @@
  ],
  "Discover Financial Services": [],
  "Edward Jones": [],
+ "Euler Hermes": [],
  "Euronet": [],
  "FM Global": [],
  "Groupe BPCE": [],
@@ -254,6 +257,7 @@
  "Primerica": [],
  "Progressive": [],
  "Rocket Companies": [],
+ "SCOR": [],
  "Securian Financial Group": [],
  "State Farm Insurance": [
   {
@@ -267,5 +271,6 @@
   }
  ],
  "Talanx": [],
+ "Travelers": [],
  "United Services Automobile Assn.": []
 }

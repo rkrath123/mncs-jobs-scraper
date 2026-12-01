@@ -75,6 +75,7 @@
   }
  ],
  "Align Technology": [],
+ "Ambu": [],
  "Amgen": [
   {
    "platform": "workday",
@@ -154,6 +155,21 @@
  ],
  "Avantor": [],
  "B. Braun": [],
+ "Bausch + Lomb": [],
+ "Bausch Health": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "health.wd105.myworkdayjobs.com",
+    "tenant": "health",
+    "site": "External",
+    "name": "Bausch Health"
+   },
+   "india_jobs": 0,
+   "site_total": 8,
+   "facet": false
+  }
+ ],
  "Baxter": [
   {
    "platform": "workday",
@@ -229,6 +245,7 @@
   }
  ],
  "Bruker": [],
+ "CONMED": [],
  "CSL": [
   {
    "platform": "workday",
@@ -408,6 +425,7 @@
    "facet": true
   }
  ],
+ "Coloplast": [],
  "CooperCompanies": [],
  "Daiichi Sankyo": [],
  "Danaher": [
@@ -424,6 +442,7 @@
    "facet": true
   }
  ],
+ "Demant": [],
  "Dentsply Sirona": [],
  "Edwards Lifesciences": [
   {
@@ -506,6 +525,7 @@
   }
  ],
  "Eli Lilly": [],
+ "Envista": [],
  "EssilorLuxottica": [
   {
    "platform": "smartrecruiters",
@@ -676,6 +696,7 @@
    "facet": false
   }
  ],
+ "Grifols": [],
  "HCA Healthcare": [
   {
    "platform": "workday",
@@ -731,6 +752,7 @@
    "site_total": 3
   }
  ],
+ "Hikma": [],
  "Hologic": [],
  "Humana": [
   {
@@ -787,6 +809,17 @@
    "facet": true
   }
  ],
+ "Integra LifeSciences": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "integra",
+    "name": "Integra LifeSciences"
+   },
+   "india_jobs": 0,
+   "site_total": 12
+  }
+ ],
  "Intuitive": [
   {
    "platform": "workday",
@@ -808,6 +841,20 @@
    },
    "india_jobs": 56,
    "site_total": 889
+  }
+ ],
+ "Ipsen": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "ipsen.wd103.myworkdayjobs.com",
+    "tenant": "ipsen",
+    "site": "Ipsen_Careers",
+    "name": "Ipsen"
+   },
+   "india_jobs": 0,
+   "site_total": 265,
+   "facet": false
   }
  ],
  "Johnson & Johnson": [],
@@ -942,6 +989,7 @@
    "facet": false
   }
  ],
+ "Nobel Biocare": [],
  "Novartis": [
   {
    "platform": "workday",
@@ -981,6 +1029,7 @@
   }
  ],
  "Novo Nordisk": [],
+ "Octapharma": [],
  "Olympus": [],
  "Optum": [],
  "Otsuka": [],
@@ -1200,7 +1249,22 @@
    "facet": true
   }
  ],
+ "Servier": [],
  "Siemens Healthineers": [],
+ "Smith & Nephew": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "smithnephew.wd5.myworkdayjobs.com",
+    "tenant": "smithnephew",
+    "site": "External",
+    "name": "Smith & Nephew"
+   },
+   "india_jobs": 18,
+   "site_total": 372,
+   "facet": true
+  }
+ ],
  "Smith+Nephew": [
   {
    "platform": "workday",
@@ -1215,6 +1279,7 @@
    "facet": true
   }
  ],
+ "Straumann": [],
  "Stryker": [
   {
    "platform": "workday",
@@ -1229,6 +1294,7 @@
    "facet": true
   }
  ],
+ "Sysmex": [],
  "Takeda": [
   {
    "platform": "workday",
@@ -1301,6 +1367,7 @@
    "facet": false
   }
  ],
+ "Viatris": [],
  "Walgreens Boots Alliance": [
   {
    "platform": "greenhouse",

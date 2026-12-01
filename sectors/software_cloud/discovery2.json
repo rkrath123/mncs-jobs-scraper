@@ -1,4 +1,27 @@
 {
+ "8x8": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "ACI Worldwide": {
+  "hosts": [
+   "careers.aciworldwide.com"
+  ],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "ACI Worldwide",
+     "host": "ebwg.fa.us2.oraclecloud.com",
+     "site": "CX"
+    },
+    "india_jobs": 31,
+    "found_on": "careers.aciworldwide.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Adjust": {
   "hosts": [
    "careers.adjust.com",
@@ -47,6 +70,25 @@
   "results": [],
   "unsupported": []
  },
+ "Alteryx": {
+  "hosts": [
+   "www.alteryx.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Alteryx",
+     "host": "alteryx.wd108.myworkdayjobs.com",
+     "tenant": "alteryx",
+     "site": "AlteryxCareers"
+    },
+    "india_jobs": 3,
+    "found_on": "www.alteryx.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Anthropic": {
   "hosts": [
    "www.anthropic.com"
@@ -70,6 +112,33 @@
    "jobs.apple.com",
    "www.apple.com",
    "apple.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Aptean": {
+  "hosts": [
+   "careers.aptean.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "Aptean",
+     "host": "careers.aptean.com"
+    },
+    "india_jobs": 5,
+    "found_on": "careers.aptean.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
+ },
+ "Aspen Technology": {
+  "hosts": [
+   "www.aspen.com",
+   "aspen.com"
   ],
   "results": [],
   "unsupported": []
@@ -112,8 +181,56 @@
   ],
   "unsupported": []
  },
+ "Barracuda Networks": {
+  "hosts": [
+   "careers.barracudanetworks.com",
+   "jobs.barracudanetworks.com",
+   "www.barracudanetworks.com",
+   "barracudanetworks.com",
+   "careers.barracuda-networks.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Basware": {
+  "hosts": [
+   "careers.basware.com",
+   "www.basware.com",
+   "basware.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Blackbaud": {
+  "hosts": [
+   "careers.blackbaud.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Blackbaud",
+     "host": "careers.blackbaud.com",
+     "lang": "en_us",
+     "page_id": "page7",
+     "region": "global/en"
+    },
+    "india_jobs": 15,
+    "found_on": "careers.blackbaud.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Box": {
   "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "CSG Systems": {
+  "hosts": [
+   "www.csgsystems.com",
+   "csgsystems.com"
+  ],
   "results": [],
   "unsupported": []
  },
@@ -173,6 +290,14 @@
   "results": [],
   "unsupported": []
  },
+ "Couchbase": {
+  "hosts": [
+   "www.couchbase.com",
+   "couchbase.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Criteo": {
   "hosts": [
    "careers.criteo.com"
@@ -225,6 +350,16 @@
   "results": [],
   "unsupported": []
  },
+ "Domo": {
+  "hosts": [
+   "careers.domo.com",
+   "jobs.domo.com",
+   "www.domo.com",
+   "domo.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Dropbox": {
   "hosts": [
    "careers.dropbox.com",
@@ -233,6 +368,65 @@
    "dropbox.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Duck Creek Technologies": {
+  "hosts": [
+   "www.duckcreek.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Duck Creek Technologies",
+     "host": "duckcreek.wd1.myworkdayjobs.com",
+     "tenant": "duckcreek",
+     "site": "duckcreekcareers"
+    },
+    "india_jobs": 15,
+    "found_on": "www.duckcreek.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Dynatrace": {
+  "hosts": [
+   "careers.dynatrace.com",
+   "jobs.dynatrace.com",
+   "www.dynatrace.com",
+   "dynatrace.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Endurance International": {
+  "hosts": [
+   "careers.endurance.com",
+   "www.endurance.com",
+   "endurance.com",
+   "www.enduranceinternational.com",
+   "enduranceinternational.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Epicor": {
+  "hosts": [
+   "jobs.epicor.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Epicor",
+     "host": "epicorsoftware.wd5.myworkdayjobs.com",
+     "tenant": "epicorsoftware",
+     "site": "epicorjobs"
+    },
+    "india_jobs": 4,
+    "found_on": "jobs.epicor.com"
+   }
+  ],
   "unsupported": []
  },
  "Equinix": {
@@ -244,10 +438,37 @@
   "results": [],
   "unsupported": []
  },
+ "Fair Isaac": {
+  "hosts": [
+   "www.fairisaac.com",
+   "fairisaac.com",
+   "www.fair-isaac.com",
+   "fair-isaac.com",
+   "www.fair.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Five9": {
+  "hosts": [
+   "www.five9.com",
+   "five9.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Fivetran": {
   "hosts": [
    "www.fivetran.com",
    "fivetran.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Genesys": {
+  "hosts": [
+   "www.genesys.com",
+   "genesys.com"
   ],
   "results": [],
   "unsupported": []
@@ -347,11 +568,29 @@
   "results": [],
   "unsupported": []
  },
+ "Indeed": {
+  "hosts": [
+   "careers.indeed.com",
+   "www.indeed.com",
+   "indeed.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Infor": {
   "hosts": [
    "careers.infor.com",
    "www.infor.com",
    "infor.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Informatica": {
+  "hosts": [
+   "careers.informatica.com",
+   "www.informatica.com",
+   "informatica.com"
   ],
   "results": [],
   "unsupported": []
@@ -363,6 +602,16 @@
    "www.insightenterprises.com",
    "insightenterprises.com",
    "careers.insight-enterprises.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "JFrog": {
+  "hosts": [
+   "careers.jfrog.com",
+   "jobs.jfrog.com",
+   "www.jfrog.com",
+   "jfrog.com"
   ],
   "results": [],
   "unsupported": []
@@ -384,10 +633,29 @@
   "results": [],
   "unsupported": []
  },
+ "Manhattan Associates": {
+  "hosts": [
+   "www.manhattanassociates.com",
+   "manhattanassociates.com",
+   "careers.manhattan-associates.com",
+   "jobs.manhattan-associates.com",
+   "www.manhattan-associates.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "MathWorks": {
   "hosts": [
    "www.mathworks.com",
    "mathworks.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "MicroStrategy": {
+  "hosts": [
+   "www.microstrategy.com",
+   "microstrategy.com"
   ],
   "results": [],
   "unsupported": []
@@ -403,8 +671,36 @@
   "results": [],
   "unsupported": []
  },
+ "Mitel": {
+  "hosts": [
+   "www.mitel.com",
+   "mitel.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Mitel",
+     "host": "mitel.wd3.myworkdayjobs.com",
+     "tenant": "mitel",
+     "site": "mitelcareers"
+    },
+    "india_jobs": 1,
+    "found_on": "mitel.com"
+   }
+  ],
+  "unsupported": []
+ },
  "NCR": {
   "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "New Relic": {
+  "hosts": [
+   "www.newrelic.com",
+   "newrelic.com"
+  ],
   "results": [],
   "unsupported": []
  },
@@ -467,6 +763,64 @@
   "results": [],
   "unsupported": []
  },
+ "Progress Software": {
+  "hosts": [
+   "www.progresssoftware.com",
+   "progresssoftware.com",
+   "www.progress-software.com",
+   "progress-software.com",
+   "www.progress.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Qlik": {
+  "hosts": [
+   "www.qlik.com",
+   "qlik.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Rackspace Technology": {
+  "hosts": [
+   "jobs.rackspace.com",
+   "www.rackspace.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Rackspace Technology",
+     "host": "rackspace.wd1.myworkdayjobs.com",
+     "tenant": "rackspace",
+     "site": "External"
+    },
+    "india_jobs": 16,
+    "found_on": "www.rackspace.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "RingCentral": {
+  "hosts": [
+   "www.ringcentral.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "RingCentral",
+     "host": "ringcentral.wd1.myworkdayjobs.com",
+     "tenant": "ringcentral",
+     "site": "RingCentral_Careers"
+    },
+    "india_jobs": 5,
+    "found_on": "www.ringcentral.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Roper Technologies": {
   "hosts": [
    "www.roper.com",
@@ -514,6 +868,35 @@
   "results": [],
   "unsupported": []
  },
+ "Skillsoft": {
+  "hosts": [
+   "careers.skillsoft.com",
+   "www.skillsoft.com",
+   "skillsoft.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Software AG": {
+  "hosts": [
+   "www.software.com",
+   "software.com",
+   "jobs.softwareag.com",
+   "www.softwareag.com",
+   "softwareag.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Splunk": {
+  "hosts": [
+   "jobs.splunk.com",
+   "www.splunk.com",
+   "splunk.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Tencent": {
   "hosts": [
    "careers.tencent.com",
@@ -541,6 +924,38 @@
    "www.tradedesk.com",
    "tradedesk.com",
    "careers.trade-desk.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "TiVo": {
+  "hosts": [
+   "www.tivo.com",
+   "tivo.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Tyler Technologies": {
+  "hosts": [
+   "www.tyler.com",
+   "tyler.com",
+   "www.tylertechnologies.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "UKG": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Unit4": {
+  "hosts": [
+   "careers.unit4.com",
+   "jobs.unit4.com",
+   "www.unit4.com",
+   "unit4.com"
   ],
   "results": [],
   "unsupported": []
@@ -598,6 +1013,26 @@
    "zoom.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "athenahealth": {
+  "hosts": [
+   "careers.athenahealth.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "athenahealth",
+     "host": "careers.athenahealth.com",
+     "lang": "en_us",
+     "page_id": "page17",
+     "region": "global/en"
+    },
+    "india_jobs": 2,
+    "found_on": "careers.athenahealth.com"
+   }
+  ],
   "unsupported": []
  },
  "dbt Labs": {

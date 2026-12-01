@@ -233,6 +233,121 @@
    "name": "Groupon",
    "section": null,
    "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Software AG",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Basware",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Endurance International",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Qlik",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Progress Software",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "CSG Systems",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Barracuda Networks",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "TiVo",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "UKG",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Tyler Technologies",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Manhattan Associates",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Aspen Technology",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Fair Isaac",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Unit4",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Genesys",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "8x8",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Dynatrace",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Splunk",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Couchbase",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Informatica",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Domo",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "MicroStrategy",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Indeed",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
   }
  ],
  "configured_elsewhere": [
@@ -480,6 +595,90 @@
    "name": "Fivetran",
    "section": null,
    "subgroup": "india_mnc_audit",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Aptean",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Epicor",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "ACI Worldwide",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Duck Creek Technologies",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Rackspace Technology",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Skillsoft",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Blackbaud",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Mitel",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Five9",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "RingCentral",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "JFrog",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "New Relic",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Alteryx",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "athenahealth",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
    "configured_in": "software_cloud"
   }
  ]

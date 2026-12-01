@@ -101,6 +101,42 @@
    "tenant": "zoom",
    "site": "zoom",
    "name": "Zoom"
+  },
+  {
+   "name": "Epicor",
+   "host": "epicorsoftware.wd5.myworkdayjobs.com",
+   "tenant": "epicorsoftware",
+   "site": "epicorjobs"
+  },
+  {
+   "name": "Duck Creek Technologies",
+   "host": "duckcreek.wd1.myworkdayjobs.com",
+   "tenant": "duckcreek",
+   "site": "duckcreekcareers"
+  },
+  {
+   "name": "Rackspace Technology",
+   "host": "rackspace.wd1.myworkdayjobs.com",
+   "tenant": "rackspace",
+   "site": "External"
+  },
+  {
+   "host": "mitel.wd3.myworkdayjobs.com",
+   "tenant": "mitel",
+   "site": "mitelcareers",
+   "name": "Mitel"
+  },
+  {
+   "name": "RingCentral",
+   "host": "ringcentral.wd1.myworkdayjobs.com",
+   "tenant": "ringcentral",
+   "site": "RingCentral_Careers"
+  },
+  {
+   "name": "Alteryx",
+   "host": "alteryx.wd108.myworkdayjobs.com",
+   "tenant": "alteryx",
+   "site": "AlteryxCareers"
   }
  ],
  "greenhouse": [
@@ -163,6 +199,22 @@
   {
    "board": "fivetran",
    "name": "Fivetran"
+  },
+  {
+   "board": "skillsoft",
+   "name": "Skillsoft"
+  },
+  {
+   "board": "five9",
+   "name": "Five9"
+  },
+  {
+   "board": "jfrog",
+   "name": "JFrog"
+  },
+  {
+   "board": "newrelic",
+   "name": "New Relic"
   }
  ],
  "smartrecruiters": [
@@ -190,6 +242,11 @@
    "name": "Uber",
    "host": "iaziqy.fa.ocs.oraclecloud.com",
    "site": "UberCareers"
+  },
+  {
+   "name": "ACI Worldwide",
+   "host": "ebwg.fa.us2.oraclecloud.com",
+   "site": "CX"
   }
  ],
  "sf_rss": [
@@ -206,6 +263,10 @@
   {
    "name": "DocuSign",
    "host": "careers.docusign.com"
+  },
+  {
+   "name": "Aptean",
+   "host": "careers.aptean.com"
   }
  ],
  "atlassian": [
@@ -220,6 +281,20 @@
    "lang": "en_us",
    "page_id": "page8",
    "region": "us/en"
+  },
+  {
+   "name": "Blackbaud",
+   "host": "careers.blackbaud.com",
+   "lang": "en_us",
+   "page_id": "page7",
+   "region": "global/en"
+  },
+  {
+   "name": "athenahealth",
+   "host": "careers.athenahealth.com",
+   "lang": "en_us",
+   "page_id": "page17",
+   "region": "global/en"
   }
  ],
  "avature": [

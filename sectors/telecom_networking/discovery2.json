@@ -20,6 +20,16 @@
   "results": [],
   "unsupported": []
  },
+ "Citrix": {
+  "hosts": [
+   "careers.citrix.com",
+   "jobs.citrix.com",
+   "www.citrix.com",
+   "citrix.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Deutsche Telekom": {
   "hosts": [
    "www.deutschetelekom.com",

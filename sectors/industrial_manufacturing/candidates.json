@@ -213,6 +213,306 @@
    "name": "Graphic Packaging Holding",
    "section": null,
    "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Kohler",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "YKK",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Seco Tools",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Alpla",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Rieter",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "ITW",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Carl Zeiss",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Lanxess",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Nippon Paint",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Huhtamaki",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Trelleborg",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Amcor",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Videojet",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Siegwerk",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Voith",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Rehau",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "TI Automotive",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Grohe",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "SMC Corporation",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Swagelok",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Hoerbiger",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Rotork",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "John Crane",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Truetzschler",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Dayco",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Glatt",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Sidel",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Rivulis",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Guala Closures",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Geberit",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Poclain Hydraulics",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Demag Cranes",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "SPX Technologies",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Vermeer",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Hager Group",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Kardex",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Tyrolit",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Benteler",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Wilo",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Kawasaki",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Komatsu",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Yanmar",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Deere",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "GKN",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "NSK",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "NTN",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "JTEKT",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Nidec",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Regal Rexnord",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Hilti",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Husqvarna",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Electrolux",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "BSH Hausgeraete",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Miele",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "IHI",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Yazaki",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Plastic Omnium",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Tokai Rika",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Yanfeng",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Deutz",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
   }
  ],
  "configured_elsewhere": [
@@ -448,6 +748,66 @@
    "name": "Herman Miller",
    "section": null,
    "subgroup": "india_mnc_audit_external",
+   "configured_in": "industrial_manufacturing"
+  },
+  {
+   "name": "Andritz",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "industrial_manufacturing"
+  },
+  {
+   "name": "Gestamp",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "industrial_manufacturing"
+  },
+  {
+   "name": "Mahle",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "industrial_manufacturing"
+  },
+  {
+   "name": "Johnson Matthey",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "industrial_manufacturing"
+  },
+  {
+   "name": "Bekaert",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "industrial_manufacturing"
+  },
+  {
+   "name": "Liebherr",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "industrial_manufacturing"
+  },
+  {
+   "name": "Donaldson",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "industrial_manufacturing"
+  },
+  {
+   "name": "Leggett & Platt",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "industrial_manufacturing"
+  },
+  {
+   "name": "Kennametal",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "industrial_manufacturing"
+  },
+  {
+   "name": "Signify",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
    "configured_in": "industrial_manufacturing"
   }
  ]

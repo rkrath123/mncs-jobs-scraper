@@ -113,6 +113,30 @@
    "tenant": "ingrammicro",
    "site": "IngramMicro",
    "name": "Ingram Micro Holding"
+  },
+  {
+   "host": "cochlear.wd3.myworkdayjobs.com",
+   "tenant": "cochlear",
+   "site": "Cochlear_Careers",
+   "name": "Cochlear"
+  },
+  {
+   "name": "Semtech",
+   "host": "semtech.wd1.myworkdayjobs.com",
+   "tenant": "semtech",
+   "site": "SemtechCareers"
+  },
+  {
+   "name": "Cognex",
+   "host": "cognex.wd1.myworkdayjobs.com",
+   "tenant": "cognex",
+   "site": "External_Career_Site"
+  },
+  {
+   "host": "gn.wd3.myworkdayjobs.com",
+   "tenant": "gn",
+   "site": "GN-Careers",
+   "name": "GN Store Nord"
   }
  ],
  "smartrecruiters": [
@@ -219,6 +243,22 @@
   {
    "name": "Super Micro Computer",
    "host": "jobs.supermicro.com"
+  },
+  {
+   "name": "Barco",
+   "host": "jobs.barco.com"
+  },
+  {
+   "name": "HUBER+SUHNER",
+   "host": "careers.hubersuhner.com"
+  },
+  {
+   "name": "Murata",
+   "host": "jobs.murata.com"
+  },
+  {
+   "name": "Dolby",
+   "host": "careers.dolby.com"
   }
  ],
  "greenhouse": [

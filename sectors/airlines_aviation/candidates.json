@@ -155,11 +155,6 @@
    "subgroup": "airline-sector prospects and verify the local employment footprint."
   },
   {
-   "name": "Southwest Airlines",
-   "section": null,
-   "subgroup": "fortune1000"
-  },
-  {
    "name": "Alaska Air",
    "section": null,
    "subgroup": "fortune1000"
@@ -176,6 +171,12 @@
    "name": "AirAsia",
    "section": 13,
    "subgroup": "airline-sector prospects and verify the local employment footprint.",
+   "configured_in": "airlines_aviation"
+  },
+  {
+   "name": "Southwest Airlines",
+   "section": null,
+   "subgroup": "fortune1000",
    "configured_in": "airlines_aviation"
   }
  ]

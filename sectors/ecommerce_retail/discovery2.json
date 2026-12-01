@@ -326,6 +326,14 @@
   "results": [],
   "unsupported": []
  },
+ "MINISO": {
+  "hosts": [
+   "www.miniso.com",
+   "miniso.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Macy's": {
   "hosts": [
    "www.macys.com",
@@ -553,6 +561,16 @@
     "found_on": "www.uniqlo.com"
    }
   ],
+  "unsupported": []
+ },
+ "Vistaprint": {
+  "hosts": [
+   "careers.vistaprint.com",
+   "jobs.vistaprint.com",
+   "www.vistaprint.com",
+   "vistaprint.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Walmart": {

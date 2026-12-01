@@ -2,6 +2,7 @@
  "ADM": [],
  "Albertsons": [],
  "Altria": [],
+ "Amway": [],
  "Anheuser-Busch InBev": [
   {
    "platform": "workday",
@@ -37,8 +38,54 @@
    "site_total": 58
   }
  ],
+ "Archer Daniels Midland": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "archer",
+    "name": "Archer Daniels Midland"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "Arla Foods": [],
+ "Avon": [],
+ "Bacardi": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "bacardi.wd3.myworkdayjobs.com",
+    "tenant": "bacardi",
+    "site": "Jobs_Bacardi",
+    "name": "Bacardi"
+   },
+   "india_jobs": 15,
+   "site_total": 125,
+   "facet": true
+  }
+ ],
  "Barry Callebaut": [],
+ "Beam Suntory": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "beamsuntory",
+    "name": "Beam Suntory"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "beam",
+    "name": "Beam Suntory"
+   },
+   "india_jobs": 0,
+   "site_total": 9
+  }
+ ],
  "Beiersdorf": [],
  "British American Tobacco": [
   {
@@ -97,6 +144,7 @@
   }
  ],
  "Cargill": [],
+ "Carlsberg": [],
  "Church & Dwight": [
   {
    "platform": "workday",
@@ -255,7 +303,9 @@
  "Edgewell Personal Care": [],
  "Estée Lauder": [],
  "Ferrero": [],
+ "Firmenich": [],
  "Fonterra": [],
+ "Forever Living": [],
  "FrieslandCampina": [],
  "General Mills": [
   {
@@ -268,7 +318,11 @@
    "site_total": 1
   }
  ],
+ "Glanbia": [],
+ "Groupe Lactalis": [],
+ "Heineken": [],
  "Henkel": [],
+ "Herbalife": [],
  "Hershey": [],
  "Hormel": [],
  "Ingredion": [
@@ -336,6 +390,17 @@
   }
  ],
  "JBS": [],
+ "Kao": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "kao",
+    "name": "Kao"
+   },
+   "india_jobs": 0,
+   "site_total": 37
+  }
+ ],
  "Kellogg / Kellanova": [],
  "Kellogg Company": [],
  "Kenvue": [
@@ -547,6 +612,7 @@
    "facet": false
   }
  ],
+ "McCain Foods": [],
  "McCormick": [],
  "McDonald’s": [],
  "Molson Coors": [],
@@ -554,6 +620,17 @@
  "Monster Beverage": [],
  "Nestlé": [],
  "Olam Group": [],
+ "Papa John's": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "papa",
+    "name": "Papa John's"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "Papa Johns": [
   {
    "platform": "workday",
@@ -578,9 +655,22 @@
   }
  ],
  "PepsiCo": [],
+ "Perfetti Van Melle": [],
  "Philip Morris International": [],
+ "Pizza Hut": [],
  "Procter & Gamble": [],
  "Reckitt": [],
+ "Red Bull": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "redbull",
+    "name": "Red Bull"
+   },
+   "india_jobs": 12,
+   "site_total": 1231
+  }
+ ],
  "Restaurant Brands International": [],
  "SC Johnson": [],
  "Shake Shack": [
@@ -609,6 +699,7 @@
  "Shiseido": [],
  "Starbucks": [],
  "Subway": [],
+ "Symrise": [],
  "Sysco": [],
  "Tate & Lyle": [],
  "Tyson Foods": [

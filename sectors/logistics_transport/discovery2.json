@@ -62,6 +62,16 @@
   "results": [],
   "unsupported": []
  },
+ "CH Robinson": {
+  "hosts": [
+   "careers.chrobinson.com",
+   "jobs.chrobinson.com",
+   "www.chrobinson.com",
+   "chrobinson.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "CMA CGM": {
   "hosts": [
    "www.cmacgm.com",
@@ -123,6 +133,11 @@
     "found_on": "careers.dhl.com"
    }
   ],
+  "unsupported": []
+ },
+ "DHL Supply Chain": {
+  "hosts": [],
+  "results": [],
   "unsupported": []
  },
  "DP World": {

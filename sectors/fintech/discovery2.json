@@ -23,6 +23,25 @@
   "results": [],
   "unsupported": []
  },
+ "Aflac": {
+  "hosts": [
+   "careers.aflac.com",
+   "www.aflac.com",
+   "aflac.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Aflac",
+     "host": "careers.aflac.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.aflac.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Amundi": {
   "hosts": [
    "jobs.amundi.com",
@@ -127,6 +146,25 @@
    "broadridge.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Bupa": {
+  "hosts": [
+   "www.bupa.com",
+   "bupa.com"
+  ],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Bupa",
+     "host": "elvh.fa.em2.oraclecloud.com",
+     "site": "CX_2001"
+    },
+    "india_jobs": 0,
+    "found_on": "www.bupa.com"
+   }
+  ],
   "unsupported": []
  },
  "CITIC Group": {
@@ -248,6 +286,17 @@
    "careers.envestnet.com",
    "www.envestnet.com",
    "envestnet.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Euler Hermes": {
+  "hosts": [
+   "www.eulerhermes.com",
+   "eulerhermes.com",
+   "www.euler-hermes.com",
+   "euler-hermes.com",
+   "www.euler.com"
   ],
   "results": [],
   "unsupported": []
@@ -860,6 +909,25 @@
   "results": [],
   "unsupported": []
  },
+ "SCOR": {
+  "hosts": [
+   "careers.scor.com",
+   "www.scor.com"
+  ],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "SCOR",
+     "host": "fa-errt-saasfaprod1.fa.ocs.oraclecloud.com",
+     "site": "CX_2001"
+    },
+    "india_jobs": 1,
+    "found_on": "www.scor.com"
+   }
+  ],
+  "unsupported": []
+ },
  "SIX Group": {
   "hosts": [
    "www.sixgroup.com",
@@ -972,6 +1040,15 @@
    "www.tokiomarine.com",
    "tokiomarine.com",
    "careers.tokio.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Travelers": {
+  "hosts": [
+   "careers.travelers.com",
+   "www.travelers.com",
+   "travelers.com"
   ],
   "results": [],
   "unsupported": []

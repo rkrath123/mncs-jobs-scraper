@@ -403,6 +403,31 @@
    "name": "LONGi Green Energy",
    "section": null,
    "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Castrol",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Petroleum Geo-Services",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "LM Wind Power",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Orsted",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Jinko Solar",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
   }
  ],
  "configured_elsewhere": [
@@ -644,6 +669,12 @@
    "name": "Cognite",
    "section": 1,
    "subgroup": "Energy software, industrial automation and operational technology",
+   "configured_in": "energy"
+  },
+  {
+   "name": "SBM Offshore",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
    "configured_in": "energy"
   }
  ]

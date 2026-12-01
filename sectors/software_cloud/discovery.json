@@ -1,4 +1,6 @@
 {
+ "8x8": [],
+ "ACI Worldwide": [],
  "Adjust": [],
  "Adobe": [
   {
@@ -31,6 +33,7 @@
   }
  ],
  "Altair": [],
+ "Alteryx": [],
  "Amazon": [],
  "Anthropic": [
   {
@@ -55,6 +58,8 @@
    "site_total": 55
   }
  ],
+ "Aptean": [],
+ "Aspen Technology": [],
  "Atlassian": [],
  "Autodesk": [
   {
@@ -72,7 +77,11 @@
  ],
  "Automatic Data Processing": [],
  "Avaya": [],
+ "Barracuda Networks": [],
+ "Basware": [],
+ "Blackbaud": [],
  "Box": [],
+ "CSG Systems": [],
  "Canonical": [
   {
    "platform": "greenhouse",
@@ -109,6 +118,7 @@
   }
  ],
  "Confluent": [],
+ "Couchbase": [],
  "Criteo": [
   {
    "platform": "workday",
@@ -127,6 +137,7 @@
  "Dell Technologies": [],
  "Digital Realty": [],
  "DocuSign": [],
+ "Domo": [],
  "Dropbox": [
   {
    "platform": "greenhouse",
@@ -138,7 +149,23 @@
    "site_total": 42
   }
  ],
+ "Duck Creek Technologies": [],
+ "Dynatrace": [],
+ "Endurance International": [],
+ "Epicor": [],
  "Equinix": [],
+ "Fair Isaac": [],
+ "Five9": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "five9",
+    "name": "Five9"
+   },
+   "india_jobs": 19,
+   "site_total": 84
+  }
+ ],
  "Fivetran": [
   {
    "platform": "greenhouse",
@@ -150,6 +177,7 @@
    "site_total": 199
   }
  ],
+ "Genesys": [],
  "GitHub": [],
  "GoDaddy": [
   {
@@ -303,7 +331,9 @@
  "HubSpot": [],
  "Hugging Face": [],
  "IBM": [],
+ "Indeed": [],
  "Infor": [],
+ "Informatica": [],
  "Insight Enterprises": [
   {
    "platform": "greenhouse",
@@ -313,6 +343,17 @@
    },
    "india_jobs": 0,
    "site_total": 8
+  }
+ ],
+ "JFrog": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "jfrog",
+    "name": "JFrog"
+   },
+   "india_jobs": 7,
+   "site_total": 84
   }
  ],
  "Lyft": [
@@ -327,9 +368,25 @@
   }
  ],
  "Magnite": [],
+ "Manhattan Associates": [],
  "MathWorks": [],
+ "MicroStrategy": [],
  "Microsoft": [],
  "Mistral AI": [],
+ "Mitel": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "mitel.wd3.myworkdayjobs.com",
+    "tenant": "mitel",
+    "site": "mitelcareers",
+    "name": "Mitel"
+   },
+   "india_jobs": 2,
+   "site_total": 65,
+   "facet": true
+  }
+ ],
  "NCR": [
   {
    "platform": "workday",
@@ -369,6 +426,26 @@
   }
  ],
  "NetApp": [],
+ "New Relic": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "newrelic",
+    "name": "New Relic"
+   },
+   "india_jobs": 5,
+   "site_total": 39
+  },
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "newrelic",
+    "name": "New Relic"
+   },
+   "india_jobs": 0,
+   "site_total": 3
+  }
+ ],
  "Nutanix": [],
  "OpenAI": [],
  "OpenText": [],
@@ -389,6 +466,7 @@
    "facet": true
   }
  ],
+ "Progress Software": [],
  "PubMatic": [
   {
    "platform": "greenhouse",
@@ -411,6 +489,9 @@
    "site_total": 377
   }
  ],
+ "Qlik": [],
+ "Rackspace Technology": [],
+ "RingCentral": [],
  "Roper Technologies": [],
  "Rubrik": [
   {
@@ -533,7 +614,42 @@
    "site_total": 804
   }
  ],
+ "Skillsoft": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "skillsoft",
+    "name": "Skillsoft"
+   },
+   "india_jobs": 1,
+   "site_total": 8
+  }
+ ],
  "Snowflake": [],
+ "Software AG": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "ag.wd3.myworkdayjobs.com",
+    "tenant": "ag",
+    "site": "Airbus",
+    "name": "Software AG"
+   },
+   "india_jobs": 205,
+   "site_total": 2000,
+   "facet": true
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "ag",
+    "name": "Software AG"
+   },
+   "india_jobs": 0,
+   "site_total": 3
+  }
+ ],
+ "Splunk": [],
  "Tencent": [
   {
    "platform": "workday",
@@ -593,6 +709,9 @@
    "site_total": 98
   }
  ],
+ "TiVo": [],
+ "Tyler Technologies": [],
+ "UKG": [],
  "Uber": [
   {
    "platform": "smartrecruiters",
@@ -604,6 +723,7 @@
    "site_total": 1
   }
  ],
+ "Unit4": [],
  "Veeam": [],
  "Veritas": [],
  "Workday": [
@@ -713,5 +833,6 @@
   }
  ],
  "Zoom": [],
+ "athenahealth": [],
  "dbt Labs": []
 }

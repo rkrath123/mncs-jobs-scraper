@@ -263,6 +263,86 @@
    "name": "Kellogg Company",
    "section": null,
    "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Perfetti Van Melle",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Herbalife",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Groupe Lactalis",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Firmenich",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Symrise",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Red Bull",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Beam Suntory",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Heineken",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Carlsberg",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Kao",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Amway",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Forever Living",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Avon",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Papa John's",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Pizza Hut",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Archer Daniels Midland",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
   }
  ],
  "configured_elsewhere": [
@@ -408,6 +488,24 @@
    "name": "Tyson Foods",
    "section": null,
    "subgroup": "fortune1000",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "McCain Foods",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "Glanbia",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "Bacardi",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
    "configured_in": "fmcg_food"
   }
  ]

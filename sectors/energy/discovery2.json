@@ -77,6 +77,14 @@
   "results": [],
   "unsupported": []
  },
+ "Castrol": {
+  "hosts": [
+   "www.castrol.com",
+   "castrol.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Cenovus Energy": {
   "hosts": [
    "www.cenovus.com",
@@ -458,6 +466,17 @@
   "results": [],
   "unsupported": []
  },
+ "Jinko Solar": {
+  "hosts": [
+   "www.jinkosolar.com",
+   "jinkosolar.com",
+   "careers.jinko-solar.com",
+   "jobs.jinko-solar.com",
+   "www.jinko-solar.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "JinkoSolar": {
   "hosts": [
    "www.jinkosolar.com",
@@ -480,6 +499,15 @@
   "hosts": [
    "www.korea.com",
    "korea.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "LM Wind Power": {
+  "hosts": [
+   "jobs.lmwindpower.com",
+   "www.lmwindpower.com",
+   "lmwindpower.com"
   ],
   "results": [],
   "unsupported": []
@@ -642,6 +670,14 @@
   "results": [],
   "unsupported": []
  },
+ "Orsted": {
+  "hosts": [
+   "www.orsted.com",
+   "orsted.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "PKN ORLEN Group": {
   "hosts": [
    "www.pknorlen.com",
@@ -667,6 +703,17 @@
   "hosts": [
    "www.petrobras.com",
    "petrobras.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Petroleum Geo-Services": {
+  "hosts": [
+   "www.petroleumgeoservices.com",
+   "petroleumgeoservices.com",
+   "careers.petroleum.com",
+   "jobs.petroleum.com",
+   "www.petroleum.com"
   ],
   "results": [],
   "unsupported": []
@@ -731,6 +778,23 @@
    "repsol.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "SBM Offshore": {
+  "hosts": [
+   "careers.sbmoffshore.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "SBM Offshore",
+     "host": "careers.sbmoffshore.com"
+    },
+    "india_jobs": 20,
+    "found_on": "careers.sbmoffshore.com"
+   }
+  ],
   "unsupported": []
  },
  "SMA Solar Technology": {

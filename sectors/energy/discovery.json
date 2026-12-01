@@ -1,4 +1,15 @@
 {
+ "Castrol": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "castrol",
+    "name": "Castrol"
+   },
+   "india_jobs": 25,
+   "site_total": 126
+  }
+ ],
  "Cenovus Energy": [],
  "ENEOS Holdings": [],
  "Enbridge": [],
@@ -6,6 +17,7 @@
  "Exelon": [],
  "Fortum": [],
  "Idemitsu Kosan": [],
+ "Jinko Solar": [],
  "Korea Electric Power": [
   {
    "platform": "greenhouse",
@@ -17,11 +29,15 @@
    "site_total": 1
   }
  ],
+ "LM Wind Power": [],
  "LONGi Green Energy": [],
  "Marathon Petroleum": [],
  "OMV Group": [],
+ "Orsted": [],
  "PKN ORLEN Group": [],
+ "Petroleum Geo-Services": [],
  "Phillips 66": [],
+ "SBM Offshore": [],
  "Suncor Energy": [],
  "Trafigura Group": [],
  "Valero Energy": []

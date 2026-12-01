@@ -5,11 +5,6 @@
  "rule": "product_based_only",
  "candidates": [
   {
-   "name": "Netflix",
-   "section": 17,
-   "subgroup": ""
-  },
-  {
    "name": "Paramount",
    "section": 17,
    "subgroup": ""
@@ -31,21 +26,6 @@
   },
   {
    "name": "ByteDance",
-   "section": 17,
-   "subgroup": ""
-  },
-  {
-   "name": "Snap",
-   "section": 17,
-   "subgroup": ""
-  },
-  {
-   "name": "Meta",
-   "section": 17,
-   "subgroup": ""
-  },
-  {
-   "name": "Electronic Arts",
    "section": 17,
    "subgroup": ""
   },
@@ -76,6 +56,12 @@
   }
  ],
  "configured_elsewhere": [
+  {
+   "name": "Netflix",
+   "section": 17,
+   "subgroup": "",
+   "configured_in": "media_entertainment"
+  },
   {
    "name": "The Walt Disney Company",
    "section": 17,
@@ -117,6 +103,24 @@
    "section": 17,
    "subgroup": "",
    "configured_in": "media_entertainment"
+  },
+  {
+   "name": "Snap",
+   "section": 17,
+   "subgroup": "",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Meta",
+   "section": 17,
+   "subgroup": "",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Electronic Arts",
+   "section": 17,
+   "subgroup": "",
+   "configured_in": "gaming"
   },
   {
    "name": "Live Nation",

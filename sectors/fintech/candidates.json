@@ -403,6 +403,31 @@
    "name": "Mutual of Omaha Insurance",
    "section": null,
    "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Euler Hermes",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Aflac",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Bupa",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Travelers",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "SCOR",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
   }
  ],
  "configured_elsewhere": [

@@ -203,6 +203,16 @@
    "name": "Hertz Global Holdings",
    "section": null,
    "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "DHL Supply Chain",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "CH Robinson",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
   }
  ],
  "configured_elsewhere": [

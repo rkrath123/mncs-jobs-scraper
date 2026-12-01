@@ -81,6 +81,7 @@
  ],
  "CAF": [],
  "CEVA Logistics": [],
+ "CH Robinson": [],
  "CMA CGM": [
   {
    "platform": "workday",
@@ -162,6 +163,7 @@
   }
  ],
  "DHL": [],
+ "DHL Supply Chain": [],
  "DP World": [],
  "DSV": [],
  "Deutsche Bahn": [],

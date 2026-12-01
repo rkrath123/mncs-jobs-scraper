@@ -223,6 +223,291 @@
    "name": "ScanSource",
    "section": null,
    "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Delta Electronics",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "TDK",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Ricoh",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Sensata Technologies",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Kingston Technology",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Lexmark",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Acer",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "ASUS",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Belkin",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Crestron Electronics",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "ams OSRAM",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Lumileds",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "FARO Technologies",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Topcon",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Universal Electronics",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Future Electronics",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "TTI Inc",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Mersen",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Rosenberger",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Johnson Electric",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Marquardt",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "ECI Telecom",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Elekta",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Sonova",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Masimo",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Omnicell",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "SCIEX",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "PerkinElmer",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Qiagen",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Nikon",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Konica Minolta",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Sharp",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Casio",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Brother Industries",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Epson",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Kyocera",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Hamamatsu",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Littelfuse",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Bel Fuse",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Allegro MicroSystems",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Wolfspeed",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Silicon Labs",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Lattice Semiconductor",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Synaptics",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Ambarella",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Cirrus Logic",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "MaxLinear",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Power Integrations",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Diodes Incorporated",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Vicor",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Infinera",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Ubiquiti",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Sonos",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "GoPro",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Xperi",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "National Instruments",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Viavi Solutions",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
   }
  ],
  "configured_elsewhere": [
@@ -404,6 +689,54 @@
    "name": "Ingram Micro Holding",
    "section": null,
    "subgroup": "india_mnc_audit_external",
+   "configured_in": "semiconductors_hardware"
+  },
+  {
+   "name": "Barco",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "semiconductors_hardware"
+  },
+  {
+   "name": "HUBER+SUHNER",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "semiconductors_hardware"
+  },
+  {
+   "name": "GN Store Nord",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "semiconductors_hardware"
+  },
+  {
+   "name": "Cochlear",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "semiconductors_hardware"
+  },
+  {
+   "name": "Murata",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "semiconductors_hardware"
+  },
+  {
+   "name": "Semtech",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "semiconductors_hardware"
+  },
+  {
+   "name": "Dolby",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "semiconductors_hardware"
+  },
+  {
+   "name": "Cognex",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
    "configured_in": "semiconductors_hardware"
   }
  ]

@@ -198,6 +198,16 @@
    "name": "Dollar Tree",
    "section": null,
    "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Vistaprint",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "MINISO",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
   }
  ],
  "configured_elsewhere": [

@@ -10,17 +10,7 @@
    "subgroup": "Telecom operators and network groups"
   },
   {
-   "name": "Orange",
-   "section": 5,
-   "subgroup": "Telecom operators and network groups"
-  },
-  {
    "name": "Telefónica",
-   "section": 5,
-   "subgroup": "Telecom operators and network groups"
-  },
-  {
-   "name": "Verizon",
    "section": 5,
    "subgroup": "Telecom operators and network groups"
   },
@@ -75,11 +65,6 @@
    "subgroup": "Telecom operators and network groups"
   },
   {
-   "name": "Nokia",
-   "section": 5,
-   "subgroup": "Telecom equipment, networking and telecom software"
-  },
-  {
    "name": "Juniper Networks",
    "section": 5,
    "subgroup": "Telecom equipment, networking and telecom software"
@@ -115,19 +100,25 @@
    "subgroup": "fortune1000"
   },
   {
-   "name": "Lumen Technologies",
+   "name": "Zayo",
    "section": null,
    "subgroup": "fortune1000"
   },
   {
-   "name": "Zayo",
+   "name": "Citrix",
    "section": null,
-   "subgroup": "fortune1000"
+   "subgroup": "indian_companies_dataset"
   }
  ],
  "configured_elsewhere": [
   {
    "name": "Vodafone Group",
+   "section": 5,
+   "subgroup": "Telecom operators and network groups",
+   "configured_in": "telecom_networking"
+  },
+  {
+   "name": "Orange",
    "section": 5,
    "subgroup": "Telecom operators and network groups",
    "configured_in": "telecom_networking"
@@ -145,6 +136,12 @@
    "configured_in": "telecom_networking"
   },
   {
+   "name": "Verizon",
+   "section": 5,
+   "subgroup": "Telecom operators and network groups",
+   "configured_in": "telecom_networking"
+  },
+  {
    "name": "Telstra",
    "section": 5,
    "subgroup": "Telecom operators and network groups",
@@ -152,6 +149,12 @@
   },
   {
    "name": "Ericsson",
+   "section": 5,
+   "subgroup": "Telecom equipment, networking and telecom software",
+   "configured_in": "telecom_networking"
+  },
+  {
+   "name": "Nokia",
    "section": 5,
    "subgroup": "Telecom equipment, networking and telecom software",
    "configured_in": "telecom_networking"
@@ -208,6 +211,12 @@
    "name": "Extreme Networks",
    "section": 5,
    "subgroup": "Telecom equipment, networking and telecom software",
+   "configured_in": "telecom_networking"
+  },
+  {
+   "name": "Lumen Technologies",
+   "section": null,
+   "subgroup": "fortune1000",
    "configured_in": "telecom_networking"
   }
  ]

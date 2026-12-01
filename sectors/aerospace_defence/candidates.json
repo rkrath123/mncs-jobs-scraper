@@ -193,6 +193,16 @@
    "name": "Triumph Group",
    "section": null,
    "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "CAE",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Hexcel",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
   }
  ],
  "configured_elsewhere": [

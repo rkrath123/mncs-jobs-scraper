@@ -133,6 +133,71 @@
    "name": "RPM International",
    "section": null,
    "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "SI Group",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Sasol",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "O-I Glass",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "UBE",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Kuraray",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Toray",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Teijin",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Asahi Kasei",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Sumitomo Chemical",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Shin-Etsu",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Novelis",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Cemex",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Heidelberg Materials",
+   "section": null,
+   "subgroup": "indian_companies_dataset"
   }
  ],
  "configured_elsewhere": [
@@ -254,6 +319,12 @@
    "name": "Chemours",
    "section": null,
    "subgroup": "fortune1000",
+   "configured_in": "chemicals_materials"
+  },
+  {
+   "name": "Momentive",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
    "configured_in": "chemicals_materials"
   }
  ]
