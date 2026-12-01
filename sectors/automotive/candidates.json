@@ -203,6 +203,31 @@
    "name": "Zhejiang Geely Holding Group",
    "section": null,
    "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "Ford Motor Company",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "LKQ",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "ZF LIFETEC",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Yamaha Motor",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "MANN+HUMMEL",
+   "section": null,
+   "subgroup": "flexiple_gcc"
   }
  ],
  "configured_elsewhere": [

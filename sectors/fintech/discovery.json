@@ -402,6 +402,7 @@
  "Euronet": [],
  "Evercore": [],
  "FM Global": [],
+ "FNZ": [],
  "Fairfax Financial": [],
  "Fannie Mae": [],
  "Federated Hermes": [],
@@ -960,6 +961,17 @@
  "Santander Consumer USA": [],
  "Sapiens": [],
  "Securian Financial Group": [],
+ "Self Financial": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "selffinancial",
+    "name": "Self Financial"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  }
+ ],
  "Shift4": [],
  "Singapore Exchange": [],
  "SoFi": [

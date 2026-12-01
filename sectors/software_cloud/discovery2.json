@@ -1,7 +1,36 @@
 {
+ "6sense": {
+  "hosts": [
+   "careers.6sense.com",
+   "jobs.6sense.com",
+   "www.6sense.com",
+   "6sense.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "8x8": {
   "hosts": [],
   "results": [],
+  "unsupported": []
+ },
+ "ABC Fitness": {
+  "hosts": [
+   "www.abcfitness.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "ABC Fitness",
+     "host": "abcfinancial.wd5.myworkdayjobs.com",
+     "tenant": "abcfinancial",
+     "site": "ABCFinancialServices"
+    },
+    "india_jobs": 11,
+    "found_on": "www.abcfitness.com"
+   }
+  ],
   "unsupported": []
  },
  "ACI Worldwide": {
@@ -22,12 +51,47 @@
   ],
   "unsupported": []
  },
+ "ADP": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Abacus.AI": {
+  "hosts": [
+   "www.abacusai.com",
+   "abacusai.com",
+   "abacus-ai.com",
+   "www.abacus.com",
+   "abacus.com"
+  ],
+  "results": [
+   {
+    "platform": "lever",
+    "config": {
+     "name": "Abacus.AI",
+     "company_id": "emburse"
+    },
+    "india_jobs": 0,
+    "found_on": "www.abacus.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Adjust": {
   "hosts": [
    "careers.adjust.com",
    "jobs.adjust.com",
    "www.adjust.com",
    "adjust.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Agilysys": {
+  "hosts": [
+   "careers.agilysys.com",
+   "www.agilysys.com",
+   "agilysys.com"
   ],
   "results": [],
   "unsupported": []
@@ -70,6 +134,14 @@
   "results": [],
   "unsupported": []
  },
+ "Altera Digital Health": {
+  "hosts": [
+   "www.altera.com",
+   "altera.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Alteryx": {
   "hosts": [
    "www.alteryx.com"
@@ -87,6 +159,15 @@
     "found_on": "www.alteryx.com"
    }
   ],
+  "unsupported": []
+ },
+ "Anthology": {
+  "hosts": [
+   "careers.anthology.com",
+   "www.anthology.com",
+   "anthology.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Anthropic": {
@@ -135,10 +216,55 @@
    "icims"
   ]
  },
+ "Arcadia": {
+  "hosts": [
+   "careers.arcadia.com",
+   "jobs.arcadia.com",
+   "www.arcadia.com",
+   "arcadia.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Arcesium": {
+  "hosts": [
+   "careers.arcesium.com"
+  ],
+  "results": [
+   {
+    "platform": "greenhouse",
+    "config": {
+     "name": "Arcesium",
+     "board": "arcesiumllc"
+    },
+    "india_jobs": 2,
+    "found_on": "careers.arcesium.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Aspen Technology": {
   "hosts": [
    "www.aspen.com",
    "aspen.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Assent": {
+  "hosts": [
+   "www.assent.com",
+   "assent.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Aurus": {
+  "hosts": [
+   "careers.aurus.com",
+   "jobs.aurus.com",
+   "www.aurus.com",
+   "aurus.com"
   ],
   "results": [],
   "unsupported": []
@@ -164,6 +290,25 @@
   "results": [],
   "unsupported": []
  },
+ "Avalara": {
+  "hosts": [
+   "careers.avalara.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "Avalara",
+     "host": "careers.avalara.com"
+    },
+    "india_jobs": 6,
+    "found_on": "careers.avalara.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
+ },
  "Avaya": {
   "hosts": [
    "careers.avaya.com"
@@ -179,6 +324,22 @@
     "found_on": "careers.avaya.com"
    }
   ],
+  "unsupported": []
+ },
+ "BMC Software": {
+  "hosts": [
+   "www.bmcsoftware.com",
+   "bmcsoftware.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Backbase": {
+  "hosts": [
+   "www.backbase.com",
+   "backbase.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Barracuda Networks": {
@@ -221,8 +382,47 @@
   ],
   "unsupported": []
  },
+ "Blue Yonder": {
+  "hosts": [
+   "careers.blueyonder.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Blue Yonder",
+     "host": "careers.blueyonder.com",
+     "lang": "en_us",
+     "page_id": "page17",
+     "region": "global/en"
+    },
+    "india_jobs": 56,
+    "found_on": "careers.blueyonder.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Bottomline": {
+  "hosts": [
+   "www.bottomline.com",
+   "bottomline.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Box": {
   "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "CDK Global": {
+  "hosts": [
+   "careers.cdkglobal.com",
+   "jobs.cdkglobal.com",
+   "www.cdkglobal.com",
+   "cdkglobal.com",
+   "www.cdk-global.com"
+  ],
   "results": [],
   "unsupported": []
  },
@@ -259,6 +459,51 @@
    "canva.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "ChargePoint": {
+  "hosts": [
+   "careers.chargepoint.com",
+   "jobs.chargepoint.com",
+   "www.chargepoint.com",
+   "chargepoint.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Cimpress": {
+  "hosts": [
+   "careers.cimpress.com",
+   "www.cimpress.com",
+   "cimpress.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Civica": {
+  "hosts": [
+   "www.civica.com",
+   "civica.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Clean Harbors": {
+  "hosts": [
+   "careers.cleanharbors.com"
+  ],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Clean Harbors",
+     "host": "epyc.fa.us2.oraclecloud.com",
+     "site": "CLH"
+    },
+    "india_jobs": 14,
+    "found_on": "careers.cleanharbors.com"
+   }
+  ],
   "unsupported": []
  },
  "Cloudera": {
@@ -309,6 +554,49 @@
   "results": [],
   "unsupported": []
  },
+ "ConnectWise": {
+  "hosts": [
+   "www.connectwise.com",
+   "connectwise.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Cornerstone OnDemand": {
+  "hosts": [
+   "careers.cornerstoneondemand.com",
+   "www.cornerstoneondemand.com",
+   "cornerstoneondemand.com",
+   "www.cornerstone.com",
+   "cornerstone.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Cornerstone OnDemand",
+     "host": "cornerstone.wd501.myworkdayjobs.com",
+     "tenant": "cornerstone",
+     "site": "CornerstoneResearch_Careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.cornerstone.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
+ },
+ "Cotiviti": {
+  "hosts": [
+   "www.cotiviti.com",
+   "cotiviti.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "icims"
+  ]
+ },
  "Couchbase": {
   "hosts": [
    "www.couchbase.com",
@@ -336,6 +624,35 @@
   ],
   "unsupported": []
  },
+ "Cvent": {
+  "hosts": [
+   "careers.cvent.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "Cvent",
+     "host": "careers.cvent.com"
+    },
+    "india_jobs": 10,
+    "found_on": "careers.cvent.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
+ },
+ "DAZN": {
+  "hosts": [
+   "careers.dazn.com",
+   "jobs.dazn.com",
+   "www.dazn.com",
+   "dazn.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Dassault Systèmes": {
   "hosts": [
    "www.dassaultsystemes.com",
@@ -343,6 +660,22 @@
    "www.dassault-systemes.com",
    "dassault-systemes.com",
    "www.dassault.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Deepwatch": {
+  "hosts": [
+   "www.deepwatch.com",
+   "deepwatch.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Deliveroo": {
+  "hosts": [
+   "www.deliveroo.com",
+   "deliveroo.com"
   ],
   "results": [],
   "unsupported": []
@@ -418,6 +751,25 @@
   "results": [],
   "unsupported": []
  },
+ "Ellucian": {
+  "hosts": [
+   "careers.ellucian.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "Ellucian",
+     "host": "careers.ellucian.com"
+    },
+    "india_jobs": 5,
+    "found_on": "careers.ellucian.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
+ },
  "Endurance International": {
   "hosts": [
    "careers.endurance.com",
@@ -426,6 +778,11 @@
    "www.enduranceinternational.com",
    "enduranceinternational.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "Entain": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -448,11 +805,30 @@
   ],
   "unsupported": []
  },
+ "Epsilon": {
+  "hosts": [
+   "careers.epsilon.com",
+   "www.epsilon.com",
+   "epsilon.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Equinix": {
   "hosts": [
    "careers.equinix.com",
    "www.equinix.com",
    "equinix.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Eventbrite": {
+  "hosts": [
+   "careers.eventbrite.com",
+   "jobs.eventbrite.com",
+   "www.eventbrite.com",
+   "eventbrite.com"
   ],
   "results": [],
   "unsupported": []
@@ -464,6 +840,24 @@
    "www.fair-isaac.com",
    "fair-isaac.com",
    "www.fair.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Fareportal": {
+  "hosts": [
+   "www.fareportal.com",
+   "fareportal.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Fastenal": {
+  "hosts": [
+   "careers.fastenal.com",
+   "jobs.fastenal.com",
+   "www.fastenal.com",
+   "fastenal.com"
   ],
   "results": [],
   "unsupported": []
@@ -544,6 +938,15 @@
    "icims"
   ]
  },
+ "GlobalData": {
+  "hosts": [
+   "careers.globaldata.com",
+   "www.globaldata.com",
+   "globaldata.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "GoDaddy": {
   "hosts": [
    "careers.godaddy.com",
@@ -560,6 +963,16 @@
    "jobs.google.com",
    "www.google.com",
    "google.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Greenway Health": {
+  "hosts": [
+   "www.greenwayhealth.com",
+   "greenwayhealth.com",
+   "www.greenway-health.com",
+   "greenway-health.com"
   ],
   "results": [],
   "unsupported": []
@@ -582,6 +995,25 @@
   "results": [],
   "unsupported": []
  },
+ "HERE Technologies": {
+  "hosts": [
+   "careers.here.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "HERE Technologies",
+     "host": "careers.here.com"
+    },
+    "india_jobs": 5,
+    "found_on": "careers.here.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
+ },
  "HashiCorp": {
   "hosts": [
    "www.hashicorp.com",
@@ -601,11 +1033,40 @@
   "results": [],
   "unsupported": []
  },
+ "HighLevel": {
+  "hosts": [
+   "careers.highlevel.com",
+   "jobs.highlevel.com",
+   "www.highlevel.com"
+  ],
+  "results": [
+   {
+    "platform": "lever",
+    "config": {
+     "name": "HighLevel",
+     "company_id": "gohighlevel"
+    },
+    "india_jobs": 27,
+    "found_on": "www.highlevel.com"
+   }
+  ],
+  "unsupported": []
+ },
  "HubSpot": {
   "hosts": [
    "jobs.hubspot.com",
    "www.hubspot.com",
    "hubspot.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Hudl": {
+  "hosts": [
+   "careers.hudl.com",
+   "jobs.hudl.com",
+   "www.hudl.com",
+   "hudl.com"
   ],
   "results": [],
   "unsupported": []
@@ -625,6 +1086,24 @@
  },
  "IBM": {
   "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "IDP Education": {
+  "hosts": [
+   "www.idpeducation.com",
+   "idpeducation.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "ION Investment Group": {
+  "hosts": [
+   "careers.ioninvestment.com",
+   "jobs.ioninvestment.com",
+   "www.ioninvestment.com",
+   "ioninvestment.com"
+  ],
   "results": [],
   "unsupported": []
  },
@@ -666,6 +1145,43 @@
   "results": [],
   "unsupported": []
  },
+ "Ipsos": {
+  "hosts": [
+   "www.ipsos.com",
+   "ipsos.com"
+  ],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Ipsos",
+     "host": "ecqf.fa.em2.oraclecloud.com",
+     "site": "IpsosCareers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.ipsos.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Ivanti": {
+  "hosts": [
+   "www.ivanti.com",
+   "ivanti.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "JAGGAER": {
+  "hosts": [
+   "www.jaggaer.com",
+   "jaggaer.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "icims"
+  ]
+ },
  "JFrog": {
   "hosts": [
    "careers.jfrog.com",
@@ -676,12 +1192,66 @@
   "results": [],
   "unsupported": []
  },
+ "JumpCloud": {
+  "hosts": [
+   "www.jumpcloud.com",
+   "jumpcloud.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Landis+Gyr": {
+  "hosts": [
+   "careers.landisgyr.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Landis+Gyr",
+     "host": "careers.landisgyr.com"
+    },
+    "india_jobs": 4,
+    "found_on": "careers.landisgyr.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Light & Wonder": {
+  "hosts": [
+   "careers.light.com",
+   "jobs.light.com",
+   "www.light.com",
+   "light.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Lyft": {
   "hosts": [
    "www.lyft.com",
    "lyft.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "MRI Software": {
+  "hosts": [
+   "www.mrisoftware.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "MRI Software",
+     "host": "mrisoftware.wd501.myworkdayjobs.com",
+     "tenant": "mrisoftware",
+     "site": "External_CareerSite"
+    },
+    "india_jobs": 16,
+    "found_on": "www.mrisoftware.com"
+   }
+  ],
   "unsupported": []
  },
  "Magnite": {
@@ -751,8 +1321,117 @@
   ],
   "unsupported": []
  },
+ "Mobileum": {
+  "hosts": [
+   "www.mobileum.com",
+   "mobileum.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "NCR": {
   "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "NCR Atleos": {
+  "hosts": [
+   "www.ncratleos.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "NCR Atleos",
+     "host": "ncratleos.wd1.myworkdayjobs.com",
+     "tenant": "ncratleos",
+     "site": "ext_apacatleos"
+    },
+    "india_jobs": 19,
+    "found_on": "www.ncratleos.com"
+   },
+   {
+    "platform": "workday",
+    "config": {
+     "name": "NCR Atleos",
+     "host": "ncratleos.wd1.myworkdayjobs.com",
+     "tenant": "ncratleos",
+     "site": "ext_non_usalteos"
+    },
+    "india_jobs": 0,
+    "found_on": "www.ncratleos.com"
+   },
+   {
+    "platform": "workday",
+    "config": {
+     "name": "NCR Atleos",
+     "host": "ncratleos.wd1.myworkdayjobs.com",
+     "tenant": "ncratleos",
+     "site": "ext_atleos_us"
+    },
+    "india_jobs": 0,
+    "found_on": "www.ncratleos.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "NCR Voyix": {
+  "hosts": [
+   "www.ncrvoyix.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "NCR Voyix",
+     "host": "ncr.wd1.myworkdayjobs.com",
+     "tenant": "ncr",
+     "site": "ext_apac"
+    },
+    "india_jobs": 41,
+    "found_on": "www.ncrvoyix.com"
+   },
+   {
+    "platform": "workday",
+    "config": {
+     "name": "NCR Voyix",
+     "host": "ncr.wd1.myworkdayjobs.com",
+     "tenant": "ncr",
+     "site": "ext_non_us"
+    },
+    "india_jobs": 0,
+    "found_on": "www.ncrvoyix.com"
+   },
+   {
+    "platform": "workday",
+    "config": {
+     "name": "NCR Voyix",
+     "host": "ncr.wd1.myworkdayjobs.com",
+     "tenant": "ncr",
+     "site": "ext_us"
+    },
+    "india_jobs": 0,
+    "found_on": "www.ncrvoyix.com"
+   },
+   {
+    "platform": "workday",
+    "config": {
+     "name": "NCR Voyix",
+     "host": "ncr.wd1.myworkdayjobs.com",
+     "tenant": "ncr",
+     "site": "ext_intern"
+    },
+    "india_jobs": 0,
+    "found_on": "www.ncrvoyix.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Netgear": {
+  "hosts": [
+   "www.netgear.com",
+   "netgear.com"
+  ],
   "results": [],
   "unsupported": []
  },
@@ -760,6 +1439,33 @@
   "hosts": [
    "www.newrelic.com",
    "newrelic.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Newfold Digital": {
+  "hosts": [
+   "careers.newfolddigital.com",
+   "jobs.newfolddigital.com",
+   "www.newfolddigital.com",
+   "newfolddigital.com",
+   "careers.newfold-digital.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "NielsenIQ": {
+  "hosts": [
+   "www.nielseniq.com",
+   "nielseniq.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Numerator": {
+  "hosts": [
+   "www.numerator.com",
+   "numerator.com"
   ],
   "results": [],
   "unsupported": []
@@ -832,6 +1538,30 @@
   "results": [],
   "unsupported": []
  },
+ "Poshmark": {
+  "hosts": [
+   "www.poshmark.com",
+   "poshmark.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "PowerSchool": {
+  "hosts": [
+   "www.powerschool.com",
+   "powerschool.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Precisely": {
+  "hosts": [
+   "www.precisely.com",
+   "precisely.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Progress Software": {
   "hosts": [
    "www.progresssoftware.com",
@@ -871,6 +1601,27 @@
   ],
   "unsupported": []
  },
+ "RealPage": {
+  "hosts": [
+   "www.realpage.com",
+   "realpage.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "icims"
+  ]
+ },
+ "Redwood Software": {
+  "hosts": [
+   "careers.redwoodsoftware.com",
+   "jobs.redwoodsoftware.com",
+   "www.redwoodsoftware.com",
+   "redwoodsoftware.com",
+   "www.redwood-software.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "RingCentral": {
   "hosts": [
    "www.ringcentral.com"
@@ -889,6 +1640,26 @@
    }
   ],
   "unsupported": []
+ },
+ "Rippling": {
+  "hosts": [
+   "careers.rippling.com",
+   "www.rippling.com",
+   "rippling.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Riverbed": {
+  "hosts": [
+   "careers.riverbed.com",
+   "www.riverbed.com",
+   "riverbed.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "icims"
+  ]
  },
  "Rivian": {
   "hosts": [
@@ -932,6 +1703,16 @@
   "results": [],
   "unsupported": []
  },
+ "SOTI": {
+  "hosts": [
+   "careers.soti.com",
+   "jobs.soti.com",
+   "www.soti.com",
+   "soti.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Sage": {
   "hosts": [
    "www.sage.com",
@@ -958,12 +1739,30 @@
   "results": [],
   "unsupported": []
  },
+ "Scribd": {
+  "hosts": [
+   "www.scribd.com",
+   "scribd.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "ashby"
+  ]
+ },
  "Shopify": {
   "hosts": [
    "careers.shopify.com",
    "jobs.shopify.com",
    "www.shopify.com",
    "shopify.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Sinch": {
+  "hosts": [
+   "www.sinch.com",
+   "sinch.com"
   ],
   "results": [],
   "unsupported": []
@@ -988,6 +1787,42 @@
   "results": [],
   "unsupported": []
  },
+ "Solera": {
+  "hosts": [
+   "www.solera.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Solera",
+     "host": "solera.wd5.myworkdayjobs.com",
+     "tenant": "solera",
+     "site": "Global_Career_Site"
+    },
+    "india_jobs": 26,
+    "found_on": "www.solera.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Sonatype": {
+  "hosts": [
+   "www.sonatype.com"
+  ],
+  "results": [
+   {
+    "platform": "lever",
+    "config": {
+     "name": "Sonatype",
+     "company_id": "sonatype"
+    },
+    "india_jobs": 1,
+    "found_on": "www.sonatype.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Splunk": {
   "hosts": [
    "jobs.splunk.com",
@@ -995,6 +1830,25 @@
    "splunk.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Sprinklr": {
+  "hosts": [
+   "www.sprinklr.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Sprinklr",
+     "host": "sprinklr.wd1.myworkdayjobs.com",
+     "tenant": "sprinklr",
+     "site": "careers"
+    },
+    "india_jobs": 10,
+    "found_on": "www.sprinklr.com"
+   }
+  ],
   "unsupported": []
  },
  "Sumo Logic": {
@@ -1007,6 +1861,25 @@
   ],
   "results": [],
   "unsupported": []
+ },
+ "SymphonyAI": {
+  "hosts": [
+   "jobs.symphonyai.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "SymphonyAI",
+     "host": "jobs.symphonyai.com"
+    },
+    "india_jobs": 14,
+    "found_on": "jobs.symphonyai.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
  },
  "Tencent": {
   "hosts": [
@@ -1039,10 +1912,34 @@
   "results": [],
   "unsupported": []
  },
+ "ThoughtSpot": {
+  "hosts": [
+   "www.thoughtspot.com",
+   "thoughtspot.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "TiVo": {
   "hosts": [
    "www.tivo.com",
    "tivo.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "TomTom": {
+  "hosts": [
+   "www.tomtom.com",
+   "tomtom.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "TraceLink": {
+  "hosts": [
+   "www.tracelink.com",
+   "tracelink.com"
   ],
   "results": [],
   "unsupported": []
@@ -1080,10 +1977,51 @@
   "results": [],
   "unsupported": []
  },
+ "Veradigm": {
+  "hosts": [
+   "careers.veradigm.com",
+   "www.veradigm.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Veradigm",
+     "host": "veradigm.wd12.myworkdayjobs.com",
+     "tenant": "veradigm",
+     "site": "VR"
+    },
+    "india_jobs": 17,
+    "found_on": "www.veradigm.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Verint": {
+  "hosts": [
+   "careers.verint.com",
+   "www.verint.com",
+   "verint.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "ashby"
+  ]
+ },
  "Veritas": {
   "hosts": [
    "www.veritas.com",
    "veritas.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "WiseTech Global": {
+  "hosts": [
+   "www.wisetechglobal.com",
+   "wisetechglobal.com",
+   "www.wisetech.com",
+   "wisetech.com"
   ],
   "results": [],
   "unsupported": []
@@ -1108,6 +2046,14 @@
   ],
   "unsupported": []
  },
+ "XMOS": {
+  "hosts": [
+   "www.xmos.com",
+   "xmos.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Xerox": {
   "hosts": [
    "www.xerox.com",
@@ -1128,10 +2074,70 @@
   "results": [],
   "unsupported": []
  },
+ "Yardi": {
+  "hosts": [
+   "careers.yardi.com",
+   "www.yardi.com",
+   "yardi.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Zeta Global": {
+  "hosts": [
+   "www.zetaglobal.com"
+  ],
+  "results": [
+   {
+    "platform": "greenhouse",
+    "config": {
+     "name": "Zeta Global",
+     "board": "zetaglobal"
+    },
+    "india_jobs": 18,
+    "found_on": "www.zetaglobal.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Zinnia": {
+  "hosts": [
+   "www.zinnia.com"
+  ],
+  "results": [
+   {
+    "platform": "greenhouse",
+    "config": {
+     "name": "Zinnia",
+     "board": "zinnia"
+    },
+    "india_jobs": 2,
+    "found_on": "www.zinnia.com"
+   },
+   {
+    "platform": "greenhouse",
+    "config": {
+     "name": "Zinnia",
+     "board": "zinniaintern"
+    },
+    "india_jobs": 0,
+    "found_on": "www.zinnia.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Zoom": {
   "hosts": [
    "www.zoom.com",
    "zoom.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "ZoomInfo": {
+  "hosts": [
+   "www.zoominfo.com",
+   "zoominfo.com"
   ],
   "results": [],
   "unsupported": []

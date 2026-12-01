@@ -355,16 +355,6 @@
    "subgroup": "gcc_parents"
   },
   {
-   "name": "Cloudera",
-   "section": null,
-   "subgroup": "gcc_parents"
-  },
-  {
-   "name": "Sumo Logic",
-   "section": null,
-   "subgroup": "gcc_parents"
-  },
-  {
    "name": "PagerDuty",
    "section": null,
    "subgroup": "gcc_parents"
@@ -380,9 +370,404 @@
    "subgroup": "gcc_parents"
   },
   {
-   "name": "Forcepoint",
+   "name": "6sense",
    "section": null,
-   "subgroup": "gcc_parents"
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "ABC Fitness",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "ADP",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Abacus.AI",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Agilysys",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Anthology",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Arcadia",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Arcesium",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Assent",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Aurus",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Avalara",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Backbase",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "BMC Software",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Blue Yonder",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Bottomline",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "CDK Global",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "ChargePoint",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "ConnectWise",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Cornerstone OnDemand",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Cotiviti",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Cvent",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Deepwatch",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Ellucian",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Epsilon",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Eventbrite",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "HERE Technologies",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "HighLevel",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Hudl",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "ION Investment Group",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Ivanti",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "JAGGAER",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "JumpCloud",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Landis+Gyr",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "MRI Software",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Mobileum",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "NCR Atleos",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "NCR Voyix",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Netgear",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "NielsenIQ",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Numerator",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Poshmark",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "PowerSchool",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Precisely",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Redwood Software",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Rippling",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Riverbed",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "RealPage",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Scribd",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Sinch",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Solera",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Sonatype",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "SOTI",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Sprinklr",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "SymphonyAI",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "ThoughtSpot",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "TomTom",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "TraceLink",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Veradigm",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Verint",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "WiseTech Global",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "XMOS",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Yardi",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "ZoomInfo",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Zeta Global",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Zinnia",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Altera Digital Health",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Greenway Health",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Fareportal",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Fastenal",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Cimpress",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Clean Harbors",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Light & Wonder",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Entain",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "DAZN",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Deliveroo",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Civica",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "IDP Education",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "GlobalData",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Ipsos",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Newfold Digital",
+   "section": null,
+   "subgroup": "flexiple_gcc"
   }
  ],
  "configured_elsewhere": [
@@ -714,6 +1099,24 @@
    "name": "athenahealth",
    "section": null,
    "subgroup": "indian_companies_dataset",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Cloudera",
+   "section": null,
+   "subgroup": "gcc_parents",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Sumo Logic",
+   "section": null,
+   "subgroup": "gcc_parents",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "Forcepoint",
+   "section": null,
+   "subgroup": "gcc_parents",
    "configured_in": "software_cloud"
   }
  ]

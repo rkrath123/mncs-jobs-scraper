@@ -160,6 +160,7 @@
  "Denso": [],
  "Ferrari": [],
  "Ford": [],
+ "Ford Motor Company": [],
  "Forvia": [],
  "Garrett Motion": [],
  "General Motors": [
@@ -220,9 +221,11 @@
   }
  ],
  "Kia": [],
+ "LKQ": [],
  "Lamborghini": [],
  "Lear Corporation": [],
  "MAN Truck & Bus": [],
+ "MANN+HUMMEL": [],
  "Magna International": [
   {
    "platform": "workday",
@@ -335,7 +338,19 @@
   }
  ],
  "Volvo Group": [],
+ "Yamaha Motor": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "yamahamotor",
+    "name": "Yamaha Motor"
+   },
+   "india_jobs": 0,
+   "site_total": 7
+  }
+ ],
  "ZF": [],
+ "ZF LIFETEC": [],
  "Zhejiang Geely Holding Group": [],
  "Škoda": []
 }

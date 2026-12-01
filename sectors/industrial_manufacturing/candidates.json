@@ -513,6 +513,16 @@
    "name": "Deutz",
    "section": null,
    "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Makino",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Markem-Imaje",
+   "section": null,
+   "subgroup": "flexiple_gcc"
   }
  ],
  "configured_elsewhere": [

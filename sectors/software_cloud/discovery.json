@@ -1,6 +1,40 @@
 {
+ "6sense": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "6sense",
+    "name": "6sense"
+   },
+   "india_jobs": 11,
+   "site_total": 36
+  }
+ ],
  "8x8": [],
+ "ABC Fitness": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "abc",
+    "name": "ABC Fitness"
+   },
+   "india_jobs": 2,
+   "site_total": 24
+  }
+ ],
  "ACI Worldwide": [],
+ "ADP": [],
+ "Abacus.AI": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "abacus",
+    "name": "Abacus.AI"
+   },
+   "india_jobs": 4,
+   "site_total": 38
+  }
+ ],
  "Adjust": [],
  "Adobe": [
   {
@@ -14,6 +48,17 @@
    "india_jobs": 35,
    "site_total": 252,
    "facet": true
+  }
+ ],
+ "Agilysys": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "agilysys",
+    "name": "Agilysys"
+   },
+   "india_jobs": 0,
+   "site_total": 12
   }
  ],
  "Akamai Technologies": [],
@@ -33,8 +78,23 @@
   }
  ],
  "Altair": [],
+ "Altera Digital Health": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "altera.wd1.myworkdayjobs.com",
+    "tenant": "altera",
+    "site": "Altera",
+    "name": "Altera Digital Health"
+   },
+   "india_jobs": 15,
+   "site_total": 205,
+   "facet": false
+  }
+ ],
  "Alteryx": [],
  "Amazon": [],
+ "Anthology": [],
  "Anthropic": [
   {
    "platform": "greenhouse",
@@ -59,8 +119,32 @@
   }
  ],
  "Aptean": [],
+ "Arcadia": [
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "arcadia",
+    "name": "Arcadia"
+   },
+   "india_jobs": 0,
+   "site_total": 13
+  }
+ ],
+ "Arcesium": [],
  "Aspen Technology": [],
+ "Assent": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "assent",
+    "name": "Assent"
+   },
+   "india_jobs": 8,
+   "site_total": 14
+  }
+ ],
  "Atlassian": [],
+ "Aurus": [],
  "Autodesk": [
   {
    "platform": "workday",
@@ -76,11 +160,37 @@
   }
  ],
  "Automatic Data Processing": [],
+ "Avalara": [],
  "Avaya": [],
+ "BMC Software": [],
+ "Backbase": [],
  "Barracuda Networks": [],
  "Basware": [],
  "Blackbaud": [],
+ "Blue Yonder": [
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "blue",
+    "name": "Blue Yonder"
+   },
+   "india_jobs": 0,
+   "site_total": 12
+  }
+ ],
+ "Bottomline": [],
  "Box": [],
+ "CDK Global": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "cdkglobal",
+    "name": "CDK Global"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  }
+ ],
  "CSG Systems": [],
  "Canonical": [
   {
@@ -104,6 +214,20 @@
    "site_total": 33
   }
  ],
+ "ChargePoint": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "chargepoint",
+    "name": "ChargePoint"
+   },
+   "india_jobs": 9,
+   "site_total": 38
+  }
+ ],
+ "Cimpress": [],
+ "Civica": [],
+ "Clean Harbors": [],
  "Cloudera": [
   {
    "platform": "workday",
@@ -132,6 +256,41 @@
   }
  ],
  "Confluent": [],
+ "ConnectWise": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "connectwise",
+    "name": "ConnectWise"
+   },
+   "india_jobs": 26,
+   "site_total": 59
+  }
+ ],
+ "Cornerstone OnDemand": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "cornerstone.wd501.myworkdayjobs.com",
+    "tenant": "cornerstone",
+    "site": "CornerstoneResearch_Careers",
+    "name": "Cornerstone OnDemand"
+   },
+   "india_jobs": 0,
+   "site_total": 9,
+   "facet": false
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "cornerstone",
+    "name": "Cornerstone OnDemand"
+   },
+   "india_jobs": 0,
+   "site_total": 4
+  }
+ ],
+ "Cotiviti": [],
  "Couchbase": [],
  "Criteo": [
   {
@@ -147,7 +306,21 @@
    "facet": false
   }
  ],
+ "Cvent": [],
+ "DAZN": [],
  "Dassault Systèmes": [],
+ "Deepwatch": [],
+ "Deliveroo": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "deliveroo",
+    "name": "Deliveroo"
+   },
+   "india_jobs": 7,
+   "site_total": 199
+  }
+ ],
  "Dell Technologies": [],
  "Digital Realty": [],
  "DocuSign": [],
@@ -165,10 +338,26 @@
  ],
  "Duck Creek Technologies": [],
  "Dynatrace": [],
+ "Ellucian": [],
  "Endurance International": [],
+ "Entain": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "entain",
+    "name": "Entain"
+   },
+   "india_jobs": 4,
+   "site_total": 301
+  }
+ ],
  "Epicor": [],
+ "Epsilon": [],
  "Equinix": [],
+ "Eventbrite": [],
  "Fair Isaac": [],
+ "Fareportal": [],
+ "Fastenal": [],
  "Five9": [
   {
    "platform": "greenhouse",
@@ -231,6 +420,7 @@
  ],
  "Genesys": [],
  "GitHub": [],
+ "GlobalData": [],
  "GoDaddy": [
   {
    "platform": "greenhouse",
@@ -256,6 +446,20 @@
    "facet": false
   }
  ],
+ "Greenway Health": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "health.wd105.myworkdayjobs.com",
+    "tenant": "health",
+    "site": "External",
+    "name": "Greenway Health"
+   },
+   "india_jobs": 0,
+   "site_total": 8,
+   "facet": false
+  }
+ ],
  "Groq": [],
  "Groupon": [
   {
@@ -268,6 +472,7 @@
    "site_total": 27
   }
  ],
+ "HERE Technologies": [],
  "HP": [
   {
    "platform": "workday",
@@ -380,9 +585,43 @@
    "facet": false
   }
  ],
+ "HighLevel": [],
  "HubSpot": [],
+ "Hudl": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "hudl",
+    "name": "Hudl"
+   },
+   "india_jobs": 0,
+   "site_total": 39
+  }
+ ],
  "Hugging Face": [],
  "IBM": [],
+ "IDP Education": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "education",
+    "name": "IDP Education"
+   },
+   "india_jobs": 0,
+   "site_total": 4
+  }
+ ],
+ "ION Investment Group": [
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "ion",
+    "name": "ION Investment Group"
+   },
+   "india_jobs": 14,
+   "site_total": 101
+  }
+ ],
  "Indeed": [],
  "Infor": [],
  "Informatica": [],
@@ -397,6 +636,9 @@
    "site_total": 8
   }
  ],
+ "Ipsos": [],
+ "Ivanti": [],
+ "JAGGAER": [],
  "JFrog": [
   {
    "platform": "greenhouse",
@@ -408,6 +650,19 @@
    "site_total": 84
   }
  ],
+ "JumpCloud": [
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "jumpcloud",
+    "name": "JumpCloud"
+   },
+   "india_jobs": 17,
+   "site_total": 34
+  }
+ ],
+ "Landis+Gyr": [],
+ "Light & Wonder": [],
  "Lyft": [
   {
    "platform": "greenhouse",
@@ -419,6 +674,7 @@
    "site_total": 151
   }
  ],
+ "MRI Software": [],
  "Magnite": [],
  "Manhattan Associates": [],
  "MathWorks": [],
@@ -439,6 +695,7 @@
    "facet": true
   }
  ],
+ "Mobileum": [],
  "NCR": [
   {
    "platform": "workday",
@@ -477,7 +734,10 @@
    "facet": false
   }
  ],
+ "NCR Atleos": [],
+ "NCR Voyix": [],
  "NetApp": [],
+ "Netgear": [],
  "New Relic": [
   {
    "platform": "greenhouse",
@@ -498,6 +758,19 @@
    "site_total": 3
   }
  ],
+ "Newfold Digital": [],
+ "NielsenIQ": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "nielseniq",
+    "name": "NielsenIQ"
+   },
+   "india_jobs": 77,
+   "site_total": 410
+  }
+ ],
+ "Numerator": [],
  "Nutanix": [],
  "OpenAI": [],
  "OpenText": [],
@@ -529,6 +802,9 @@
    "facet": true
   }
  ],
+ "Poshmark": [],
+ "PowerSchool": [],
+ "Precisely": [],
  "Progress Software": [],
  "PubMatic": [
   {
@@ -554,7 +830,21 @@
  ],
  "Qlik": [],
  "Rackspace Technology": [],
+ "RealPage": [],
+ "Redwood Software": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "redwoodsoftware",
+    "name": "Redwood Software"
+   },
+   "india_jobs": 17,
+   "site_total": 40
+  }
+ ],
  "RingCentral": [],
+ "Rippling": [],
+ "Riverbed": [],
  "Rivian": [],
  "Roper Technologies": [],
  "Rubrik": [
@@ -580,6 +870,7 @@
    "site_total": 3
   }
  ],
+ "SOTI": [],
  "SUSE": [
   {
    "platform": "workday",
@@ -667,6 +958,7 @@
    "site_total": 158
   }
  ],
+ "Scribd": [],
  "ServiceNow": [
   {
    "platform": "smartrecruiters",
@@ -679,6 +971,7 @@
   }
  ],
  "Shopify": [],
+ "Sinch": [],
  "Skillsoft": [
   {
    "platform": "greenhouse",
@@ -714,7 +1007,33 @@
    "site_total": 3
   }
  ],
+ "Solera": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "solera.wd5.myworkdayjobs.com",
+    "tenant": "solera",
+    "site": "Global_Career_Site",
+    "name": "Solera"
+   },
+   "india_jobs": 26,
+   "site_total": 157,
+   "facet": true
+  }
+ ],
+ "Sonatype": [
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "sonatype",
+    "name": "Sonatype"
+   },
+   "india_jobs": 1,
+   "site_total": 12
+  }
+ ],
  "Splunk": [],
+ "Sprinklr": [],
  "Sumo Logic": [
   {
    "platform": "greenhouse",
@@ -724,6 +1043,17 @@
    },
    "india_jobs": 10,
    "site_total": 26
+  }
+ ],
+ "SymphonyAI": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "symphonyai",
+    "name": "SymphonyAI"
+   },
+   "india_jobs": 0,
+   "site_total": 1
   }
  ],
  "Tencent": [
@@ -785,7 +1115,10 @@
    "site_total": 98
   }
  ],
+ "ThoughtSpot": [],
  "TiVo": [],
+ "TomTom": [],
+ "TraceLink": [],
  "Tyler Technologies": [],
  "UKG": [],
  "Uber": [
@@ -801,7 +1134,20 @@
  ],
  "Unit4": [],
  "Veeam": [],
+ "Veradigm": [],
+ "Verint": [],
  "Veritas": [],
+ "WiseTech Global": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "wisetechglobal",
+    "name": "WiseTech Global"
+   },
+   "india_jobs": 0,
+   "site_total": 7
+  }
+ ],
  "Workday": [
   {
    "platform": "workday",
@@ -853,8 +1199,20 @@
   }
  ],
  "Workiva": [],
+ "XMOS": [],
  "Xerox": [],
  "Yahoo": [],
+ "Yardi": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "yardi",
+    "name": "Yardi"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "Zebra Technologies": [
   {
    "platform": "workday",
@@ -883,6 +1241,17 @@
    "facet": true
   }
  ],
+ "Zeta Global": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "zetaglobal",
+    "name": "Zeta Global"
+   },
+   "india_jobs": 34,
+   "site_total": 92
+  }
+ ],
  "Zillow": [
   {
    "platform": "workday",
@@ -909,7 +1278,29 @@
    "facet": false
   }
  ],
+ "Zinnia": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "zinnia",
+    "name": "Zinnia"
+   },
+   "india_jobs": 15,
+   "site_total": 25
+  }
+ ],
  "Zoom": [],
+ "ZoomInfo": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "zoominfo",
+    "name": "ZoomInfo"
+   },
+   "india_jobs": 12,
+   "site_total": 89
+  }
+ ],
  "athenahealth": [],
  "dbt Labs": []
 }

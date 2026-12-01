@@ -1000,6 +1000,11 @@
   "results": [],
   "unsupported": []
  },
+ "FNZ": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Fairfax Financial": {
   "hosts": [
    "www.fairfaxfinancial.com",
@@ -2459,6 +2464,17 @@
     "found_on": "www.securian.com"
    }
   ],
+  "unsupported": []
+ },
+ "Self Financial": {
+  "hosts": [
+   "careers.self-financial.com",
+   "jobs.self-financial.com",
+   "www.self-financial.com",
+   "self-financial.com",
+   "www.self.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Shift4": {

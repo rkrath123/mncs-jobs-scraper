@@ -1098,6 +1098,16 @@
    "name": "CNO Financial",
    "section": null,
    "subgroup": "gcc_parents"
+  },
+  {
+   "name": "FNZ",
+   "section": null,
+   "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "Self Financial",
+   "section": null,
+   "subgroup": "flexiple_gcc"
   }
  ],
  "configured_elsewhere": [

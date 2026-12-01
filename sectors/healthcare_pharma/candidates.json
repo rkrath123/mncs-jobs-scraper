@@ -290,16 +290,6 @@
    "subgroup": "gcc_parents"
   },
   {
-   "name": "Evolent Health",
-   "section": null,
-   "subgroup": "gcc_parents"
-  },
-  {
-   "name": "Teladoc Health",
-   "section": null,
-   "subgroup": "gcc_parents"
-  },
-  {
    "name": "Insulet",
    "section": null,
    "subgroup": "gcc_parents"
@@ -636,6 +626,18 @@
    "name": "Revvity",
    "section": null,
    "subgroup": "fortune1000",
+   "configured_in": "healthcare_pharma"
+  },
+  {
+   "name": "Evolent Health",
+   "section": null,
+   "subgroup": "gcc_parents",
+   "configured_in": "healthcare_pharma"
+  },
+  {
+   "name": "Teladoc Health",
+   "section": null,
+   "subgroup": "gcc_parents",
    "configured_in": "healthcare_pharma"
   }
  ]

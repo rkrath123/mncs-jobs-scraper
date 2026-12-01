@@ -904,6 +904,25 @@
   ],
   "unsupported": []
  },
+ "Makino": {
+  "hosts": [
+   "www.makino.com",
+   "makino.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Markem-Imaje": {
+  "hosts": [
+   "www.markemimaje.com",
+   "markemimaje.com",
+   "www.markem-imaje.com",
+   "markem-imaje.com",
+   "www.markem.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Masco": {
   "hosts": [
    "jobs.masco.com",

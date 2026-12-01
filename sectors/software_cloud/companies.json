@@ -149,6 +149,48 @@
    "tenant": "forcepoint",
    "site": "engineering-external-careers1",
    "name": "Forcepoint"
+  },
+  {
+   "name": "ABC Fitness",
+   "host": "abcfinancial.wd5.myworkdayjobs.com",
+   "tenant": "abcfinancial",
+   "site": "ABCFinancialServices"
+  },
+  {
+   "name": "MRI Software",
+   "host": "mrisoftware.wd501.myworkdayjobs.com",
+   "tenant": "mrisoftware",
+   "site": "External_CareerSite"
+  },
+  {
+   "name": "NCR Atleos",
+   "host": "ncratleos.wd1.myworkdayjobs.com",
+   "tenant": "ncratleos",
+   "site": "ext_apacatleos"
+  },
+  {
+   "name": "NCR Voyix",
+   "host": "ncr.wd1.myworkdayjobs.com",
+   "tenant": "ncr",
+   "site": "ext_apac"
+  },
+  {
+   "host": "solera.wd5.myworkdayjobs.com",
+   "tenant": "solera",
+   "site": "Global_Career_Site",
+   "name": "Solera"
+  },
+  {
+   "name": "Sprinklr",
+   "host": "sprinklr.wd1.myworkdayjobs.com",
+   "tenant": "sprinklr",
+   "site": "careers"
+  },
+  {
+   "name": "Veradigm",
+   "host": "veradigm.wd12.myworkdayjobs.com",
+   "tenant": "veradigm",
+   "site": "VR"
   }
  ],
  "greenhouse": [
@@ -231,6 +273,42 @@
   {
    "board": "sumologic",
    "name": "Sumo Logic"
+  },
+  {
+   "board": "6sense",
+   "name": "6sense"
+  },
+  {
+   "name": "Arcesium",
+   "board": "arcesiumllc"
+  },
+  {
+   "board": "chargepoint",
+   "name": "ChargePoint"
+  },
+  {
+   "board": "connectwise",
+   "name": "ConnectWise"
+  },
+  {
+   "board": "redwoodsoftware",
+   "name": "Redwood Software"
+  },
+  {
+   "board": "zoominfo",
+   "name": "ZoomInfo"
+  },
+  {
+   "board": "zetaglobal",
+   "name": "Zeta Global"
+  },
+  {
+   "board": "zinnia",
+   "name": "Zinnia"
+  },
+  {
+   "board": "deliveroo",
+   "name": "Deliveroo"
   }
  ],
  "smartrecruiters": [
@@ -241,6 +319,18 @@
   {
    "name": "LinkedIn",
    "company_id": "linkedin3"
+  },
+  {
+   "company_id": "assent",
+   "name": "Assent"
+  },
+  {
+   "company_id": "nielseniq",
+   "name": "NielsenIQ"
+  },
+  {
+   "company_id": "entain",
+   "name": "Entain"
   }
  ],
  "amazon": [
@@ -273,6 +363,10 @@
   {
    "name": "Avaya",
    "host": "careers.avaya.com"
+  },
+  {
+   "name": "Landis+Gyr",
+   "host": "careers.landisgyr.com"
   }
  ],
  "jibe": [
@@ -283,6 +377,26 @@
   {
    "name": "Aptean",
    "host": "careers.aptean.com"
+  },
+  {
+   "name": "Avalara",
+   "host": "careers.avalara.com"
+  },
+  {
+   "name": "Cvent",
+   "host": "careers.cvent.com"
+  },
+  {
+   "name": "Ellucian",
+   "host": "careers.ellucian.com"
+  },
+  {
+   "name": "HERE Technologies",
+   "host": "careers.here.com"
+  },
+  {
+   "name": "SymphonyAI",
+   "host": "jobs.symphonyai.com"
   }
  ],
  "atlassian": [
@@ -308,6 +422,13 @@
   {
    "name": "athenahealth",
    "host": "careers.athenahealth.com",
+   "lang": "en_us",
+   "page_id": "page17",
+   "region": "global/en"
+  },
+  {
+   "name": "Blue Yonder",
+   "host": "careers.blueyonder.com",
    "lang": "en_us",
    "page_id": "page17",
    "region": "global/en"
@@ -346,6 +467,24 @@
    "domain": "microsoft.com",
    "api": "pcsx",
    "delay": 5
+  }
+ ],
+ "lever": [
+  {
+   "name": "HighLevel",
+   "company_id": "gohighlevel"
+  },
+  {
+   "company_id": "ion",
+   "name": "ION Investment Group"
+  },
+  {
+   "company_id": "jumpcloud",
+   "name": "JumpCloud"
+  },
+  {
+   "company_id": "sonatype",
+   "name": "Sonatype"
   }
  ]
 }
