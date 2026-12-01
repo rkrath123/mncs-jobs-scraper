@@ -9,6 +9,15 @@
   "results": [],
   "unsupported": []
  },
+ "Akamai Technologies": {
+  "hosts": [
+   "jobs.akamai.com",
+   "www.akamai.com",
+   "akamai.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Alibaba": {
   "hosts": [
    "careers.alibaba.com",
@@ -282,6 +291,16 @@
   "results": [],
   "unsupported": []
  },
+ "Groupon": {
+  "hosts": [
+   "careers.groupon.com",
+   "jobs.groupon.com",
+   "www.groupon.com",
+   "groupon.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "HashiCorp": {
   "hosts": [
    "www.hashicorp.com",
@@ -333,6 +352,17 @@
    "careers.infor.com",
    "www.infor.com",
    "infor.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Insight Enterprises": {
+  "hosts": [
+   "careers.insightenterprises.com",
+   "jobs.insightenterprises.com",
+   "www.insightenterprises.com",
+   "insightenterprises.com",
+   "careers.insight-enterprises.com"
   ],
   "results": [],
   "unsupported": []

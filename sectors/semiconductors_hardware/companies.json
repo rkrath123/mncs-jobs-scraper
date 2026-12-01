@@ -101,6 +101,18 @@
    "tenant": "arrow",
    "site": "ec",
    "name": "Arrow Electronics"
+  },
+  {
+   "host": "avnet.wd1.myworkdayjobs.com",
+   "tenant": "avnet",
+   "site": "External",
+   "name": "Avnet"
+  },
+  {
+   "host": "ingrammicro.wd5.myworkdayjobs.com",
+   "tenant": "ingrammicro",
+   "site": "IngramMicro",
+   "name": "Ingram Micro Holding"
   }
  ],
  "smartrecruiters": [

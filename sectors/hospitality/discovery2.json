@@ -83,6 +83,17 @@
   "results": [],
   "unsupported": []
  },
+ "Hyatt Hotels": {
+  "hosts": [
+   "careers.hyatthotels.com",
+   "jobs.hyatthotels.com",
+   "www.hyatthotels.com",
+   "hyatthotels.com",
+   "careers.hyatt-hotels.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "IHG Hotels & Resorts": {
   "hosts": [],
   "results": [],

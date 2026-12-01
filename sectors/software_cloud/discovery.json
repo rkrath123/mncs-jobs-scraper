@@ -14,6 +14,7 @@
    "facet": true
   }
  ],
+ "Akamai Technologies": [],
  "Alibaba": [],
  "Alphabet": [
   {
@@ -176,6 +177,17 @@
   }
  ],
  "Groq": [],
+ "Groupon": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "groupon",
+    "name": "Groupon"
+   },
+   "india_jobs": 0,
+   "site_total": 27
+  }
+ ],
  "HP": [
   {
    "platform": "workday",
@@ -292,6 +304,17 @@
  "Hugging Face": [],
  "IBM": [],
  "Infor": [],
+ "Insight Enterprises": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "insight",
+    "name": "Insight Enterprises"
+   },
+   "india_jobs": 0,
+   "site_total": 8
+  }
+ ],
  "Lyft": [
   {
    "platform": "greenhouse",

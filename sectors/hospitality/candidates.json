@@ -53,6 +53,11 @@
    "name": "Best Western",
    "section": 16,
    "subgroup": "Hotels and hospitality"
+  },
+  {
+   "name": "Hyatt Hotels",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
   }
  ],
  "configured_elsewhere": [

@@ -1,4 +1,21 @@
 {
+ "Acuity Brands": {
+  "hosts": [
+   "careers.acuitybrands.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Acuity Brands",
+     "host": "careers.acuitybrands.com"
+    },
+    "india_jobs": 1,
+    "found_on": "careers.acuitybrands.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Ametek": {
   "hosts": [
    "careers.ametek.com",
@@ -168,6 +185,25 @@
   "results": [],
   "unsupported": []
  },
+ "Generac Holdings": {
+  "hosts": [
+   "careers.generac.com",
+   "www.generac.com",
+   "generac.com",
+   "careers.generacholdings.com",
+   "jobs.generacholdings.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Graphic Packaging Holding": {
+  "hosts": [
+   "www.graphic.com",
+   "graphic.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Gree Electric Appliances": {
   "hosts": [
    "careers.greeelectricappliances.com",
@@ -175,6 +211,14 @@
    "www.greeelectricappliances.com",
    "greeelectricappliances.com",
    "www.gree.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Greif": {
+  "hosts": [
+   "www.greif.com",
+   "greif.com"
   ],
   "results": [],
   "unsupported": []
@@ -227,6 +271,26 @@
   ],
   "unsupported": []
  },
+ "Herman Miller": {
+  "hosts": [
+   "jobs.hermanmiller.com",
+   "www.hermanmiller.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Herman Miller",
+     "host": "millerknoll.wd1.myworkdayjobs.com",
+     "tenant": "millerknoll",
+     "site": "MillerKnoll"
+    },
+    "india_jobs": 13,
+    "found_on": "www.hermanmiller.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Hexagon": {
   "hosts": [
    "careers.hexagon.com",
@@ -270,6 +334,14 @@
    "careers.hubbell.com",
    "www.hubbell.com",
    "hubbell.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Hyster-Yale Materials Handling": {
+  "hosts": [
+   "www.hyster.com",
+   "hyster.com"
   ],
   "results": [],
   "unsupported": []
@@ -436,6 +508,15 @@
   "results": [],
   "unsupported": []
  },
+ "Middleby": {
+  "hosts": [
+   "careers.middleby.com",
+   "www.middleby.com",
+   "middleby.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Midea Group": {
   "hosts": [
    "careers.midea.com",
@@ -565,6 +646,46 @@
   "results": [],
   "unsupported": []
  },
+ "Silgan Holdings": {
+  "hosts": [
+   "www.silgan.com",
+   "silgan.com",
+   "www.silganholdings.com",
+   "silganholdings.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Sonoco Products": {
+  "hosts": [
+   "careers.sonocoproducts.com",
+   "jobs.sonocoproducts.com",
+   "www.sonocoproducts.com",
+   "sonocoproducts.com",
+   "careers.sonoco.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Steelcase": {
+  "hosts": [
+   "careers.steelcase.com",
+   "www.steelcase.com",
+   "steelcase.com"
+  ],
+  "results": [
+   {
+    "platform": "smartrecruiters",
+    "config": {
+     "name": "Steelcase",
+     "company_id": "SteelcaseInc"
+    },
+    "india_jobs": 0,
+    "found_on": "www.steelcase.com"
+   }
+  ],
+  "unsupported": []
+ },
  "TE Connectivity": {
   "hosts": [
    "careers.te.com",
@@ -598,6 +719,22 @@
    "careers.timken.com",
    "www.timken.com",
    "timken.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Toro": {
+  "hosts": [
+   "www.toro.com",
+   "toro.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "WestRock": {
+  "hosts": [
+   "www.westrock.com",
+   "westrock.com"
   ],
   "results": [],
   "unsupported": []

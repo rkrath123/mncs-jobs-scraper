@@ -331,6 +331,27 @@
   ],
   "unsupported": []
  },
+ "PPG Industries": {
+  "hosts": [
+   "www.ppgindustries.com",
+   "ppgindustries.com",
+   "careers.ppg-industries.com",
+   "jobs.ppg-industries.com",
+   "www.ppg-industries.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "RPM International": {
+  "hosts": [
+   "careers.rpminternational.com",
+   "jobs.rpminternational.com",
+   "www.rpminternational.com",
+   "rpminternational.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "SABIC": {
   "hosts": [
    "jobs.sabic.com",

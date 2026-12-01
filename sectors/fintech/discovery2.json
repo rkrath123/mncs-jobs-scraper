@@ -223,6 +223,26 @@
   "results": [],
   "unsupported": []
  },
+ "Discover Financial Services": {
+  "hosts": [
+   "jobs.discover.com",
+   "www.discover.com",
+   "discover.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Edward Jones": {
+  "hosts": [
+   "careers.edwardjones.com",
+   "jobs.edwardjones.com",
+   "www.edwardjones.com",
+   "edwardjones.com",
+   "jobs.edward.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Envestnet": {
   "hosts": [
    "careers.envestnet.com",
@@ -333,6 +353,36 @@
   ],
   "results": [],
   "unsupported": []
+ },
+ "Guardian Life Insurance": {
+  "hosts": [
+   "www.guardianlifeinsurance.com",
+   "guardianlifeinsurance.com",
+   "www.guardian-life-insurance.com",
+   "guardian-life-insurance.com",
+   "www.guardian.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "H&R Block": {
+  "hosts": [
+   "careers.hrblock.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "H&R Block",
+     "host": "careers.hrblock.com"
+    },
+    "india_jobs": 2,
+    "found_on": "careers.hrblock.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
  },
  "Hannover Re": {
   "hosts": [
@@ -572,6 +622,17 @@
   ],
   "unsupported": []
  },
+ "Mutual of Omaha Insurance": {
+  "hosts": [
+   "careers.mutualomahainsurance.com",
+   "jobs.mutualomahainsurance.com",
+   "www.mutualomahainsurance.com",
+   "mutualomahainsurance.com",
+   "www.mutual.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "NICE": {
   "hosts": [
    "www.nice.com",
@@ -661,6 +722,30 @@
    "taleo"
   ]
  },
+ "Pacific Life": {
+  "hosts": [
+   "careers.pacificlife.com",
+   "www.pacificlife.com",
+   "pacificlife.com",
+   "www.pacific-life.com",
+   "pacific-life.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Pacific Life",
+     "host": "careers.pacificlife.com",
+     "lang": "en_us",
+     "page_id": "page18",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.pacificlife.com"
+   }
+  ],
+  "unsupported": []
+ },
  "PayU": {
   "hosts": [
    "www.payu.com",
@@ -689,6 +774,14 @@
   "unsupported": [
    "icims"
   ]
+ },
+ "Primerica": {
+  "hosts": [
+   "www.primerica.com",
+   "primerica.com"
+  ],
+  "results": [],
+  "unsupported": []
  },
  "Progressive": {
   "hosts": [
@@ -756,6 +849,17 @@
   "results": [],
   "unsupported": []
  },
+ "Rocket Companies": {
+  "hosts": [
+   "www.rocketcompanies.com",
+   "rocketcompanies.com",
+   "careers.rocket.com",
+   "www.rocket.com",
+   "rocket.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "SIX Group": {
   "hosts": [
    "www.sixgroup.com",
@@ -798,6 +902,28 @@
    "scotiabank.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Securian Financial Group": {
+  "hosts": [
+   "www.securianfinancial.com",
+   "securianfinancial.com",
+   "www.securian.com",
+   "securian.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Securian Financial Group",
+     "host": "hq.wd12.myworkdayjobs.com",
+     "tenant": "hq",
+     "site": "Securian_External"
+    },
+    "india_jobs": 0,
+    "found_on": "www.securian.com"
+   }
+  ],
   "unsupported": []
  },
  "Sompo": {

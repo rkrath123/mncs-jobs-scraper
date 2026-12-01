@@ -34,9 +34,42 @@
    "site_total": 43
   }
  ],
+ "Discover Financial Services": [],
+ "Edward Jones": [],
  "Euronet": [],
  "FM Global": [],
  "Groupe BPCE": [],
+ "Guardian Life Insurance": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "insurance",
+    "name": "Guardian Life Insurance"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  },
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "life",
+    "name": "Guardian Life Insurance"
+   },
+   "india_jobs": 0,
+   "site_total": 42
+  }
+ ],
+ "H&R Block": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "block",
+    "name": "H&R Block"
+   },
+   "india_jobs": 0,
+   "site_total": 183
+  }
+ ],
  "Hanwha Life Insurance": [
   {
    "platform": "greenhouse",
@@ -135,6 +168,17 @@
    "site_total": 43
   }
  ],
+ "Mutual of Omaha Insurance": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "insurance",
+    "name": "Mutual of Omaha Insurance"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  }
+ ],
  "New York Life Insurance": [
   {
    "platform": "greenhouse",
@@ -195,8 +239,22 @@
    "site_total": 69
   }
  ],
+ "Pacific Life": [
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "life",
+    "name": "Pacific Life"
+   },
+   "india_jobs": 0,
+   "site_total": 42
+  }
+ ],
  "Paychex": [],
+ "Primerica": [],
  "Progressive": [],
+ "Rocket Companies": [],
+ "Securian Financial Group": [],
  "State Farm Insurance": [
   {
    "platform": "greenhouse",

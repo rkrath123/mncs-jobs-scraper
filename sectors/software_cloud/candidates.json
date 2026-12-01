@@ -218,6 +218,21 @@
    "name": "SAS",
    "section": null,
    "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Akamai Technologies",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Insight Enterprises",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Groupon",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
   }
  ],
  "configured_elsewhere": [

@@ -126,6 +126,18 @@
    "host": "nvent.wd5.myworkdayjobs.com",
    "tenant": "nvent",
    "site": "nvent"
+  },
+  {
+   "host": "hysteryale.wd1.myworkdayjobs.com",
+   "tenant": "hysteryale",
+   "site": "Hyster-YaleCareers",
+   "name": "Hyster-Yale Materials Handling"
+  },
+  {
+   "name": "Herman Miller",
+   "host": "millerknoll.wd1.myworkdayjobs.com",
+   "tenant": "millerknoll",
+   "site": "MillerKnoll"
   }
  ],
  "greenhouse": [
@@ -186,6 +198,10 @@
   {
    "name": "Ingersoll Rand",
    "host": "careers.irco.com"
+  },
+  {
+   "name": "Acuity Brands",
+   "host": "careers.acuitybrands.com"
   }
  ],
  "eightfold": [

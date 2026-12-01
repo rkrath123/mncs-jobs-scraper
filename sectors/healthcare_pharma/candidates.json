@@ -105,11 +105,6 @@
    "subgroup": "Clinical research, CRO, laboratory and healthcare data"
   },
   {
-   "name": "UnitedHealth Group",
-   "section": 8,
-   "subgroup": "Clinical research, CRO, laboratory and healthcare data"
-  },
-  {
    "name": "IDEXX Laboratories",
    "section": null,
    "subgroup": "forbes2000_2026"
@@ -183,6 +178,11 @@
    "name": "Terumo",
    "section": null,
    "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "CooperCompanies",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
   }
  ],
  "configured_elsewhere": [
@@ -410,6 +410,12 @@
   },
   {
    "name": "Cigna",
+   "section": 8,
+   "subgroup": "Clinical research, CRO, laboratory and healthcare data",
+   "configured_in": "healthcare_pharma"
+  },
+  {
+   "name": "UnitedHealth Group",
    "section": 8,
    "subgroup": "Clinical research, CRO, laboratory and healthcare data",
    "configured_in": "healthcare_pharma"

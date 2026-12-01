@@ -196,6 +196,16 @@
   "results": [],
   "unsupported": []
  },
+ "CooperCompanies": {
+  "hosts": [
+   "careers.coopercompanies.com",
+   "jobs.coopercompanies.com",
+   "www.coopercompanies.com",
+   "coopercompanies.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Daiichi Sankyo": {
   "hosts": [
    "careers.daiichisankyo.com",

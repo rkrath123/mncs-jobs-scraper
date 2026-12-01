@@ -71,6 +71,21 @@
    "facet": true
   }
  ],
+ "Avnet": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "avnet.wd1.myworkdayjobs.com",
+    "tenant": "avnet",
+    "site": "External",
+    "name": "Avnet"
+   },
+   "india_jobs": 18,
+   "site_total": 321,
+   "facet": true
+  }
+ ],
+ "Benchmark Electronics": [],
  "Broadcom": [
   {
    "platform": "workday",
@@ -156,6 +171,20 @@
  ],
  "Garmin": [],
  "Infineon": [],
+ "Ingram Micro Holding": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "ingrammicro.wd5.myworkdayjobs.com",
+    "tenant": "ingrammicro",
+    "site": "IngramMicro",
+    "name": "Ingram Micro Holding"
+   },
+   "india_jobs": 35,
+   "site_total": 369,
+   "facet": true
+  }
+ ],
  "Intel": [
   {
    "platform": "workday",
@@ -348,6 +377,17 @@
   }
  ],
  "Panasonic Holdings": [],
+ "Plexus": [
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "plexus",
+    "name": "Plexus"
+   },
+   "india_jobs": 0,
+   "site_total": 2
+  }
+ ],
  "Qorvo": [],
  "Quanta Computer": [],
  "Rambus": [],
@@ -358,6 +398,7 @@
  "STMicroelectronics": [],
  "Samsung": [],
  "SanDisk": [],
+ "ScanSource": [],
  "Seagate": [],
  "Skyworks Solutions": [],
  "Sony": [],
@@ -445,6 +486,7 @@
    "facet": false
   }
  ],
+ "TTM Technologies": [],
  "Taiwan Semiconductor Manufacturing": [
   {
    "platform": "greenhouse",

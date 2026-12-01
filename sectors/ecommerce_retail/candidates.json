@@ -193,6 +193,11 @@
    "name": "Tractor Supply",
    "section": null,
    "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Dollar Tree",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
   }
  ],
  "configured_elsewhere": [

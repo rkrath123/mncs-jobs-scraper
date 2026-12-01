@@ -760,5 +760,71 @@
   "gaming": [
    "Sony Interactive Entertainment"
   ]
+ },
+ "additions_india_mnc_audit_external": {
+  "_note": "From india_mnc_audit_bundle/external_universe_not_in_repo.csv: of 1,940 rows, those already in the repo under any name, India-origin, policy-excluded (IT services, staffing, consulting, EPC) and rows the audit already found to have no India jobs were dropped; this is the shortlist of product companies with a plausible India office.",
+  "software_cloud": [
+   "Akamai Technologies",
+   "Insight Enterprises",
+   "Groupon"
+  ],
+  "semiconductors_hardware": [
+   "Benchmark Electronics",
+   "Plexus",
+   "TTM Technologies",
+   "Avnet",
+   "Ingram Micro Holding",
+   "ScanSource"
+  ],
+  "fintech": [
+   "Discover Financial Services",
+   "Primerica",
+   "Guardian Life Insurance",
+   "Edward Jones",
+   "Pacific Life",
+   "Securian Financial Group",
+   "Rocket Companies",
+   "H&R Block",
+   "Mutual of Omaha Insurance"
+  ],
+  "industrial_manufacturing": [
+   "Hyster-Yale Materials Handling",
+   "Generac Holdings",
+   "Toro",
+   "Middleby",
+   "Acuity Brands",
+   "Herman Miller",
+   "Steelcase",
+   "Greif",
+   "Sonoco Products",
+   "Silgan Holdings",
+   "WestRock",
+   "Graphic Packaging Holding"
+  ],
+  "aerospace_defence": [
+   "Triumph Group"
+  ],
+  "chemicals_materials": [
+   "PPG Industries",
+   "RPM International"
+  ],
+  "fashion_lifestyle": [
+   "Levi Strauss"
+  ],
+  "ecommerce_retail": [
+   "Dollar Tree"
+  ],
+  "hospitality": [
+   "Hyatt Hotels"
+  ],
+  "healthcare_pharma": [
+   "CooperCompanies"
+  ],
+  "logistics_transport": [
+   "Hertz Global Holdings"
+  ],
+  "data_information": [
+   "Iron Mountain"
+  ]
  }
 }

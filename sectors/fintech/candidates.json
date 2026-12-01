@@ -363,6 +363,46 @@
    "name": "FM Global",
    "section": null,
    "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Discover Financial Services",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Primerica",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Guardian Life Insurance",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Edward Jones",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Pacific Life",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Securian Financial Group",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Rocket Companies",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Mutual of Omaha Insurance",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
   }
  ],
  "configured_elsewhere": [
@@ -778,6 +818,12 @@
    "name": "Bread Financial",
    "section": null,
    "subgroup": "fortune1000",
+   "configured_in": "fintech"
+  },
+  {
+   "name": "H&R Block",
+   "section": null,
+   "subgroup": "india_mnc_audit_external",
    "configured_in": "fintech"
   }
  ]

@@ -168,6 +168,51 @@
    "name": "Keyence",
    "section": null,
    "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Generac Holdings",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Toro",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Middleby",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Steelcase",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Greif",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Sonoco Products",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Silgan Holdings",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "WestRock",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Graphic Packaging Holding",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
   }
  ],
  "configured_elsewhere": [
@@ -385,6 +430,24 @@
    "name": "Konecranes",
    "section": null,
    "subgroup": "india_mnc_audit",
+   "configured_in": "industrial_manufacturing"
+  },
+  {
+   "name": "Hyster-Yale Materials Handling",
+   "section": null,
+   "subgroup": "india_mnc_audit_external",
+   "configured_in": "industrial_manufacturing"
+  },
+  {
+   "name": "Acuity Brands",
+   "section": null,
+   "subgroup": "india_mnc_audit_external",
+   "configured_in": "industrial_manufacturing"
+  },
+  {
+   "name": "Herman Miller",
+   "section": null,
+   "subgroup": "india_mnc_audit_external",
    "configured_in": "industrial_manufacturing"
   }
  ]

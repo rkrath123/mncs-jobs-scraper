@@ -49,6 +49,17 @@
  ],
  "Hilton": [],
  "Hyatt": [],
+ "Hyatt Hotels": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "hyatthotels",
+    "name": "Hyatt Hotels"
+   },
+   "india_jobs": 1,
+   "site_total": 1
+  }
+ ],
  "IHG Hotels & Resorts": [],
  "Mandarin Oriental": [
   {

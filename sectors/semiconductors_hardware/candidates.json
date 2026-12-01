@@ -203,6 +203,26 @@
    "name": "Veeco Instruments",
    "section": null,
    "subgroup": "india_mnc_audit"
+  },
+  {
+   "name": "Benchmark Electronics",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "Plexus",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "TTM Technologies",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
+  },
+  {
+   "name": "ScanSource",
+   "section": null,
+   "subgroup": "india_mnc_audit_external"
   }
  ],
  "configured_elsewhere": [
@@ -372,6 +392,18 @@
    "name": "TD Synnex",
    "section": null,
    "subgroup": "fortune_global_500",
+   "configured_in": "semiconductors_hardware"
+  },
+  {
+   "name": "Avnet",
+   "section": null,
+   "subgroup": "india_mnc_audit_external",
+   "configured_in": "semiconductors_hardware"
+  },
+  {
+   "name": "Ingram Micro Holding",
+   "section": null,
+   "subgroup": "india_mnc_audit_external",
    "configured_in": "semiconductors_hardware"
   }
  ]

@@ -25,6 +25,7 @@
    "facet": true
   }
  ],
+ "Acuity Brands": [],
  "Alfa Laval": [
   {
    "platform": "workday",
@@ -182,7 +183,10 @@
    "facet": false
   }
  ],
+ "Generac Holdings": [],
+ "Graphic Packaging Holding": [],
  "Gree Electric Appliances": [],
+ "Greif": [],
  "Grundfos": [],
  "Haier Smart Home": [
   {
@@ -206,6 +210,7 @@
    "site_total": 101
   }
  ],
+ "Herman Miller": [],
  "Hexagon": [],
  "Hitachi": [
   {
@@ -222,6 +227,20 @@
   }
  ],
  "Hubbell": [],
+ "Hyster-Yale Materials Handling": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "hysteryale.wd1.myworkdayjobs.com",
+    "tenant": "hysteryale",
+    "site": "Hyster-YaleCareers",
+    "name": "Hyster-Yale Materials Handling"
+   },
+   "india_jobs": 1,
+   "site_total": 38,
+   "facet": false
+  }
+ ],
  "ITT Inc.": [
   {
    "platform": "smartrecruiters",
@@ -354,6 +373,7 @@
   }
  ],
  "Mattel": [],
+ "Middleby": [],
  "Midea Group": [],
  "Molex": [],
  "Newell Brands": [],
@@ -438,6 +458,8 @@
  ],
  "Sanmina": [],
  "Schaeffler": [],
+ "Silgan Holdings": [],
+ "Sonoco Products": [],
  "Stanley Black & Decker": [
   {
    "platform": "workday",
@@ -452,6 +474,7 @@
    "facet": true
   }
  ],
+ "Steelcase": [],
  "TE Connectivity": [],
  "Terex": [
   {
@@ -479,6 +502,7 @@
   }
  ],
  "Timken": [],
+ "Toro": [],
  "Trane Technologies": [
   {
    "platform": "workday",
@@ -519,6 +543,7 @@
    "facet": true
   }
  ],
+ "WestRock": [],
  "Whirlpool": [],
  "Yaskawa": []
 }

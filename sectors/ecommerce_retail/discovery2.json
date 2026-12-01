@@ -179,6 +179,30 @@
   ],
   "unsupported": []
  },
+ "Dollar Tree": {
+  "hosts": [
+   "careers.dollartree.com",
+   "www.dollartree.com",
+   "dollartree.com",
+   "careers.dollar.com",
+   "jobs.dollar.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Dollar Tree",
+     "host": "careers.dollartree.com",
+     "lang": "en_us",
+     "page_id": "page1",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.dollartree.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Etsy": {
   "hosts": [
    "careers.etsy.com",

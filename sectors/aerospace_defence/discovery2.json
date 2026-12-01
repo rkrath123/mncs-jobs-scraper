@@ -464,6 +464,27 @@
   "results": [],
   "unsupported": []
  },
+ "Triumph Group": {
+  "hosts": [
+   "www.triumph.com",
+   "triumph.com",
+   "careers.triumphgroup.com",
+   "www.triumphgroup.com",
+   "triumphgroup.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Triumph Group",
+     "host": "careers.triumphgroup.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.triumphgroup.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Viasat": {
   "hosts": [
    "careers.viasat.com"

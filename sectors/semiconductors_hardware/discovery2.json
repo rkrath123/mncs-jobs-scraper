@@ -90,6 +90,25 @@
   ],
   "unsupported": []
  },
+ "Avnet": {
+  "hosts": [
+   "www.avnet.com",
+   "avnet.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Benchmark Electronics": {
+  "hosts": [
+   "www.benchmarkelectronics.com",
+   "careers.benchmark-electronics.com",
+   "jobs.benchmark-electronics.com",
+   "www.benchmark-electronics.com",
+   "benchmark-electronics.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Cadence Design Systems": {
   "hosts": [
    "www.cadencedesign.com",
@@ -185,6 +204,24 @@
     },
     "india_jobs": 0,
     "found_on": "careers.garmin.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Ingram Micro Holding": {
+  "hosts": [
+   "www.ingram.com",
+   "ingram.com"
+  ],
+  "results": [
+   {
+    "platform": "smartrecruiters",
+    "config": {
+     "name": "Ingram Micro Holding",
+     "company_id": "IngramBargeCompany"
+    },
+    "india_jobs": 0,
+    "found_on": "www.ingram.com"
    }
   ],
   "unsupported": []
@@ -303,6 +340,27 @@
   "results": [],
   "unsupported": []
  },
+ "Plexus": {
+  "hosts": [
+   "jobs.plexus.com",
+   "www.plexus.com",
+   "plexus.com"
+  ],
+  "results": [
+   {
+    "platform": "eightfold",
+    "config": {
+     "name": "Plexus",
+     "host": "plexus.eightfold.ai",
+     "domain": "plexus.com",
+     "api": "pcsx"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.plexus.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Qorvo": {
   "hosts": [
    "careers.qorvo.com",
@@ -404,6 +462,14 @@
   "results": [],
   "unsupported": []
  },
+ "ScanSource": {
+  "hosts": [
+   "www.scansource.com",
+   "scansource.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Seagate": {
   "hosts": [
    "careers.seagate.com",
@@ -484,6 +550,14 @@
     "found_on": "careers.tdsynnex.com"
    }
   ],
+  "unsupported": []
+ },
+ "TTM Technologies": {
+  "hosts": [
+   "www.ttmtechnologies.com",
+   "ttmtechnologies.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Taiwan Semiconductor Manufacturing": {
