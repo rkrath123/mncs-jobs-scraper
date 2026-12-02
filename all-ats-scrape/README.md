@@ -95,7 +95,7 @@ The snapshot time shown in the report is read from `snapshot.txt` in the dated f
 
 ### Posting dates from the job's own page
 
-Stapply has no posting date for some ATSs, or only for some of their jobs. For these ATSs the script reads the date from the job's own page: **Workday** (its JSON endpoint), **SuccessFactors**, **recruiterbox**, **pinpoint**, **personio**, **talentbrew**, **ycombinator** and **avature** (only the Avature sites that show a "Date" field, such as Lenovo and Xerox). It uses `curl` (Workday throttles Python's `urllib`). Results are saved in `all-ats-scrape/posted_dates.json`, shared by all dates and keyword runs. A job's posting date never changes, so the first run takes about 15-20 minutes and later runs only look up newly seen jobs. Use `--skip-page-dates` to skip the lookup.
+Stapply has no posting date for some ATSs, or only for some of their jobs. For these ATSs the script reads the date from the job's own page: **Workday** (its JSON endpoint), **SuccessFactors**, **recruiterbox**, **pinpoint**, **personio**, **talentbrew**, **ycombinator**, **icims**, **hiringthing** and **avature** (only the Avature sites that show a "Date" field, such as Lenovo and Xerox). It uses `curl` (Workday throttles Python's `urllib`). Results are saved in `all-ats-scrape/posted_dates.json`, shared by all dates and keyword runs. A job's posting date never changes, so the first run takes about 15-20 minutes and later runs only look up newly seen jobs. Use `--skip-page-dates` to skip the lookup.
 
 ATSs that publish no posting date anywhere stay "n/a": **manatal**, **jobvite**, **jazzhr**, **google**, **tesla**, and Avature sites without a date field (BMC, EA, Harman and others). A few jobs on the ATSs above also stay "n/a" when their site blocks the lookup (for example HTTP 403) or the job was removed. SuccessFactors sites that show the date as `1/16/26` are read as month/day/year.
 
@@ -114,4 +114,4 @@ ATSs that publish no posting date anywhere stay "n/a": **manatal**, **jobvite**,
 - Matching uses plain text rules (word boundaries for short terms like `sre` and `hpc`). Different spellings may be missed.
 - India is detected from `country_iso`, the word "india" in the location (not "Little India, Singapore"), a listed city at the start of a word, or the bare codes some ATSs use instead of a place (`IN`, `IND-BLR-...`, `IN - HYD-...`, `Remote, in`, `Kochi, IN, 682303`). Remote jobs with no India location are not included.
 - The dataset date for Breezy is often months too late, so Breezy jobs always use the date on their own page.
-- HCLTech (about 2,200 jobs) and other sites whose pages show no date stay "n/a".
+- HCLTech (about 2,200 jobs) and other SuccessFactors sites whose pages show no date: the script reads the date from the site's RSS feed instead (one request per site and keyword). The feed lists only the 20 newest jobs per search, so only recent jobs get a date (about 100 of HCLTech's); older ones stay "n/a".

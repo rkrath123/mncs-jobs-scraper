@@ -20,6 +20,7 @@ import re
 import subprocess
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import webbrowser
 from concurrent.futures import ThreadPoolExecutor
@@ -144,6 +145,8 @@ if not BUILD_ONLY:
 # (curl: Workday throttles Python's urllib but not curl) and remember it in all-ats-scrape/posted_dates.json. A job's posting
 # date never changes, so after the first run only newly seen jobs are looked up.
 # ATSs with no date anywhere (manatal, jobvite, jazzhr, google, ...) stay n/a.
+# SuccessFactors sites that hide the date on the job page (HCLTech, BASF, ...) still publish it in their RSS feed, see
+# fill_from_sf_rss.
 DATES_CACHE = Path("all-ats-scrape/posted_dates.json")
 WD_LOCALE = re.compile(r"^[a-z]{2}([-_][A-Za-z]{2})?$")
 # ats_type -> how to read the date from the job's page (regexes tried in order, first match wins)
@@ -156,6 +159,8 @@ PAGE_DATE_ATS = {
     "pinpoint": [r'"datePosted"\s*:\s*"([^"]+)"'],
     "talentbrew": [r'"datePosted"\s*:\s*"([^"]+)"'],
     "ycombinator": [r'"datePosted"\s*:\s*"([^"]+)"'],
+    "icims": [r'"datePosted"\s*:\s*"([^"]+)"'],
+    "hiringthing": [r'"datePosted"\s*:\s*"([^"]+)"'],
     "personio": [r'published_at\\?"\s*:\s*\\?"([^"\\]+)'],
     # Only some Avature sites show a date (e.g. Lenovo, Xerox); others have none and stay n/a.
     "avature": [r'field__label">\s*Date:?\s*</div>\s*<div[^>]*>\s*([^<]+?)\s*</div>'],
@@ -241,6 +246,40 @@ def lookup_date(job):
     return False, None
 
 
+def fill_from_sf_rss(d, cache, terms):
+    """SuccessFactors jobs still without a date: read it from the site's RSS feed (the 20 newest jobs per search).
+    One request per (site, keyword), not per job. Older jobs the feed no longer lists stay n/a."""
+    sf = d["ats_type"].eq("successfactors") & d["posted_at"].eq("")
+    sf &= ~d["url"].map(lambda u: bool(cache.get(u)))  # the page lookup found nothing
+    if not sf.any():
+        return
+    hosts = sorted({urlparse(u).netloc for u in d.loc[sf, "url"]})
+    queries = [(h, t) for h in hosts for t in terms]
+
+    def feed(q):
+        host, term = q
+        kw = urllib.parse.quote(f'({term}) AND locationSearch:(India)', safe="():")
+        _, body = http_get(f"https://{host}/services/rss/job/?locale=en_GB&keywords={kw}")
+        return [(host, l.split("?")[0].rstrip("/").rsplit("/", 1)[-1], to_iso_date_rss(p))
+                for p, l in re.findall(r"<pubDate>([^<]*)</pubDate><link>([^<]*)</link>", body.replace("&amp;", "&"))]
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        dates = {(h, jid): day for res in pool.map(feed, queries) for h, jid, day in res if day}
+    found = 0
+    for u in d.loc[sf, "url"]:
+        day = dates.get((urlparse(u).netloc, u.rstrip("/").rsplit("/", 1)[-1]))
+        if day:
+            cache[u] = day
+            found += 1
+    print(f"SuccessFactors RSS feeds: {found} of {int(sf.sum())} jobs without a page date now have one", flush=True)
+
+
+def to_iso_date_rss(pub):
+    """'Wed, 02 Dec 2026 2:00:00 GMT' -> '2026-12-02' (None for a placeholder item)."""
+    m = re.search(r"\d{1,2} \w{3} \d{4}", pub)
+    return dt.datetime.strptime(m.group(0), "%d %b %Y").date().isoformat() if m else None
+
+
 def fill_posted_dates(d):
     cache = json.loads(DATES_CACHE.read_text()) if DATES_CACHE.exists() else {}
     override = d["ats_type"].isin(OVERRIDE_DATE_ATS)
@@ -262,6 +301,10 @@ def fill_posted_dates(d):
             DATES_CACHE.write_text(json.dumps(cache))
     page = d.loc[undated, "url"].map(cache).fillna("")
     d.loc[undated, "posted_at"] = page.where(page != "", d.loc[undated, "posted_at"])
+    fill_from_sf_rss(d, cache, [LABEL.get(k, k) for k in KW])
+    DATES_CACHE.write_text(json.dumps(cache))
+    page = d["url"].map(cache).fillna("")
+    d["posted_at"] = page.where((page != "") & d["ats_type"].eq("successfactors") & d["posted_at"].eq(""), d["posted_at"])
 
 
 SNAPSHOT = (folder / "snapshot.txt").read_text().strip()  # manifest generated_at
