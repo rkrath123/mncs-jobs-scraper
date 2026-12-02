@@ -6,6 +6,10 @@ on:
     - cron: "7 * * * *"
   workflow_dispatch:
     inputs:
+      keywords:
+        description: "Keywords (comma separated)"
+        type: string
+        default: "Reliability Manager,Lead SRE,sre,devops,kubernetes,mlops,ai platform,ai infrastructure,langchain,langgraph,RAG,FDE,Forward Deployed Engineer"
       publish:
         description: "Publish to gh-pages (untick to only keep the report as a run artifact)"
         type: boolean
@@ -13,6 +17,10 @@ on:
 
 permissions:
   contents: write
+
+env:
+  # Scheduled runs have no inputs, so they fall back to the same list as the input's default.
+  KEYWORDS: ${{ inputs.keywords || 'Reliability Manager,Lead SRE,sre,devops,kubernetes,mlops,ai platform,ai infrastructure,langchain,langgraph,RAG,FDE,Forward Deployed Engineer' }}
 
 concurrency:
   group: scrape
@@ -50,7 +58,7 @@ jobs:
           fi
 
       - name: Scrape shard ${{ matrix.shard }}/4
-        run: python3 scrape_all.py --keywords "Reliability Manager,Lead SRE,sre,devops,kubernetes,mlops,ai platform,ai infrastructure,langchain,langgraph,RAG,FDE,Forward Deployed Engineer" --shard ${{ matrix.shard }}/4 --dump-jobs shards/${{ matrix.shard }}.json
+        run: python3 scrape_all.py --keywords "$KEYWORDS" --shard ${{ matrix.shard }}/4 --dump-jobs shards/${{ matrix.shard }}.json
 
       - uses: actions/upload-artifact@v4
         with:
@@ -93,7 +101,7 @@ jobs:
           path: shards
 
       - name: Merge the shards into one report
-        run: python3 scrape_all.py --keywords "Reliability Manager,Lead SRE,sre,devops,kubernetes,mlops,ai platform,ai infrastructure,langchain,langgraph,RAG,FDE,Forward Deployed Engineer" --merge-jobs shards
+        run: python3 scrape_all.py --keywords "$KEYWORDS" --merge-jobs shards
 
       - name: Build site
         run: python3 tools/build_site.py site --keep-days 30
