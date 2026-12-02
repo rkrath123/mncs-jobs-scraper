@@ -361,7 +361,7 @@ tr:hover td{background:#16213a}a{color:#60a5fa;text-decoration:none}a:hover{text
 .mut{color:var(--mut)}.dtag{background:#3a2e0b}.wtag{background:#0b3a2a}
 </style></head><body>
 <header><h1>__H1__</h1>
-<div class="sub">Keywords: __KEYWORDS__, searched in job title and job description. Blue tag = found in title, amber tag = found in description only. Source: Stapply hosted dataset, snapshot <span id="snap"></span>. Dates are the posting date reported by the ATS; many ATSs (Workday, SuccessFactors) don't report one.</div></header>
+<div class="sub">Keywords: __KEYWORDS__, searched in job title and job description. Blue tag = found in title, amber tag = found in description only. Source: Stapply hosted dataset, snapshot <span id="snap"></span>. Report generated __GENERATED__. Dates are the posting date reported by the ATS; many ATSs (Workday, SuccessFactors) don't report one.</div></header>
 <div class="bar">
  <div class="chips" id="days"></div>
  <label>Relative to
@@ -484,6 +484,7 @@ else:
     h1 = "India jobs: DevOps · Kubernetes · AI Engineer · HPC · MLOps"
 html = (html.replace("__TITLE__", title).replace("__H1__", h1)
         .replace("__KEYWORDS__", ", ".join(LABEL.get(k, k) for k in KEYS))
+        .replace("__GENERATED__", dt.datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %Z"))
         .replace("__DATA__", data).replace("__SNAP__", SNAPSHOT))
 report_path = folder / "india_jobs_report.html"
 report_path.write_text(html, encoding="utf-8")
