@@ -373,6 +373,34 @@ def fill_from_jobvite(d, cache):
             d.at[i, "posted_at"] = day
 
 
+def sf_closed(url):
+    """SuccessFactors job page -> (cacheable, is the job closed?). A taken-down job answers 404/410, or still loads
+    an error page / "not available at this time" message instead of the job."""
+    code, page = http_get(url)
+    if code in ("404", "410"):
+        return True, True
+    if code != "200":
+        return False, False
+    return True, "errorpage/?errortype" in page or "not available at this time" in page
+
+
+def drop_closed_sf(d, cache):
+    """Remove SuccessFactors jobs that are no longer open (they only show n/a and can't be applied to).
+    Only jobs still without a date are checked, once each (key 'sfclosed:<url>': '1' closed, '0' open)."""
+    sf = d["ats_type"].eq("successfactors") & d["posted_at"].eq("")
+    todo = [u for u in d.loc[sf, "url"] if "sfclosed:" + u not in cache]
+    if todo:
+        print(f"Checking {len(todo)} undated SuccessFactors jobs for closed ones ...", flush=True)
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            for u, (ok, closed) in zip(todo, pool.map(sf_closed, todo)):
+                if ok:
+                    cache["sfclosed:" + u] = "1" if closed else "0"
+    closed = sf & d["url"].map(lambda u: cache.get("sfclosed:" + u) == "1")
+    if closed.any():
+        print(f"  dropping {int(closed.sum())} closed SuccessFactors jobs", flush=True)
+    return d[~closed]
+
+
 def fill_posted_dates(d):
     cache = json.loads(DATES_CACHE.read_text()) if DATES_CACHE.exists() else {}
     override = d["ats_type"].isin(OVERRIDE_DATE_ATS)
@@ -395,9 +423,11 @@ def fill_posted_dates(d):
     fill_from_sf_api(d, cache)
     fill_from_jobvite(d, cache)
     fill_from_google(d, cache)
-    DATES_CACHE.write_text(json.dumps(cache))
     page = d.loc[undated, "url"].map(cache).fillna("")
     d.loc[undated, "posted_at"] = page.where(page != "", d.loc[undated, "posted_at"])
+    d = drop_closed_sf(d, cache)
+    DATES_CACHE.write_text(json.dumps(cache))
+    return d
 
 
 SNAPSHOT = (folder / "snapshot.txt").read_text().strip()  # manifest generated_at
@@ -405,7 +435,7 @@ KEYS = list(KW)
 d = pd.read_parquet(folder / "india_raw.parquet").fillna("")
 d = d.drop_duplicates(subset=["url"]).copy()
 if not cli.skip_page_dates:
-    fill_posted_dates(d)
+    d = fill_posted_dates(d)
 # ISO8601: the ATSs mix formats (Z / +00:00 / -04:00 / no timezone / fractional seconds); without it pandas 3
 # guesses one format from the first row and turns every row in another format into NaT (shown as n/a).
 d["posted_at"] = pd.to_datetime(d["posted_at"], errors="coerce", utc=True, format="ISO8601")
