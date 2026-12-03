@@ -178,6 +178,10 @@ PAGE_DATE_ATS = {
     "ycombinator": [r'"datePosted"\s*:\s*"([^"]+)"'],
     "icims": [r'"datePosted"\s*:\s*"([^"]+)"'],
     "hiringthing": [r'"datePosted"\s*:\s*"([^"]+)"'],
+    "careerplug": [r'"datePosted"\s*:\s*"([^"]+)"'],
+    "gupy": [r'"datePosted"\s*:\s*"([^"]+)"'],
+    "meta": [r'"datePosted"\s*:\s*"([^"]+)"'],
+    "hrmos": [r'"datePosted"\s*:\s*"([^"]+)"'],
     "personio": [r'published_at\\?"\s*:\s*\\?"([^"\\]+)'],
     # Only some Avature sites show a date (e.g. Lenovo, Xerox); others have none and stay n/a.
     "avature": [r'field__label">\s*Date:?\s*</div>\s*<div[^>]*>\s*([^<]+?)\s*</div>'],
@@ -386,6 +390,7 @@ def fill_from_jobvite(d, cache):
 # the job is checked (page text, page status or the ATS's public API) and left out of the report if it is closed.
 # ATSs whose pages always load (JS apps: oracle, eightfold, workable, darwinbox, icims, ...) are not checked.
 CLOSED_RECHECK_DAYS = 14  # an open job is looked at again after this many days; a closed one stays closed
+CLOSED_WINDOW_DAYS = 14  # only jobs posted in the last this many days are checked
 CLOSED_BUDGET = 600  # seconds per run spent on these checks; unchecked jobs are done in the next run
 # page says so (matched in the lower-cased page)
 CLOSED_TEXT = {
@@ -506,7 +511,11 @@ def drop_closed(d, cache):
     'closed:<url>' in the cache: '1' closed, '0:<date checked>' open."""
     today = dt.date.today()
     stale = (today - dt.timedelta(days=CLOSED_RECHECK_DAYS)).isoformat()
-    check = d["ats_type"].isin(CLOSED_CHECK)
+    # only jobs from the last CLOSED_WINDOW_DAYS days are looked at (older ones are not what anyone is after); jobs
+    # with no date only for the two ATSs whose closed jobs end up undated (HCL & co, Google)
+    recent = d["posted_at"].str[:10] >= (today - dt.timedelta(days=CLOSED_WINDOW_DAYS)).isoformat()
+    undated = d["posted_at"].eq("") & d["ats_type"].isin(("successfactors", "google"))
+    check = d["ats_type"].isin(CLOSED_CHECK) & (recent | undated)
     todo = []
     for a, u, p in zip(d.loc[check, "ats_type"], d.loc[check, "url"], d.loc[check, "posted_at"]):
         v = cache.get("closed:" + u)
@@ -537,7 +546,7 @@ def drop_closed(d, cache):
         finally:
             pool.shutdown(wait=False, cancel_futures=True)
             DATES_CACHE.write_text(json.dumps(cache))
-    closed = check & d["url"].map(lambda u: cache.get("closed:" + u) == "1")
+    closed = d["ats_type"].isin(CLOSED_CHECK) & d["url"].map(lambda u: cache.get("closed:" + u) == "1")
     # Jobvite: a job that is not in its company's feed any more was taken down (cached without a date)
     closed |= d["ats_type"].eq("jobvite") & d["url"].map(lambda u: u in cache and cache[u] is None)
     if closed.any():
