@@ -74,9 +74,9 @@ if BUILD_ONLY and not raw_path.exists():
 folder.mkdir(parents=True, exist_ok=True)
 
 # India cities: used by the extract (a job is kept if its location mentions one) and for the report's City filter.
-cities = ["bengaluru","bangalore","hyderabad","pune","mumbai","chennai","delhi","gurgaon","gurugram","noida","kolkata","ahmedabad","kochi","coimbatore","thiruvananthapuram","trivandrum","indore","jaipur","chandigarh","mohali","nagpur","vadodara","bhubaneswar","lucknow","mysore","mysuru","visakhapatnam","surat","bhopal","vijayawada","madurai","kozhikode","mangalore","mangaluru","nashik","patna","ranchi","dehradun","faridabad","ghaziabad","thane","gandhinagar","cochin"]
+cities = ["bengaluru","bangalore","hyderabad","pune","mumbai","chennai","delhi","gurgaon","gurugram","noida","kolkata","ahmedabad","kochi","coimbatore","thiruvananthapuram","trivandrum","indore","jaipur","chandigarh","mohali","nagpur","vadodara","bhubaneswar","lucknow","mysore","mysuru","visakhapatnam","surat","bhopal","vijayawada","madurai","kozhikode","mangalore","mangaluru","nashik","patna","ranchi","dehradun","faridabad","ghaziabad","thane","gandhinagar","cochin","baner","gurgoan"]
 # spelling variants -> one display name; every other city is shown as its own name, capitalised
-CITY_NAME = {"bangalore": "Bengaluru", "gurgaon": "Gurugram", "mysore": "Mysuru", "trivandrum": "Thiruvananthapuram", "mangalore": "Mangaluru", "cochin": "Kochi"}
+CITY_NAME = {"bangalore": "Bengaluru", "gurgaon": "Gurugram", "mysore": "Mysuru", "trivandrum": "Thiruvananthapuram", "mangalore": "Mangaluru", "cochin": "Kochi", "baner": "Pune", "gurgoan": "Gurugram"}
 CITY_RX = [(CITY_NAME.get(c, c.title()), re.compile(r"(?<![^\W_])" + re.escape(c))) for c in cities]
 
 
@@ -110,15 +110,18 @@ if not BUILD_ONLY:
         "country_iso='IN'",
         "regexp_matches(replace(lower(location), 'little india', ''), '\\bindia\\b')",
         "(regexp_matches(lower(location), '(^|[^\\pL])(" + "|".join(cities) + ")') AND NOT (coalesce(country_iso, '') NOT IN ('', 'IN')"
-        f" AND NOT regexp_matches(lower(location), '{marker}') AND NOT regexp_matches(location, '[|;]')))",
+        f" AND NOT regexp_matches(lower(location), '{marker}') AND NOT regexp_matches(location, '[|;/]')))",
         "regexp_matches(location, '^IN-([A-Z]{2}-|Goa|Rajasthan|Karnataka|Uttarakhand|Maharashtra|Gujarat|Kerala|Haryana|Punjab|Delhi)')",
         "regexp_matches(lower(location), ', ?ind($|[,;])')",
+        "regexp_matches(location, '[|;] ?IND-')",  # "Colombo, Sri Lanka | IND-BLR-..."
+        "regexp_matches(location, '^(MH|KA|TN|TS|AP|DL|HR|UP|GJ|WB|RJ|KL), IN$')",  # "MH, IN"
+        "regexp_matches(lower(location), '[(;] ?in ?;|; ?in ?\\)')",  # "Remote (IN; BR; AR)"
         # a job open in several countries: the dataset lists them all in `locations`, `location` is only the first
         "regexp_matches(coalesce(locations, ''), '\"country_iso\":\"IN\"')",
         "lower(trim(location)) = 'in'",
         "regexp_matches(lower(location), '^ind[- ]|^in ?- ?(tdc|hyd|blr|remote)')",
         "regexp_matches(location, ', in$')",
-        "regexp_matches(lower(location), ', in, [0-9]{6}$')",
+        "regexp_matches(lower(location), ', in, [0-9]{3} ?[0-9]{3}$')",
     ])
 
     def flags(col, suffix):
