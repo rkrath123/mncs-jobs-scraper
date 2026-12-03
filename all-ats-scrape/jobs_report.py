@@ -145,6 +145,7 @@ if not BUILD_ONLY:
     con.execute(f"""
     COPY (
      SELECT ats_type, company, title, location, country_iso, employment_type, department, posted_at, url, apply_url,
+            strftime(epoch_ms(('0x' || replace(substr(uuid, 1, 13), '-', ''))::BIGINT), '%Y-%m-%d') AS first_seen,
             {MODE},
             {flags('title','t')}, {flags('description','d')}
      FROM '{u}'
@@ -581,6 +582,15 @@ if not cli.skip_page_dates:
     d = fill_posted_dates(d)
 # ISO8601: the ATSs mix formats (Z / +00:00 / -04:00 / no timezone / fractional seconds); without it pandas 3
 # guesses one format from the first row and turns every row in another format into NaT (shown as n/a).
+# No posting date anywhere (manatal, jazzhr, ...): use the day the dataset first listed the job (its `uuid` is a UUIDv7
+# stamped then), shown as "first seen". The dataset's very first load (before FIRST_SEEN_FROM) listed everything that
+# was already open, so that day says nothing; those jobs stay n/a.
+FIRST_SEEN_FROM = "2026-11-18"
+d["fs"] = False
+if "first_seen" in d:
+    fs = d["posted_at"].eq("") & d["first_seen"].ge(FIRST_SEEN_FROM)
+    d.loc[fs, "posted_at"] = d.loc[fs, "first_seen"]
+    d.loc[fs, "fs"] = True
 d["posted_at"] = pd.to_datetime(d["posted_at"], errors="coerce", utc=True, format="ISO8601")
 d.loc[d.posted_at.dt.year < 2000, "posted_at"] = pd.NaT
 
@@ -597,6 +607,7 @@ for r in d.to_dict("records"):
     pa = r["posted_at"]
     rows.append({
         "t": int(pa.timestamp() * 1000) if pd.notna(pa) else None,
+        "fs": 1 if r["fs"] and pd.notna(pa) else 0,
         "m": "title" if tk else "description",
         "tk": tk, "dk": dk, "w": w,
         "ats": r["ats_type"], "company": r["company"], "title": r["title"],
@@ -692,9 +703,9 @@ $("reset").onclick=()=>{days=7;$("q").value="";$("topic").value="";$("city").val
   [...$("days").children].forEach(c=>c.classList.toggle("on",c.dataset.v==="7"));render()};
 document.querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortDir=sortK===k?-sortDir:(k==="t"?-1:1);sortK=k;render()});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function fmt(t){if(t==null)return'<span class="mut">n/a</span>';
+function fmt(t,fs){if(t==null)return'<span class="mut">n/a</span>';
   const n=Math.floor((ref()+IST)/DAY)-Math.floor((t+IST)/DAY),rel=n===0?"today":n===1?"yesterday":n>1?n+" days ago":"";
-  return new Date(t+IST).toISOString().slice(0,10)+(rel?` <span class="mut">${rel}</span>`:"")}
+  return new Date(t+IST).toISOString().slice(0,10)+(rel?` <span class="mut">${rel}</span>`:"")+(fs?' <span class="mut" title="The ATS gives no posting date; this is the day the job was first listed">(first seen)</span>':"")}
 // skip = a facet ("company"/"city") to leave out, so its dropdown counts reflect all the *other* active filters
 function render(){
   const c=cutoff(),wm=$("work").value,mt=$("match").value,top=$("topic").value,city=$("city").value,ats=$("ats").value,comp=$("company").value,q=$("q").value.toLowerCase(),und=$("undated").checked,r=ref();
@@ -727,7 +738,7 @@ function render(){
 }
 const CHUNK=150;let cur=[],shown=0;
 const WL={L:"remote (listed)",D:"remote (description)",M:"mentions remote",H:"hybrid"};
-const rowHtml=x=>`<tr><td>${fmt(x.t)}</td>
+const rowHtml=x=>`<tr><td>${fmt(x.t,x.fs)}</td>
    <td><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></td><td>${esc(x.company)}</td>
    <td>${esc(x.loc)}</td><td>${x.tk.map(t=>`<span class="tag">title: ${esc(t)}</span>`).join("")}${x.dk.map(t=>`<span class="tag dtag">desc: ${esc(t)}</span>`).join("")}</td><td>${x.w.map(c=>`<span class="tag wtag">${WL[c]}</span>`).join("")}</td><td>${esc(x.ats)}</td></tr>`;
 function more(){
