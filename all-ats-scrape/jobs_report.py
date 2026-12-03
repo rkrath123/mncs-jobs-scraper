@@ -450,6 +450,112 @@ def drop_closed(d, cache):
     return d[~closed]
 
 
+# ---------------------------------------------------------------- closed jobs without a date
+# A job that is still "n/a" at the end (no date from the dataset, its page, a feed or first-seen) is checked: if the
+# employer closed it, it is left out. Only these jobs are looked at, so it stays quick; the result is cached
+# ('closed:<url>': '1' closed, '0:<day checked>' open) and an open job is looked at again after CLOSED_RECHECK_DAYS.
+CLOSED_RECHECK_DAYS = 14
+CLOSED_BUDGET = 300  # seconds per run spent on these checks; unchecked jobs are done in the next run
+# page says so (matched in the lower-cased page)
+CLOSED_TEXT = {
+    "successfactors": ("errorpage/?errortype", "not available at this time", "this position has been filled"),
+    "zoho_recruit": ("this job posting is no longer available",),
+    "taleo": ("this job has moved or is no longer available",),
+}
+# the page answers 404/410 for a closed job (also checked for the ATSs above)
+CLOSED_STATUS = {"manatal", "personio", "pinpoint", "recruiterbox", "jibe", "meta"}
+_workday_slots = threading.Semaphore(3)  # Workday throttles harder than other sites
+
+
+def _closed_by_status(code):
+    return (True, True) if code in ("404", "410") else ((True, False) if code == "200" else (False, False))
+
+
+def closed_page(ats, url):
+    """(cacheable, is the job closed?) from the job page itself."""
+    code, page = http_get(url)
+    if code in ("404", "410"):
+        return True, True
+    if code != "200":
+        return False, False
+    if ats == "pinpoint":  # a closed job redirects to the company's job list
+        r = subprocess.run(["curl", "-sL", "-m", "30", "-A", "Mozilla/5.0", "-o", "/dev/null", "-w", "%{url_effective}", url],
+                           capture_output=True, text=True)
+        return True, bool(r.stdout) and "/postings/" not in urlparse(r.stdout).path
+    low = page.lower()
+    if ats not in ("successfactors", "phenom"):  # match what the visitor reads, not scripts and attributes
+        low = re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style).*?</\1>", " ", low, flags=re.S))
+    return True, any(m in low for m in CLOSED_TEXT.get(ats, ()))
+
+
+def closed_google(url):
+    """A job Google took down still loads a page, but its job data (the first AF_initDataCallback block) is empty."""
+    code, page = http_get(url)
+    if code in ("404", "410"):
+        return True, True
+    if code != "200":
+        return False, False
+    return True, "key: 'ds:0', hash: '1', data:[]" in page
+
+
+def closed_workday(url):
+    try:
+        api = workday_api_url(url)
+    except ValueError:
+        return True, False
+    with _workday_slots:
+        for attempt in range(3):
+            code, _ = http_get(api)
+            if code != "429":
+                return _closed_by_status(code)
+            time.sleep(5 * (attempt + 1))
+    return False, False
+
+
+CLOSED_CHECK = {"google": closed_google, "workday": closed_workday}
+for _a in set(CLOSED_TEXT) | CLOSED_STATUS:
+    CLOSED_CHECK.setdefault(_a, lambda url, a=_a: closed_page(a, url))
+
+
+def drop_closed_undated(d):
+    """Leave out jobs with no date that are closed (see above)."""
+    cache = json.loads(DATES_CACHE.read_text()) if DATES_CACHE.exists() else {}
+    today = dt.date.today()
+    stale = (today - dt.timedelta(days=CLOSED_RECHECK_DAYS)).isoformat()
+    check = d["ats_type"].isin(CLOSED_CHECK) & d["posted_at"].isna()
+    todo = []
+    for a, u in zip(d.loc[check, "ats_type"], d.loc[check, "url"]):
+        v = cache.get("closed:" + u)
+        if v is None:
+            todo.append((0, a == "workday", a, u))
+        elif v != "1" and v[2:] < stale:
+            todo.append((1, a == "workday", a, u))
+    todo = [t[2:] for t in sorted(todo)]  # never checked first, slow Workday last
+    if todo:
+        print(f"Checking {len(todo)} undated jobs for closed ones ...", flush=True)
+        deadline = time.time() + CLOSED_BUDGET
+        pool = ThreadPoolExecutor(max_workers=8)
+        done = 0
+        try:
+            for n in range(0, len(todo), 200):
+                if time.time() > deadline:
+                    print(f"  time budget used up: {len(todo) - done} jobs are checked in the next run", flush=True)
+                    break
+                batch = todo[n:n + 200]
+                for (a, u), (ok, closed) in zip(batch, pool.map(lambda j: CLOSED_CHECK[j[0]](j[1]), batch)):
+                    if ok:
+                        cache["closed:" + u] = "1" if closed else f"0:{today.isoformat()}"
+                done += len(batch)
+                print(f"  {done}/{len(todo)}", flush=True)
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)
+            DATES_CACHE.write_text(json.dumps(cache))
+    closed = check & d["url"].map(lambda u: cache.get("closed:" + u) == "1")
+    if closed.any():
+        print(f"  leaving out {int(closed.sum())} closed jobs with no date", flush=True)
+    return d[~closed]
+
+
 def fill_posted_dates(d):
     cache = json.loads(DATES_CACHE.read_text()) if DATES_CACHE.exists() else {}
     override = d["ats_type"].isin(OVERRIDE_DATE_ATS)
@@ -500,6 +606,8 @@ d["posted_at"] = pd.to_datetime(d["posted_at"], errors="coerce", utc=True, forma
 d.loc[d.posted_at.dt.year < 2000, "posted_at"] = pd.NaT
 # a date found from the job's page can be older than the dataset's (or the dataset had none): drop what is too old
 d = d[~(d.posted_at < pd.Timestamp.now(tz="UTC").normalize() - pd.Timedelta(days=MAX_AGE_DAYS))]
+if not cli.skip_page_dates:
+    d = drop_closed_undated(d)
 
 rows = []
 for r in d.to_dict("records"):
