@@ -88,6 +88,7 @@ def job_cities(location):
 
 
 # ---------------------------------------------------------------- 1. extract
+MAX_AGE_DAYS = 14  # the report only has jobs posted in the last this many days (and jobs with no date)
 if not BUILD_ONLY:
     import duckdb
 
@@ -151,6 +152,7 @@ if not BUILD_ONLY:
             {flags('title','t')}, {flags('description','d')}
      FROM '{u}'
      WHERE ({loc}) AND (({any_t}) OR ({any_d}))
+       AND (coalesce(posted_at, '') = '' OR substr(posted_at, 1, 10) >= '{(dt.date.today() - dt.timedelta(days=MAX_AGE_DAYS)).isoformat()}')
     ) TO '{raw_path}' (FORMAT parquet)
     """)
     print(con.execute(f"select count(*) from '{raw_path}'").fetchall(), "->", raw_path)
@@ -496,6 +498,8 @@ if "first_seen" in d:
     d.loc[fs, "fs"] = 1
 d["posted_at"] = pd.to_datetime(d["posted_at"], errors="coerce", utc=True, format="ISO8601")
 d.loc[d.posted_at.dt.year < 2000, "posted_at"] = pd.NaT
+# a date found from the job's page can be older than the dataset's (or the dataset had none): drop what is too old
+d = d[~(d.posted_at < pd.Timestamp.now(tz="UTC").normalize() - pd.Timedelta(days=MAX_AGE_DAYS))]
 
 rows = []
 for r in d.to_dict("records"):
@@ -574,7 +578,7 @@ tr:hover td{background:#16213a}a{color:#60a5fa;text-decoration:none}a:hover{text
 const DATA=__DATA__;
 const SNAP=new Date("__SNAP__");
 const IST=5.5*3600e3, DAY=864e5;
-const OPTS=[["Today","today"],["1 day",1],["2 days",2],["3 days",3],["7 days",7],["30 days",30],["All",0]];
+const OPTS=[["Today","today"],["1 day",1],["2 days",2],["3 days",3],["7 days",7],["14 days",14]];
 let days=7, sortK="t", sortDir=-1;
 const $=id=>document.getElementById(id);
 $("snap").textContent=SNAP.toISOString().slice(0,16).replace("T"," ")+" UTC";

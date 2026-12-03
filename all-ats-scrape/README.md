@@ -71,7 +71,7 @@ python3 all-ats-scrape/jobs_report.py -k "terraform,golang,c++,container"
 
 ## 3. Using the report
 
-- **Date buttons:** Today, 1 day, 2 days, 3 days, 7 days, 30 days, All.
+- **Date buttons:** Today, 1 day, 2 days, 3 days, 7 days, 14 days. The report only holds jobs posted in the last 14 days (`MAX_AGE_DAYS` in `jobs_report.py`) plus jobs with no date; older ones are left out.
   - "Today" is the same calendar day in IST. The other buttons look back that many 24-hour periods.
   - **Relative to:** "snapshot time" measures from when the dataset was generated. "my current time" measures from your clock.
 - **Posted column:** the posting date plus how long ago it was (today, yesterday, N days ago), measured from the "Relative to" setting.
