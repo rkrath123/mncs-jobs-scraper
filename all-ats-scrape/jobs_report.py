@@ -142,17 +142,23 @@ if not BUILD_ONLY:
         "regexp_matches(lower(description), 'hybrid') AS desc_hybrid"
     )
 
+    # The day the dataset first listed a job (its `uuid` is a UUIDv7 stamped then). A job is posted before it is listed,
+    # so a job with no posting date that was first listed before the cutoff was posted before it too: it is left out
+    # (this removes most of the "n/a" jobs, e.g. all of the older manatal ones, without looking at any page).
+    FIRST_SEEN_SQL = "strftime(epoch_ms(('0x' || replace(substr(uuid, 1, 13), '-', ''))::BIGINT), '%Y-%m-%d')"
+    cutoff = (dt.date.today() - dt.timedelta(days=MAX_AGE_DAYS)).isoformat()
     any_t = " OR ".join(f"regexp_matches(lower(title), '{r}')" for r in KW.values())
     any_d = " OR ".join(f"regexp_matches(lower(description), '{r}')" for r in KW.values())
     con.execute(f"""
     COPY (
      SELECT ats_type, company, title, location, country_iso, employment_type, department, posted_at, url, apply_url,
-            strftime(epoch_ms(('0x' || replace(substr(uuid, 1, 13), '-', ''))::BIGINT), '%Y-%m-%d') AS first_seen,
+            {FIRST_SEEN_SQL} AS first_seen,
             {MODE},
             {flags('title','t')}, {flags('description','d')}
      FROM '{u}'
      WHERE ({loc}) AND (({any_t}) OR ({any_d}))
-       AND (coalesce(posted_at, '') = '' OR substr(posted_at, 1, 10) >= '{(dt.date.today() - dt.timedelta(days=MAX_AGE_DAYS)).isoformat()}')
+       AND ((coalesce(posted_at, '') <> '' AND substr(posted_at, 1, 10) >= '{cutoff}')
+            OR (coalesce(posted_at, '') = '' AND (uuid IS NULL OR {FIRST_SEEN_SQL} >= '{cutoff}')))
     ) TO '{raw_path}' (FORMAT parquet)
     """)
     print(con.execute(f"select count(*) from '{raw_path}'").fetchall(), "->", raw_path)
