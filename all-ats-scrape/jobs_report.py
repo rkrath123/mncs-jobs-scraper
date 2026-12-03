@@ -104,6 +104,7 @@ if not BUILD_ONLY:
     # another country, the text has no India marker and it is not a list of places (the dataset's country is the
     # first place of a list) ("Delhi, NY", "Surat Thani, Thailand", "Hyderabad, Pakistan");
     # the dataset's country is sometimes wrong ("Hyderabad, IN" filed under US), so a marker overrules it.
+    # A job open in several countries counts when India is one of them (see `locations` below).
     marker = "india|, ?in($|[,; ])|^in[- ]|^ind[- ]|, ?ind($|[,;])"
     loc = " OR ".join([
         "country_iso='IN'",
@@ -112,6 +113,8 @@ if not BUILD_ONLY:
         f" AND NOT regexp_matches(lower(location), '{marker}') AND NOT regexp_matches(location, '[|;]')))",
         "regexp_matches(location, '^IN-([A-Z]{2}-|Goa|Rajasthan|Karnataka|Uttarakhand|Maharashtra|Gujarat|Kerala|Haryana|Punjab|Delhi)')",
         "regexp_matches(lower(location), ', ?ind($|[,;])')",
+        # a job open in several countries: the dataset lists them all in `locations`, `location` is only the first
+        "regexp_matches(coalesce(locations, ''), '\"country_iso\":\"IN\"')",
         "lower(trim(location)) = 'in'",
         "regexp_matches(lower(location), '^ind[- ]|^in ?- ?(tdc|hyd|blr|remote)')",
         "regexp_matches(location, ', in$')",
