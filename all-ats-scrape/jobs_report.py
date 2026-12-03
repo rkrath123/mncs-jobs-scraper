@@ -373,31 +373,61 @@ def fill_from_jobvite(d, cache):
             d.at[i, "posted_at"] = day
 
 
-def sf_closed(url):
+CLOSED_MARKERS = ("errorpage/?errortype", "not available at this time", "this position has been filled")
+CLOSED_RECHECK_DAYS = 7
+
+
+def page_closed(url):
     """SuccessFactors job page -> (cacheable, is the job closed?). A taken-down job answers 404/410, or still loads
-    an error page / "not available at this time" message instead of the job."""
+    an error page / "not available at this time" / "this position has been filled" instead of the job."""
     code, page = http_get(url)
     if code in ("404", "410"):
         return True, True
     if code != "200":
         return False, False
-    return True, "errorpage/?errortype" in page or "not available at this time" in page
+    page = page.lower()
+    return True, any(m in page for m in CLOSED_MARKERS)
 
 
-def drop_closed_sf(d, cache):
-    """Remove SuccessFactors jobs that are no longer open (they only show n/a and can't be applied to).
-    Only jobs still without a date are checked, once each (key 'sfclosed:<url>': '1' closed, '0' open)."""
-    sf = d["ats_type"].eq("successfactors") & d["posted_at"].eq("")
-    todo = [u for u in d.loc[sf, "url"] if "sfclosed:" + u not in cache]
+def google_closed(url):
+    """Google careers job -> (cacheable, is the job closed?). A job that was taken down still loads a page, but its
+    job data (the first AF_initDataCallback block, 'ds:0') is empty."""
+    code, page = http_get(url)
+    if code in ("404", "410"):
+        return True, True
+    if code != "200":
+        return False, False
+    return True, "key: 'ds:0', hash: '1', data:[]" in page
+
+
+CLOSED_CHECK = {"successfactors": page_closed, "google": google_closed}
+
+
+def drop_closed(d, cache):
+    """Remove jobs that are no longer open: they can't be applied to and the dataset still lists them (their
+    cached posting date, if any, is from when they were open). A job found closed stays closed; an open one is
+    looked at again after CLOSED_RECHECK_DAYS days. Key 'closed:<url>': '1' closed, '0:<date checked>' open."""
+    today = dt.date.today()
+    fresh = (today - dt.timedelta(days=CLOSED_RECHECK_DAYS)).isoformat()
+    check = d["ats_type"].isin(CLOSED_CHECK)
+    todo = [(a, u) for a, u in zip(d.loc[check, "ats_type"], d.loc[check, "url"])
+            if (v := cache.get("closed:" + u)) is None or (v != "1" and v[2:] < fresh)]
     if todo:
-        print(f"Checking {len(todo)} undated SuccessFactors jobs for closed ones ...", flush=True)
-        with ThreadPoolExecutor(max_workers=8) as pool:
-            for u, (ok, closed) in zip(todo, pool.map(sf_closed, todo)):
+        print(f"Checking {len(todo)} jobs for closed ones ...", flush=True)
+        pool = ThreadPoolExecutor(max_workers=8)
+        try:
+            for n, ((a, u), (ok, closed)) in enumerate(zip(todo, pool.map(lambda j: CLOSED_CHECK[j[0]](j[1]), todo)), 1):
                 if ok:
-                    cache["sfclosed:" + u] = "1" if closed else "0"
-    closed = sf & d["url"].map(lambda u: cache.get("sfclosed:" + u) == "1")
+                    cache["closed:" + u] = "1" if closed else f"0:{today.isoformat()}"
+                if n % 500 == 0:
+                    print(f"  {n}/{len(todo)}", flush=True)
+                    DATES_CACHE.write_text(json.dumps(cache))
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)
+            DATES_CACHE.write_text(json.dumps(cache))
+    closed = check & d["url"].map(lambda u: cache.get("closed:" + u) == "1")
     if closed.any():
-        print(f"  dropping {int(closed.sum())} closed SuccessFactors jobs", flush=True)
+        print(f"  leaving out {int(closed.sum())} closed jobs", flush=True)
     return d[~closed]
 
 
@@ -425,7 +455,7 @@ def fill_posted_dates(d):
     fill_from_google(d, cache)
     page = d.loc[undated, "url"].map(cache).fillna("")
     d.loc[undated, "posted_at"] = page.where(page != "", d.loc[undated, "posted_at"])
-    d = drop_closed_sf(d, cache)
+    d = drop_closed(d, cache)
     DATES_CACHE.write_text(json.dumps(cache))
     return d
 
