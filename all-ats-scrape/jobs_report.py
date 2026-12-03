@@ -15,6 +15,7 @@ Output goes to all-ats-scrape/output/<date>/: snapshot.txt, india_raw.parquet, i
 """
 import argparse
 import datetime as dt
+import email.utils
 import json
 import re
 import subprocess
@@ -385,6 +386,59 @@ def fill_from_jobvite(d, cache):
             d.at[i, "posted_at"] = day
 
 
+def rss_day(item):
+    """Day of an RSS item's <pubDate> ('Thu, 03 Dec 2026 09:00:00 Z'), None if unreadable."""
+    m = re.search(r"<pubDate>\s*([^<]+?)\s*</pubDate>", item)
+    if not m:
+        return None
+    try:
+        return email.utils.parsedate_to_datetime(m.group(1).replace(" Z", " GMT")).date().isoformat()
+    except (TypeError, ValueError):
+        return None
+
+
+def fill_from_pageup(d, cache):
+    """PageUp job pages show no date, but the employer's RSS feed (one request per employer) lists every open job
+    with its <pubDate>. Jobs no longer in the feed were taken down and stay n/a. (Taleo Business Edition has such a
+    feed too, but its pubDate is the last refresh, later than the dataset's posting date, so it is not used.)"""
+    todo = d["ats_type"].eq("pageup") & d["posted_at"].eq("")
+    d.loc[todo, "posted_at"] = d.loc[todo, "url"].map(lambda u: cache.get(u) or "")
+    todo &= d["posted_at"].eq("") & ~d["url"].isin(cache)
+    keys = {}
+    for i in d.index[todo]:
+        u = urlparse(d.at[i, "url"])
+        if m := re.match(r"(.*/cw/[^/]+)/job/(\d+)", u.path):
+            keys[i] = (f"{u.scheme}://{u.netloc}{m.group(1)}/rss", m.group(2))
+    feeds_wanted = sorted({k[0] for k in keys.values()})
+    if not feeds_wanted:
+        return
+
+    def feed(url):
+        code, xml = http_get(url)
+        if code != "200":
+            return url, None
+        days = {}
+        for item in re.findall(r"<item>.*?</item>", xml, re.S):
+            if m := re.search(r"/job/(\d+)", item):
+                days[m.group(1)] = rss_day(item)
+        return url, days
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        feeds = dict(pool.map(feed, feeds_wanted))
+    for i, (feed_url, job) in keys.items():
+        if feeds.get(feed_url) is None:
+            continue  # feed unavailable: try again next run
+        day = feeds[feed_url].get(job)
+        cache[d.at[i, "url"]] = day
+        if day:
+            d.at[i, "posted_at"] = day
+
+
+# The dataset's very first load (before this day) listed everything that was already open, so a job's "first seen" day
+# only means something from this day on.
+FIRST_SEEN_FROM = "2026-11-18"
+
+
 # ---------------------------------------------------------------- closed jobs
 # The dataset keeps listing jobs after the employer closed them. For every ATS where closure can be told reliably,
 # the job is checked (page text, page status or the ATS's public API) and left out of the report if it is closed.
@@ -575,6 +629,7 @@ def fill_posted_dates(d):
             DATES_CACHE.write_text(json.dumps(cache))
     fill_from_sf_api(d, cache)
     fill_from_jobvite(d, cache)
+    fill_from_pageup(d, cache)
     fill_from_google(d, cache)
     page = d.loc[undated, "url"].map(cache).fillna("")
     d.loc[undated, "posted_at"] = page.where(page != "", d.loc[undated, "posted_at"])
@@ -594,12 +649,11 @@ if not cli.skip_page_dates:
 # No posting date anywhere (manatal, jazzhr, ...): use the day the dataset first listed the job (its `uuid` is a UUIDv7
 # stamped then), shown as "first seen". The dataset's very first load (before FIRST_SEEN_FROM) listed everything that
 # was already open, so that day says nothing; those jobs stay n/a.
-FIRST_SEEN_FROM = "2026-11-18"
-d["fs"] = False
+d["fs"] = 0
 if "first_seen" in d:
     fs = d["posted_at"].eq("") & d["first_seen"].ge(FIRST_SEEN_FROM)
     d.loc[fs, "posted_at"] = d.loc[fs, "first_seen"]
-    d.loc[fs, "fs"] = True
+    d.loc[fs, "fs"] = 1
 d["posted_at"] = pd.to_datetime(d["posted_at"], errors="coerce", utc=True, format="ISO8601")
 d.loc[d.posted_at.dt.year < 2000, "posted_at"] = pd.NaT
 
@@ -616,7 +670,7 @@ for r in d.to_dict("records"):
     pa = r["posted_at"]
     rows.append({
         "t": int(pa.timestamp() * 1000) if pd.notna(pa) else None,
-        "fs": 1 if r["fs"] and pd.notna(pa) else 0,
+        "fs": int(r["fs"]) if pd.notna(pa) else 0,
         "m": "title" if tk else "description",
         "tk": tk, "dk": dk, "w": w,
         "ats": r["ats_type"], "company": r["company"], "title": r["title"],
@@ -714,7 +768,7 @@ document.querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function fmt(t,fs){if(t==null)return'<span class="mut">n/a</span>';
   const n=Math.floor((ref()+IST)/DAY)-Math.floor((t+IST)/DAY),rel=n===0?"today":n===1?"yesterday":n>1?n+" days ago":"";
-  return new Date(t+IST).toISOString().slice(0,10)+(rel?` <span class="mut">${rel}</span>`:"")+(fs?' <span class="mut" title="The ATS gives no posting date; this is the day the job was first listed">(first seen)</span>':"")}
+  return new Date(t+IST).toISOString().slice(0,10)+(rel?` <span class="mut">${rel}</span>`:"")+(fs===1?' <span class="mut" title="The ATS gives no posting date; this is the day the job was first listed">(first seen)</span>':"")}
 // skip = a facet ("company"/"city") to leave out, so its dropdown counts reflect all the *other* active filters
 function render(){
   const c=cutoff(),wm=$("work").value,mt=$("match").value,top=$("topic").value,city=$("city").value,ats=$("ats").value,comp=$("company").value,q=$("q").value.toLowerCase(),und=$("undated").checked,r=ref();
