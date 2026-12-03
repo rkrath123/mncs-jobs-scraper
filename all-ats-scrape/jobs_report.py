@@ -98,11 +98,19 @@ if not BUILD_ONLY:
     u = "https://storage.stapply.ai/jobs/v1/all.parquet"
     # In India if: the country code says so, or the text says "India" (but not "Little India, Singapore"), or it names
     # a known city (at the start of a word: "Kağıthane" is not Thane), or it is a bare country code / site code that
-    # some ATSs use instead of a place ("IN", "IND-BLR-...", "IN - HYD-...", "Remote, in", "Kochi, IN, 682303").
+    # some ATSs use instead of a place ("IN", "IND-BLR-...", "IN - HYD-...", "Remote, in", "Kochi, IN, 682303",
+    # "IN-Rajasthan", "..., Rajasthan, IND"). A city name alone does not count when the dataset says the job is in
+    # another country, the text has no India marker and it is not a list of places (the dataset's country is the
+    # first place of a list) ("Delhi, NY", "Surat Thani, Thailand", "Hyderabad, Pakistan");
+    # the dataset's country is sometimes wrong ("Hyderabad, IN" filed under US), so a marker overrules it.
+    marker = "india|, ?in($|[,; ])|^in[- ]|^ind[- ]|, ?ind($|[,;])"
     loc = " OR ".join([
         "country_iso='IN'",
         "regexp_matches(replace(lower(location), 'little india', ''), '\\bindia\\b')",
-        "regexp_matches(lower(location), '(^|[^\\pL])(" + "|".join(cities) + ")')",
+        "(regexp_matches(lower(location), '(^|[^\\pL])(" + "|".join(cities) + ")') AND NOT (coalesce(country_iso, '') NOT IN ('', 'IN')"
+        f" AND NOT regexp_matches(lower(location), '{marker}') AND NOT regexp_matches(location, '[|;]')))",
+        "regexp_matches(location, '^IN-([A-Z]{2}-|Goa|Rajasthan|Karnataka|Uttarakhand|Maharashtra|Gujarat|Kerala|Haryana|Punjab|Delhi)')",
+        "regexp_matches(lower(location), ', ?ind($|[,;])')",
         "lower(trim(location)) = 'in'",
         "regexp_matches(lower(location), '^ind[- ]|^in ?- ?(tdc|hyd|blr|remote)')",
         "regexp_matches(location, ', in$')",
