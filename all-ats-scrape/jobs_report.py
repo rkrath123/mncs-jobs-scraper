@@ -152,7 +152,8 @@ if not BUILD_ONLY:
 # (curl: Workday throttles Python's urllib but not curl) and remember it in all-ats-scrape/posted_dates.json. A job's posting
 # date never changes, so after the first run only newly seen jobs are looked up.
 # Jobvite dates come from the company's XML feed, see fill_from_jobvite.
-# ATSs with no date anywhere (manatal, jazzhr, google, ...) stay n/a.
+# Google jobs are dated from their page's embedded data, see fill_from_google.
+# ATSs with no date anywhere (manatal, jazzhr, ...) stay n/a.
 # SuccessFactors sites that hide the date on the job page (HCLTech, ...) are asked through their search API, see
 # fill_from_sf_api.
 DATES_CACHE = Path("all-ats-scrape/posted_dates.json")
@@ -310,6 +311,34 @@ def fill_from_sf_api(d, cache):
     print(f"  {found} of {len(todo)} now have a date", flush=True)
 
 
+def google_date(url):
+    """Google careers job -> (cacheable, 'YYYY-MM-DD' or None). The page shows no date, but its embedded job data
+    (the first AF_initDataCallback block) ends with three [epoch_seconds, nanos] stamps; the first is when Google
+    published the job (the other two are the same moment or seconds later)."""
+    code, page = http_get(url)
+    if code in ("404", "410"):
+        return True, None
+    if code != "200":
+        return False, None
+    start = page.find("key: 'ds:0'")
+    block = page[start:page.find("AF_initDataCallback", start + 10)] if start >= 0 else ""
+    m = re.search(r"\[(1[5-9]\d{8}),\d+\],\[1[5-9]\d{8},\d+\],\[1[5-9]\d{8}", block)
+    return True, dt.datetime.fromtimestamp(int(m.group(1)), dt.timezone.utc).date().isoformat() if m else None
+
+
+def fill_from_google(d, cache):
+    """Google jobs have no posting date in the dataset: read it from each job's own page (once per job)."""
+    g = d["ats_type"].eq("google") & d["posted_at"].eq("")
+    todo = [u for u in d.loc[g, "url"] if u not in cache]
+    if todo:
+        print(f"Looking up posting dates for {len(todo)} Google jobs ...", flush=True)
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            for u, (ok, day) in zip(todo, pool.map(google_date, todo)):
+                if ok:
+                    cache[u] = day
+    d.loc[g, "posted_at"] = d.loc[g, "url"].map(lambda u: cache.get(u) or "")
+
+
 def fill_from_jobvite(d, cache):
     """Jobvite job pages show no date, but each company's XML feed (one request per company) lists every open job
     with its posting date. Jobs no longer in the feed were taken down and stay n/a."""
@@ -365,6 +394,7 @@ def fill_posted_dates(d):
             DATES_CACHE.write_text(json.dumps(cache))
     fill_from_sf_api(d, cache)
     fill_from_jobvite(d, cache)
+    fill_from_google(d, cache)
     DATES_CACHE.write_text(json.dumps(cache))
     page = d.loc[undated, "url"].map(cache).fillna("")
     d.loc[undated, "posted_at"] = page.where(page != "", d.loc[undated, "posted_at"])
