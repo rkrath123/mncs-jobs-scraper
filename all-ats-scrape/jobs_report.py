@@ -381,8 +381,8 @@ def fill_from_jobvite(d, cache):
 # The dataset keeps listing jobs after the employer closed them. For every ATS where closure can be told reliably,
 # the job is checked (page text, page status or the ATS's public API) and left out of the report if it is closed.
 # ATSs whose pages always load (JS apps: oracle, eightfold, workable, darwinbox, icims, ...) are not checked.
-CLOSED_RECHECK_DAYS = 7  # an open job is looked at again after this many days; a closed one stays closed
-CLOSED_BUDGET = 2400  # seconds per run spent on these checks; unchecked jobs are done in the next run
+CLOSED_RECHECK_DAYS = 14  # an open job is looked at again after this many days; a closed one stays closed
+CLOSED_BUDGET = 600  # seconds per run spent on these checks; unchecked jobs are done in the next run
 # page says so (matched in the lower-cased page)
 CLOSED_TEXT = {
     "successfactors": ("errorpage/?errortype", "not available at this time", "this position has been filled"),
@@ -504,13 +504,15 @@ def drop_closed(d, cache):
     stale = (today - dt.timedelta(days=CLOSED_RECHECK_DAYS)).isoformat()
     check = d["ats_type"].isin(CLOSED_CHECK)
     todo = []
-    for a, u in zip(d.loc[check, "ats_type"], d.loc[check, "url"]):
+    for a, u, p in zip(d.loc[check, "ats_type"], d.loc[check, "url"], d.loc[check, "posted_at"]):
         v = cache.get("closed:" + u)
         if v is None:
-            todo.append((0, a == "workday", "", a, u))
+            todo.append((0, a == "workday", p, a, u))
         elif v != "1" and v[2:] < stale:
-            todo.append((1, a == "workday", v[2:], a, u))
-    todo = [t[3:] for t in sorted(todo)]  # never checked first, slow Workday last, then the longest unchecked
+            todo.append((1, a == "workday", p, a, u))
+    todo.sort(key=lambda t: t[2], reverse=True)  # newest postings first (they are the ones people look at)
+    todo.sort(key=lambda t: t[:2])  # stable: never checked first, slow Workday last
+    todo = [t[3:] for t in todo]
     if todo:
         print(f"Checking {len(todo)} jobs for closed ones ...", flush=True)
         deadline = time.time() + CLOSED_BUDGET
