@@ -143,7 +143,8 @@ if not BUILD_ONLY:
 # The Stapply dataset has no posting date for some ATSs, but each job's own page does. Look each one up once
 # (curl: Workday throttles Python's urllib but not curl) and remember it in all-ats-scrape/posted_dates.json. A job's posting
 # date never changes, so after the first run only newly seen jobs are looked up.
-# ATSs with no date anywhere (manatal, jobvite, jazzhr, google, ...) stay n/a.
+# Jobvite dates come from the company's XML feed, see fill_from_jobvite.
+# ATSs with no date anywhere (manatal, jazzhr, google, ...) stay n/a.
 # SuccessFactors sites that hide the date on the job page (HCLTech, ...) are asked through their search API, see
 # fill_from_sf_api.
 DATES_CACHE = Path("all-ats-scrape/posted_dates.json")
@@ -261,10 +262,12 @@ def sf_api_date(url):
     payload = json.dumps({"locale": locale, "pageNumber": 0, "keywords": job_id, "location": "", "facetFilters": {}})
     r = subprocess.run(["curl", "-sL", "-m", "30", "-A", "Mozilla/5.0", "-H", "Content-Type: application/json",
                         "-d", payload, f"https://{host}/services/recruiting/v1/jobs"], capture_output=True, text=True)
+    if not r.stdout:
+        return False, None  # no answer: try again next run
     try:
         hits = json.loads(r.stdout).get("jobSearchResult", [])
     except ValueError:
-        return True, None  # this site has no such API
+        return True, None  # an error page: this site has no such API
     for h in hits:
         h = h["response"]
         if h.get("id") == job_id and h.get("unifiedStandardStart"):
@@ -299,6 +302,40 @@ def fill_from_sf_api(d, cache):
     print(f"  {found} of {len(todo)} now have a date", flush=True)
 
 
+def fill_from_jobvite(d, cache):
+    """Jobvite job pages show no date, but each company's XML feed (one request per company) lists every open job
+    with its posting date. Jobs no longer in the feed were taken down and stay n/a."""
+    jv = d["ats_type"].eq("jobvite") & d["posted_at"].eq("")
+    d.loc[jv, "posted_at"] = d.loc[jv, "url"].map(lambda u: cache.get(u) or "")
+    jv &= d["posted_at"].eq("") & ~d["url"].isin(cache)
+    slugs = sorted({urlparse(u).path.split("/")[1] for u in d.loc[jv, "url"] if urlparse(u).netloc == "jobs.jobvite.com"})
+    if not slugs:
+        return
+
+    def feed(slug):
+        _, page = http_get(f"https://jobs.jobvite.com/{slug}/jobs")
+        m = re.search(r"CompanyId\(\)\s*\{\s*return\s*'([^']+)'", page)
+        if not m:
+            return slug, None
+        code, xml = http_get(f"https://jobs.jobvite.com/CompanyJobs/Xml.aspx?c={m.group(1)}")
+        if code != "200":
+            return slug, None
+        return slug, {j: to_iso_date(day) for j, day in re.findall(r"<job><id>([^<]+)</id>.*?<date>([^<]*)</date>", xml, re.S)}
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        feeds = dict(pool.map(feed, slugs))
+    for i in d.index[jv]:
+        u = d.at[i, "url"]
+        parts = urlparse(u).path.split("/")
+        jobs = feeds.get(parts[1] if len(parts) > 1 else "")
+        if jobs is None:
+            continue  # feed unavailable: try again next run
+        day = jobs.get(parts[-1])
+        cache[u] = day
+        if day:
+            d.at[i, "posted_at"] = day
+
+
 def fill_posted_dates(d):
     cache = json.loads(DATES_CACHE.read_text()) if DATES_CACHE.exists() else {}
     override = d["ats_type"].isin(OVERRIDE_DATE_ATS)
@@ -319,6 +356,8 @@ def fill_posted_dates(d):
             pool.shutdown(wait=False, cancel_futures=True)
             DATES_CACHE.write_text(json.dumps(cache))
     fill_from_sf_api(d, cache)
+    fill_from_jobvite(d, cache)
+    DATES_CACHE.write_text(json.dumps(cache))
     page = d.loc[undated, "url"].map(cache).fillna("")
     d.loc[undated, "posted_at"] = page.where(page != "", d.loc[undated, "posted_at"])
 
