@@ -754,7 +754,7 @@ function render(){
     else if(x.t<c||x.t>r+DAY)return false;
     if(mt&&x.m!==mt)return false;
     if(sc&&x.ww!==({in:0,ww:1,un:2})[sc])return false;
-    if(wm){const w=x.w,rem=w.includes("L")||w.includes("D");
+    if(wm){const w=x.w,rem=w.includes("L")||w.includes("D")||w.includes("W");
       if(wm==="remote"&&!rem)return false;
       if(wm==="mention"&&!(rem||w.includes("M")))return false;
       if(wm==="none"&&(rem||w.includes("M")))return false;
