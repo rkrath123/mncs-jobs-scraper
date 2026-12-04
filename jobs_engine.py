@@ -40,6 +40,17 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
+DEFAULT_HEADERS = {
+    "User-Agent": UA,
+    "Accept-Language": "en-US,en;q=0.9",
+    "Accept-Encoding": "identity",
+    "Sec-Ch-Ua": '"Not_A Brand";v="8", "Chromium";v="120", "Google Chrome";v="120"',
+    "Sec-Ch-Ua-Mobile": "?0",
+    "Sec-Ch-Ua-Platform": '"macOS"',
+    "Sec-Fetch-Dest": "empty",
+    "Sec-Fetch-Mode": "cors",
+    "Sec-Fetch-Site": "same-origin",
+}
 
 # Extra title words (from --title-words). A job whose title matches one of them, or
 # contains the searched keyword itself, is a "title" match; anything else only matched in the
@@ -71,21 +82,23 @@ class SiteDown(Exception):
 OUTAGE_URL_RE = re.compile(r"maintenance|/drs/outage|outage\?", re.I)
 
 
-def http_get(url, body=None, headers=None, retries=3, timeout=30):
+def http_get(url, body=None, headers=None, retries=4, timeout=30):
     """GET (or POST when body is given) with retries; returns the raw response bytes."""
     data = body if isinstance(body, bytes) else json.dumps(body).encode() if body is not None else None
-    h = {"User-Agent": UA}
+    h = dict(DEFAULT_HEADERS)
     if data is not None:
         h["Content-Type"] = "application/json"
     h.update(headers or {})
     err = None
     for attempt in range(retries):
+        pace_domain(url)
         try:
             req = urllib.request.Request(url, data=data, headers=h)
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 final = r.geturl()
                 if final != url and OUTAGE_URL_RE.search(final) and not OUTAGE_URL_RE.search(url):
                     raise SiteDown(f"site is down for maintenance (redirected to {final})")
+                report_domain_success(url)
                 return r.read()
         except SiteDown:
             raise
@@ -94,12 +107,15 @@ def http_get(url, body=None, headers=None, retries=3, timeout=30):
             if e.code in (400, 401, 403, 404, 422):  # retrying will not help
                 raise
             err = e
-            if e.code == 429:  # rate limited: wait longer than the normal backoff (or as told)
+            if e.code == 429:  # rate limited: circuit-breaker pause across all threads
                 ra = e.headers.get("Retry-After", "") if e.headers else ""
-                time.sleep(min(int(ra), 60) if ra.isdigit() else 10 * (attempt + 1))
+                wait = report_domain_429(url, ra)
+                time.sleep(wait)
+            elif e.code in (502, 503, 504, 521):
+                time.sleep(2 ** attempt + 1)
         except Exception as e:  # network hiccup, timeout
             err = e
-        time.sleep(2 ** attempt)
+            time.sleep(2 ** attempt + 0.5)
     raise err
 
 
@@ -266,17 +282,23 @@ def strip_tags(s):
 
 
 # --------------------------------------------------------------------------- Workday
-def find_country_facet(groups, country):
-    """Locate (facetParameter, id) of the exact country value, searching nested facet groups."""
+def find_country_facet_info(groups, country):
+    """Locate (facetParameter, id, count) of the exact country value, searching nested facet groups."""
     for g in groups or []:
         for v in g.get("values", []):
             if "values" in v:
-                found = find_country_facet([v], country)
+                found = find_country_facet_info([v], country)
                 if found:
                     return found
             elif v.get("descriptor", "").strip().lower() == country.lower() and "id" in v:
-                return g["facetParameter"], v["id"]
+                return g["facetParameter"], v["id"], v.get("count")
     return None
+
+
+def find_country_facet(groups, country):
+    """Locate (facetParameter, id) of the exact country value, searching nested facet groups."""
+    info = find_country_facet_info(groups, country)
+    return (info[0], info[1]) if info else None
 
 
 def fetch_workday(c, a):
@@ -285,10 +307,15 @@ def fetch_workday(c, a):
     web = (f"https://{host}/recruiting/{tenant}/{site}" if "myworkdaysite" in host
            else f"https://{host}/en-US/{site}")
     probe = http_json(api, {"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""})
-    facet = find_country_facet(probe.get("facets"), a.country)
+    facet_info = find_country_facet_info(probe.get("facets"), a.country)
+    facet = (facet_info[0], facet_info[1]) if facet_info else None
+    count = facet_info[2] if facet_info else None
     applied = {facet[0]: [facet[1]]} if facet else {}
     if not facet:
         log.debug("%s: no '%s' location facet, falling back to text match", c["name"], a.country)
+    elif count == 0:
+        log.debug("%s: '%s' location facet reports 0 jobs", c["name"], a.country)
+        return []
     jobs = {}
     for term in a.keywords:
         offset, total = 0, None
@@ -432,21 +459,84 @@ def fetch_sf_rss(c, a):
 
 
 # --------------------------------------------------------------------------- Eightfold
-_pace_lock = threading.Lock()
-_pace_next = {}  # host -> earliest time the next request may start
+_domain_pacer_lock = _pace_lock = threading.Lock()
+_domain_next_slot = _pace_next = {}  # domain/host -> earliest time next request may start
+_domain_gate_until = {}              # domain -> circuit breaker pause time from 429 backoff
+_domain_interval = {}                # domain -> current dynamic interval between requests
+_domain_penalty = {}                 # domain -> current backoff penalty in seconds
+_domain_consecutive_ok = {}          # domain -> count of consecutive clean requests
+
+DOMAIN_BASE_INTERVALS = {
+    "myworkdayjobs.com": 0.08,  # ~12 req/s max aggregate across all threads
+    "myworkdaysite.com": 0.08,
+    "eightfold.ai": 0.25,       # Eightfold pcsx rate limits aggressively
+    "oraclecloud.com": 0.04,
+    "greenhouse.io": 0.02,
+}
+
+
+def root_domain(host_or_url):
+    """Normalize any hostname or URL to its primary domain for shared rate-limiting."""
+    host = urllib.parse.urlsplit(host_or_url).netloc if "://" in str(host_or_url) else str(host_or_url)
+    host = host.split(":")[0].lower()
+    parts = host.split(".")
+    if len(parts) >= 2:
+        return ".".join(parts[-2:])
+    return host
+
+
+def pace_domain(domain_or_host, custom_gap=None):
+    """Enforce token pacing & circuit-breaker pause across all threads for a domain."""
+    if custom_gap == 0:
+        return
+    d = domain_or_host if custom_gap is not None else root_domain(domain_or_host)
+    with _domain_pacer_lock:
+        now = time.monotonic()
+        gate = _domain_gate_until.get(d, 0.0)
+        base = custom_gap if custom_gap is not None else DOMAIN_BASE_INTERVALS.get(d, 0.01)
+        interval = max(base, _domain_interval.get(d, base))
+        slot = max(now, _domain_next_slot.get(d, 0.0), gate)
+        _domain_next_slot[d] = slot + interval
+    wait = slot - now
+    if wait > 0:
+        time.sleep(wait)
 
 
 def pace(host, gap):
-    """Space requests to one host `gap` seconds apart across all threads (a 429 costs far more
-    than waiting). The slot is reserved under the lock, the sleep happens outside it."""
+    """Space requests to one host `gap` seconds apart across all threads."""
     if not gap:
         return
-    with _pace_lock:
+    pace_domain(host, custom_gap=gap)
+
+
+def report_domain_success(domain_or_host):
+    d = root_domain(domain_or_host)
+    with _domain_pacer_lock:
+        ok = _domain_consecutive_ok.get(d, 0) + 1
+        _domain_consecutive_ok[d] = ok
+        pen = _domain_penalty.get(d, 0.0)
+        if pen > 0:
+            _domain_penalty[d] = max(0.0, pen * 0.95)
+        base = DOMAIN_BASE_INTERVALS.get(d, 0.01)
+        curr = _domain_interval.get(d, base)
+        if ok >= 20 and curr > base:
+            _domain_consecutive_ok[d] = 0
+            _domain_interval[d] = max(base, curr * 0.8)
+
+
+def report_domain_429(domain_or_host, retry_after=""):
+    d = root_domain(domain_or_host)
+    with _domain_pacer_lock:
         now = time.monotonic()
-        slot = max(now, _pace_next.get(host, 0))
-        _pace_next[host] = slot + gap
-    if slot > now:
-        time.sleep(slot - now)
+        _domain_consecutive_ok[d] = 0
+        pen = _domain_penalty.get(d, 0.0)
+        pen = min(max(pen * 2, 12.0), 120.0) if now >= _domain_gate_until.get(d, 0.0) else max(pen, 12.0)
+        _domain_penalty[d] = pen
+        base = DOMAIN_BASE_INTERVALS.get(d, 0.01)
+        _domain_interval[d] = min(max(_domain_interval.get(d, base) * 2, 0.1), 2.0)
+        wait = max(float(retry_after) if str(retry_after).isdigit() else 0.0, pen)
+        _domain_gate_until[d] = max(_domain_gate_until.get(d, 0.0), now + wait)
+        return wait
 
 
 UNION_TERM = "(search)"  # keyword of a job found by a combined search whose title names none of them

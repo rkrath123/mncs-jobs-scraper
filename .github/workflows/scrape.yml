@@ -54,7 +54,7 @@ jobs:
           fi
 
       - name: Scrape shard ${{ matrix.shard }}/4
-        run: python3 scrape_all.py --keywords "$KEYWORDS" --shard ${{ matrix.shard }}/4 --dump-jobs shards/${{ matrix.shard }}.json
+        run: python3 scrape_all.py --keywords "$KEYWORDS" --shard ${{ matrix.shard }}/4 --dump-jobs shards/${{ matrix.shard }}.json --workers 12 --retry-failed 2 --retry-wait 15
 
       - uses: actions/upload-artifact@v4
         with:
