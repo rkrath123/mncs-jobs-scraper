@@ -458,20 +458,59 @@ def fetch_sf_rss(c, a):
     return list(jobs.values())
 
 
-# --------------------------------------------------------------------------- Eightfold
+# --------------------------------------------------------------------------- Eightfold & Rate Pacing
 _domain_pacer_lock = _pace_lock = threading.Lock()
 _domain_next_slot = _pace_next = {}  # domain/host -> earliest time next request may start
 _domain_gate_until = {}              # domain -> circuit breaker pause time from 429 backoff
-_domain_interval = {}                # domain -> current dynamic interval between requests
 _domain_penalty = {}                 # domain -> current backoff penalty in seconds
-_domain_consecutive_ok = {}          # domain -> count of consecutive clean requests
+_domain_buckets = {}                 # domain -> DomainTokenBucket
 
-DOMAIN_BASE_INTERVALS = {
-    "myworkdayjobs.com": 0.08,  # ~12 req/s max aggregate across all threads
-    "myworkdaysite.com": 0.08,
-    "eightfold.ai": 0.25,       # Eightfold pcsx rate limits aggressively
-    "oraclecloud.com": 0.04,
-    "greenhouse.io": 0.02,
+
+class DomainTokenBucket:
+    """High-throughput Token Bucket rate limiter with circuit-breaker pause on 429."""
+    def __init__(self, rate=18.0, capacity=6.0):
+        self.rate = rate          # tokens per second
+        self.capacity = capacity  # burst capacity
+        self.tokens = capacity
+        self.last_time = time.monotonic()
+        self.gate_until = 0.0
+        self.lock = threading.Lock()
+
+    def acquire(self):
+        with self.lock:
+            now = time.monotonic()
+            wait_gate = max(0.0, self.gate_until - now)
+            elapsed = max(0.0, now - self.last_time)
+            self.last_time = now
+            self.tokens = min(self.capacity, self.tokens + elapsed * self.rate)
+
+            if self.tokens >= 1.0 and wait_gate == 0.0:
+                self.tokens -= 1.0
+                return
+
+            wait_token = (1.0 - self.tokens) / self.rate if self.tokens < 1.0 else 0.0
+            wait = max(wait_gate, wait_token)
+            self.tokens = max(0.0, self.tokens - 1.0)
+            self.last_time = now + wait
+        if wait > 0:
+            time.sleep(wait)
+
+    def on_429(self, retry_after=12.0):
+        with self.lock:
+            now = time.monotonic()
+            wait = max(float(retry_after) if str(retry_after).isdigit() else 12.0, 12.0)
+            self.gate_until = max(self.gate_until, now + wait)
+            self.tokens = 0.0
+            self.last_time = now + wait
+            return wait
+
+
+DOMAIN_RATES = {
+    "myworkdayjobs.com": 18.0,  # ~18 req/s across threads with burst allowance 6
+    "myworkdaysite.com": 18.0,
+    "eightfold.ai": 6.0,
+    "oraclecloud.com": 25.0,
+    "greenhouse.io": 40.0,
 }
 
 
@@ -490,16 +529,22 @@ def pace_domain(domain_or_host, custom_gap=None):
     if custom_gap == 0:
         return
     d = domain_or_host if custom_gap is not None else root_domain(domain_or_host)
-    with _domain_pacer_lock:
-        now = time.monotonic()
-        gate = _domain_gate_until.get(d, 0.0)
-        base = custom_gap if custom_gap is not None else DOMAIN_BASE_INTERVALS.get(d, 0.01)
-        interval = max(base, _domain_interval.get(d, base))
-        slot = max(now, _domain_next_slot.get(d, 0.0), gate)
-        _domain_next_slot[d] = slot + interval
-    wait = slot - now
-    if wait > 0:
-        time.sleep(wait)
+    if custom_gap is not None:
+        with _domain_pacer_lock:
+            now = time.monotonic()
+            gate = _domain_gate_until.get(d, 0.0)
+            slot = max(now, _domain_next_slot.get(d, 0.0), gate)
+            _domain_next_slot[d] = slot + custom_gap
+        wait = slot - now
+        if wait > 0:
+            time.sleep(wait)
+        return
+
+    bucket = _domain_buckets.get(d)
+    if bucket is None:
+        with _domain_pacer_lock:
+            bucket = _domain_buckets.setdefault(d, DomainTokenBucket(rate=DOMAIN_RATES.get(d, 25.0), capacity=6.0))
+    bucket.acquire()
 
 
 def pace(host, gap):
@@ -510,33 +555,19 @@ def pace(host, gap):
 
 
 def report_domain_success(domain_or_host):
-    d = root_domain(domain_or_host)
-    with _domain_pacer_lock:
-        ok = _domain_consecutive_ok.get(d, 0) + 1
-        _domain_consecutive_ok[d] = ok
-        pen = _domain_penalty.get(d, 0.0)
-        if pen > 0:
-            _domain_penalty[d] = max(0.0, pen * 0.95)
-        base = DOMAIN_BASE_INTERVALS.get(d, 0.01)
-        curr = _domain_interval.get(d, base)
-        if ok >= 20 and curr > base:
-            _domain_consecutive_ok[d] = 0
-            _domain_interval[d] = max(base, curr * 0.8)
+    pass
 
 
 def report_domain_429(domain_or_host, retry_after=""):
     d = root_domain(domain_or_host)
+    bucket = _domain_buckets.get(d)
+    if bucket is None:
+        with _domain_pacer_lock:
+            bucket = _domain_buckets.setdefault(d, DomainTokenBucket(rate=DOMAIN_RATES.get(d, 25.0), capacity=6.0))
+    wait = bucket.on_429(retry_after)
     with _domain_pacer_lock:
-        now = time.monotonic()
-        _domain_consecutive_ok[d] = 0
-        pen = _domain_penalty.get(d, 0.0)
-        pen = min(max(pen * 2, 12.0), 120.0) if now >= _domain_gate_until.get(d, 0.0) else max(pen, 12.0)
-        _domain_penalty[d] = pen
-        base = DOMAIN_BASE_INTERVALS.get(d, 0.01)
-        _domain_interval[d] = min(max(_domain_interval.get(d, base) * 2, 0.1), 2.0)
-        wait = max(float(retry_after) if str(retry_after).isdigit() else 0.0, pen)
-        _domain_gate_until[d] = max(_domain_gate_until.get(d, 0.0), now + wait)
-        return wait
+        _domain_gate_until[d] = max(_domain_gate_until.get(d, 0.0), time.monotonic() + wait)
+    return wait
 
 
 UNION_TERM = "(search)"  # keyword of a job found by a combined search whose title names none of them
