@@ -15,9 +15,11 @@ Output goes to all-ats-scrape/output/<date>/: snapshot.txt, india_raw.parquet, i
 """
 import argparse
 import datetime as dt
+import email.utils
 import json
 import re
 import subprocess
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -61,7 +63,8 @@ if cli.keywords is not None:
     if any("'" in t or '"' in t for t in terms):
         ap.error("--keywords cannot contain quotes")
     # Leading word boundary always; trailing one only for short terms (so "container" still matches "containers").
-    KW = {f"k{i}": r"\b" + re.escape(t) + (r"\b" if len(t) <= 4 else "") for i, t in enumerate(terms)}
+    # ("\b" would not see "SRE_AppTech" or "IN_SRE": the underscore counts as a letter there)
+    KW = {f"k{i}": r"(^|[^a-z])" + re.escape(t) + (r"($|[^a-z])" if len(t) <= 4 else "") for i, t in enumerate(terms)}
     LABEL = {f"k{i}": t for i, t in enumerate(terms)}
     run_date += "_" + re.sub(r"\W+", "-", "-".join(terms)).strip("-")[:40]
 
@@ -73,9 +76,9 @@ if BUILD_ONLY and not raw_path.exists():
 folder.mkdir(parents=True, exist_ok=True)
 
 # India cities: used by the extract (a job is kept if its location mentions one) and for the report's City filter.
-cities = ["bengaluru","bangalore","hyderabad","pune","mumbai","chennai","delhi","gurgaon","gurugram","noida","kolkata","ahmedabad","kochi","coimbatore","thiruvananthapuram","trivandrum","indore","jaipur","chandigarh","mohali","nagpur","vadodara","bhubaneswar","lucknow","mysore","mysuru","visakhapatnam","surat","bhopal","vijayawada","madurai","kozhikode","mangalore","mangaluru","nashik","patna","ranchi","dehradun","faridabad","ghaziabad","thane","gandhinagar","cochin"]
+cities = ["bengaluru","bangalore","hyderabad","pune","mumbai","chennai","delhi","gurgaon","gurugram","noida","kolkata","ahmedabad","kochi","coimbatore","thiruvananthapuram","trivandrum","indore","jaipur","chandigarh","mohali","nagpur","vadodara","bhubaneswar","lucknow","mysore","mysuru","visakhapatnam","surat","bhopal","vijayawada","madurai","kozhikode","mangalore","mangaluru","nashik","patna","ranchi","dehradun","faridabad","ghaziabad","thane","gandhinagar","cochin","baner","gurgoan"]
 # spelling variants -> one display name; every other city is shown as its own name, capitalised
-CITY_NAME = {"bangalore": "Bengaluru", "gurgaon": "Gurugram", "mysore": "Mysuru", "trivandrum": "Thiruvananthapuram", "mangalore": "Mangaluru", "cochin": "Kochi"}
+CITY_NAME = {"bangalore": "Bengaluru", "gurgaon": "Gurugram", "mysore": "Mysuru", "trivandrum": "Thiruvananthapuram", "mangalore": "Mangaluru", "cochin": "Kochi", "baner": "Pune", "gurgoan": "Gurugram"}
 CITY_RX = [(CITY_NAME.get(c, c.title()), re.compile(r"(?<![^\W_])" + re.escape(c))) for c in cities]
 
 
@@ -86,6 +89,7 @@ def job_cities(location):
 
 
 # ---------------------------------------------------------------- 1. extract
+MAX_AGE_DAYS = 14  # the report only has jobs posted in the last this many days (and jobs with no date)
 if not BUILD_ONLY:
     import duckdb
 
@@ -98,16 +102,44 @@ if not BUILD_ONLY:
     u = "https://storage.stapply.ai/jobs/v1/all.parquet"
     # In India if: the country code says so, or the text says "India" (but not "Little India, Singapore"), or it names
     # a known city (at the start of a word: "Kağıthane" is not Thane), or it is a bare country code / site code that
-    # some ATSs use instead of a place ("IN", "IND-BLR-...", "IN - HYD-...", "Remote, in", "Kochi, IN, 682303").
+    # some ATSs use instead of a place ("IN", "IND-BLR-...", "IN - HYD-...", "Remote, in", "Kochi, IN, 682303",
+    # "IN-Rajasthan", "..., Rajasthan, IND"). A city name alone does not count when the dataset says the job is in
+    # another country, the text has no India marker and it is not a list of places (the dataset's country is the
+    # first place of a list) ("Delhi, NY", "Surat Thani, Thailand", "Hyderabad, Pakistan");
+    # the dataset's country is sometimes wrong ("Hyderabad, IN" filed under US), so a marker overrules it.
+    # A job open in several countries counts when India is one of them (see `locations` below).
+    marker = "india|, ?in($|[,; ])|^in[- ]|^ind[- ]|, ?ind($|[,;])"
     loc = " OR ".join([
         "country_iso='IN'",
         "regexp_matches(replace(lower(location), 'little india', ''), '\\bindia\\b')",
-        "regexp_matches(lower(location), '(^|[^\\pL])(" + "|".join(cities) + ")')",
+        "(regexp_matches(lower(location), '(^|[^\\pL])(" + "|".join(cities) + ")') AND NOT (coalesce(country_iso, '') NOT IN ('', 'IN')"
+        f" AND NOT regexp_matches(lower(location), '{marker}') AND NOT regexp_matches(location, '[|;/]')))",
+        "regexp_matches(location, '^IN-([A-Z]{2}-|Goa|Rajasthan|Karnataka|Uttarakhand|Maharashtra|Gujarat|Kerala|Haryana|Punjab|Delhi)')",
+        "regexp_matches(lower(location), ', ?ind($|[,;])')",
+        "regexp_matches(location, '[|;] ?IND-')",  # "Colombo, Sri Lanka | IND-BLR-..."
+        "regexp_matches(location, '^(MH|KA|TN|TS|AP|DL|HR|UP|GJ|WB|RJ|KL), IN$')",  # "MH, IN"
+        "regexp_matches(lower(location), '[(;] ?in ?;|; ?in ?\\)')",  # "Remote (IN; BR; AR)"
+        # a job open in several countries: the dataset lists them all in `locations`, `location` is only the first
+        "regexp_matches(coalesce(locations, ''), '\"country_iso\":\"IN\"')",
         "lower(trim(location)) = 'in'",
         "regexp_matches(lower(location), '^ind[- ]|^in ?- ?(tdc|hyd|blr|remote)')",
         "regexp_matches(location, ', in$')",
-        "regexp_matches(lower(location), ', in, [0-9]{6}$')",
+        "regexp_matches(lower(location), ', in, [0-9]{3} ?[0-9]{3}$')",
     ])
+
+    # Jobs with no India place that can still be done from India or may be in India:
+    #  ww=1 the location says worldwide / global / anywhere / APAC ("Worldwide", "Remote - Global", "Any Location / Remote",
+    #       "Anywhere in the World", "Remote APAC")
+    #  ww=2 the location is just "Remote" and the dataset has no country for it (it may be US-only: the page tags it)
+    #  ww=3 the dataset has no location and no country at all (e.g. most of Accenture's Workday jobs, many are in India).
+    #       Workday ones are looked up in the job's own API at build time (fill_workday_locations); the rest stay ww=3.
+    # ww=0 is an India job by the rule above.
+    ww1 = ("(regexp_matches(lower(trim(location)), '^(worldwide|world wide|global|anywhere|any location|apac|asia pacific|asia|"
+           "(remote ?[-,(] ?|global ?[-,(] ?|world ?wide ?[-,(] ?|any location ?[-/(,] ?|apac ?[-,(] ?)"
+           "(remote|global|worldwide|world wide|anywhere|apac|asia|international)\\)?)$') OR "
+           "regexp_matches(lower(location), 'anywhere in the world|work from anywhere|remote ?[-,(/]? ?apac|apac ?[-,(/]? ?remote'))")
+    ww2 = "(regexp_matches(lower(trim(location)), '^remote( job)?$') AND coalesce(country_iso, '') = '')"
+    ww3 = "(coalesce(trim(location), '') = '' AND coalesce(country_iso, '') = '')"
 
     def flags(col, suffix):
         return ", ".join(f"regexp_matches(lower({col}), '{r}') AS {k}_{suffix}" for k, r in KW.items())
@@ -125,15 +157,26 @@ if not BUILD_ONLY:
         "regexp_matches(lower(description), 'hybrid') AS desc_hybrid"
     )
 
+    # The day the dataset first listed a job (its `uuid` is a UUIDv7 stamped then). A job is posted before it is listed,
+    # so a job with no posting date that was first listed before the cutoff was posted before it too: it is left out
+    # (this removes most of the "n/a" jobs, e.g. all of the older manatal ones, without looking at any page).
+    FIRST_SEEN_SQL = "strftime(epoch_ms(('0x' || replace(substr(uuid, 1, 13), '-', ''))::BIGINT), '%Y-%m-%d')"
+    cutoff = (dt.date.today() - dt.timedelta(days=MAX_AGE_DAYS)).isoformat()
+    place_rx = "|".join(re.escape(c) for c in cities)  # the first India place the description names (for jobs with no location)
     any_t = " OR ".join(f"regexp_matches(lower(title), '{r}')" for r in KW.values())
     any_d = " OR ".join(f"regexp_matches(lower(description), '{r}')" for r in KW.values())
     con.execute(f"""
     COPY (
      SELECT ats_type, company, title, location, country_iso, employment_type, department, posted_at, url, apply_url,
+            {FIRST_SEEN_SQL} AS first_seen,
+            CASE WHEN coalesce(({loc}), false) THEN 0 WHEN {ww1} THEN 1 WHEN {ww3} THEN 3 ELSE 2 END AS ww,
+            regexp_extract(description, '(?i)(?:^|[^a-z])(india|' || '{place_rx}' || ')(?:$|[^a-z])', 1) AS desc_place,
             {MODE},
             {flags('title','t')}, {flags('description','d')}
      FROM '{u}'
-     WHERE ({loc}) AND (({any_t}) OR ({any_d}))
+     WHERE (({loc}) OR {ww1} OR {ww2} OR {ww3}) AND (({any_t}) OR ({any_d}))
+       AND ((coalesce(posted_at, '') <> '' AND substr(posted_at, 1, 10) >= '{cutoff}')
+            OR (coalesce(posted_at, '') = '' AND (uuid IS NULL OR {FIRST_SEEN_SQL} >= '{cutoff}')))
     ) TO '{raw_path}' (FORMAT parquet)
     """)
     print(con.execute(f"select count(*) from '{raw_path}'").fetchall(), "->", raw_path)
@@ -143,7 +186,11 @@ if not BUILD_ONLY:
 # The Stapply dataset has no posting date for some ATSs, but each job's own page does. Look each one up once
 # (curl: Workday throttles Python's urllib but not curl) and remember it in all-ats-scrape/posted_dates.json. A job's posting
 # date never changes, so after the first run only newly seen jobs are looked up.
-# ATSs with no date anywhere (manatal, jobvite, jazzhr, google, ...) stay n/a.
+# Jobvite dates come from the company's XML feed, see fill_from_jobvite.
+# Google jobs are dated from their page's embedded data, see fill_from_google.
+# ATSs with no date anywhere (manatal, jazzhr, ...) stay n/a.
+# SuccessFactors sites that hide the date on the job page (HCLTech, ...) are asked through their search API, see
+# fill_from_sf_api.
 DATES_CACHE = Path("all-ats-scrape/posted_dates.json")
 WD_LOCALE = re.compile(r"^[a-z]{2}([-_][A-Za-z]{2})?$")
 # ats_type -> how to read the date from the job's page (regexes tried in order, first match wins)
@@ -156,6 +203,12 @@ PAGE_DATE_ATS = {
     "pinpoint": [r'"datePosted"\s*:\s*"([^"]+)"'],
     "talentbrew": [r'"datePosted"\s*:\s*"([^"]+)"'],
     "ycombinator": [r'"datePosted"\s*:\s*"([^"]+)"'],
+    "icims": [r'"datePosted"\s*:\s*"([^"]+)"'],
+    "hiringthing": [r'"datePosted"\s*:\s*"([^"]+)"'],
+    "careerplug": [r'"datePosted"\s*:\s*"([^"]+)"'],
+    "gupy": [r'"datePosted"\s*:\s*"([^"]+)"'],
+    "meta": [r'"datePosted"\s*:\s*"([^"]+)"'],
+    "hrmos": [r'"datePosted"\s*:\s*"([^"]+)"'],
     "personio": [r'published_at\\?"\s*:\s*\\?"([^"\\]+)'],
     # Only some Avature sites show a date (e.g. Lenovo, Xerox); others have none and stay n/a.
     "avature": [r'field__label">\s*Date:?\s*</div>\s*<div[^>]*>\s*([^<]+?)\s*</div>'],
@@ -241,6 +294,292 @@ def lookup_date(job):
     return False, None
 
 
+def sf_api_date(url):
+    """SuccessFactors job -> (cacheable, 'YYYY-MM-DD' or None) from the site's own job search API.
+    Some sites (HCLTech, ...) show no date on the job page, but the page has the job's id and the search API
+    returns that job's start date ('unifiedStandardStart', month/day/year). The site's RSS feed is no use:
+    its date is the day the job was refreshed, not the day it was posted."""
+    host = urlparse(url).netloc
+    code, page = http_get(url)
+    if code in ("404", "410"):
+        return True, None
+    m = re.search(r"jobID\s*:\s*'(\d+)(?:\\x2D([A-Za-z_]+))?", page)
+    if code != "200" or not m:
+        return False, None
+    job_id, locale = m.group(1), m.group(2) or "en_US"
+    payload = json.dumps({"locale": locale, "pageNumber": 0, "keywords": job_id, "location": "", "facetFilters": {}})
+    r = subprocess.run(["curl", "-sL", "-m", "30", "-A", "Mozilla/5.0", "-H", "Content-Type: application/json",
+                        "-d", payload, f"https://{host}/services/recruiting/v1/jobs"], capture_output=True, text=True)
+    if not r.stdout:
+        return False, None  # no answer: try again next run
+    try:
+        hits = json.loads(r.stdout).get("jobSearchResult", [])
+    except ValueError:
+        return True, None  # an error page: this site has no such API
+    for h in hits:
+        h = h["response"]
+        if h.get("id") == job_id and h.get("unifiedStandardStart"):
+            return True, to_iso_date(h["unifiedStandardStart"])
+    return True, None
+
+
+def fill_from_sf_api(d, cache):
+    """SuccessFactors jobs on sites whose job pages carry no date (the page lookup cached 'no date' for some of
+    their jobs): ask the site's search API for each job's start date. Tried once per job (key 'sfapi:<url>')."""
+    sf = d["ats_type"].eq("successfactors") & d["posted_at"].eq("")
+    hosts = {urlparse(u).netloc for u in d.loc[sf, "url"] if u in cache and cache[u] is None}
+    todo = [u for u in d.loc[sf, "url"] if urlparse(u).netloc in hosts and "sfapi:" + u not in cache]
+    if not todo:
+        return
+    print(f"Looking up posting dates for {len(todo)} SuccessFactors jobs from their site's search API ...", flush=True)
+    pool = ThreadPoolExecutor(max_workers=8)
+    found = 0
+    try:
+        for n, (u, (ok, day)) in enumerate(zip(todo, pool.map(sf_api_date, todo)), 1):
+            if ok:
+                cache["sfapi:" + u] = day or ""
+                if day:
+                    cache[u] = day
+                    found += 1
+            if n % 500 == 0:
+                print(f"  {n}/{len(todo)}", flush=True)
+                DATES_CACHE.write_text(json.dumps(cache))
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)
+        DATES_CACHE.write_text(json.dumps(cache))
+    print(f"  {found} of {len(todo)} now have a date", flush=True)
+
+
+def google_date(url):
+    """Google careers job -> (cacheable, 'YYYY-MM-DD' or None). The page shows no date, but its embedded job data
+    (the first AF_initDataCallback block) ends with three [epoch_seconds, nanos] stamps; the first is when Google
+    published the job (the other two are the same moment or seconds later)."""
+    code, page = http_get(url)
+    if code in ("404", "410"):
+        return True, None
+    if code != "200":
+        return False, None
+    start = page.find("key: 'ds:0'")
+    block = page[start:page.find("AF_initDataCallback", start + 10)] if start >= 0 else ""
+    m = re.search(r"\[(1[5-9]\d{8}),\d+\],\[1[5-9]\d{8},\d+\],\[1[5-9]\d{8}", block)
+    return True, dt.datetime.fromtimestamp(int(m.group(1)), dt.timezone.utc).date().isoformat() if m else None
+
+
+def fill_from_google(d, cache):
+    """Google jobs have no posting date in the dataset: read it from each job's own page (once per job)."""
+    g = d["ats_type"].eq("google") & d["posted_at"].eq("")
+    todo = [u for u in d.loc[g, "url"] if u not in cache]
+    if todo:
+        print(f"Looking up posting dates for {len(todo)} Google jobs ...", flush=True)
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            for u, (ok, day) in zip(todo, pool.map(google_date, todo)):
+                if ok:
+                    cache[u] = day
+    d.loc[g, "posted_at"] = d.loc[g, "url"].map(lambda u: cache.get(u) or "")
+
+
+def fill_from_jobvite(d, cache):
+    """Jobvite job pages show no date, but each company's XML feed (one request per company) lists every open job
+    with its posting date. Jobs no longer in the feed were taken down and stay n/a."""
+    jv = d["ats_type"].eq("jobvite") & d["posted_at"].eq("")
+    d.loc[jv, "posted_at"] = d.loc[jv, "url"].map(lambda u: cache.get(u) or "")
+    jv &= d["posted_at"].eq("") & ~d["url"].isin(cache)
+    slugs = sorted({urlparse(u).path.split("/")[1] for u in d.loc[jv, "url"] if urlparse(u).netloc == "jobs.jobvite.com"})
+    if not slugs:
+        return
+
+    def feed(slug):
+        _, page = http_get(f"https://jobs.jobvite.com/{slug}/jobs")
+        m = re.search(r"CompanyId\(\)\s*\{\s*return\s*'([^']+)'", page)
+        if not m:
+            return slug, None
+        code, xml = http_get(f"https://jobs.jobvite.com/CompanyJobs/Xml.aspx?c={m.group(1)}")
+        if code != "200":
+            return slug, None
+        return slug, {j: to_iso_date(day) for j, day in re.findall(r"<job><id>([^<]+)</id>.*?<date>([^<]*)</date>", xml, re.S)}
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        feeds = dict(pool.map(feed, slugs))
+    for i in d.index[jv]:
+        u = d.at[i, "url"]
+        parts = urlparse(u).path.split("/")
+        jobs = feeds.get(parts[1] if len(parts) > 1 else "")
+        if jobs is None:
+            continue  # feed unavailable: try again next run
+        day = jobs.get(parts[-1])
+        cache[u] = day
+        if day:
+            d.at[i, "posted_at"] = day
+
+
+def rss_day(item):
+    """Day of an RSS item's <pubDate> ('Thu, 03 Dec 2026 09:00:00 Z'), None if unreadable."""
+    m = re.search(r"<pubDate>\s*([^<]+?)\s*</pubDate>", item)
+    if not m:
+        return None
+    try:
+        return email.utils.parsedate_to_datetime(m.group(1).replace(" Z", " GMT")).date().isoformat()
+    except (TypeError, ValueError):
+        return None
+
+
+def fill_from_pageup(d, cache):
+    """PageUp job pages show no date, but the employer's RSS feed (one request per employer) lists every open job
+    with its <pubDate>. Jobs no longer in the feed were taken down and stay n/a. (Taleo Business Edition has such a
+    feed too, but its pubDate is the last refresh, later than the dataset's posting date, so it is not used.)"""
+    todo = d["ats_type"].eq("pageup") & d["posted_at"].eq("")
+    d.loc[todo, "posted_at"] = d.loc[todo, "url"].map(lambda u: cache.get(u) or "")
+    todo &= d["posted_at"].eq("") & ~d["url"].isin(cache)
+    keys = {}
+    for i in d.index[todo]:
+        u = urlparse(d.at[i, "url"])
+        if m := re.match(r"(.*/cw/[^/]+)/job/(\d+)", u.path):
+            keys[i] = (f"{u.scheme}://{u.netloc}{m.group(1)}/rss", m.group(2))
+    feeds_wanted = sorted({k[0] for k in keys.values()})
+    if not feeds_wanted:
+        return
+
+    def feed(url):
+        code, xml = http_get(url)
+        if code != "200":
+            return url, None
+        days = {}
+        for item in re.findall(r"<item>.*?</item>", xml, re.S):
+            if m := re.search(r"/job/(\d+)", item):
+                days[m.group(1)] = rss_day(item)
+        return url, days
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        feeds = dict(pool.map(feed, feeds_wanted))
+    for i, (feed_url, job) in keys.items():
+        if feeds.get(feed_url) is None:
+            continue  # feed unavailable: try again next run
+        day = feeds[feed_url].get(job)
+        cache[d.at[i, "url"]] = day
+        if day:
+            d.at[i, "posted_at"] = day
+
+
+# The dataset's very first load (before this day) listed everything that was already open, so a job's "first seen" day
+# only means something from this day on.
+FIRST_SEEN_FROM = "2026-11-18"
+
+
+def drop_closed(d, cache):
+    """Jobvite: a job that is not in its company's XML feed any more was taken down (cached without a date, see
+    fill_from_jobvite). No other ATS is checked: looking at every job's page takes too long."""
+    closed = d["ats_type"].eq("jobvite") & d["url"].map(lambda u: u in cache and cache[u] is None)
+    if closed.any():
+        print(f"  leaving out {int(closed.sum())} jobs gone from their Jobvite feed", flush=True)
+    return d[~closed]
+
+
+# ---------------------------------------------------------------- closed jobs without a date
+# A job that is still "n/a" at the end (no date from the dataset, its page, a feed or first-seen) is checked: if the
+# employer closed it, it is left out. Only these jobs are looked at, so it stays quick; the result is cached
+# ('closed:<url>': '1' closed, '0:<day checked>' open) and an open job is looked at again after CLOSED_RECHECK_DAYS.
+CLOSED_RECHECK_DAYS = 14
+CLOSED_BUDGET = 300  # seconds per run spent on these checks; unchecked jobs are done in the next run
+# page says so (matched in the lower-cased page)
+CLOSED_TEXT = {
+    "successfactors": ("errorpage/?errortype", "not available at this time", "this position has been filled"),
+    "zoho_recruit": ("this job posting is no longer available",),
+    "taleo": ("this job has moved or is no longer available",),
+}
+# the page answers 404/410 for a closed job (also checked for the ATSs above)
+CLOSED_STATUS = {"manatal", "personio", "pinpoint", "recruiterbox", "jibe", "meta"}
+_workday_slots = threading.Semaphore(3)  # Workday throttles harder than other sites
+
+
+def _closed_by_status(code):
+    return (True, True) if code in ("404", "410") else ((True, False) if code == "200" else (False, False))
+
+
+def closed_page(ats, url):
+    """(cacheable, is the job closed?) from the job page itself."""
+    code, page = http_get(url)
+    if code in ("404", "410"):
+        return True, True
+    if code != "200":
+        return False, False
+    if ats == "pinpoint":  # a closed job redirects to the company's job list
+        r = subprocess.run(["curl", "-sL", "-m", "30", "-A", "Mozilla/5.0", "-o", "/dev/null", "-w", "%{url_effective}", url],
+                           capture_output=True, text=True)
+        return True, bool(r.stdout) and "/postings/" not in urlparse(r.stdout).path
+    low = page.lower()
+    if ats not in ("successfactors", "phenom"):  # match what the visitor reads, not scripts and attributes
+        low = re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style).*?</\1>", " ", low, flags=re.S))
+    return True, any(m in low for m in CLOSED_TEXT.get(ats, ()))
+
+
+def closed_google(url):
+    """A job Google took down still loads a page, but its job data (the first AF_initDataCallback block) is empty."""
+    code, page = http_get(url)
+    if code in ("404", "410"):
+        return True, True
+    if code != "200":
+        return False, False
+    return True, "key: 'ds:0', hash: '1', data:[]" in page
+
+
+def closed_workday(url):
+    try:
+        api = workday_api_url(url)
+    except ValueError:
+        return True, False
+    with _workday_slots:
+        for attempt in range(3):
+            code, _ = http_get(api)
+            if code != "429":
+                return _closed_by_status(code)
+            time.sleep(5 * (attempt + 1))
+    return False, False
+
+
+CLOSED_CHECK = {"google": closed_google, "workday": closed_workday}
+for _a in set(CLOSED_TEXT) | CLOSED_STATUS:
+    CLOSED_CHECK.setdefault(_a, lambda url, a=_a: closed_page(a, url))
+
+
+def drop_closed_undated(d):
+    """Leave out jobs with no date that are closed (see above)."""
+    cache = json.loads(DATES_CACHE.read_text()) if DATES_CACHE.exists() else {}
+    today = dt.date.today()
+    stale = (today - dt.timedelta(days=CLOSED_RECHECK_DAYS)).isoformat()
+    check = d["ats_type"].isin(CLOSED_CHECK) & d["posted_at"].isna()
+    todo = []
+    for a, u in zip(d.loc[check, "ats_type"], d.loc[check, "url"]):
+        v = cache.get("closed:" + u)
+        if v is None:
+            todo.append((0, a == "workday", a, u))
+        elif v != "1" and v[2:] < stale:
+            todo.append((1, a == "workday", a, u))
+    todo = [t[2:] for t in sorted(todo)]  # never checked first, slow Workday last
+    if todo:
+        print(f"Checking {len(todo)} undated jobs for closed ones ...", flush=True)
+        deadline = time.time() + CLOSED_BUDGET
+        pool = ThreadPoolExecutor(max_workers=8)
+        done = 0
+        try:
+            for n in range(0, len(todo), 200):
+                if time.time() > deadline:
+                    print(f"  time budget used up: {len(todo) - done} jobs are checked in the next run", flush=True)
+                    break
+                batch = todo[n:n + 200]
+                for (a, u), (ok, closed) in zip(batch, pool.map(lambda j: CLOSED_CHECK[j[0]](j[1]), batch)):
+                    if ok:
+                        cache["closed:" + u] = "1" if closed else f"0:{today.isoformat()}"
+                done += len(batch)
+                print(f"  {done}/{len(todo)}", flush=True)
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)
+            DATES_CACHE.write_text(json.dumps(cache))
+    closed = check & d["url"].map(lambda u: cache.get("closed:" + u) == "1")
+    if closed.any():
+        print(f"  leaving out {int(closed.sum())} closed jobs with no date", flush=True)
+    return d[~closed]
+
+
 def fill_posted_dates(d):
     cache = json.loads(DATES_CACHE.read_text()) if DATES_CACHE.exists() else {}
     override = d["ats_type"].isin(OVERRIDE_DATE_ATS)
@@ -260,8 +599,129 @@ def fill_posted_dates(d):
         finally:  # also on Ctrl-C: stop quickly and keep what we have
             pool.shutdown(wait=False, cancel_futures=True)
             DATES_CACHE.write_text(json.dumps(cache))
+    fill_from_sf_api(d, cache)
+    fill_from_jobvite(d, cache)
+    fill_from_pageup(d, cache)
+    fill_from_google(d, cache)
     page = d.loc[undated, "url"].map(cache).fillna("")
     d.loc[undated, "posted_at"] = page.where(page != "", d.loc[undated, "posted_at"])
+    d = drop_closed(d, cache)
+    DATES_CACHE.write_text(json.dumps(cache))
+    return d
+
+
+WDLOC_BUDGET = 300  # seconds for the Workday API location lookups below; what is left is done in the next run
+
+
+def parse_wd_location(info):
+    """Workday jobPostingInfo -> (in India?, location text). The text is what the page shows; 'India' is added when the
+    job is in India but the text does not say so (Workday shows just 'Bengaluru')."""
+    locs = [info.get("location")] + list(info.get("additionalLocations") or [])
+    text = "; ".join(x for x in locs if x)
+    country = ((info.get("country") or {}).get("descriptor") or "").lower()
+    india = country == "india" or bool(re.search(r"\bindia\b", text.lower())) or bool(job_cities(text))
+    if india and "india" not in text.lower():
+        text += ", India"
+    return india, text
+
+
+def workday_location(url):
+    """Return (cacheable, '' | location text if in India | None if not in India)."""
+    for attempt in range(3):
+        code, body = http_get(workday_api_url(url))
+        if code == "200":
+            try:
+                india, text = parse_wd_location(json.loads(body).get("jobPostingInfo", {}))
+            except (ValueError, AttributeError):
+                return False, None
+            return True, (text if india else None)
+        if code in ("404", "410"):
+            return True, None  # taken down
+        if code != "429":
+            return False, None
+        time.sleep(5 * (attempt + 1))
+    return False, None
+
+
+def workday_slug_location(url):
+    """Workday job links are .../job/<place>/<title>_<id>: the place (e.g. 'Bengaluru') is in the link itself.
+    -> (place text, True if it is in India)."""
+    parts = [x for x in urlparse(url).path.split("/") if x]
+    if "job" not in parts or len(parts) < parts.index("job") + 3:
+        return "", False
+    text = parts[parts.index("job") + 1].replace("-", " ").strip()
+    india = bool(re.search(r"\bindia\b", text.lower())) or bool(job_cities(text))
+    return text, india
+
+
+def fill_workday_locations(d):
+    """The dataset has no location for many Workday jobs (most of Accenture's: ww=3). The job's link has the place
+    ('.../job/Bengaluru/...'): a known Indian city -> an India job with that location. Any other place: ask the job's own
+    API once (cached as 'wdloc:<url>'; Workday throttles, so there is a time budget): in India -> India job; elsewhere ->
+    left out; no answer -> stays 'location not given' and is tried again next run."""
+    if "ww" not in d:
+        return d
+    cache = json.loads(DATES_CACHE.read_text()) if DATES_CACHE.exists() else {}
+    cand = d["ats_type"].eq("workday") & d["ww"].astype(str).eq("3")
+    slug = {u: workday_slug_location(u) for u in d.loc[cand, "url"]}
+    from_link = cand & d["url"].map(lambda u: slug.get(u, ("", False))[1])
+    d.loc[from_link, "location"] = d.loc[from_link, "url"].map(
+        lambda u: slug[u][0] + ("" if "india" in slug[u][0].lower() else ", India"))
+    d.loc[from_link, "ww"] = 0
+    print(f"Workday jobs without a dataset location: {int(from_link.sum())} found in India from the link", flush=True)
+    cand = cand & ~from_link
+    todo = [u for u in d.loc[cand, "url"] if "wdloc:" + u not in cache]
+    if todo:
+        print(f"  asking Workday's API for the other {len(todo)} ...", flush=True)
+        deadline = time.time() + WDLOC_BUDGET
+        pool = ThreadPoolExecutor(max_workers=8)
+        done = 0
+        try:
+            for n in range(0, len(todo), 100):
+                if time.time() > deadline:
+                    print(f"  time budget used up: {len(todo) - done} jobs are looked up in the next run", flush=True)
+                    break
+                batch = todo[n:n + 100]
+                for u, (ok, text) in zip(batch, pool.map(workday_location, batch)):
+                    if ok:
+                        cache["wdloc:" + u] = text or ""
+                done += len(batch)
+                print(f"  {done}/{len(todo)}", flush=True)
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)
+            DATES_CACHE.write_text(json.dumps(cache))
+    got = d["url"].map(lambda u: cache.get("wdloc:" + u))
+    found = cand & got.notna() & got.ne("")
+    d.loc[found, "location"] = got[found]
+    d.loc[found, "ww"] = 0
+    out = cand & got.eq("")
+    print(f"  from the API: {int(found.sum())} in India, {int(out.sum())} elsewhere (left out), "
+          f"{int((cand & got.isna()).sum())} not looked up yet", flush=True)
+    return d[~out]
+
+
+def place_from_text(d):
+    """Jobs the dataset gives no location for (ww=3), once Workday's are resolved: look for the place elsewhere.
+    A known Indian city in the title -> an India job at that city. India or an Indian city named in the description ->
+    kept, with that place shown (tagged 'India named in the description'). Everything else stays 'location not given':
+    it is not dropped, because some ATSs (Wipro's SuccessFactors) have no location anywhere, not even on the job page."""
+    if "ww" not in d:
+        return d
+    no_loc = d["ww"].astype(str).eq("3")
+    if not no_loc.any():
+        return d
+    tc = d["title"].map(job_cities)
+    in_title = no_loc & tc.map(bool)
+    d.loc[in_title, "location"] = tc[in_title].map(lambda c: ", ".join(c) + ", India")
+    d.loc[in_title, "ww"] = 0
+    still = no_loc & ~in_title
+    place = d["desc_place"].astype(str).str.strip() if "desc_place" in d else pd.Series("", index=d.index)
+    in_desc = still & place.ne("")
+    d.loc[in_desc, "location"] = place[in_desc].str.title() + " (named in the description)"
+    d["india_desc"] = in_desc.astype(int)
+    print(f"Jobs with no location: {int(in_title.sum())} India (city in the title), {int(in_desc.sum())} India named in the "
+          f"description, {int((still & ~in_desc).sum())} still unknown", flush=True)
+    return d
 
 
 SNAPSHOT = (folder / "snapshot.txt").read_text().strip()  # manifest generated_at
@@ -269,11 +729,26 @@ KEYS = list(KW)
 d = pd.read_parquet(folder / "india_raw.parquet").fillna("")
 d = d.drop_duplicates(subset=["url"]).copy()
 if not cli.skip_page_dates:
-    fill_posted_dates(d)
+    d = fill_posted_dates(d)
 # ISO8601: the ATSs mix formats (Z / +00:00 / -04:00 / no timezone / fractional seconds); without it pandas 3
 # guesses one format from the first row and turns every row in another format into NaT (shown as n/a).
+# No posting date anywhere (manatal, jazzhr, ...): use the day the dataset first listed the job (its `uuid` is a UUIDv7
+# stamped then), shown as "first seen". The dataset's very first load (before FIRST_SEEN_FROM) listed everything that
+# was already open, so that day says nothing; those jobs stay n/a.
+d["fs"] = 0
+if "first_seen" in d:
+    fs = d["posted_at"].eq("") & d["first_seen"].ge(FIRST_SEEN_FROM)
+    d.loc[fs, "posted_at"] = d.loc[fs, "first_seen"]
+    d.loc[fs, "fs"] = 1
 d["posted_at"] = pd.to_datetime(d["posted_at"], errors="coerce", utc=True, format="ISO8601")
 d.loc[d.posted_at.dt.year < 2000, "posted_at"] = pd.NaT
+# a date found from the job's page can be older than the dataset's (or the dataset had none): drop what is too old
+d = d[~(d.posted_at < pd.Timestamp.now(tz="UTC").normalize() - pd.Timedelta(days=MAX_AGE_DAYS))]
+if not cli.skip_page_dates:
+    d = fill_workday_locations(d)
+d = place_from_text(d)
+if not cli.skip_page_dates:
+    d = drop_closed_undated(d)
 
 rows = []
 for r in d.to_dict("records"):
@@ -285,11 +760,17 @@ for r in d.to_dict("records"):
     if r["desc_remote_strong"]: w.append("D")
     if r["desc_remote_any"] and not listed and not r["desc_remote_strong"]: w.append("M")
     if r["loc_hybrid"] or r["desc_hybrid"]: w.append("H")
+    ww = int(r.get("ww") or 0)
+    if ww == 1: w.append("W")
+    if ww == 2: w.append("U")
+    if ww == 3: w.append("N")
+    if r.get("india_desc"): w.append("I")
     pa = r["posted_at"]
     rows.append({
         "t": int(pa.timestamp() * 1000) if pd.notna(pa) else None,
+        "fs": int(r["fs"]) if pd.notna(pa) else 0,
         "m": "title" if tk else "description",
-        "tk": tk, "dk": dk, "w": w,
+        "tk": tk, "dk": dk, "w": w, "ww": ww,
         "ats": r["ats_type"], "company": r["company"], "title": r["title"],
         "loc": r["location"], "url": r["apply_url"] or r["url"],
         "city": job_cities(r["location"]),
@@ -318,12 +799,12 @@ tr:hover td{background:#16213a}a{color:#60a5fa;text-decoration:none}a:hover{text
 .mut{color:var(--mut)}.dtag{background:#3a2e0b}.wtag{background:#0b3a2a}
 </style></head><body>
 <header><h1>__H1__</h1>
-<div class="sub">Keywords: __KEYWORDS__, searched in job title and job description. Blue tag = found in title, amber tag = found in description only. Source: Stapply hosted dataset, snapshot <span id="snap"></span>. Dates are the posting date reported by the ATS; many ATSs (Workday, SuccessFactors) don't report one.</div></header>
+<div class="sub">Keywords: __KEYWORDS__, searched in job title and job description. Blue tag = found in title, amber tag = found in description only. Source: Stapply hosted dataset, snapshot <span id="snap"></span>. Report generated __GENERATED__. Dates are the posting date reported by the ATS; many ATSs (Workday, SuccessFactors) don't report one.</div></header>
 <div class="bar">
  <div class="chips" id="days"></div>
  <label>Relative to
   <select id="ref"><option value="snap">snapshot time</option><option value="now">my current time</option></select></label>
- <label><input type="checkbox" id="undated"> include undated</label>
+ <label><input type="checkbox" id="undated" checked> include undated</label>
  <select id="match"><option value="">Title + description</option><option value="title">Title matches</option><option value="description">Description-only</option></select>
  <select id="work" title="Work mode">
   <option value="">Any work mode</option>
@@ -333,6 +814,13 @@ tr:hover td{background:#16213a}a{color:#60a5fa;text-decoration:none}a:hover{text
   <option value="mention">Mentions "remote" anywhere</option>
   <option value="H">Hybrid</option>
   <option value="none">No remote signal (on-site)</option>
+ </select>
+ <select id="scope" title="Where the job is">
+  <option value="">All (India, remote, no location)</option>
+  <option value="in">India (listed place)</option>
+  <option value="ww">Remote: worldwide / global / APAC</option>
+  <option value="un">Remote: no country given</option>
+  <option value="no">No location given (India or remote in text)</option>
  </select>
  <select id="topic"><option value="">All topics</option></select>
  <select id="city" title="City (from the job's location text)"><option value="">All cities</option></select>
@@ -351,8 +839,8 @@ tr:hover td{background:#16213a}a{color:#60a5fa;text-decoration:none}a:hover{text
 const DATA=__DATA__;
 const SNAP=new Date("__SNAP__");
 const IST=5.5*3600e3, DAY=864e5;
-const OPTS=[["Today","today"],["1 day",1],["2 days",2],["3 days",3],["7 days",7],["30 days",30],["All",0]];
-let days=7, sortK="t", sortDir=-1;
+const OPTS=[["Today","today"],["1 day",1],["2 days",2],["3 days",3],["7 days",7],["14 days",14]];
+let days=14, sortK="t", sortDir=-1;
 const $=id=>document.getElementById(id);
 $("snap").textContent=SNAP.toISOString().slice(0,16).replace("T"," ")+" UTC";
 function ref(){return $("ref").value==="now"?Date.now():SNAP.getTime()}
@@ -377,23 +865,24 @@ $("days").innerHTML=OPTS.map(([l,v])=>`<button class="chip${v===days?" on":""}" 
 $("days").onclick=e=>{const b=e.target.closest("button");if(!b)return;days=b.dataset.v==="today"?"today":+b.dataset.v;
   [...$("days").children].forEach(c=>c.classList.toggle("on",c===b));render()};
 let tm;const deb=()=>{clearTimeout(tm);tm=setTimeout(render,200)};
-["ref","undated","match","work","topic","city","ats","company"].forEach(i=>$(i).addEventListener("input",render));
+["ref","undated","match","work","scope","topic","city","ats","company"].forEach(i=>$(i).addEventListener("input",render));
 $("q").addEventListener("input",deb);
-$("reset").onclick=()=>{days=7;$("q").value="";$("topic").value="";$("city").value="";$("ats").value="";$("company").value="";$("match").value="";$("work").value="";$("undated").checked=false;$("ref").value="snap";
-  [...$("days").children].forEach(c=>c.classList.toggle("on",c.dataset.v==="7"));render()};
+$("reset").onclick=()=>{days=14;$("q").value="";$("topic").value="";$("city").value="";$("ats").value="";$("company").value="";$("match").value="";$("work").value="";$("scope").value="";$("undated").checked=true;$("ref").value="snap";
+  [...$("days").children].forEach(c=>c.classList.toggle("on",c.dataset.v==="14"));render()};
 document.querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortDir=sortK===k?-sortDir:(k==="t"?-1:1);sortK=k;render()});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function fmt(t){if(t==null)return'<span class="mut">n/a</span>';
+function fmt(t,fs){if(t==null)return'<span class="mut">n/a</span>';
   const n=Math.floor((ref()+IST)/DAY)-Math.floor((t+IST)/DAY),rel=n===0?"today":n===1?"yesterday":n>1?n+" days ago":"";
-  return new Date(t+IST).toISOString().slice(0,10)+(rel?` <span class="mut">${rel}</span>`:"")}
+  return new Date(t+IST).toISOString().slice(0,10)+(rel?` <span class="mut">${rel}</span>`:"")+(fs===1?' <span class="mut" title="The ATS gives no posting date; this is the day the job was first listed">(first seen)</span>':"")}
 // skip = a facet ("company"/"city") to leave out, so its dropdown counts reflect all the *other* active filters
 function render(){
-  const c=cutoff(),wm=$("work").value,mt=$("match").value,top=$("topic").value,city=$("city").value,ats=$("ats").value,comp=$("company").value,q=$("q").value.toLowerCase(),und=$("undated").checked,r=ref();
+  const c=cutoff(),sc=$("scope").value,wm=$("work").value,mt=$("match").value,top=$("topic").value,city=$("city").value,ats=$("ats").value,comp=$("company").value,q=$("q").value.toLowerCase(),und=$("undated").checked,r=ref();
   const pass=(x,skip)=>{
     if(x.t==null){if(!und)return false}
     else if(x.t<c||x.t>r+DAY)return false;
     if(mt&&x.m!==mt)return false;
-    if(wm){const w=x.w,rem=w.includes("L")||w.includes("D");
+    if(sc&&x.ww!==({in:0,ww:1,un:2,no:3})[sc])return false;
+    if(wm){const w=x.w,rem=w.includes("L")||w.includes("D")||w.includes("W");
       if(wm==="remote"&&!rem)return false;
       if(wm==="mention"&&!(rem||w.includes("M")))return false;
       if(wm==="none"&&(rem||w.includes("M")))return false;
@@ -417,8 +906,8 @@ function render(){
   cur=rows;shown=0;$("body").innerHTML="";more();
 }
 const CHUNK=150;let cur=[],shown=0;
-const WL={L:"remote (listed)",D:"remote (description)",M:"mentions remote",H:"hybrid"};
-const rowHtml=x=>`<tr><td>${fmt(x.t)}</td>
+const WL={L:"remote (listed)",D:"remote (description)",M:"mentions remote",H:"hybrid",W:"remote (worldwide)",U:"remote (country not stated)",N:"location not given",I:"India named in the description"};
+const rowHtml=x=>`<tr><td>${fmt(x.t,x.fs)}</td>
    <td><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></td><td>${esc(x.company)}</td>
    <td>${esc(x.loc)}</td><td>${x.tk.map(t=>`<span class="tag">title: ${esc(t)}</span>`).join("")}${x.dk.map(t=>`<span class="tag dtag">desc: ${esc(t)}</span>`).join("")}</td><td>${x.w.map(c=>`<span class="tag wtag">${WL[c]}</span>`).join("")}</td><td>${esc(x.ats)}</td></tr>`;
 function more(){
@@ -441,6 +930,7 @@ else:
     h1 = "India jobs: DevOps · Kubernetes · AI Engineer · HPC · MLOps"
 html = (html.replace("__TITLE__", title).replace("__H1__", h1)
         .replace("__KEYWORDS__", ", ".join(LABEL.get(k, k) for k in KEYS))
+        .replace("__GENERATED__", dt.datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %Z"))
         .replace("__DATA__", data).replace("__SNAP__", SNAPSHOT))
 report_path = folder / "india_jobs_report.html"
 report_path.write_text(html, encoding="utf-8")

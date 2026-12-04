@@ -5,9 +5,18 @@ on:
     # every hour at minute 37 (cron is UTC); 30 minutes after the other workflow, which runs at minute 7
     - cron: "37 * * * *"
   workflow_dispatch:
+    inputs:
+      keywords:
+        description: "Keywords (comma separated)"
+        type: string
+        default: "Reliability Manager,Lead SRE,sre,site reliability,devops,devsecops,kubernetes,cloud native,terraform,platform engineer,cloud engineer,infrastructure engineer,mlops,llmops,aiops,ai platform,ai infrastructure,ai engineer,machine learning engineer,langchain,langgraph,RAG,FDE,Forward Deployed Engineer"
 
 permissions:
   contents: write
+
+env:
+  # Scheduled runs have no inputs, so they fall back to the same list as the input's default.
+  KEYWORDS: ${{ inputs.keywords || 'Reliability Manager,Lead SRE,sre,site reliability,devops,devsecops,kubernetes,cloud native,terraform,platform engineer,cloud engineer,infrastructure engineer,mlops,llmops,aiops,ai platform,ai infrastructure,ai engineer,machine learning engineer,langchain,langgraph,RAG,FDE,Forward Deployed Engineer' }}
 
 # Same group as scrape.yml: both workflows publish to gh-pages, so they must not run at the same time.
 concurrency:
@@ -45,7 +54,7 @@ jobs:
 
       # Must run from the repository root: the script uses paths like all-ats-scrape/output/
       - name: Build ATS report
-        run: python3 all-ats-scrape/jobs_report.py -k "sre,devops,kubernetes,mlops,aiops,fde,forward deployed engineer,ai engineer" --open
+        run: python3 all-ats-scrape/jobs_report.py -k "$KEYWORDS" --open
 
       - name: Add report to site
         run: |
