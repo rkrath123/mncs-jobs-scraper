@@ -9,14 +9,14 @@ on:
       keywords:
         description: "Keywords (comma separated)"
         type: string
-        default: "Reliability Manager,Lead SRE,sre,devops,kubernetes,mlops,ai platform,ai infrastructure,langchain,langgraph,RAG,FDE,Forward Deployed Engineer"
+        default: "Reliability Manager,Lead SRE,sre,site reliability,devops,devsecops,kubernetes,cloud native,terraform,platform engineer,cloud engineer,infrastructure engineer,mlops,llmops,aiops,ai platform,ai infrastructure,ai engineer,machine learning engineer,langchain,langgraph,RAG,FDE,Forward Deployed Engineer"
 
 permissions:
   contents: write
 
 env:
   # Scheduled runs have no inputs, so they fall back to the same list as the input's default.
-  KEYWORDS: ${{ inputs.keywords || 'Reliability Manager,Lead SRE,sre,devops,kubernetes,mlops,ai platform,ai infrastructure,langchain,langgraph,RAG,FDE,Forward Deployed Engineer' }}
+  KEYWORDS: ${{ inputs.keywords || 'Reliability Manager,Lead SRE,sre,site reliability,devops,devsecops,kubernetes,cloud native,terraform,platform engineer,cloud engineer,infrastructure engineer,mlops,llmops,aiops,ai platform,ai infrastructure,ai engineer,machine learning engineer,langchain,langgraph,RAG,FDE,Forward Deployed Engineer' }}
 
 concurrency:
   group: scrape
