@@ -19,6 +19,7 @@ import html as htmllib
 import json
 import logging
 import re
+import socket
 import sys
 import threading
 import time
@@ -80,10 +81,16 @@ class SiteDown(Exception):
 
 
 OUTAGE_URL_RE = re.compile(r"maintenance|/drs/outage|outage\?", re.I)
+_dead_hosts = set()
+_dead_hosts_lock = threading.Lock()
 
 
-def http_get(url, body=None, headers=None, retries=4, timeout=30):
+def http_get(url, body=None, headers=None, retries=3, timeout=15):
     """GET (or POST when body is given) with retries; returns the raw response bytes."""
+    host = urllib.parse.urlsplit(url).netloc
+    with _dead_hosts_lock:
+        if host in _dead_hosts:
+            raise urllib.error.URLError(f"DNS lookup failed for {host}")
     data = body if isinstance(body, bytes) else json.dumps(body).encode() if body is not None else None
     h = dict(DEFAULT_HEADERS)
     if data is not None:
@@ -98,7 +105,6 @@ def http_get(url, body=None, headers=None, retries=4, timeout=30):
                 final = r.geturl()
                 if final != url and OUTAGE_URL_RE.search(final) and not OUTAGE_URL_RE.search(url):
                     raise SiteDown(f"site is down for maintenance (redirected to {final})")
-                report_domain_success(url)
                 return r.read()
         except SiteDown:
             raise
@@ -112,10 +118,17 @@ def http_get(url, body=None, headers=None, retries=4, timeout=30):
                 wait = report_domain_429(url, ra)
                 time.sleep(wait)
             elif e.code in (502, 503, 504, 521):
-                time.sleep(2 ** attempt + 1)
+                time.sleep(2 ** attempt + 0.5)
+        except urllib.error.URLError as e:
+            err = e
+            if isinstance(getattr(e, "reason", None), socket.gaierror):
+                with _dead_hosts_lock:
+                    _dead_hosts.add(host)
+                raise
+            time.sleep(2 ** attempt + 0.2)
         except Exception as e:  # network hiccup, timeout
             err = e
-            time.sleep(2 ** attempt + 0.5)
+            time.sleep(2 ** attempt + 0.2)
     raise err
 
 
@@ -1788,13 +1801,27 @@ def main(sector, config, output_dir):
             return errors
 
         errors = run(tasks)
+        def is_retryable_error(err_str):
+            if any(code in err_str for code in ("HTTP Error 400", "HTTP Error 401", "HTTP Error 403",
+                                                "HTTP Error 404", "HTTP Error 422", "DNS lookup failed",
+                                                "nodename nor servname", "Name or service not known",
+                                                "site is down for maintenance")):
+                return False
+            return True
+
         for attempt in range(a.retry_failed):
-            if not errors:
+            retryable = {name: err for name, err in errors.items() if is_retryable_error(err)}
+            if not retryable:
                 break
-            print(f"{len(errors)} site(s) failed; retrying them in {a.retry_wait}s "
+            print(f"{len(retryable)} site(s) failed with transient errors; retrying them in {a.retry_wait}s "
                   f"(retry {attempt + 1}/{a.retry_failed})...", file=sys.stderr)
             time.sleep(a.retry_wait)
-            errors = run([(k, c) for k, c in tasks if c["name"] in errors])
+            new_errors = run([(k, c) for k, c in tasks if c["name"] in retryable])
+            for name in list(retryable):
+                if name in new_errors:
+                    errors[name] = new_errors[name]
+                else:
+                    errors.pop(name, None)
         failed = sorted(errors)
         for name, err in sorted(errors.items()):
             print(f"[error] {name}: {err}", file=sys.stderr)
