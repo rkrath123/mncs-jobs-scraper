@@ -71,11 +71,11 @@ python3 all-ats-scrape/jobs_report.py -k "terraform,golang,c++,container"
 
 ## 3. Using the report
 
-- **Date buttons:** Today, 1 day, 2 days, 3 days, 7 days, 14 days. The report only holds jobs posted in the last 14 days (`MAX_AGE_DAYS` in `jobs_report.py`) plus jobs with no date; older ones are left out.
+- **Date buttons:** Today, 1 day, 2 days, 3 days, 7 days, 14 days (14 days, the whole report, is selected when the page opens). The report only holds jobs posted in the last 14 days (`MAX_AGE_DAYS` in `jobs_report.py`) plus jobs with no date; older ones are left out.
   - "Today" is the same calendar day in IST. The other buttons look back that many 24-hour periods.
   - **Relative to:** "snapshot time" measures from when the dataset was generated. "my current time" measures from your clock.
 - **Posted column:** the posting date plus how long ago it was (today, yesterday, N days ago), measured from the "Relative to" setting.
-- **Include undated:** jobs with no posting date (mostly SuccessFactors and Manatal) are hidden unless this box is ticked.
+- **Include undated:** jobs with no posting date (mostly SuccessFactors and Manatal) are hidden unless this box is ticked (it is ticked when the page opens; the report now has almost none).
 - **Match:** title and description, title only, or description only.
 - **Topic:** one of the keywords. **City:** jobs whose location mentions that city, with job counts (spelling variants like Bangalore/Bengaluru are merged, and a job listing several cities appears under each). "No city given" covers locations such as just "India" or "Karnataka, India". **Where:** India places only, worldwide remote, remote with no country given, or no location given. **ATS:** one source. **Company:** pick one company from the list (alphabetical, with job counts; type a letter to jump). To find part of a name, use Search. **Search:** text in the title, company or location.
 - Click a column header to sort. **Reset** restores the defaults.

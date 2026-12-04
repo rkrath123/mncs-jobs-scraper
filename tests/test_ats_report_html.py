@@ -34,11 +34,14 @@ const rows=()=>[...document.querySelectorAll("#body tr")].map(tr=>[...tr.childre
 const set=(id,v)=>{$(id).value=v;$(id).dispatchEvent(new Event("input"))};
 const locs=()=>rows().map(r=>r[3]);
 out.default=locs();
+const dflt=()=>[$("undated").checked,$("match").value,document.querySelector("#days .on").dataset.v];
+out.defaults=dflt();
 for(const v of ["in","ww","un","no"]){set("scope",v);out["scope_"+v]=locs()}
 set("scope","ww");set("work","remote");out.ww_remote=locs();
 set("work","none");out.ww_none=locs();
 set("work","");set("scope","un");out.un_tags=rows().map(r=>r[5]);
 $("reset").click();out.reset=[$("scope").value,...locs()];
+out.defaults_after_reset=dflt();
 const pre=document.createElement("pre");pre.id="result";pre.textContent=JSON.stringify(out);document.body.appendChild(pre);
 </script></body>"""
 
@@ -82,6 +85,8 @@ class AtsScopeFilter(unittest.TestCase):
         india = ["Bengaluru, India", "Pune, India", "India (Remote)", "Hyderabad"]
         self.assertEqual(len(out["default"]), 10)
         self.assertEqual(out["scope_no"], [""])
+        self.assertEqual(out["defaults"], [True, "", "14"])  # include undated ticked, title + description, all 14 days
+        self.assertEqual(out["defaults_after_reset"], [True, "", "14"])
         self.assertEqual(out["scope_in"], india)
         self.assertEqual(out["scope_ww"], ["Worldwide", "Remote - Global"])
         self.assertEqual(out["scope_un"], ["Remote"] * 3)

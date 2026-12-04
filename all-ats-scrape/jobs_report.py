@@ -775,7 +775,7 @@ tr:hover td{background:#16213a}a{color:#60a5fa;text-decoration:none}a:hover{text
  <div class="chips" id="days"></div>
  <label>Relative to
   <select id="ref"><option value="snap">snapshot time</option><option value="now">my current time</option></select></label>
- <label><input type="checkbox" id="undated"> include undated</label>
+ <label><input type="checkbox" id="undated" checked> include undated</label>
  <select id="match"><option value="">Title + description</option><option value="title">Title matches</option><option value="description">Description-only</option></select>
  <select id="work" title="Work mode">
   <option value="">Any work mode</option>
@@ -811,7 +811,7 @@ const DATA=__DATA__;
 const SNAP=new Date("__SNAP__");
 const IST=5.5*3600e3, DAY=864e5;
 const OPTS=[["Today","today"],["1 day",1],["2 days",2],["3 days",3],["7 days",7],["14 days",14]];
-let days=7, sortK="t", sortDir=-1;
+let days=14, sortK="t", sortDir=-1;
 const $=id=>document.getElementById(id);
 $("snap").textContent=SNAP.toISOString().slice(0,16).replace("T"," ")+" UTC";
 function ref(){return $("ref").value==="now"?Date.now():SNAP.getTime()}
@@ -838,8 +838,8 @@ $("days").onclick=e=>{const b=e.target.closest("button");if(!b)return;days=b.dat
 let tm;const deb=()=>{clearTimeout(tm);tm=setTimeout(render,200)};
 ["ref","undated","match","work","scope","topic","city","ats","company"].forEach(i=>$(i).addEventListener("input",render));
 $("q").addEventListener("input",deb);
-$("reset").onclick=()=>{days=7;$("q").value="";$("topic").value="";$("city").value="";$("ats").value="";$("company").value="";$("match").value="";$("work").value="";$("scope").value="";$("undated").checked=false;$("ref").value="snap";
-  [...$("days").children].forEach(c=>c.classList.toggle("on",c.dataset.v==="7"));render()};
+$("reset").onclick=()=>{days=14;$("q").value="";$("topic").value="";$("city").value="";$("ats").value="";$("company").value="";$("match").value="";$("work").value="";$("scope").value="";$("undated").checked=true;$("ref").value="snap";
+  [...$("days").children].forEach(c=>c.classList.toggle("on",c.dataset.v==="14"));render()};
 document.querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortDir=sortK===k?-sortDir:(k==="t"?-1:1);sortK=k;render()});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function fmt(t,fs){if(t==null)return'<span class="mut">n/a</span>';
