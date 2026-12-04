@@ -240,6 +240,17 @@ class Workday(unittest.TestCase):
             jobs = je.fetch_workday(c, args())
         self.assertEqual([j["location"] for j in jobs], ["Pune"])
 
+    def test_fetch_workday_skips_when_facet_count_is_zero(self):
+        calls = []
+        def fake(url, body=None, headers=None, **kw):
+            calls.append(body)
+            return {"facets": [{"facetParameter": "locationCountry", "values": [{"descriptor": "India", "id": "123", "count": 0}]}]}
+        c = {"name": "Acme", "host": "h.wd1.myworkdayjobs.com", "tenant": "t", "site": "S"}
+        with mock.patch.object(je, "http_json", fake):
+            jobs = je.fetch_workday(c, args(keywords=["sre", "devops"]))
+        self.assertEqual(jobs, [])
+        self.assertEqual(len(calls), 1)  # only probe, no keyword calls
+
 
 RSS = """<?xml version="1.0"?><rss><channel>
 <item><title>Platform Engineer (Pune, IN)</title><link>https://h/job/Pune-Platform/123/?x=1</link>
@@ -527,6 +538,18 @@ class Pacing(unittest.TestCase):
         with mock.patch.object(je.time, "sleep") as s:
             je.pace("host-a", 0)
         s.assert_not_called()
+
+    def test_root_domain(self):
+        self.assertEqual(je.root_domain("adobe.wd5.myworkdayjobs.com"), "myworkdayjobs.com")
+        self.assertEqual(je.root_domain("https://cisco.wd5.myworkdayjobs.com/path"), "myworkdayjobs.com")
+        self.assertEqual(je.root_domain("eightfold.ai"), "eightfold.ai")
+
+    def test_circuit_breaker_on_429(self):
+        je._domain_gate_until.clear()
+        je._domain_penalty.clear()
+        wait = je.report_domain_429("https://adobe.wd5.myworkdayjobs.com/jobs", retry_after="15")
+        self.assertEqual(wait, 15.0)
+        self.assertGreaterEqual(je._domain_gate_until["myworkdayjobs.com"], 15.0)
 
 
 class Outputs(unittest.TestCase):
