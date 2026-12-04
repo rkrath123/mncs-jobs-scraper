@@ -50,7 +50,7 @@ def make_row(i, loc, ww, remote=False):
     now = pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%dT%H:%M:%S+00:00")
     r = dict(ats_type="greenhouse", company=f"Co{i}", title=f"DevOps Engineer {i}", location=loc, country_iso="",
              employment_type="", department="", posted_at=now, url=f"https://x/{i}", apply_url="",
-             first_seen="2026-12-01", ww=ww, is_remote="True" if remote else "", loc_remote=remote,
+             first_seen="2026-12-01", ww=ww, desc_place="Pune" if ww == 3 else "", is_remote="True" if remote else "", loc_remote=remote,
              loc_hybrid=False, desc_remote_strong=False, desc_remote_any=False, desc_hybrid=False)
     for k in KEYS:
         r[k + "_t"] = k == "devops"
@@ -84,7 +84,7 @@ class AtsScopeFilter(unittest.TestCase):
             shutil.rmtree(folder)
         india = ["Bengaluru, India", "Pune, India", "India (Remote)", "Hyderabad"]
         self.assertEqual(len(out["default"]), 10)
-        self.assertEqual(out["scope_no"], [""])
+        self.assertEqual(out["scope_no"], ["Pune (named in the description)"])
         self.assertEqual(out["defaults"], [True, "", "14"])  # include undated ticked, title + description, all 14 days
         self.assertEqual(out["defaults_after_reset"], [True, "", "14"])
         self.assertEqual(out["scope_in"], india)
@@ -140,3 +140,42 @@ class WorkdayLocation(unittest.TestCase):
         self.assertEqual(self.slug(base + "Lisbon-Exeo-Lumnia/Dev_1"), ("Lisbon Exeo Lumnia", False))
         self.assertEqual(self.slug("https://x.wd5.myworkdayjobs.com/en-US/site/job/Remote-India/Dev_1"), ("Remote India", True))
         self.assertEqual(self.slug("https://x.wd5.myworkdayjobs.com/site/job/Dev_1"), ("", False))
+
+
+class PlaceFromText(unittest.TestCase):
+    """place_from_text: jobs with no location (ww=3) are placed from the title / description when it names India."""
+
+    @classmethod
+    def setUpClass(cls):
+        src = (BASE / "all-ats-scrape" / "jobs_report.py").read_text()
+        ns = {"re": re, "pd": pd}
+        for pat in (r"^cities = .*$", r"^CITY_NAME = .*$", r"^CITY_RX = .*$"):
+            exec(re.search(pat, src, re.M).group(0), ns)
+        exec(re.search(r"^def job_cities\(.*?(?=^# -{10})", src, re.S | re.M).group(0), ns)
+        exec(re.search(r"^def place_from_text\(.*?(?=^SNAPSHOT)", src, re.S | re.M).group(0), ns)
+        cls.fn = staticmethod(ns["place_from_text"])
+
+    def run_rows(self, rows):
+        base = dict(ww=3, location="", title="Engineer", desc_place="", desc_remote_strong=False, loc_remote=False, is_remote="")
+        d = pd.DataFrame([{**base, **r} for r in rows])
+        return self.fn(d)
+
+    def test_city_in_title_makes_an_india_job(self):
+        out = self.run_rows([{"title": "AI Engineer | Bengaluru | Assurance"}])
+        self.assertEqual(out.iloc[0]["ww"], 0)
+        self.assertEqual(out.iloc[0]["location"], "Bengaluru, India")
+
+    def test_india_in_description_is_kept_and_shown(self):
+        out = self.run_rows([{"desc_place": "pune"}, {"desc_place": "India"}])
+        self.assertEqual(list(out["location"]), ["Pune (named in the description)", "India (named in the description)"])
+        self.assertEqual(list(out["india_desc"]), [1, 1])
+
+    def test_unknown_ones_are_kept_as_no_location(self):
+        out = self.run_rows([{"title": "A"}, {"desc_remote_strong": True, "title": "B"}])
+        self.assertEqual(list(out["title"]), ["A", "B"])
+        self.assertEqual(list(out["ww"]), [3, 3])
+        self.assertEqual(list(out["india_desc"]), [0, 0])
+
+    def test_jobs_that_have_a_location_are_not_touched(self):
+        out = self.run_rows([{"ww": 0, "location": "Pune, India", "title": "X"}, {"ww": 2, "location": "Remote", "title": "Y"}])
+        self.assertEqual(list(out["title"]), ["X", "Y"])

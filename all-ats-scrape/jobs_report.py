@@ -162,6 +162,7 @@ if not BUILD_ONLY:
     # (this removes most of the "n/a" jobs, e.g. all of the older manatal ones, without looking at any page).
     FIRST_SEEN_SQL = "strftime(epoch_ms(('0x' || replace(substr(uuid, 1, 13), '-', ''))::BIGINT), '%Y-%m-%d')"
     cutoff = (dt.date.today() - dt.timedelta(days=MAX_AGE_DAYS)).isoformat()
+    place_rx = "|".join(re.escape(c) for c in cities)  # the first India place the description names (for jobs with no location)
     any_t = " OR ".join(f"regexp_matches(lower(title), '{r}')" for r in KW.values())
     any_d = " OR ".join(f"regexp_matches(lower(description), '{r}')" for r in KW.values())
     con.execute(f"""
@@ -169,6 +170,7 @@ if not BUILD_ONLY:
      SELECT ats_type, company, title, location, country_iso, employment_type, department, posted_at, url, apply_url,
             {FIRST_SEEN_SQL} AS first_seen,
             CASE WHEN coalesce(({loc}), false) THEN 0 WHEN {ww1} THEN 1 WHEN {ww3} THEN 3 ELSE 2 END AS ww,
+            regexp_extract(description, '(?i)(?:^|[^a-z])(india|' || '{place_rx}' || ')(?:$|[^a-z])', 1) AS desc_place,
             {MODE},
             {flags('title','t')}, {flags('description','d')}
      FROM '{u}'
@@ -698,6 +700,30 @@ def fill_workday_locations(d):
     return d[~out]
 
 
+def place_from_text(d):
+    """Jobs the dataset gives no location for (ww=3), once Workday's are resolved: look for the place elsewhere.
+    A known Indian city in the title -> an India job at that city. India or an Indian city named in the description ->
+    kept, with that place shown (tagged 'India named in the description'). Everything else stays 'location not given':
+    it is not dropped, because some ATSs (Wipro's SuccessFactors) have no location anywhere, not even on the job page."""
+    if "ww" not in d:
+        return d
+    no_loc = d["ww"].astype(str).eq("3")
+    if not no_loc.any():
+        return d
+    tc = d["title"].map(job_cities)
+    in_title = no_loc & tc.map(bool)
+    d.loc[in_title, "location"] = tc[in_title].map(lambda c: ", ".join(c) + ", India")
+    d.loc[in_title, "ww"] = 0
+    still = no_loc & ~in_title
+    place = d["desc_place"].astype(str).str.strip() if "desc_place" in d else pd.Series("", index=d.index)
+    in_desc = still & place.ne("")
+    d.loc[in_desc, "location"] = place[in_desc].str.title() + " (named in the description)"
+    d["india_desc"] = in_desc.astype(int)
+    print(f"Jobs with no location: {int(in_title.sum())} India (city in the title), {int(in_desc.sum())} India named in the "
+          f"description, {int((still & ~in_desc).sum())} still unknown", flush=True)
+    return d
+
+
 SNAPSHOT = (folder / "snapshot.txt").read_text().strip()  # manifest generated_at
 KEYS = list(KW)
 d = pd.read_parquet(folder / "india_raw.parquet").fillna("")
@@ -720,6 +746,8 @@ d.loc[d.posted_at.dt.year < 2000, "posted_at"] = pd.NaT
 d = d[~(d.posted_at < pd.Timestamp.now(tz="UTC").normalize() - pd.Timedelta(days=MAX_AGE_DAYS))]
 if not cli.skip_page_dates:
     d = fill_workday_locations(d)
+d = place_from_text(d)
+if not cli.skip_page_dates:
     d = drop_closed_undated(d)
 
 rows = []
@@ -736,6 +764,7 @@ for r in d.to_dict("records"):
     if ww == 1: w.append("W")
     if ww == 2: w.append("U")
     if ww == 3: w.append("N")
+    if r.get("india_desc"): w.append("I")
     pa = r["posted_at"]
     rows.append({
         "t": int(pa.timestamp() * 1000) if pd.notna(pa) else None,
@@ -791,7 +820,7 @@ tr:hover td{background:#16213a}a{color:#60a5fa;text-decoration:none}a:hover{text
   <option value="in">India (listed place)</option>
   <option value="ww">Remote: worldwide / global / APAC</option>
   <option value="un">Remote: no country given</option>
-  <option value="no">No location given</option>
+  <option value="no">No location given (India or remote in text)</option>
  </select>
  <select id="topic"><option value="">All topics</option></select>
  <select id="city" title="City (from the job's location text)"><option value="">All cities</option></select>
@@ -877,7 +906,7 @@ function render(){
   cur=rows;shown=0;$("body").innerHTML="";more();
 }
 const CHUNK=150;let cur=[],shown=0;
-const WL={L:"remote (listed)",D:"remote (description)",M:"mentions remote",H:"hybrid",W:"remote (worldwide)",U:"remote (country not stated)",N:"location not given"};
+const WL={L:"remote (listed)",D:"remote (description)",M:"mentions remote",H:"hybrid",W:"remote (worldwide)",U:"remote (country not stated)",N:"location not given",I:"India named in the description"};
 const rowHtml=x=>`<tr><td>${fmt(x.t,x.fs)}</td>
    <td><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></td><td>${esc(x.company)}</td>
    <td>${esc(x.loc)}</td><td>${x.tk.map(t=>`<span class="tag">title: ${esc(t)}</span>`).join("")}${x.dk.map(t=>`<span class="tag dtag">desc: ${esc(t)}</span>`).join("")}</td><td>${x.w.map(c=>`<span class="tag wtag">${WL[c]}</span>`).join("")}</td><td>${esc(x.ats)}</td></tr>`;
