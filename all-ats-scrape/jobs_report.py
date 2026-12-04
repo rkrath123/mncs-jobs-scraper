@@ -63,7 +63,8 @@ if cli.keywords is not None:
     if any("'" in t or '"' in t for t in terms):
         ap.error("--keywords cannot contain quotes")
     # Leading word boundary always; trailing one only for short terms (so "container" still matches "containers").
-    KW = {f"k{i}": r"\b" + re.escape(t) + (r"\b" if len(t) <= 4 else "") for i, t in enumerate(terms)}
+    # ("\b" would not see "SRE_AppTech" or "IN_SRE": the underscore counts as a letter there)
+    KW = {f"k{i}": r"(^|[^a-z])" + re.escape(t) + (r"($|[^a-z])" if len(t) <= 4 else "") for i, t in enumerate(terms)}
     LABEL = {f"k{i}": t for i, t in enumerate(terms)}
     run_date += "_" + re.sub(r"\W+", "-", "-".join(terms)).strip("-")[:40]
 
@@ -126,14 +127,19 @@ if not BUILD_ONLY:
         "regexp_matches(lower(location), ', in, [0-9]{3} ?[0-9]{3}$')",
     ])
 
-    # Remote jobs with no place at all are not India jobs by the rule above, but they can be done from India:
-    #  ww=1 the location says worldwide / global / anywhere / APAC ("Worldwide", "Remote - Global", "Any Location / Remote")
+    # Jobs with no India place that can still be done from India or may be in India:
+    #  ww=1 the location says worldwide / global / anywhere / APAC ("Worldwide", "Remote - Global", "Any Location / Remote",
+    #       "Anywhere in the World", "Remote APAC")
     #  ww=2 the location is just "Remote" and the dataset has no country for it (it may be US-only: the page tags it)
+    #  ww=3 the dataset has no location and no country at all (e.g. most of Accenture's Workday jobs, many are in India).
+    #       Workday ones are looked up in the job's own API at build time (fill_workday_locations); the rest stay ww=3.
     # ww=0 is an India job by the rule above.
-    ww1 = ("regexp_matches(lower(trim(location)), '^(worldwide|world wide|global|anywhere|any location|apac|asia pacific|asia|"
-           "(remote ?[-,(] ?|global ?[-,(] ?|world ?wide ?[-,(] ?|any location ?[-/(,] ?)"
-           "(remote|global|worldwide|world wide|anywhere|apac|asia|international)\\)?)$')")
+    ww1 = ("(regexp_matches(lower(trim(location)), '^(worldwide|world wide|global|anywhere|any location|apac|asia pacific|asia|"
+           "(remote ?[-,(] ?|global ?[-,(] ?|world ?wide ?[-,(] ?|any location ?[-/(,] ?|apac ?[-,(] ?)"
+           "(remote|global|worldwide|world wide|anywhere|apac|asia|international)\\)?)$') OR "
+           "regexp_matches(lower(location), 'anywhere in the world|work from anywhere|remote ?[-,(/]? ?apac|apac ?[-,(/]? ?remote'))")
     ww2 = "(regexp_matches(lower(trim(location)), '^remote( job)?$') AND coalesce(country_iso, '') = '')"
+    ww3 = "(coalesce(trim(location), '') = '' AND coalesce(country_iso, '') = '')"
 
     def flags(col, suffix):
         return ", ".join(f"regexp_matches(lower({col}), '{r}') AS {k}_{suffix}" for k, r in KW.items())
@@ -162,11 +168,11 @@ if not BUILD_ONLY:
     COPY (
      SELECT ats_type, company, title, location, country_iso, employment_type, department, posted_at, url, apply_url,
             {FIRST_SEEN_SQL} AS first_seen,
-            CASE WHEN coalesce(({loc}), false) THEN 0 WHEN {ww1} THEN 1 ELSE 2 END AS ww,
+            CASE WHEN coalesce(({loc}), false) THEN 0 WHEN {ww1} THEN 1 WHEN {ww3} THEN 3 ELSE 2 END AS ww,
             {MODE},
             {flags('title','t')}, {flags('description','d')}
      FROM '{u}'
-     WHERE (({loc}) OR {ww1} OR {ww2}) AND (({any_t}) OR ({any_d}))
+     WHERE (({loc}) OR {ww1} OR {ww2} OR {ww3}) AND (({any_t}) OR ({any_d}))
        AND ((coalesce(posted_at, '') <> '' AND substr(posted_at, 1, 10) >= '{cutoff}')
             OR (coalesce(posted_at, '') = '' AND (uuid IS NULL OR {FIRST_SEEN_SQL} >= '{cutoff}')))
     ) TO '{raw_path}' (FORMAT parquet)
@@ -602,6 +608,96 @@ def fill_posted_dates(d):
     return d
 
 
+WDLOC_BUDGET = 300  # seconds for the Workday API location lookups below; what is left is done in the next run
+
+
+def parse_wd_location(info):
+    """Workday jobPostingInfo -> (in India?, location text). The text is what the page shows; 'India' is added when the
+    job is in India but the text does not say so (Workday shows just 'Bengaluru')."""
+    locs = [info.get("location")] + list(info.get("additionalLocations") or [])
+    text = "; ".join(x for x in locs if x)
+    country = ((info.get("country") or {}).get("descriptor") or "").lower()
+    india = country == "india" or bool(re.search(r"\bindia\b", text.lower())) or bool(job_cities(text))
+    if india and "india" not in text.lower():
+        text += ", India"
+    return india, text
+
+
+def workday_location(url):
+    """Return (cacheable, '' | location text if in India | None if not in India)."""
+    for attempt in range(3):
+        code, body = http_get(workday_api_url(url))
+        if code == "200":
+            try:
+                india, text = parse_wd_location(json.loads(body).get("jobPostingInfo", {}))
+            except (ValueError, AttributeError):
+                return False, None
+            return True, (text if india else None)
+        if code in ("404", "410"):
+            return True, None  # taken down
+        if code != "429":
+            return False, None
+        time.sleep(5 * (attempt + 1))
+    return False, None
+
+
+def workday_slug_location(url):
+    """Workday job links are .../job/<place>/<title>_<id>: the place (e.g. 'Bengaluru') is in the link itself.
+    -> (place text, True if it is in India)."""
+    parts = [x for x in urlparse(url).path.split("/") if x]
+    if "job" not in parts or len(parts) < parts.index("job") + 3:
+        return "", False
+    text = parts[parts.index("job") + 1].replace("-", " ").strip()
+    india = bool(re.search(r"\bindia\b", text.lower())) or bool(job_cities(text))
+    return text, india
+
+
+def fill_workday_locations(d):
+    """The dataset has no location for many Workday jobs (most of Accenture's: ww=3). The job's link has the place
+    ('.../job/Bengaluru/...'): a known Indian city -> an India job with that location. Any other place: ask the job's own
+    API once (cached as 'wdloc:<url>'; Workday throttles, so there is a time budget): in India -> India job; elsewhere ->
+    left out; no answer -> stays 'location not given' and is tried again next run."""
+    if "ww" not in d:
+        return d
+    cache = json.loads(DATES_CACHE.read_text()) if DATES_CACHE.exists() else {}
+    cand = d["ats_type"].eq("workday") & d["ww"].astype(str).eq("3")
+    slug = {u: workday_slug_location(u) for u in d.loc[cand, "url"]}
+    from_link = cand & d["url"].map(lambda u: slug.get(u, ("", False))[1])
+    d.loc[from_link, "location"] = d.loc[from_link, "url"].map(
+        lambda u: slug[u][0] + ("" if "india" in slug[u][0].lower() else ", India"))
+    d.loc[from_link, "ww"] = 0
+    print(f"Workday jobs without a dataset location: {int(from_link.sum())} found in India from the link", flush=True)
+    cand = cand & ~from_link
+    todo = [u for u in d.loc[cand, "url"] if "wdloc:" + u not in cache]
+    if todo:
+        print(f"  asking Workday's API for the other {len(todo)} ...", flush=True)
+        deadline = time.time() + WDLOC_BUDGET
+        pool = ThreadPoolExecutor(max_workers=8)
+        done = 0
+        try:
+            for n in range(0, len(todo), 100):
+                if time.time() > deadline:
+                    print(f"  time budget used up: {len(todo) - done} jobs are looked up in the next run", flush=True)
+                    break
+                batch = todo[n:n + 100]
+                for u, (ok, text) in zip(batch, pool.map(workday_location, batch)):
+                    if ok:
+                        cache["wdloc:" + u] = text or ""
+                done += len(batch)
+                print(f"  {done}/{len(todo)}", flush=True)
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)
+            DATES_CACHE.write_text(json.dumps(cache))
+    got = d["url"].map(lambda u: cache.get("wdloc:" + u))
+    found = cand & got.notna() & got.ne("")
+    d.loc[found, "location"] = got[found]
+    d.loc[found, "ww"] = 0
+    out = cand & got.eq("")
+    print(f"  from the API: {int(found.sum())} in India, {int(out.sum())} elsewhere (left out), "
+          f"{int((cand & got.isna()).sum())} not looked up yet", flush=True)
+    return d[~out]
+
+
 SNAPSHOT = (folder / "snapshot.txt").read_text().strip()  # manifest generated_at
 KEYS = list(KW)
 d = pd.read_parquet(folder / "india_raw.parquet").fillna("")
@@ -623,6 +719,7 @@ d.loc[d.posted_at.dt.year < 2000, "posted_at"] = pd.NaT
 # a date found from the job's page can be older than the dataset's (or the dataset had none): drop what is too old
 d = d[~(d.posted_at < pd.Timestamp.now(tz="UTC").normalize() - pd.Timedelta(days=MAX_AGE_DAYS))]
 if not cli.skip_page_dates:
+    d = fill_workday_locations(d)
     d = drop_closed_undated(d)
 
 rows = []
@@ -638,6 +735,7 @@ for r in d.to_dict("records"):
     ww = int(r.get("ww") or 0)
     if ww == 1: w.append("W")
     if ww == 2: w.append("U")
+    if ww == 3: w.append("N")
     pa = r["posted_at"]
     rows.append({
         "t": int(pa.timestamp() * 1000) if pd.notna(pa) else None,
@@ -689,10 +787,11 @@ tr:hover td{background:#16213a}a{color:#60a5fa;text-decoration:none}a:hover{text
   <option value="none">No remote signal (on-site)</option>
  </select>
  <select id="scope" title="Where the job is">
-  <option value="">India + remote jobs with no place</option>
+  <option value="">All (India, remote, no location)</option>
   <option value="in">India (listed place)</option>
   <option value="ww">Remote: worldwide / global / APAC</option>
   <option value="un">Remote: no country given</option>
+  <option value="no">No location given</option>
  </select>
  <select id="topic"><option value="">All topics</option></select>
  <select id="city" title="City (from the job's location text)"><option value="">All cities</option></select>
@@ -753,7 +852,7 @@ function render(){
     if(x.t==null){if(!und)return false}
     else if(x.t<c||x.t>r+DAY)return false;
     if(mt&&x.m!==mt)return false;
-    if(sc&&x.ww!==({in:0,ww:1,un:2})[sc])return false;
+    if(sc&&x.ww!==({in:0,ww:1,un:2,no:3})[sc])return false;
     if(wm){const w=x.w,rem=w.includes("L")||w.includes("D")||w.includes("W");
       if(wm==="remote"&&!rem)return false;
       if(wm==="mention"&&!(rem||w.includes("M")))return false;
@@ -778,7 +877,7 @@ function render(){
   cur=rows;shown=0;$("body").innerHTML="";more();
 }
 const CHUNK=150;let cur=[],shown=0;
-const WL={L:"remote (listed)",D:"remote (description)",M:"mentions remote",H:"hybrid",W:"remote (worldwide)",U:"remote (country not stated)"};
+const WL={L:"remote (listed)",D:"remote (description)",M:"mentions remote",H:"hybrid",W:"remote (worldwide)",U:"remote (country not stated)",N:"location not given"};
 const rowHtml=x=>`<tr><td>${fmt(x.t,x.fs)}</td>
    <td><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></td><td>${esc(x.company)}</td>
    <td>${esc(x.loc)}</td><td>${x.tk.map(t=>`<span class="tag">title: ${esc(t)}</span>`).join("")}${x.dk.map(t=>`<span class="tag dtag">desc: ${esc(t)}</span>`).join("")}</td><td>${x.w.map(c=>`<span class="tag wtag">${WL[c]}</span>`).join("")}</td><td>${esc(x.ats)}</td></tr>`;

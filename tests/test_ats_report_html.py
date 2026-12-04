@@ -1,6 +1,6 @@
 """Browser test of the ATS report's "Where" (scope) filter (all-ats-scrape/jobs_report.py), in headless Chrome.
 
-A small india_raw.parquet is built (4 India jobs, 2 worldwide-remote, 3 remote with no country), the real
+A small india_raw.parquet is built (4 India jobs, 2 worldwide-remote, 3 remote with no country, 1 with no location), the real
 `jobs_report.py --build-only` makes the page, a driver script changes the filters like a user, and the rows the page
 shows are compared with what is expected. Skipped when Chrome is not installed (set CHROME_BIN to point at it).
 
@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import unittest
+from urllib.parse import urlparse
 from pathlib import Path
 
 import pandas as pd
@@ -33,7 +34,7 @@ const rows=()=>[...document.querySelectorAll("#body tr")].map(tr=>[...tr.childre
 const set=(id,v)=>{$(id).value=v;$(id).dispatchEvent(new Event("input"))};
 const locs=()=>rows().map(r=>r[3]);
 out.default=locs();
-for(const v of ["in","ww","un"]){set("scope",v);out["scope_"+v]=locs()}
+for(const v of ["in","ww","un","no"]){set("scope",v);out["scope_"+v]=locs()}
 set("scope","ww");set("work","remote");out.ww_remote=locs();
 set("work","none");out.ww_none=locs();
 set("work","");set("scope","un");out.un_tags=rows().map(r=>r[5]);
@@ -65,7 +66,8 @@ class AtsScopeFilter(unittest.TestCase):
             rows = [make_row(1, "Bengaluru, India", 0), make_row(2, "Pune, India", 0),
                     make_row(3, "India (Remote)", 0, True), make_row(4, "Hyderabad", 0),
                     make_row(5, "Worldwide", 1), make_row(6, "Remote - Global", 1, True),
-                    make_row(7, "Remote", 2, True), make_row(8, "Remote", 2, True), make_row(9, "Remote", 2, True)]
+                    make_row(7, "Remote", 2, True), make_row(8, "Remote", 2, True), make_row(9, "Remote", 2, True),
+                    make_row(10, "", 3)]
             pd.DataFrame(rows).to_parquet(folder / "india_raw.parquet")
             (folder / "snapshot.txt").write_text(dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
             subprocess.run([sys.executable, "all-ats-scrape/jobs_report.py", "--build-only", "--skip-page-dates"],
@@ -78,7 +80,8 @@ class AtsScopeFilter(unittest.TestCase):
         finally:
             shutil.rmtree(folder)
         india = ["Bengaluru, India", "Pune, India", "India (Remote)", "Hyderabad"]
-        self.assertEqual(len(out["default"]), 9)
+        self.assertEqual(len(out["default"]), 10)
+        self.assertEqual(out["scope_no"], [""])
         self.assertEqual(out["scope_in"], india)
         self.assertEqual(out["scope_ww"], ["Worldwide", "Remote - Global"])
         self.assertEqual(out["scope_un"], ["Remote"] * 3)
@@ -86,8 +89,49 @@ class AtsScopeFilter(unittest.TestCase):
         self.assertEqual(out["ww_none"], [])
         self.assertTrue(all("country not stated" in t for t in out["un_tags"]))
         self.assertEqual(out["reset"][0], "")
-        self.assertEqual(len(out["reset"]) - 1, 9)
+        self.assertEqual(len(out["reset"]) - 1, 10)
 
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WorkdayLocation(unittest.TestCase):
+    """parse_wd_location (jobs_report.py is a script, so its source is extracted)."""
+
+    @classmethod
+    def setUpClass(cls):
+        src = (BASE / "all-ats-scrape" / "jobs_report.py").read_text()
+        ns = {"re": re}
+        for pat in (r"^cities = .*$", r"^CITY_NAME = .*$", r"^CITY_RX = .*$"):
+            exec(re.search(pat, src, re.M).group(0), ns)
+        exec(re.search(r"^def job_cities\(.*?(?=^# -{10})", src, re.S | re.M).group(0), ns)
+        ns["urlparse"] = urlparse
+        exec(re.search(r"^def parse_wd_location\(.*?(?=^def )", src, re.S | re.M).group(0), ns)
+        exec(re.search(r"^def workday_slug_location\(.*?(?=^def )", src, re.S | re.M).group(0), ns)
+        cls.parse = staticmethod(ns["parse_wd_location"])
+        cls.slug = staticmethod(ns["workday_slug_location"])
+
+    def test_india_by_country_by_city_and_by_text(self):
+        self.assertEqual(self.parse({"location": "Bengaluru", "country": {"descriptor": "India"}}), (True, "Bengaluru, India"))
+        self.assertEqual(self.parse({"location": "Pune"}), (True, "Pune, India"))
+        self.assertEqual(self.parse({"location": "Remote, India"}), (True, "Remote, India"))
+        self.assertEqual(self.parse({"location": "Gurugram", "additionalLocations": ["Mumbai"]}), (True, "Gurugram; Mumbai, India"))
+
+    def test_second_location_in_india_counts(self):
+        ok, text = self.parse({"location": "London", "country": {"descriptor": "United Kingdom"}, "additionalLocations": ["Hyderabad"]})
+        self.assertTrue(ok)
+        self.assertIn("Hyderabad", text)
+
+    def test_other_countries_are_not_india(self):
+        self.assertEqual(self.parse({"location": "Indianapolis", "country": {"descriptor": "United States of America"}})[0], False)
+        self.assertEqual(self.parse({"location": "Toronto", "country": {"descriptor": "Canada"}})[0], False)
+        self.assertEqual(self.parse({})[0], False)
+
+    def test_place_in_the_workday_link(self):
+        base = "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/"
+        self.assertEqual(self.slug(base + "Bengaluru/Tech-Lead_ATCI-1"), ("Bengaluru", True))
+        self.assertEqual(self.slug(base + "Navi-Mumbai/Dev_1"), ("Navi Mumbai", True))
+        self.assertEqual(self.slug(base + "Lisbon-Exeo-Lumnia/Dev_1"), ("Lisbon Exeo Lumnia", False))
+        self.assertEqual(self.slug("https://x.wd5.myworkdayjobs.com/en-US/site/job/Remote-India/Dev_1"), ("Remote India", True))
+        self.assertEqual(self.slug("https://x.wd5.myworkdayjobs.com/site/job/Dev_1"), ("", False))
