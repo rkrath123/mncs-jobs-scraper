@@ -126,6 +126,15 @@ if not BUILD_ONLY:
         "regexp_matches(lower(location), ', in, [0-9]{3} ?[0-9]{3}$')",
     ])
 
+    # Remote jobs with no place at all are not India jobs by the rule above, but they can be done from India:
+    #  ww=1 the location says worldwide / global / anywhere / APAC ("Worldwide", "Remote - Global", "Any Location / Remote")
+    #  ww=2 the location is just "Remote" and the dataset has no country for it (it may be US-only: the page tags it)
+    # ww=0 is an India job by the rule above.
+    ww1 = ("regexp_matches(lower(trim(location)), '^(worldwide|world wide|global|anywhere|any location|apac|asia pacific|asia|"
+           "(remote ?[-,(] ?|global ?[-,(] ?|world ?wide ?[-,(] ?|any location ?[-/(,] ?)"
+           "(remote|global|worldwide|world wide|anywhere|apac|asia|international)\\)?)$')")
+    ww2 = "(regexp_matches(lower(trim(location)), '^remote( job)?$') AND coalesce(country_iso, '') = '')"
+
     def flags(col, suffix):
         return ", ".join(f"regexp_matches(lower({col}), '{r}') AS {k}_{suffix}" for k, r in KW.items())
 
@@ -153,10 +162,11 @@ if not BUILD_ONLY:
     COPY (
      SELECT ats_type, company, title, location, country_iso, employment_type, department, posted_at, url, apply_url,
             {FIRST_SEEN_SQL} AS first_seen,
+            CASE WHEN coalesce(({loc}), false) THEN 0 WHEN {ww1} THEN 1 ELSE 2 END AS ww,
             {MODE},
             {flags('title','t')}, {flags('description','d')}
      FROM '{u}'
-     WHERE ({loc}) AND (({any_t}) OR ({any_d}))
+     WHERE (({loc}) OR {ww1} OR {ww2}) AND (({any_t}) OR ({any_d}))
        AND ((coalesce(posted_at, '') <> '' AND substr(posted_at, 1, 10) >= '{cutoff}')
             OR (coalesce(posted_at, '') = '' AND (uuid IS NULL OR {FIRST_SEEN_SQL} >= '{cutoff}')))
     ) TO '{raw_path}' (FORMAT parquet)
@@ -625,12 +635,15 @@ for r in d.to_dict("records"):
     if r["desc_remote_strong"]: w.append("D")
     if r["desc_remote_any"] and not listed and not r["desc_remote_strong"]: w.append("M")
     if r["loc_hybrid"] or r["desc_hybrid"]: w.append("H")
+    ww = int(r.get("ww") or 0)
+    if ww == 1: w.append("W")
+    if ww == 2: w.append("U")
     pa = r["posted_at"]
     rows.append({
         "t": int(pa.timestamp() * 1000) if pd.notna(pa) else None,
         "fs": int(r["fs"]) if pd.notna(pa) else 0,
         "m": "title" if tk else "description",
-        "tk": tk, "dk": dk, "w": w,
+        "tk": tk, "dk": dk, "w": w, "ww": ww,
         "ats": r["ats_type"], "company": r["company"], "title": r["title"],
         "loc": r["location"], "url": r["apply_url"] or r["url"],
         "city": job_cities(r["location"]),
@@ -675,6 +688,12 @@ tr:hover td{background:#16213a}a{color:#60a5fa;text-decoration:none}a:hover{text
   <option value="H">Hybrid</option>
   <option value="none">No remote signal (on-site)</option>
  </select>
+ <select id="scope" title="Where the job is">
+  <option value="">India + remote jobs with no place</option>
+  <option value="in">India (listed place)</option>
+  <option value="ww">Remote: worldwide / global / APAC</option>
+  <option value="un">Remote: no country given</option>
+ </select>
  <select id="topic"><option value="">All topics</option></select>
  <select id="city" title="City (from the job's location text)"><option value="">All cities</option></select>
  <select id="ats"><option value="">All ATS</option></select>
@@ -718,9 +737,9 @@ $("days").innerHTML=OPTS.map(([l,v])=>`<button class="chip${v===days?" on":""}" 
 $("days").onclick=e=>{const b=e.target.closest("button");if(!b)return;days=b.dataset.v==="today"?"today":+b.dataset.v;
   [...$("days").children].forEach(c=>c.classList.toggle("on",c===b));render()};
 let tm;const deb=()=>{clearTimeout(tm);tm=setTimeout(render,200)};
-["ref","undated","match","work","topic","city","ats","company"].forEach(i=>$(i).addEventListener("input",render));
+["ref","undated","match","work","scope","topic","city","ats","company"].forEach(i=>$(i).addEventListener("input",render));
 $("q").addEventListener("input",deb);
-$("reset").onclick=()=>{days=7;$("q").value="";$("topic").value="";$("city").value="";$("ats").value="";$("company").value="";$("match").value="";$("work").value="";$("undated").checked=false;$("ref").value="snap";
+$("reset").onclick=()=>{days=7;$("q").value="";$("topic").value="";$("city").value="";$("ats").value="";$("company").value="";$("match").value="";$("work").value="";$("scope").value="";$("undated").checked=false;$("ref").value="snap";
   [...$("days").children].forEach(c=>c.classList.toggle("on",c.dataset.v==="7"));render()};
 document.querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortDir=sortK===k?-sortDir:(k==="t"?-1:1);sortK=k;render()});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -729,11 +748,12 @@ function fmt(t,fs){if(t==null)return'<span class="mut">n/a</span>';
   return new Date(t+IST).toISOString().slice(0,10)+(rel?` <span class="mut">${rel}</span>`:"")+(fs===1?' <span class="mut" title="The ATS gives no posting date; this is the day the job was first listed">(first seen)</span>':"")}
 // skip = a facet ("company"/"city") to leave out, so its dropdown counts reflect all the *other* active filters
 function render(){
-  const c=cutoff(),wm=$("work").value,mt=$("match").value,top=$("topic").value,city=$("city").value,ats=$("ats").value,comp=$("company").value,q=$("q").value.toLowerCase(),und=$("undated").checked,r=ref();
+  const c=cutoff(),sc=$("scope").value,wm=$("work").value,mt=$("match").value,top=$("topic").value,city=$("city").value,ats=$("ats").value,comp=$("company").value,q=$("q").value.toLowerCase(),und=$("undated").checked,r=ref();
   const pass=(x,skip)=>{
     if(x.t==null){if(!und)return false}
     else if(x.t<c||x.t>r+DAY)return false;
     if(mt&&x.m!==mt)return false;
+    if(sc&&x.ww!==({in:0,ww:1,un:2})[sc])return false;
     if(wm){const w=x.w,rem=w.includes("L")||w.includes("D");
       if(wm==="remote"&&!rem)return false;
       if(wm==="mention"&&!(rem||w.includes("M")))return false;
@@ -758,7 +778,7 @@ function render(){
   cur=rows;shown=0;$("body").innerHTML="";more();
 }
 const CHUNK=150;let cur=[],shown=0;
-const WL={L:"remote (listed)",D:"remote (description)",M:"mentions remote",H:"hybrid"};
+const WL={L:"remote (listed)",D:"remote (description)",M:"mentions remote",H:"hybrid",W:"remote (worldwide)",U:"remote (country not stated)"};
 const rowHtml=x=>`<tr><td>${fmt(x.t,x.fs)}</td>
    <td><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></td><td>${esc(x.company)}</td>
    <td>${esc(x.loc)}</td><td>${x.tk.map(t=>`<span class="tag">title: ${esc(t)}</span>`).join("")}${x.dk.map(t=>`<span class="tag dtag">desc: ${esc(t)}</span>`).join("")}</td><td>${x.w.map(c=>`<span class="tag wtag">${WL[c]}</span>`).join("")}</td><td>${esc(x.ats)}</td></tr>`;
