@@ -332,63 +332,6 @@ def fetch_workday(c, a):
         log.debug("%s: '%s' location facet reports 0 jobs", c["name"], a.country)
         return []
     jobs = {}
-    # Fast path 1: when a location facet exists and total India jobs is reasonable (<= 150),
-    # fetch all India jobs in 1-8 requests using searchText="" and filter keywords locally.
-    if facet and count is not None and count <= 150:
-        offset = 0
-        while offset < min(count, a.max_per_term):
-            r = http_json(api, {"appliedFacets": applied, "limit": 20, "offset": offset, "searchText": ""}, hdr)
-            postings = r.get("jobPostings", [])
-            for p in postings:
-                if "title" not in p or "externalPath" not in p:
-                    continue
-                loc = p.get("locationsText", "")
-                title = p["title"]
-                matched_terms = kw_hits(title, a)
-                if not matched_terms:
-                    continue
-                posted = p.get("postedOn", "")
-                detail = f"https://{host}/wday/cxs/{tenant}/{site}" + p["externalPath"]
-                for term in matched_terms:
-                    merge(jobs, make_job(c["name"], "workday", title, loc,
-                                         posted.replace("Posted ", ""), age_from_text(posted),
-                                         web + p["externalPath"],
-                                         (p.get("bulletFields") or [""])[0], term,
-                                         detail=detail))
-            offset += 20
-            if not postings or offset >= r.get("total", count):
-                break
-        return list(jobs.values())
-
-    # Fast path 2: no country facet, but total global jobs <= 100
-    if not facet and global_total is not None and global_total <= 100:
-        offset = 0
-        while offset < min(global_total, a.max_per_term):
-            r = http_json(api, {"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": ""}, hdr)
-            postings = r.get("jobPostings", [])
-            for p in postings:
-                if "title" not in p or "externalPath" not in p:
-                    continue
-                loc = p.get("locationsText", "")
-                if not loc_ok(loc + " " + p["externalPath"], a, c.get("location_hints", [])):
-                    continue
-                title = p["title"]
-                matched_terms = kw_hits(title, a)
-                if not matched_terms:
-                    continue
-                posted = p.get("postedOn", "")
-                detail = f"https://{host}/wday/cxs/{tenant}/{site}" + p["externalPath"]
-                for term in matched_terms:
-                    merge(jobs, make_job(c["name"], "workday", title, loc,
-                                         posted.replace("Posted ", ""), age_from_text(posted),
-                                         web + p["externalPath"],
-                                         (p.get("bulletFields") or [""])[0], term,
-                                         detail=detail))
-            offset += 20
-            if not postings or offset >= r.get("total", global_total):
-                break
-        return list(jobs.values())
-
     for term in a.keywords:
         offset, total = 0, None
         while offset < a.max_per_term:
