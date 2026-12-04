@@ -251,6 +251,23 @@ class Workday(unittest.TestCase):
         self.assertEqual(jobs, [])
         self.assertEqual(len(calls), 1)  # only probe, no keyword calls
 
+    def test_fetch_workday_fast_path_when_facet_count_small(self):
+        calls = []
+        def fake(url, body=None, headers=None, **kw):
+            calls.append(body)
+            if len(calls) == 1:
+                return {"facets": [{"facetParameter": "locationCountry", "values": [{"descriptor": "India", "id": "123", "count": 2}]}]}
+            return {"total": 2, "jobPostings": [
+                {"title": "DevOps Engineer", "externalPath": "/job/1", "locationsText": "Bangalore", "postedOn": "Posted 2 Days Ago"},
+                {"title": "HR Manager", "externalPath": "/job/2", "locationsText": "Bangalore", "postedOn": "Posted 1 Day Ago"},
+            ]}
+        c = {"name": "Acme", "host": "h.wd1.myworkdayjobs.com", "tenant": "t", "site": "S"}
+        with mock.patch.object(je, "http_json", fake):
+            jobs = je.fetch_workday(c, args(keywords=["sre", "devops"]))
+        self.assertEqual(len(jobs), 1)
+        self.assertEqual(jobs[0]["title"], "DevOps Engineer")
+        self.assertEqual(len(calls), 2)  # 1 probe + 1 all-jobs fetch (not 23 keyword calls!)
+
 
 RSS = """<?xml version="1.0"?><rss><channel>
 <item><title>Platform Engineer (Pune, IN)</title><link>https://h/job/Pune-Platform/123/?x=1</link>

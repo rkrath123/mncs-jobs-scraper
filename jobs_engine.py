@@ -85,7 +85,7 @@ _dead_hosts = set()
 _dead_hosts_lock = threading.Lock()
 
 
-def http_get(url, body=None, headers=None, retries=3, timeout=15):
+def http_get(url, body=None, headers=None, retries=4, timeout=15):
     """GET (or POST when body is given) with retries; returns the raw response bytes."""
     host = urllib.parse.urlsplit(url).netloc
     with _dead_hosts_lock:
@@ -330,6 +330,35 @@ def fetch_workday(c, a):
         log.debug("%s: '%s' location facet reports 0 jobs", c["name"], a.country)
         return []
     jobs = {}
+    # Fast path: when a location facet exists and total India jobs is reasonable (<= 150),
+    # fetch all India jobs in 1-8 requests using searchText="" and filter keywords locally.
+    # This replaces 23 keyword queries with ~1-3 queries, eliminating ~90% of HTTP calls.
+    if facet and count is not None and count <= 150:
+        offset = 0
+        while offset < min(count, a.max_per_term):
+            r = http_json(api, {"appliedFacets": applied, "limit": 20, "offset": offset, "searchText": ""})
+            postings = r.get("jobPostings", [])
+            for p in postings:
+                if "title" not in p or "externalPath" not in p:
+                    continue
+                loc = p.get("locationsText", "")
+                title = p["title"]
+                matched_terms = kw_hits(title, a)
+                if not matched_terms:
+                    continue
+                posted = p.get("postedOn", "")
+                detail = f"https://{host}/wday/cxs/{tenant}/{site}" + p["externalPath"]
+                for term in matched_terms:
+                    merge(jobs, make_job(c["name"], "workday", title, loc,
+                                         posted.replace("Posted ", ""), age_from_text(posted),
+                                         web + p["externalPath"],
+                                         (p.get("bulletFields") or [""])[0], term,
+                                         detail=detail))
+            offset += 20
+            if not postings or offset >= r.get("total", count):
+                break
+        return list(jobs.values())
+
     for term in a.keywords:
         offset, total = 0, None
         while offset < a.max_per_term:
@@ -481,7 +510,7 @@ _domain_buckets = {}                 # domain -> DomainTokenBucket
 
 class DomainTokenBucket:
     """High-throughput Token Bucket rate limiter with circuit-breaker pause on 429."""
-    def __init__(self, rate=18.0, capacity=6.0):
+    def __init__(self, rate=10.0, capacity=3.0):
         self.rate = rate          # tokens per second
         self.capacity = capacity  # burst capacity
         self.tokens = capacity
@@ -492,38 +521,42 @@ class DomainTokenBucket:
     def acquire(self):
         with self.lock:
             now = time.monotonic()
-            wait_gate = max(0.0, self.gate_until - now)
             elapsed = max(0.0, now - self.last_time)
-            self.last_time = now
+            self.last_time = max(now, self.last_time)
             self.tokens = min(self.capacity, self.tokens + elapsed * self.rate)
+            wait_gate = max(0.0, self.gate_until - now)
 
             if self.tokens >= 1.0 and wait_gate == 0.0:
                 self.tokens -= 1.0
                 return
 
-            wait_token = (1.0 - self.tokens) / self.rate if self.tokens < 1.0 else 0.0
-            wait = max(wait_gate, wait_token)
-            self.tokens = max(0.0, self.tokens - 1.0)
-            self.last_time = now + wait
+            if self.tokens < 1.0:
+                wait_token = (1.0 - self.tokens) / self.rate
+                self.tokens = 0.0
+                self.last_time = self.last_time + wait_token
+                wait = max(wait_gate, self.last_time - now)
+            else:
+                self.tokens -= 1.0
+                wait = wait_gate
         if wait > 0:
             time.sleep(wait)
 
-    def on_429(self, retry_after=12.0):
+    def on_429(self, retry_after=25.0):
         with self.lock:
             now = time.monotonic()
-            wait = max(float(retry_after) if str(retry_after).isdigit() else 12.0, 12.0)
+            wait = float(retry_after) if str(retry_after).isdigit() and int(retry_after) >= 10 else 25.0
             self.gate_until = max(self.gate_until, now + wait)
             self.tokens = 0.0
-            self.last_time = now + wait
+            self.last_time = max(self.last_time, now + wait)
             return wait
 
 
 DOMAIN_RATES = {
-    "myworkdayjobs.com": 18.0,  # ~18 req/s across threads with burst allowance 6
-    "myworkdaysite.com": 18.0,
-    "eightfold.ai": 6.0,
-    "oraclecloud.com": 25.0,
-    "greenhouse.io": 40.0,
+    "myworkdayjobs.com": 10.0,  # 10 req/s across threads with burst allowance 3
+    "myworkdaysite.com": 10.0,
+    "eightfold.ai": 5.0,
+    "oraclecloud.com": 20.0,
+    "greenhouse.io": 30.0,
 }
 
 
