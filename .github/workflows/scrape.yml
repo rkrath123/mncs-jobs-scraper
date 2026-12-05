@@ -27,7 +27,7 @@ jobs:
   # sites' per-IP rate limits are not shared). Every job scans every 16th site and uploads its jobs as JSON.
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:

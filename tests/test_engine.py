@@ -251,6 +251,22 @@ class Workday(unittest.TestCase):
         self.assertEqual(jobs, [])
         self.assertEqual(len(calls), 1)  # only probe, no keyword calls
 
+    def test_fetch_workday_includes_origin_and_referer_headers(self):
+        calls = []
+        def fake(url, body=None, headers=None, **kw):
+            calls.append((url, headers))
+            if len(calls) == 1:
+                return {"facets": []}
+            return {"total": 1, "jobPostings": [
+                {"title": "SRE", "externalPath": "/job/1", "locationsText": "Bangalore", "postedOn": "Posted 1 Day Ago"},
+            ]}
+        c = {"name": "Acme", "host": "h.wd1.myworkdayjobs.com", "tenant": "t", "site": "S"}
+        with mock.patch.object(je, "http_json", fake):
+            jobs = je.fetch_workday(c, args(keywords=["sre"]))
+        self.assertEqual(len(jobs), 1)
+        self.assertEqual(calls[0][1]["Origin"], "https://h.wd1.myworkdayjobs.com")
+        self.assertEqual(calls[0][1]["Referer"], "https://h.wd1.myworkdayjobs.com/en-US/S")
+
 
 RSS = """<?xml version="1.0"?><rss><channel>
 <item><title>Platform Engineer (Pune, IN)</title><link>https://h/job/Pune-Platform/123/?x=1</link>
