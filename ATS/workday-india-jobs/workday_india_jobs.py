@@ -51,6 +51,8 @@ RESULT_CAP = 2000  # Workday reports at most 2000 hits per query.
 RETRY_STATUSES = {403, 429, 502, 503, 504}
 MAX_RETRIES = 3
 PARTIAL = "partial: "  # prefix of a failure reason when only some requests of a site failed
+# a probe failing like this is not a hiccup: the site is private / retired / not a career site (same list every run)
+PERMANENT_FAILURES = {"HTTP 401", "HTTP 403", "HTTP 404", "HTTP 422"}
 MAX_429_WAITS = 12  # a rate-limited request waits and retries this many times before it gives up
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 
@@ -243,9 +245,9 @@ class DetailCache:
         self._pending = 0
         self.db.execute("CREATE TABLE IF NOT EXISTS detail (url TEXT PRIMARY KEY, fetched REAL, data BLOB)")
 
-    def get(self, url: str) -> dict | None:
+    def get(self, url: str, max_age: float = 0) -> dict | None:
         row = self.db.execute("SELECT fetched, data FROM detail WHERE url=?", (url,)).fetchone()
-        if not row or time.time() - row[0] > self.ttl:
+        if not row or time.time() - row[0] > (max_age or self.ttl):
             return None
         try:
             return json.loads(zlib.decompress(row[1]))
@@ -269,8 +271,10 @@ class DetailCache:
 # --------------------------------------------------------------------------- scraper
 class Scraper:
     def __init__(self, keywords: list[str], match: str, concurrency: int, timeout: float, details: bool,
-                 max_days: int = 0, rate: float = 0, cache: DetailCache | None = None, fetch_all_max: int = 0):
+                 max_days: int = 0, rate: float = 0, cache: DetailCache | None = None, fetch_all_max: int = 0,
+                 probe_days: int = 0):
         self.cache = cache
+        self.probe_days = probe_days  # skip the probe of sites known to have no India jobs / to be gone, up to N days
         self.fetch_all_max = fetch_all_max  # sites with at most this many India jobs are listed once, not searched per keyword
         self.keywords = keywords
         self.max_days = max_days
@@ -299,7 +303,8 @@ class Scraper:
         self._gate_until = 0.0
         self._penalty = 0.0
         self.failed: list[tuple[Site, str]] = []
-        self.stats = {"sites": 0, "dead": 0, "no_india": 0, "with_india": 0, "bulk_sites": 0, "errors": 0, "jobs": 0,
+        self.stats = {"sites": 0, "dead": 0, "no_india": 0, "with_india": 0, "bulk_sites": 0, "probe_cached": 0,
+                      "errors": 0, "jobs": 0,
                       "req_probe": 0, "req_search": 0, "req_detail": 0, "cache_hits": 0, "http_429": 0}
 
     async def close(self) -> None:
@@ -432,14 +437,30 @@ class Scraper:
 
     async def scrape_site(self, site: Site) -> list[Job]:
         self.stats["sites"] += 1
+        # Most sites have no India jobs (or are gone for good) and stay that way for weeks, but each costs a probe
+        # request. Remember that outcome so a repeat run skips the probe.
+        pkey = "probe:" + site.url
+        known = self.cache.get(pkey, self.probe_days * 86400) if self.cache and self.probe_days else None
+        if known:
+            self.stats["probe_cached"] += 1
+            if known.get("dead"):
+                self.stats["dead"] += 1
+                self.failed.append((site, known["dead"]))
+            else:
+                self.stats["no_india"] += 1
+            return []
         probe, reason = await self._search(site, {}, "", 0, 1)
         if probe is None:
             self.stats["dead"] += 1
             self.failed.append((site, reason))
+            if self.cache and self.probe_days and reason in PERMANENT_FAILURES:
+                self.cache.put(pkey, {"dead": reason})
             return []
         applied, india_count = india_filter(probe.get("facets") or [])
         if not applied:
             self.stats["no_india"] += 1
+            if self.cache and self.probe_days:
+                self.cache.put(pkey, {"no_india": True})
             return []
         self.stats["with_india"] += 1
 
@@ -549,7 +570,7 @@ async def run(args: argparse.Namespace) -> tuple[list[Job], list[tuple[Site, str
 
     cache = None if args.no_cache else DetailCache(CACHE_PATH, ttl_days=args.cache_days)
     scraper = Scraper(keywords, args.match, args.concurrency, args.timeout, not args.no_details, args.days,
-                      rate=args.rate, cache=cache, fetch_all_max=args.fetch_all_max)
+                      rate=args.rate, cache=cache, fetch_all_max=args.fetch_all_max, probe_days=args.probe_days)
     results: list[Job] = []
     started = time.monotonic()
 
@@ -602,7 +623,8 @@ async def run(args: argparse.Namespace) -> tuple[list[Job], list[tuple[Site, str
         if cache:
             cache.close()
     st = scraper.stats
-    log(f"{st['bulk_sites']} of {st['with_india']} India sites listed in full, the rest searched per keyword")
+    log(f"{st['bulk_sites']} of {st['with_india']} India sites listed in full, the rest searched per keyword; "
+        f"{st['probe_cached']} sites skipped from the probe cache")
     log(f"requests: {st['req_probe']} probes, {st['req_search']} searches, {st['req_detail']} job details "
         f"({st['cache_hits']} more from cache), {st['http_429']} HTTP 429 | {time.monotonic() - started:.0f}s")
 
@@ -827,6 +849,9 @@ def main() -> None:
                     help="a site with at most N India jobs is listed once and the keywords are matched on the job "
                          "titles (far fewer requests than one search per keyword, but descriptions are not searched "
                          "for these sites); bigger sites are searched per keyword (default 400, 0 = always search)")
+    ap.add_argument("--probe-days", type=int, default=7, metavar="N",
+                    help="do not probe again sites that had no India jobs (or were permanently unreachable: "
+                         "HTTP 401/403/404/422) for N days (default 7, 0 = always probe)")
     ap.add_argument("--no-cache", action="store_true",
                     help="do not read or write the posting-detail cache (~/.cache/mncs-jobs-scraper/workday-details.sqlite)")
     ap.add_argument("--cache-days", type=int, default=14,

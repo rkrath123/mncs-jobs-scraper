@@ -42,8 +42,9 @@ SITE = w.Site("Acme", "https://acme.wd1.myworkdayjobs.com/Careers", "acme", "wd1
 
 
 def make_scraper(handler, keywords=("devops",), match="description", details=True, max_days=14, rate=0,
-                 fetch_all_max=0):
-    s = w.Scraper(list(keywords), match, 5, 5.0, details, max_days, rate=rate, fetch_all_max=fetch_all_max)
+                 fetch_all_max=0, probe_days=0):
+    s = w.Scraper(list(keywords), match, 5, 5.0, details, max_days, rate=rate, fetch_all_max=fetch_all_max,
+                  probe_days=probe_days)
     s.client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
     return s
 
@@ -331,6 +332,47 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(s.failed, [])
         self.assertEqual(s.stats["jobs"], 2)
 
+    async def test_probe_outcome_is_cached(self):
+        calls = []
+        status = {"code": 200}
+
+        def handler(req):
+            calls.append(req.url.host)
+            if status["code"] != 200:
+                return httpx.Response(status["code"])
+            return httpx.Response(200, json={"facets": [], "total": 0, "jobPostings": []})  # no India facet
+        cache = w.DetailCache(":memory:")
+
+        async def probe(code, probe_days=7):
+            status["code"] = code
+            s = self.scraper(handler, probe_days=probe_days)
+            s.cache = cache
+            await s.scrape_site(SITE)
+            return s
+        s = await probe(200)                                  # no India jobs: remembered
+        self.assertEqual((len(calls), s.stats["no_india"]), (1, 1))
+        s = await probe(200)
+        self.assertEqual((len(calls), s.stats["no_india"], s.stats["probe_cached"]), (1, 1, 1))
+        await probe(200, probe_days=0)                        # switched off: probes again
+        self.assertEqual(len(calls), 2)
+
+        cache.db.execute("DELETE FROM detail")
+        calls.clear()
+        await probe(404)                                      # permanent failure: remembered, still reported
+        after_first = len(calls)
+        s = await probe(404)
+        self.assertEqual(len(calls), after_first)
+        self.assertEqual(s.stats["probe_cached"], 1)
+        self.assertEqual([r for _, r in s.failed], ["HTTP 404"])
+
+        cache.db.execute("DELETE FROM detail")
+        calls.clear()
+        await probe(503)                                      # temporary failure: never remembered
+        before = len(calls)
+        s = await probe(503)
+        self.assertGreater(len(calls), before)
+        self.assertEqual(s.stats["probe_cached"], 0)
+
     async def test_small_site_is_listed_once_and_matched_on_titles(self):
         jobs = {"/job/a1": ("Senior DevOps Engineer", "Posted Today"),
                 "/job/b2": ("Platform Engineer", "Posted 2 Days Ago"),   # keyword only in the description: not found
@@ -445,6 +487,7 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
 class RunAndOutput(unittest.IsolatedAsyncioTestCase):
     def args(self, csv_path, **kw):
         base = dict(keywords="devops", csv=str(csv_path), company=None, max_sites=None, shard="", fetch_all_max=0,
+                    probe_days=0,
                     refresh_csv=False,
                     match="description", concurrency=5, timeout=5.0, no_details=False, days=14, workers=3,
                     rate=0, retry_passes=2, retry_wait=0, no_cache=True, cache_days=14)
