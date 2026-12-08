@@ -269,8 +269,9 @@ class DetailCache:
 # --------------------------------------------------------------------------- scraper
 class Scraper:
     def __init__(self, keywords: list[str], match: str, concurrency: int, timeout: float, details: bool,
-                 max_days: int = 0, rate: float = 0, cache: DetailCache | None = None):
+                 max_days: int = 0, rate: float = 0, cache: DetailCache | None = None, fetch_all_max: int = 0):
         self.cache = cache
+        self.fetch_all_max = fetch_all_max  # sites with at most this many India jobs are listed once, not searched per keyword
         self.keywords = keywords
         self.max_days = max_days
         groups = [[a.strip() for a in k.split("|") if a.strip()] for k in keywords]
@@ -298,7 +299,7 @@ class Scraper:
         self._gate_until = 0.0
         self._penalty = 0.0
         self.failed: list[tuple[Site, str]] = []
-        self.stats = {"sites": 0, "dead": 0, "no_india": 0, "with_india": 0, "errors": 0, "jobs": 0,
+        self.stats = {"sites": 0, "dead": 0, "no_india": 0, "with_india": 0, "bulk_sites": 0, "errors": 0, "jobs": 0,
                       "req_probe": 0, "req_search": 0, "req_detail": 0, "cache_hits": 0, "http_429": 0}
 
     async def close(self) -> None:
@@ -442,9 +443,14 @@ class Scraper:
             return []
         self.stats["with_india"] += 1
 
+        # Small site: list all its India jobs with one paginated query (about N/20 requests) and match the
+        # keywords on the titles here, instead of one search per keyword (24+ requests, each a chance of HTTP 429).
+        # Descriptions are not searched in this mode: that is what Workday's own keyword search is used for.
+        bulk = 0 < india_count <= self.fetch_all_max
+        self.stats["bulk_sites"] += bulk
         found: dict[str, Job] = {}
         partial = ""  # first failure that may have hidden jobs of this site; the site is then retried
-        for label, kw in self.queries:
+        for label, kw in ([("", "")] if bulk else self.queries):
             postings, why = await self._search_all(site, applied, kw)
             partial = partial or why
             if postings is None:
@@ -476,7 +482,7 @@ class Scraper:
 
         # keyword filter
         kept: list[Job] = []
-        if self.match == "any":  # trust Workday's own full-text search
+        if self.match == "any" and not bulk:  # trust Workday's own full-text search
             kept = list(found.values())
             for job in kept:
                 job.in_title = bool(self._title_hits(job.title))
@@ -488,7 +494,7 @@ class Scraper:
                     job.keywords = hits
                     job.in_title = True
                     kept.append(job)
-                elif self.match == "description":
+                elif self.match == "description" and not bulk:
                     need_description.append(job)
             if need_description:
                 whys = await asyncio.gather(*(self._enrich(site, j) for j in need_description))
@@ -543,7 +549,7 @@ async def run(args: argparse.Namespace) -> tuple[list[Job], list[tuple[Site, str
 
     cache = None if args.no_cache else DetailCache(CACHE_PATH, ttl_days=args.cache_days)
     scraper = Scraper(keywords, args.match, args.concurrency, args.timeout, not args.no_details, args.days,
-                      rate=args.rate, cache=cache)
+                      rate=args.rate, cache=cache, fetch_all_max=args.fetch_all_max)
     results: list[Job] = []
     started = time.monotonic()
 
@@ -596,6 +602,7 @@ async def run(args: argparse.Namespace) -> tuple[list[Job], list[tuple[Site, str
         if cache:
             cache.close()
     st = scraper.stats
+    log(f"{st['bulk_sites']} of {st['with_india']} India sites listed in full, the rest searched per keyword")
     log(f"requests: {st['req_probe']} probes, {st['req_search']} searches, {st['req_detail']} job details "
         f"({st['cache_hits']} more from cache), {st['http_429']} HTTP 429 | {time.monotonic() - started:.0f}s")
 
@@ -816,6 +823,10 @@ def main() -> None:
                     help="max requests started per second across all sites (default 20, 0 = unlimited). "
                          "Workday rate-limits per IP: too fast and most sites answer HTTP 429; the script "
                          "slows itself down on a 429, so this is a ceiling")
+    ap.add_argument("--fetch-all-max", type=int, default=400, metavar="N",
+                    help="a site with at most N India jobs is listed once and the keywords are matched on the job "
+                         "titles (far fewer requests than one search per keyword, but descriptions are not searched "
+                         "for these sites); bigger sites are searched per keyword (default 400, 0 = always search)")
     ap.add_argument("--no-cache", action="store_true",
                     help="do not read or write the posting-detail cache (~/.cache/mncs-jobs-scraper/workday-details.sqlite)")
     ap.add_argument("--cache-days", type=int, default=14,

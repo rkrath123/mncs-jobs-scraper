@@ -41,8 +41,9 @@ def india_facets():
 SITE = w.Site("Acme", "https://acme.wd1.myworkdayjobs.com/Careers", "acme", "wd1", "Careers")
 
 
-def make_scraper(handler, keywords=("devops",), match="description", details=True, max_days=14, rate=0):
-    s = w.Scraper(list(keywords), match, 5, 5.0, details, max_days, rate=rate)
+def make_scraper(handler, keywords=("devops",), match="description", details=True, max_days=14, rate=0,
+                 fetch_all_max=0):
+    s = w.Scraper(list(keywords), match, 5, 5.0, details, max_days, rate=rate, fetch_all_max=fetch_all_max)
     s.client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
     return s
 
@@ -330,6 +331,36 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(s.failed, [])
         self.assertEqual(s.stats["jobs"], 2)
 
+    async def test_small_site_is_listed_once_and_matched_on_titles(self):
+        jobs = {"/job/a1": ("Senior DevOps Engineer", "Posted Today"),
+                "/job/b2": ("Platform Engineer", "Posted 2 Days Ago"),   # keyword only in the description: not found
+                "/job/c3": ("Accountant", "Posted 2 Days Ago")}
+        searches = []
+
+        def handler(req):
+            if req.method == "POST":
+                body = json.loads(req.content)
+                searches.append(body["searchText"])
+                posts = [] if body["limit"] == 1 else [
+                    {"title": t, "externalPath": p, "locationsText": "Pune, India", "postedOn": posted,
+                     "bulletFields": ["R" + p[-1]]} for p, (t, posted) in jobs.items()]
+                return httpx.Response(200, json={"facets": india_facets(), "total": len(posts), "jobPostings": posts})
+            return httpx.Response(200, json={"jobPostingInfo": {
+                "location": "Pune, India", "startDate": date.today().isoformat(), "jobReqId": "R1",
+                "jobDescription": "<p>x</p>"}})
+        s = self.scraper(handler, keywords=("devops", "sre", "kubernetes"), fetch_all_max=400)
+        found = await s.scrape_site(SITE)
+        self.assertEqual([j.title for j in found], ["Senior DevOps Engineer"])
+        self.assertEqual(found[0].keywords, {"devops"})
+        self.assertEqual(searches, ["", ""])             # the probe and ONE listing, not one search per keyword
+        self.assertEqual(s.stats["bulk_sites"], 1)
+
+        searches.clear()
+        s = self.scraper(handler, keywords=("devops", "sre", "kubernetes"), fetch_all_max=2)   # 3 India jobs > 2
+        await s.scrape_site(SITE)
+        self.assertEqual(searches, ["", "devops", "sre", "kubernetes"])
+        self.assertEqual(s.stats["bulk_sites"], 0)
+
     async def test_cached_details_are_reused_without_a_detail_request(self):
         detail_calls = []
         base = tenant_handler(jobs={"/job/a1": ("Platform Engineer", "Posted Today")},
@@ -413,7 +444,8 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
 
 class RunAndOutput(unittest.IsolatedAsyncioTestCase):
     def args(self, csv_path, **kw):
-        base = dict(keywords="devops", csv=str(csv_path), company=None, max_sites=None, shard="", refresh_csv=False,
+        base = dict(keywords="devops", csv=str(csv_path), company=None, max_sites=None, shard="", fetch_all_max=0,
+                    refresh_csv=False,
                     match="description", concurrency=5, timeout=5.0, no_details=False, days=14, workers=3,
                     rate=0, retry_passes=2, retry_wait=0, no_cache=True, cache_days=14)
         base.update(kw)
