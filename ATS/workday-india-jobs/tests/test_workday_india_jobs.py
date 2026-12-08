@@ -373,10 +373,11 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
         self.assertGreater(len(calls), before)
         self.assertEqual(s.stats["probe_cached"], 0)
 
-    async def test_small_site_is_listed_once_and_matched_on_titles(self):
+    async def test_small_site_is_listed_once_and_matched_on_titles_and_descriptions(self):
         jobs = {"/job/a1": ("Senior DevOps Engineer", "Posted Today"),
-                "/job/b2": ("Platform Engineer", "Posted 2 Days Ago"),   # keyword only in the description: not found
-                "/job/c3": ("Accountant", "Posted 2 Days Ago")}
+                "/job/b2": ("Platform Engineer", "Posted 2 Days Ago"),   # keyword only in the description
+                "/job/c3": ("Accountant", "Posted 2 Days Ago"),
+                "/job/d4": ("Old Platform Engineer", "Posted 30+ Days Ago")}   # too old: no detail request
         searches = []
 
         def handler(req):
@@ -387,15 +388,26 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
                     {"title": t, "externalPath": p, "locationsText": "Pune, India", "postedOn": posted,
                      "bulletFields": ["R" + p[-1]]} for p, (t, posted) in jobs.items()]
                 return httpx.Response(200, json={"facets": india_facets(), "total": len(posts), "jobPostings": posts})
+            details.append(req.url.path)
+            text = "We run DevOps." if req.url.path.endswith("b2") else "Bookkeeping."
             return httpx.Response(200, json={"jobPostingInfo": {
                 "location": "Pune, India", "startDate": date.today().isoformat(), "jobReqId": "R1",
-                "jobDescription": "<p>x</p>"}})
+                "jobDescription": f"<p>{text}</p>"}})
+        details = []
         s = self.scraper(handler, keywords=("devops", "sre", "kubernetes"), fetch_all_max=400)
-        found = await s.scrape_site(SITE)
-        self.assertEqual([j.title for j in found], ["Senior DevOps Engineer"])
-        self.assertEqual(found[0].keywords, {"devops"})
+        found = {j.title: j for j in await s.scrape_site(SITE)}
+        self.assertEqual(set(found), {"Senior DevOps Engineer", "Platform Engineer"})
+        self.assertEqual(found["Platform Engineer"].keywords, {"devops"})
+        self.assertFalse(found["Platform Engineer"].in_title)
         self.assertEqual(searches, ["", ""])             # the probe and ONE listing, not one search per keyword
         self.assertEqual(s.stats["bulk_sites"], 1)
+        self.assertEqual(sorted(p.rsplit("/", 1)[1] for p in details), ["a1", "b2", "c3"])   # not the too-old d4
+
+        searches.clear()
+        s = self.scraper(handler, keywords=("devops",), match="title", fetch_all_max=400)   # title only: no detail requests
+        details.clear()
+        self.assertEqual([j.title for j in await s.scrape_site(SITE)], ["Senior DevOps Engineer"])
+        self.assertEqual([p for p in details if p.rsplit("/", 1)[1] in ("b2", "c3")], [])
 
         searches.clear()
         s = self.scraper(handler, keywords=("devops", "sre", "kubernetes"), fetch_all_max=2)   # 3 India jobs > 2

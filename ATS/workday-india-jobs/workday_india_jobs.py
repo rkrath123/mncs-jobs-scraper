@@ -466,7 +466,8 @@ class Scraper:
 
         # Small site: list all its India jobs with one paginated query (about N/20 requests) and match the
         # keywords on the titles here, instead of one search per keyword (24+ requests, each a chance of HTTP 429).
-        # Descriptions are not searched in this mode: that is what Workday's own keyword search is used for.
+        # The keywords are then checked on the titles and, with --match description, on the descriptions of the
+        # jobs posted within --days (one detail request each, cached), since Workday's own search is not used here.
         bulk = 0 < india_count <= self.fetch_all_max
         self.stats["bulk_sites"] += bulk
         found: dict[str, Job] = {}
@@ -515,7 +516,7 @@ class Scraper:
                     job.keywords = hits
                     job.in_title = True
                     kept.append(job)
-                elif self.match == "description" and not bulk:
+                elif self.match == "description":
                     need_description.append(job)
             if need_description:
                 whys = await asyncio.gather(*(self._enrich(site, j) for j in need_description))
@@ -846,9 +847,9 @@ def main() -> None:
                          "Workday rate-limits per IP: too fast and most sites answer HTTP 429; the script "
                          "slows itself down on a 429, so this is a ceiling")
     ap.add_argument("--fetch-all-max", type=int, default=400, metavar="N",
-                    help="a site with at most N India jobs is listed once and the keywords are matched on the job "
-                         "titles (far fewer requests than one search per keyword, but descriptions are not searched "
-                         "for these sites); bigger sites are searched per keyword (default 400, 0 = always search)")
+                    help="a site with at most N India jobs is listed once and the keywords are matched here (titles, "
+                         "and descriptions with --match description) instead of one Workday search per keyword; "
+                         "bigger sites are searched per keyword (default 400, 0 = always search)")
     ap.add_argument("--probe-days", type=int, default=7, metavar="N",
                     help="do not probe again sites that had no India jobs (or were permanently unreachable: "
                          "HTTP 401/403/404/422) for N days (default 7, 0 = always probe)")
