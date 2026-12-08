@@ -12,15 +12,24 @@ on:
 permissions:
   contents: write
 
+env:
+  KEYWORDS: ${{ inputs.keywords }}
+
 # Same group as scrape.yml and ats-report.yml: all three publish to gh-pages, so they must not run at the same time.
 concurrency:
   group: scrape
   cancel-in-progress: false
 
 jobs:
-  workday:
+  # The Workday sites are scanned by SHARDS parallel jobs, each on its own runner (own IP address, and Workday
+  # rate-limits per IP, so the limit is not shared). Every job scans every 16th site and uploads its jobs as JSON.
+  scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     env:
       TZ: Asia/Kolkata  # report times and "today" use IST
     steps:
@@ -34,13 +43,43 @@ jobs:
         run: python3 -m pip install httpx
 
       # Posting details (description, location, date) are cached by the script; keep that cache between runs
-      # so a repeat run only fetches postings it has not seen.
+      # so a repeat run only fetches postings it has not seen. Every shard has its own cache (the site split is
+      # stable); the last restore key seeds a new shard from an earlier cache.
       - name: Restore details cache
         uses: actions/cache@v4
         with:
           path: ~/.cache/mncs-jobs-scraper
-          key: workday-details-${{ github.run_id }}
-          restore-keys: workday-details-
+          key: workday-details-${{ matrix.shard }}-${{ github.run_id }}
+          restore-keys: |
+            workday-details-${{ matrix.shard }}-
+            workday-details-
+
+      - name: Scrape shard ${{ matrix.shard }}/16
+        working-directory: ATS/workday-india-jobs
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --shard ${{ matrix.shard }}/16 --dump-jobs shards/${{ matrix.shard }}.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: ATS/workday-india-jobs/shards/${{ matrix.shard }}.json
+          retention-days: 1
+
+  # One job merges the shards, builds the report and publishes it.
+  publish:
+    needs: scrape
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python3 -m pip install httpx
 
       # The gh-pages branch holds the published site (the other reports live in it too).
       - name: Restore previous site
@@ -52,11 +91,15 @@ jobs:
             mkdir site
           fi
 
-      - name: Build Workday report
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          merge-multiple: true
+          path: ATS/workday-india-jobs/shards
+
+      - name: Merge the shards into one Workday report
         working-directory: ATS/workday-india-jobs
-        env:
-          KEYWORDS: ${{ inputs.keywords }}
-        run: python3 workday_india_jobs.py -k "$KEYWORDS" --open
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --merge-jobs shards
 
       - name: Add report to site
         run: |

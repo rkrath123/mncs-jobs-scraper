@@ -413,7 +413,7 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
 
 class RunAndOutput(unittest.IsolatedAsyncioTestCase):
     def args(self, csv_path, **kw):
-        base = dict(keywords="devops", csv=str(csv_path), company=None, max_sites=None, refresh_csv=False,
+        base = dict(keywords="devops", csv=str(csv_path), company=None, max_sites=None, shard="", refresh_csv=False,
                     match="description", concurrency=5, timeout=5.0, no_details=False, days=14, workers=3,
                     rate=0, retry_passes=2, retry_wait=0, no_cache=True, cache_days=14)
         base.update(kw)
@@ -482,6 +482,37 @@ class RunAndOutput(unittest.IsolatedAsyncioTestCase):
             probed.clear()
             await w.run(self.args(csv_path, max_sites=2))
             self.assertEqual(sorted(probed), ["t0", "t1"])
+
+    async def test_shards_split_the_sites_and_merge_back(self):
+        real_client = httpx.AsyncClient
+        probed = []
+
+        def handler(req):
+            probed.append(req.url.host.split(".")[0])
+            return httpx.Response(200, json={"facets": [], "total": 0, "jobPostings": []})
+
+        def client(**kw):
+            kw["transport"] = httpx.MockTransport(handler)
+            return real_client(**kw)
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(w.httpx, "AsyncClient", client):
+            csv_path = self.write_csv(d, 5)
+            await w.run(self.args(csv_path, shard="1/2"))
+            self.assertEqual(sorted(probed), ["t1", "t3"])
+            probed.clear()
+            await w.run(self.args(csv_path, shard="0/2"))
+            self.assertEqual(sorted(probed), ["t0", "t2", "t4"])
+
+    def test_dumped_shards_are_merged(self):
+        site = w.Site("T0", "https://t0.wd1.myworkdayjobs.com/Careers", "t0", "wd1", "Careers")
+        with tempfile.TemporaryDirectory() as d:
+            for i, kw in enumerate(("devops", "sre")):
+                job = w.Job("A", "s", "DevOps SRE", "Pune", "2026-12-01", "R1", "https://h.wd1.myworkdayjobs.com/s/job/x",
+                            keywords={kw}, in_title=True, external_path="/job/x")
+                w.dump_shard([job], [(site, "HTTP 429")], str(Path(d) / f"{i}.json"))
+            jobs, failed = w.load_shards(d)
+        self.assertEqual(len(jobs), 1)
+        self.assertEqual(jobs[0].keywords, {"devops", "sre"})
+        self.assertEqual([(s.name, r) for s, r in failed], [("T0", "HTTP 429")] * 2)
 
     def test_same_posting_on_two_sites_is_deduplicated(self):
         # run() keys on (host, external_path); two Job objects for one posting merge their keywords

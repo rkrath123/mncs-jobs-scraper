@@ -508,6 +508,17 @@ class Scraper:
         return kept
 
 
+def parse_shard(value: str) -> tuple[int, int]:
+    """'I/N' -> (I, N) with 0 <= I < N."""
+    try:
+        idx, count = (int(x) for x in value.split("/"))
+    except ValueError:
+        sys.exit(f"--shard must look like I/N (e.g. 0/16), got {value!r}")
+    if count < 1 or not 0 <= idx < count:
+        sys.exit(f"--shard {value}: I must be at least 0 and below N")
+    return idx, count
+
+
 def retryable(reason: str) -> bool:
     """True for failures worth another attempt: rate limit, server errors, timeouts / connection errors."""
     r = reason.removeprefix(PARTIAL)
@@ -525,6 +536,9 @@ async def run(args: argparse.Namespace) -> tuple[list[Job], list[tuple[Site, str
         sites = [s for s in sites if any(n in s.name.lower() or n in s.tenant.lower() for n in needles)]
     if args.max_sites:
         sites = sites[: args.max_sites]
+    if args.shard:  # every N-th site, so parallel runners (each with its own IP) split the list evenly
+        idx, count = parse_shard(args.shard)
+        sites = sites[idx::count]
     log(f"{len(sites)} Workday sites | keywords={keywords} | match={args.match} | last {args.days or 'all'} days")
 
     cache = None if args.no_cache else DetailCache(CACHE_PATH, ttl_days=args.cache_days)
@@ -710,6 +724,41 @@ def render_html(jobs: list[dict], keywords: list[str]) -> str:
             .replace("__KEYWORDS__", html.escape(", ".join(keywords))))
 
 
+def job_rows(jobs: list[Job]) -> list[dict]:
+    return [{**{c: getattr(j, c) for c in ("company", "site", "title", "location", "posted", "req_id",
+                                            "time_type", "remote_type", "url", "description", "in_title")},
+             "keywords": sorted(j.keywords)} for j in jobs]
+
+
+def dump_shard(jobs: list[Job], failed: list[tuple[Site, str]], path: str) -> None:
+    """Shard result for --merge-jobs: the jobs plus the sites that failed."""
+    out = Path(path).expanduser()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    data = {"jobs": job_rows(jobs), "failed": [[s.name, s.url, s.tenant, s.instance, s.site, r] for s, r in failed]}
+    out.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    log(f"{len(jobs)} jobs, {len(failed)} failed sites -> {out}")
+
+
+def load_shards(folder: str) -> tuple[list[Job], list[tuple[Site, str]]]:
+    """Read what dump_shard wrote; a posting found by two shards (same tenant) is merged."""
+    files = sorted(Path(folder).expanduser().glob("*.json"))
+    if not files:
+        sys.exit(f"no shard files (*.json) in {folder}")
+    unique: dict[str, Job] = {}
+    failed: list[tuple[Site, str]] = []
+    for f in files:
+        data = json.loads(f.read_text(encoding="utf-8"))
+        for r in data["jobs"]:
+            job = Job(**{**r, "keywords": set(r.get("keywords") or [])})
+            if job.url in unique:
+                unique[job.url].keywords |= job.keywords
+            else:
+                unique[job.url] = job
+        failed.extend((Site(n, u, t, i, s), why) for n, u, t, i, s, why in data["failed"])
+    log(f"merged {len(files)} shard file(s)")
+    return sorted(unique.values(), key=lambda j: (j.company.lower(), j.title.lower())), failed
+
+
 def write_outputs(jobs: list[Job], failed: list[tuple[Site, str]], out: str, keywords: list[str]) -> Path:
     now = datetime.now()
     stamp = now.strftime("%Y%m%d_%H%M%S")
@@ -724,9 +773,7 @@ def write_outputs(jobs: list[Job], failed: list[tuple[Site, str]], out: str, key
         for j in jobs:
             w.writerow([j.company, j.title, j.location, j.posted, ",".join(sorted(j.keywords)),
                         j.req_id, j.time_type, j.remote_type, j.url])
-    rows = [{**{c: getattr(j, c) for c in ("company", "site", "title", "location", "posted", "req_id",
-                                            "time_type", "remote_type", "url", "description", "in_title")},
-             "keywords": sorted(j.keywords)} for j in jobs]
+    rows = job_rows(jobs)
     with json_path.open("w", encoding="utf-8") as fh:
         json.dump(rows, fh, indent=2, ensure_ascii=False)
     html_path = base / f"workday_india_jobs_{stamp}.html"
@@ -755,6 +802,13 @@ def main() -> None:
     ap.add_argument("-o", "--out", default="output", help="output directory (default: ./output)")
     ap.add_argument("--company", help="only sites whose name/tenant contains one of these (comma separated)")
     ap.add_argument("--max-sites", type=int, help="only process the first N sites (for testing)")
+    ap.add_argument("--shard", default="", metavar="I/N",
+                    help="scan only every N-th site, starting at I (0-based), e.g. 3/16; use with --dump-jobs")
+    ap.add_argument("--dump-jobs", default="", metavar="FILE",
+                    help="write the jobs and failed sites to this JSON file instead of the report files "
+                         "(for a shard; combine the files with --merge-jobs)")
+    ap.add_argument("--merge-jobs", default="", metavar="DIR",
+                    help="do not scrape: read the *.json files that --dump-jobs wrote into DIR and build the report")
     ap.add_argument("--workers", type=int, default=25, help="sites processed in parallel (default 25)")
     ap.add_argument("--concurrency", type=int, default=25, help="max in-flight HTTP requests (default 25)")
     ap.add_argument("--timeout", type=float, default=30.0, help="HTTP timeout seconds (default 30)")
@@ -789,7 +843,13 @@ def main() -> None:
             webbrowser.open(out.resolve().as_uri())
         return
 
-    jobs, failed = asyncio.run(run(args))
+    if args.merge_jobs:
+        jobs, failed = load_shards(args.merge_jobs)
+    else:
+        jobs, failed = asyncio.run(run(args))
+        if args.dump_jobs:
+            dump_shard(jobs, failed, args.dump_jobs)
+            return
     html_path = write_outputs(jobs, failed, args.out, [k.strip() for k in args.keywords.split(",") if k.strip()])
     for j in jobs:
         print(f"{j.company} | {j.title} | {j.location} | {j.url}")
