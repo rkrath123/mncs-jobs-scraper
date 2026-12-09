@@ -273,7 +273,8 @@ class DetailCache:
 class Scraper:
     def __init__(self, keywords: list[str], match: str, concurrency: int, timeout: float, details: bool,
                  max_days: int = 0, rate: float = 0, cache: DetailCache | None = None, fetch_all_max: int = 0,
-                 probe_days: float = 0):
+                 probe_days: float = 0, audit: bool = False):
+        self.audit = audit  # double-check the sites judged to have no India jobs (see _audit_no_india)
         self.cache = cache
         self.probe_days = probe_days  # skip the probe of a site that had no India jobs for this many days
         self.fetch_all_max = fetch_all_max  # sites with at most this many India jobs are listed once, not searched per keyword
@@ -305,6 +306,7 @@ class Scraper:
         self._penalty = 0.0
         self.failed: list[tuple[Site, str]] = []
         self.stats = {"sites": 0, "dead": 0, "no_india": 0, "with_india": 0, "bulk_sites": 0, "bulk_searched": 0,
+                      "audit_hits": 0,
                       "probe_cached": 0,
                       "errors": 0, "jobs": 0,
                       "req_probe": 0, "req_search": 0, "req_detail": 0, "cache_hits": 0, "http_429": 0}
@@ -407,6 +409,19 @@ class Scraper:
         paths = {p.get("externalPath") for postings, _ in results for p in postings or []}
         return paths, all(postings is not None and not why for postings, why in results)
 
+    async def _audit_no_india(self, site: Site) -> None:
+        """Sites without an India filter value are skipped. Double-check with plain text searches (no filter): if
+        one returns a job located in India, log it as AUDIT-HIT (the site's filters are missing something)."""
+        for term in ("India", "Bangalore", "Hyderabad"):
+            data, _ = await self._search(site, {}, term, 0, 20)
+            hits = [p for p in (data or {}).get("jobPostings") or []
+                    if INDIA_LOCATION_RE.search((p.get("locationsText") or "") + " " + (p.get("externalPath") or ""))]
+            if hits:
+                self.stats["audit_hits"] += 1
+                log(f"AUDIT-HIT {site.name} | {site.url} | {len(hits)} India-located job(s), e.g. "
+                    f"{hits[0].get('title')} | {hits[0].get('locationsText')}")
+                return
+
     def _title_hits(self, title: str) -> set[str]:
         return {k for k, p in self.patterns.items() if p.search(title)}
 
@@ -470,6 +485,8 @@ class Scraper:
         applied, india_count = india_filter(probe.get("facets") or [])
         if not applied:
             self.stats["no_india"] += 1
+            if self.audit:
+                await self._audit_no_india(site)
             if use_cache:
                 self.cache.put(none_key, {"no_india": True})
             return []
@@ -592,7 +609,8 @@ async def run(args: argparse.Namespace) -> tuple[list[Job], list[tuple[Site, str
 
     cache = None if args.no_cache else DetailCache(CACHE_PATH, ttl_days=args.cache_days)
     scraper = Scraper(keywords, args.match, args.concurrency, args.timeout, not args.no_details, args.days,
-                      rate=args.rate, cache=cache, fetch_all_max=args.fetch_all_max, probe_days=args.probe_days)
+                      rate=args.rate, cache=cache, fetch_all_max=args.fetch_all_max, probe_days=args.probe_days,
+                      audit=args.audit)
     results: list[Job] = []
     started = time.monotonic()
 
@@ -872,6 +890,10 @@ def main() -> None:
                     help="a site with at most N India jobs is listed once and the keywords are matched here (titles, "
                          "and descriptions with --match description) instead of one Workday search per keyword; "
                          "bigger sites are searched per keyword (default 400, 0 = always search)")
+    ap.add_argument("--audit", action="store_true",
+                    help="also run plain text searches (India, Bangalore, Hyderabad) on every site judged to have no "
+                         "India jobs and log AUDIT-HIT for any that return an India-located job (use with "
+                         "--probe-days 0, otherwise cached sites are not audited)")
     ap.add_argument("--probe-days", type=float, default=0.5, metavar="N",
                     help="do not probe again a site that had no India jobs for N days (default 0.5 = 12 hours: a run "
                          "on a later day probes every site again, so a new India job is never hidden; 0 = always "

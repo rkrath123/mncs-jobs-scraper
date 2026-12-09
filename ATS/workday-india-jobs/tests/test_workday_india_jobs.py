@@ -373,6 +373,23 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
         self.assertGreater(len(calls), before)
         self.assertEqual(s.stats["probe_cached"], 0)
 
+    async def test_audit_flags_a_site_without_india_filter_that_has_india_jobs(self):
+        def handler(req):
+            body = json.loads(req.content)
+            posts = [{"title": "Engineer", "externalPath": "/job/x1", "locationsText": "Pune", "postedOn": "Posted Today"}] \
+                if body["searchText"] == "India" else []
+            return httpx.Response(200, json={"facets": [], "total": len(posts), "jobPostings": posts})
+        s = make_scraper(handler)
+        self.scrapers.append(s)
+        s.audit = True
+        with mock.patch.object(w, "log") as log:
+            self.assertEqual(await s.scrape_site(SITE), [])
+        self.assertEqual(s.stats["audit_hits"], 1)
+        self.assertTrue(any("AUDIT-HIT" in str(c) for c in log.call_args_list))
+        s2 = self.scraper(handler)                           # audit off: no extra searches
+        await s2.scrape_site(SITE)
+        self.assertEqual(s2.stats["audit_hits"], 0)
+
     async def test_no_india_outcome_expires_but_permanent_failure_lasts_longer(self):
         calls = []
         status = {"code": 200}
@@ -566,7 +583,7 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
 class RunAndOutput(unittest.IsolatedAsyncioTestCase):
     def args(self, csv_path, **kw):
         base = dict(keywords="devops", csv=str(csv_path), company=None, max_sites=None, shard="", fetch_all_max=0,
-                    probe_days=0,
+                    probe_days=0, audit=False,
                     refresh_csv=False,
                     match="description", concurrency=5, timeout=5.0, no_details=False, days=14, workers=3,
                     rate=0, retry_passes=2, retry_wait=0, no_cache=True, cache_days=14)
