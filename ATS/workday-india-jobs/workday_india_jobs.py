@@ -613,6 +613,8 @@ async def run(args: argparse.Namespace) -> tuple[list[Job], list[tuple[Site, str
                       audit=args.audit)
     results: list[Job] = []
     started = time.monotonic()
+    budget = getattr(args, "max_minutes", 0) * 60  # 0 = no limit
+    out_of_time = lambda: bool(budget) and time.monotonic() - started > budget  # noqa: E731
 
     async def process(batch: list[Site], label: str = "") -> None:
         """Scrape `batch` with args.workers parallel workers, collecting jobs into `results`."""
@@ -628,6 +630,10 @@ async def run(args: argparse.Namespace) -> tuple[list[Job], list[tuple[Site, str
                     site = queue.get_nowait()
                 except asyncio.QueueEmpty:
                     return
+                if out_of_time():  # a throttled runner: stop, and report the rest as failed instead of hanging
+                    scraper.failed.append((site, f"time budget of {args.max_minutes:g} min reached, not scanned"))
+                    done += 1
+                    continue
                 try:
                     jobs = await scraper.scrape_site(site)
                 except Exception as exc:  # one broken tenant must not stop the run
@@ -649,7 +655,7 @@ async def run(args: argparse.Namespace) -> tuple[list[Job], list[tuple[Site, str
         await process(sites)
         for n in range(1, args.retry_passes + 1):
             retry = [(s, r) for s, r in scraper.failed if retryable(r)]
-            if not retry:
+            if not retry or out_of_time():
                 break
             log(f"retry pass {n}/{args.retry_passes}: {len(retry)} site(s) failed with a temporary error "
                 f"(rate limit / timeout); trying them again in {args.retry_wait}s")
@@ -902,6 +908,9 @@ def main() -> None:
                     help="do not read or write the posting-detail cache (~/.cache/mncs-jobs-scraper/workday-details.sqlite)")
     ap.add_argument("--cache-days", type=int, default=14,
                     help="reuse cached posting details up to N days old (default 14)")
+    ap.add_argument("--max-minutes", type=float, default=0, metavar="N",
+                    help="stop starting new sites after N minutes (a throttled runner); the sites not scanned are "
+                         "listed as failed in the report. Default 0 = no limit")
     ap.add_argument("--retry-passes", type=int, default=2,
                     help="how many times to retry sites that failed with a temporary error (default 2, 0 = off)")
     ap.add_argument("--retry-wait", type=int, default=60, help="seconds to wait before a retry pass (default 60)")

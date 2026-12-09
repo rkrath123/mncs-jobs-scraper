@@ -654,6 +654,23 @@ class RunAndOutput(unittest.IsolatedAsyncioTestCase):
             await w.run(self.args(csv_path, max_sites=2))
             self.assertEqual(sorted(probed), ["t0", "t1"])
 
+    async def test_time_budget_lists_unscanned_sites_as_failed(self):
+        real_client = httpx.AsyncClient
+        probed = []
+
+        def handler(req):
+            probed.append(req.url.host)
+            return httpx.Response(200, json={"facets": [], "total": 0, "jobPostings": []})
+
+        def client(**kw):
+            kw["transport"] = httpx.MockTransport(handler)
+            return real_client(**kw)
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(w.httpx, "AsyncClient", client):
+            jobs, failed = await w.run(self.args(self.write_csv(d, 3), max_minutes=1e-9))
+        self.assertEqual((jobs, probed), ([], []))
+        self.assertEqual([s.name for s, _ in failed], ["T0", "T1", "T2"])
+        self.assertTrue(all("time budget" in r and not w.retryable(r) for _, r in failed))
+
     async def test_shards_split_the_sites_and_merge_back(self):
         real_client = httpx.AsyncClient
         probed = []

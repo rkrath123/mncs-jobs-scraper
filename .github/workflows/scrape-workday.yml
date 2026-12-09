@@ -58,9 +58,11 @@ jobs:
             workday-details-${{ matrix.shard }}-
             workday-details-
 
+      # --max-minutes: a runner whose IP is throttled by Workday stops after 75 min and lists the sites it did not
+      # reach as failed in the report, instead of being killed at the job timeout (which would lose the whole shard).
       - name: Scrape shard ${{ matrix.shard }}/16
         working-directory: ATS/workday-india-jobs
-        run: python3 workday_india_jobs.py -k "$KEYWORDS" --shard ${{ matrix.shard }}/16 --dump-jobs shards/${{ matrix.shard }}.json ${{ inputs.audit && '--audit --probe-days 0' || '' }}
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --shard ${{ matrix.shard }}/16 --max-minutes 75 --dump-jobs shards/${{ matrix.shard }}.json ${{ inputs.audit && '--audit --probe-days 0' || '' }}
 
       - uses: actions/upload-artifact@v4
         with:
