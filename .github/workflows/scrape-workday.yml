@@ -8,10 +8,6 @@ on:
         description: "Keywords (comma separated; 'a|b' = alternative spellings of one keyword)"
         type: string
         default: "Reliability Manager,Lead SRE,sre,site reliability,devops,devsecops,kubernetes,cloud native,terraform,platform engineer,cloud engineer,infrastructure engineer,mlops,llmops,aiops,ai platform,ai infrastructure,ai engineer,machine learning engineer,langchain,langgraph,RAG,FDE,Forward Deployed Engineer"
-      audit:
-        description: "Audit: also double-check every site judged to have no India jobs (probes all sites; look for AUDIT-HIT in the shard logs)"
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -62,7 +58,7 @@ jobs:
       # reach as failed in the report, instead of being killed at the job timeout (which would lose the whole shard).
       - name: Scrape shard ${{ matrix.shard }}/16
         working-directory: ATS/workday-india-jobs
-        run: python3 workday_india_jobs.py -k "$KEYWORDS" --shard ${{ matrix.shard }}/16 --max-minutes 75 --dump-jobs shards/${{ matrix.shard }}.json ${{ inputs.audit && '--audit --probe-days 0' || '' }}
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --shard ${{ matrix.shard }}/16 --max-minutes 75 --dump-jobs shards/${{ matrix.shard }}.json
 
       - uses: actions/upload-artifact@v4
         with:

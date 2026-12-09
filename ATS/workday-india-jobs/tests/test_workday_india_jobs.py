@@ -424,6 +424,26 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
         await s2.scrape_site(SITE)
         self.assertEqual(s2.stats["audit_hits"], 0)
 
+    async def test_clean_audit_is_cached_so_repeat_runs_do_not_search_again(self):
+        calls = []
+
+        def handler(req):
+            calls.append(json.loads(req.content)["searchText"])
+            return httpx.Response(200, json={"facets": [], "total": 0, "jobPostings": []})
+        cache = w.DetailCache(":memory:")
+
+        async def run_once():
+            s = self.scraper(handler, probe_days=0)               # probe every time, audit only when due
+            s.cache, s.audit = cache, True
+            await s.scrape_site(SITE)
+            return s
+        await run_once()
+        self.assertEqual(sorted(calls), sorted(["", *w.AUDIT_TERMS]))   # probe + the audit searches
+        calls.clear()
+        s = await run_once()
+        self.assertEqual(calls, [""])                                    # probe only: the audit is cached
+        self.assertEqual(s.stats["audit_cached"], 1)
+
     async def test_no_india_outcome_expires_but_permanent_failure_lasts_longer(self):
         calls = []
         status = {"code": 200}
