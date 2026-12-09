@@ -373,6 +373,39 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
         self.assertGreater(len(calls), before)
         self.assertEqual(s.stats["probe_cached"], 0)
 
+    async def test_no_india_outcome_expires_but_permanent_failure_lasts_longer(self):
+        calls = []
+        status = {"code": 200}
+
+        def handler(req):
+            calls.append(1)
+            if status["code"] != 200:
+                return httpx.Response(status["code"])
+            return httpx.Response(200, json={"facets": [], "total": 0, "jobPostings": []})
+        cache = w.DetailCache(":memory:")
+
+        async def probe():
+            s = self.scraper(handler, probe_days=0.5)
+            s.cache = cache
+            await s.scrape_site(SITE)
+        await probe()                                          # no India jobs: remembered
+        await probe()
+        self.assertEqual(len(calls), 1)
+        cache.db.execute("UPDATE detail SET fetched = fetched - 13 * 3600")   # 13 hours later
+        await probe()                                          # older than 12 h: probed again
+        self.assertEqual(len(calls), 2)
+
+        cache.db.execute("DELETE FROM detail")
+        status["code"] = 404
+        await probe()
+        after_first = len(calls)
+        cache.db.execute("UPDATE detail SET fetched = fetched - 3 * 86400")   # 3 days later
+        await probe()
+        self.assertEqual(len(calls), after_first)              # still remembered
+        cache.db.execute("UPDATE detail SET fetched = fetched - 5 * 86400")   # 8 days later
+        await probe()
+        self.assertGreater(len(calls), after_first)
+
     async def test_small_site_is_listed_once_and_matched_on_titles_and_descriptions(self):
         jobs = {"/job/a1": ("Senior DevOps Engineer", "Posted Today"),
                 "/job/b2": ("Platform Engineer", "Posted 2 Days Ago"),   # keyword only in the description

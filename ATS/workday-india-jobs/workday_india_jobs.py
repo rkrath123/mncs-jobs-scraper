@@ -53,6 +53,7 @@ MAX_RETRIES = 3
 PARTIAL = "partial: "  # prefix of a failure reason when only some requests of a site failed
 # a probe failing like this is not a hiccup: the site is private / retired / not a career site (same list every run)
 PERMANENT_FAILURES = {"HTTP 401", "HTTP 403", "HTTP 404", "HTTP 422"}
+DEAD_PROBE_DAYS = 7  # how long such a failure is remembered (no probe request in between)
 MAX_429_WAITS = 12  # a rate-limited request waits and retries this many times before it gives up
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 
@@ -272,9 +273,9 @@ class DetailCache:
 class Scraper:
     def __init__(self, keywords: list[str], match: str, concurrency: int, timeout: float, details: bool,
                  max_days: int = 0, rate: float = 0, cache: DetailCache | None = None, fetch_all_max: int = 0,
-                 probe_days: int = 0):
+                 probe_days: float = 0):
         self.cache = cache
-        self.probe_days = probe_days  # skip the probe of sites known to have no India jobs / to be gone, up to N days
+        self.probe_days = probe_days  # skip the probe of a site that had no India jobs for this many days
         self.fetch_all_max = fetch_all_max  # sites with at most this many India jobs are listed once, not searched per keyword
         self.keywords = keywords
         self.max_days = max_days
@@ -444,30 +445,33 @@ class Scraper:
 
     async def scrape_site(self, site: Site) -> list[Job]:
         self.stats["sites"] += 1
-        # Most sites have no India jobs (or are gone for good) and stay that way for weeks, but each costs a probe
-        # request. Remember that outcome so a repeat run skips the probe.
-        pkey = "probe:" + site.url
-        known = self.cache.get(pkey, self.probe_days * 86400) if self.cache and self.probe_days else None
-        if known:
+        # Sites that fail for good (private / retired) cost a probe every run for nothing: remember them for a week.
+        # A site with no India jobs can get its first one any day, so that outcome is remembered only for
+        # --probe-days (12 hours by default: repeat runs on the same day skip it, a later run looks again).
+        use_cache = bool(self.cache and self.probe_days)
+        dead_key, none_key = "probe-dead:" + site.url, "probe:" + site.url
+        dead = self.cache.get(dead_key, DEAD_PROBE_DAYS * 86400) if use_cache else None
+        if dead:
             self.stats["probe_cached"] += 1
-            if known.get("dead"):
-                self.stats["dead"] += 1
-                self.failed.append((site, known["dead"]))
-            else:
-                self.stats["no_india"] += 1
+            self.stats["dead"] += 1
+            self.failed.append((site, dead["dead"]))
+            return []
+        if use_cache and self.cache.get(none_key, self.probe_days * 86400):
+            self.stats["probe_cached"] += 1
+            self.stats["no_india"] += 1
             return []
         probe, reason = await self._search(site, {}, "", 0, 1)
         if probe is None:
             self.stats["dead"] += 1
             self.failed.append((site, reason))
-            if self.cache and self.probe_days and reason in PERMANENT_FAILURES:
-                self.cache.put(pkey, {"dead": reason})
+            if use_cache and reason in PERMANENT_FAILURES:
+                self.cache.put(dead_key, {"dead": reason})
             return []
         applied, india_count = india_filter(probe.get("facets") or [])
         if not applied:
             self.stats["no_india"] += 1
-            if self.cache and self.probe_days:
-                self.cache.put(pkey, {"no_india": True})
+            if use_cache:
+                self.cache.put(none_key, {"no_india": True})
             return []
         self.stats["with_india"] += 1
 
@@ -868,9 +872,10 @@ def main() -> None:
                     help="a site with at most N India jobs is listed once and the keywords are matched here (titles, "
                          "and descriptions with --match description) instead of one Workday search per keyword; "
                          "bigger sites are searched per keyword (default 400, 0 = always search)")
-    ap.add_argument("--probe-days", type=int, default=7, metavar="N",
-                    help="do not probe again sites that had no India jobs (or were permanently unreachable: "
-                         "HTTP 401/403/404/422) for N days (default 7, 0 = always probe)")
+    ap.add_argument("--probe-days", type=float, default=0.5, metavar="N",
+                    help="do not probe again a site that had no India jobs for N days (default 0.5 = 12 hours: a run "
+                         "on a later day probes every site again, so a new India job is never hidden; 0 = always "
+                         "probe). Sites that are permanently unreachable (HTTP 401/403/404/422) are skipped for 7 days")
     ap.add_argument("--no-cache", action="store_true",
                     help="do not read or write the posting-detail cache (~/.cache/mncs-jobs-scraper/workday-details.sqlite)")
     ap.add_argument("--cache-days", type=int, default=14,
