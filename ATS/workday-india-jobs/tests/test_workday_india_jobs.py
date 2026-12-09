@@ -253,6 +253,40 @@ class RequestAndRateLimit(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(s.interval, 3.0)
         self.assertEqual(s._penalty, 120.0)
 
+    async def test_rare_429s_only_pause_briefly_and_do_not_halve_the_rate(self):
+        s = self.scraper(lambda req: httpx.Response(200), rate=10)
+        s._recent.extend([False] * 30)            # healthy history: this 429 is a request over the limit, not a block
+        s._recent.append(True)
+        s._backoff("")
+        self.assertEqual(s._penalty, 0.0)         # no escalating 10..120s pause
+        self.assertAlmostEqual(s.interval, 0.125)  # only 25% slower (10 req/s -> 8 req/s)
+        loop = asyncio.get_running_loop()
+        self.assertLessEqual(s._gate_until - loop.time(), 1.0)
+
+    async def test_sustained_429s_still_escalate(self):
+        s = self.scraper(lambda req: httpx.Response(200), rate=10)
+        s._recent.extend([True] * 30)
+        s._backoff("")
+        self.assertEqual(s._penalty, 10.0)
+
+    async def test_a_single_429_among_successes_is_retried_without_a_long_wait(self):
+        calls = []
+
+        def handler(req):
+            calls.append(1)
+            return httpx.Response(429) if len(calls) == 25 else httpx.Response(200, json={})
+        slept = []
+
+        async def record(seconds):
+            slept.append(seconds)
+        s = self.scraper(handler, rate=0)
+        with mock.patch.object(w.asyncio, "sleep", record):
+            for _ in range(30):
+                resp, _ = await s._request("GET", "https://x.test/a")
+                self.assertIsNotNone(resp)
+        self.assertEqual(len(calls), 31)
+        self.assertLess(max(slept), 3.0)          # not the 10s pause of a sustained block
+
     async def test_rate_recovers_after_clean_requests_but_not_above_ceiling(self):
         s = self.scraper(lambda req: httpx.Response(200, json={}), rate=10)
         s._backoff("")

@@ -23,10 +23,12 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import collections
 import csv
 import html
 import io
 import json
+import random
 import re
 import sqlite3
 import sys
@@ -301,6 +303,7 @@ class Scraper:
         # `rate` = max requests started per second (0 = unlimited); a 429 pauses everybody (_backoff).
         self.base_interval = self.interval = 1.0 / rate if rate > 0 else 0.0  # `rate` is the ceiling, see _backoff
         self._ok = 0
+        self._recent: collections.deque[bool] = collections.deque(maxlen=40)  # last responses, True = HTTP 429
         self._next_slot = 0.0
         self._gate_until = 0.0
         self._penalty = 0.0
@@ -323,9 +326,22 @@ class Scraper:
         if slot > now:
             await asyncio.sleep(slot - now)
 
+    def _sporadic_429(self) -> bool:
+        """True when 429s are rare among the recent responses (a few over the limit), not a sustained block."""
+        return len(self._recent) >= 20 and sum(self._recent) / len(self._recent) < 0.25
+
     def _backoff(self, retry_after: str) -> None:
-        """A 429 arrived: pause every request. The pause doubles (10s .. 120s) while 429s keep coming."""
+        """A 429 arrived. Rare ones (a few requests over the limit): a short pause and a slightly lower rate, the
+        request itself is retried after its own delay. Sustained ones (a block): pause every request, the pause
+        doubles (10s .. 120s) while 429s keep coming."""
         now = asyncio.get_running_loop().time()
+        if self._sporadic_429():
+            if now >= self._gate_until:
+                self.interval = min(max(self.interval * 1.25, 0.1), 1.0)
+                self._ok = 0
+            wait = min(float(retry_after), 30.0) if retry_after.isdigit() else 1.0
+            self._gate_until = max(self._gate_until, now + wait)
+            return
         if now >= self._gate_until:  # a 429 from a request sent after the last pause ended: escalate
             self._penalty = min(max(self._penalty * 2, 10.0), 120.0)
             # slow down too (halve the rate, down to one request per 3s); speeds back up in _request()
@@ -350,6 +366,7 @@ class Scraper:
                     resp = None
                     reason = type(exc).__name__
             if resp is not None:
+                self._recent.append(resp.status_code == 429)
                 if resp.status_code == 200:
                     self._penalty = self._penalty * 0.9 if self._penalty > 1 else 0.0  # recover slowly
                     self._ok += 1
@@ -366,7 +383,9 @@ class Scraper:
                     waits_429 += 1
                     if waits_429 >= MAX_429_WAITS:
                         return None, reason
-                    continue  # the pause happens in _pace(); a 429 does not use up a normal retry
+                    if self._sporadic_429():  # this request waits a bit longer than the others (jittered)
+                        await asyncio.sleep(random.uniform(0.5, 1.5) * min(2.0 ** (waits_429 - 1), 8.0))
+                    continue  # the global pause happens in _pace(); a 429 does not use up a normal retry
                 if resp.status_code not in RETRY_STATUSES:
                     return None, reason
                 retry_after = resp.headers.get("Retry-After", "")
@@ -888,8 +907,8 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=25, help="sites processed in parallel (default 25)")
     ap.add_argument("--concurrency", type=int, default=25, help="max in-flight HTTP requests (default 25)")
     ap.add_argument("--timeout", type=float, default=30.0, help="HTTP timeout seconds (default 30)")
-    ap.add_argument("--rate", type=float, default=20.0,
-                    help="max requests started per second across all sites (default 20, 0 = unlimited). "
+    ap.add_argument("--rate", type=float, default=6.0,
+                    help="max requests started per second across all sites (default 6, 0 = unlimited). "
                          "Workday rate-limits per IP: too fast and most sites answer HTTP 429; the script "
                          "slows itself down on a 429, so this is a ceiling")
     ap.add_argument("--fetch-all-max", type=int, default=400, metavar="N",
