@@ -303,7 +303,8 @@ class Scraper:
         self._gate_until = 0.0
         self._penalty = 0.0
         self.failed: list[tuple[Site, str]] = []
-        self.stats = {"sites": 0, "dead": 0, "no_india": 0, "with_india": 0, "bulk_sites": 0, "probe_cached": 0,
+        self.stats = {"sites": 0, "dead": 0, "no_india": 0, "with_india": 0, "bulk_sites": 0, "bulk_searched": 0,
+                      "probe_cached": 0,
                       "errors": 0, "jobs": 0,
                       "req_probe": 0, "req_search": 0, "req_detail": 0, "cache_hits": 0, "http_429": 0}
 
@@ -398,6 +399,12 @@ class Scraper:
                 reason = reason or why
             postings.extend((page or {}).get("jobPostings") or [])
         return postings, reason
+
+    async def _keyword_paths(self, site: Site, applied: dict) -> tuple[set[str], bool]:
+        """externalPath of every posting Workday's own search returns for any keyword; False when a search failed."""
+        results = await asyncio.gather(*(self._search_all(site, applied, kw) for _, kw in self.queries))
+        paths = {p.get("externalPath") for postings, _ in results for p in postings or []}
+        return paths, all(postings is not None and not why for postings, why in results)
 
     def _title_hits(self, title: str) -> set[str]:
         return {k for k, p in self.patterns.items() if p.search(title)}
@@ -518,6 +525,16 @@ class Scraper:
                     kept.append(job)
                 elif self.match == "description":
                     need_description.append(job)
+            if bulk and len(need_description) > len(self.queries):
+                # Checking descriptions costs one detail request per job not seen before. When that is more than
+                # the keyword searches would cost, let Workday's full-text search name the candidates instead.
+                free = {j.url for j in need_description if self.cache and self.cache.get(j.url)}  # cached: no request
+                if len(need_description) - len(free) > len(self.queries):
+                    candidates, ok = await self._keyword_paths(site, applied)
+                    if ok:
+                        self.stats["bulk_searched"] += 1
+                        need_description = [j for j in need_description
+                                            if j.external_path in candidates or j.url in free]
             if need_description:
                 whys = await asyncio.gather(*(self._enrich(site, j) for j in need_description))
                 partial = partial or next((w for w in whys if w), "")
@@ -624,7 +641,8 @@ async def run(args: argparse.Namespace) -> tuple[list[Job], list[tuple[Site, str
         if cache:
             cache.close()
     st = scraper.stats
-    log(f"{st['bulk_sites']} of {st['with_india']} India sites listed in full, the rest searched per keyword; "
+    log(f"{st['bulk_sites']} of {st['with_india']} India sites listed in full ({st['bulk_searched']} of them also "
+        f"searched per keyword to find description matches cheaply), the rest searched per keyword; "
         f"{st['probe_cached']} sites skipped from the probe cache")
     log(f"requests: {st['req_probe']} probes, {st['req_search']} searches, {st['req_detail']} job details "
         f"({st['cache_hits']} more from cache), {st['http_429']} HTTP 429 | {time.monotonic() - started:.0f}s")

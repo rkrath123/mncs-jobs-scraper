@@ -415,6 +415,40 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(searches, ["", "devops", "sre", "kubernetes"])
         self.assertEqual(s.stats["bulk_sites"], 0)
 
+    async def test_small_site_with_many_unread_jobs_uses_keyword_search_for_descriptions(self):
+        jobs = {"/job/a1": ("Senior DevOps Engineer", "Posted Today"),
+                "/job/b2": ("Platform Engineer", "Posted 2 Days Ago"),
+                "/job/c3": ("Accountant", "Posted 2 Days Ago"),
+                "/job/d4": ("Nurse", "Posted 2 Days Ago"),
+                "/job/e5": ("Driver", "Posted 2 Days Ago")}
+        searches, details = [], []
+
+        def handler(req):
+            if req.method == "POST":
+                body = json.loads(req.content)
+                text = body["searchText"]
+                searches.append(text)
+                if body["limit"] == 1:
+                    chosen = []
+                elif text == "":
+                    chosen = list(jobs)
+                else:
+                    chosen = ["/job/a1", "/job/b2"]               # what Workday's own full-text search finds
+                posts = [{"title": jobs[p][0], "externalPath": p, "locationsText": "Pune, India",
+                          "postedOn": jobs[p][1], "bulletFields": ["R" + p[-1]]} for p in chosen]
+                return httpx.Response(200, json={"facets": india_facets(), "total": len(posts), "jobPostings": posts})
+            details.append(req.url.path.rsplit("/", 1)[1])
+            text = "We run DevOps." if details[-1] == "b2" else "Other work."
+            return httpx.Response(200, json={"jobPostingInfo": {
+                "location": "Pune, India", "startDate": date.today().isoformat(), "jobReqId": "R1",
+                "jobDescription": f"<p>{text}</p>"}})
+        s = self.scraper(handler, keywords=("devops",), fetch_all_max=400)
+        found = {j.title for j in await s.scrape_site(SITE)}
+        self.assertEqual(found, {"Senior DevOps Engineer", "Platform Engineer"})
+        self.assertEqual(searches, ["", "", "devops"])    # probe, one listing, one keyword search
+        self.assertEqual(sorted(details), ["a1", "b2"])    # 3 unread descriptions (> 1 keyword) were not fetched
+        self.assertEqual(s.stats["bulk_searched"], 1)
+
     async def test_cached_details_are_reused_without_a_detail_request(self):
         detail_calls = []
         base = tenant_handler(jobs={"/job/a1": ("Platform Engineer", "Posted Today")},
