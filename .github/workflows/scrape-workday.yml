@@ -9,6 +9,11 @@ on:
         type: string
         default: "Reliability Manager,Lead SRE,sre,site reliability,devops,devsecops,kubernetes,cloud native,terraform,platform engineer,cloud engineer,infrastructure engineer,mlops,llmops,aiops,ai platform,ai infrastructure,ai engineer,machine learning engineer,langchain,langgraph,RAG,FDE,Forward Deployed Engineer"
 
+      minutes:
+        description: "Time budget per runner in minutes. A runner that is still busy then stops and the rescue job scans its unfinished sites again on new runners (lower it only to test that)"
+        type: string
+        default: "20"
+
 permissions:
   contents: write
 
@@ -59,7 +64,7 @@ jobs:
 
       - name: Scrape shard ${{ matrix.shard }}/16
         working-directory: ATS/workday-india-jobs
-        run: python3 workday_india_jobs.py -k "$KEYWORDS" --shard ${{ matrix.shard }}/16 --max-minutes 20 --retry-passes 0 --dump-jobs shards/${{ matrix.shard }}.json
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --shard ${{ matrix.shard }}/16 --max-minutes ${{ inputs.minutes }} --retry-passes 0 --dump-jobs shards/${{ matrix.shard }}.json
 
       - uses: actions/upload-artifact@v4
         with:
@@ -97,7 +102,7 @@ jobs:
 
       - name: Rescue shard ${{ matrix.shard }}/8
         working-directory: ATS/workday-india-jobs
-        run: python3 workday_india_jobs.py -k "$KEYWORDS" --rescue shards-in --shard ${{ matrix.shard }}/8 --max-minutes 20 --dump-jobs shards/rescue-${{ matrix.shard }}.json
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --rescue shards-in --shard ${{ matrix.shard }}/8 --max-minutes ${{ inputs.minutes }} --dump-jobs shards/rescue-${{ matrix.shard }}.json
 
       - uses: actions/upload-artifact@v4
         with:
