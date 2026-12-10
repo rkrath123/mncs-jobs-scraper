@@ -469,8 +469,11 @@ class Scraper:
         if cached is not None:
             ids = cached["ids"]
         else:
-            resp, _ = await self._request("GET", f"{site.base}/robots.txt")
+            # plain-text headers: with the JSON ones of the API calls this URL can answer HTTP 406
+            resp, why = await self._request("GET", f"{site.base}/robots.txt",
+                                            headers={"Accept": "text/html,text/plain,*/*", "Content-Type": "text/plain"})
             if resp is None:
+                log(f"  discovery: robots.txt of {site.base} not readable ({why})")
                 return [], []
             ids = list(dict.fromkeys(SITEMAP_RE.findall(resp.text)))
             if self.cache:
