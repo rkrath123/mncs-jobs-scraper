@@ -76,6 +76,7 @@ jobs:
   # throttled runner did not reach. Each runner takes every 8th of them. With nothing to rescue it ends in seconds.
   rescue:
     needs: scrape
+    if: ${{ !cancelled() }}   # also when a scrape runner crashed: the other shards still have sites to rescue
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
@@ -113,6 +114,7 @@ jobs:
   # One job merges the shards, builds the report and publishes it.
   publish:
     needs: [scrape, rescue]
+    if: ${{ !cancelled() }}   # a crashed runner must not stop the report; its sites are listed as not scanned
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -143,9 +145,13 @@ jobs:
           merge-multiple: true
           path: ATS/workday-india-jobs/shards
 
+      - name: Flag failed runners
+        if: ${{ needs.scrape.result != 'success' || needs.rescue.result != 'success' }}
+        run: echo "::warning::A scrape or rescue runner failed (scrape=${{ needs.scrape.result }}, rescue=${{ needs.rescue.result }}). The report is still published; sites of a missing scrape shard are listed as not scanned."
+
       - name: Merge the shards into one Workday report
         working-directory: ATS/workday-india-jobs
-        run: python3 workday_india_jobs.py -k "$KEYWORDS" --merge-jobs shards
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --merge-jobs shards --expect-shards 16
 
       - name: Add report to site
         run: |
