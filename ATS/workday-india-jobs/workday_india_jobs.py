@@ -59,6 +59,11 @@ DEAD_PROBE_DAYS = 7  # how long such a failure is remembered (no probe request i
 BUDGET_REASON = "time budget reached"  # failure reason of a request / site cut off by --max-minutes
 AUDIT_DAYS = 7  # a site judged to have no India jobs is double-checked (AUDIT_TERMS searches) once in this many days
 AUDIT_TERMS = ("India", "Bangalore", "Hyderabad")
+# A site that answers 403 ("permission denied": private) or 404 ("not found": renamed / retired) may sit on a tenant that
+# has other, public career sites. The tenant's robots.txt lists them (Sitemap: https://host/<SiteId>/siteMap.xml).
+DISCOVER_FAILURES = {"HTTP 403", "HTTP 404"}
+ROBOTS_DAYS = 7  # how long a tenant's site list from robots.txt is remembered
+SITEMAP_RE = re.compile(r"^Sitemap:\s*https://[^/\s]+/([^/\s]+)/siteMap\.xml", re.IGNORECASE | re.MULTILINE)
 MAX_429_WAITS = 12  # a rate-limited request waits and retries this many times before it gives up
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 
@@ -307,6 +312,7 @@ class Scraper:
         # `rate` = max requests started per second (0 = unlimited); a 429 pauses everybody (_backoff).
         self.base_interval = self.interval = 1.0 / rate if rate > 0 else 0.0  # `rate` is the ceiling, see _backoff
         self._ok = 0
+        self.known: set[str] = set()  # "tenant.instance/site" (lower case) of every site in the list (see discover_sites)
         self.deadline: float | None = None  # loop.time() after which no request is started (--max-minutes)
         self._recent: collections.deque[bool] = collections.deque(maxlen=40)  # last responses, True = HTTP 429
         self._next_slot = 0.0
@@ -314,7 +320,7 @@ class Scraper:
         self._penalty = 0.0
         self.failed: list[tuple[Site, str]] = []
         self.stats = {"sites": 0, "dead": 0, "no_india": 0, "with_india": 0, "bulk_sites": 0, "bulk_searched": 0,
-                      "audit_hits": 0, "audit_cached": 0,
+                      "audit_hits": 0, "audit_cached": 0, "discovered": 0,
                       "probe_cached": 0,
                       "errors": 0, "jobs": 0,
                       "req_probe": 0, "req_search": 0, "req_detail": 0, "cache_hits": 0, "http_429": 0}
@@ -454,6 +460,26 @@ class Scraper:
                 return  # not cached: reported again on the next run
         if self.cache and self.audit_days and all(data is not None for data, _ in answers):
             self.cache.put(key, {"audited": True})
+
+    async def discover_sites(self, site: Site) -> tuple[list[Site], list[str]]:
+        """The other career sites of the tenant of a failing site, from its robots.txt: (sites not in the list yet,
+        ids of all other sites robots.txt names). The result is cached for ROBOTS_DAYS."""
+        key = "robots:" + site.base
+        cached = self.cache.get(key, ROBOTS_DAYS * 86400) if self.cache else None
+        if cached is not None:
+            ids = cached["ids"]
+        else:
+            resp, _ = await self._request("GET", f"{site.base}/robots.txt")
+            if resp is None:
+                return [], []
+            ids = list(dict.fromkeys(SITEMAP_RE.findall(resp.text)))
+            if self.cache:
+                self.cache.put(key, {"ids": ids})
+        base_key = f"{site.tenant}.{site.instance}/"
+        others = [i for i in ids if i.lower() != site.site.lower()]
+        new = [Site(site.name, f"{site.base}/{i}", site.tenant, site.instance, i) for i in others
+               if base_key + i.lower() not in self.known]
+        return new, others
 
     def _title_hits(self, title: str) -> set[str]:
         return {k for k, p in self.patterns.items() if p.search(title)}
@@ -653,7 +679,8 @@ async def run(args: argparse.Namespace) -> tuple[list[Job], list[tuple[Site, str
         sys.exit("no keywords given")
 
     rescue = getattr(args, "rescue", "")
-    sites = rescue_sites(rescue) if rescue else load_sites(args.csv or str(ensure_local_csv(args.refresh_csv)))
+    listed = load_sites(args.csv or str(ensure_local_csv(args.refresh_csv)))  # the whole list, also for a shard
+    sites = rescue_sites(rescue) if rescue else listed
     if args.company:
         needles = [c.strip().lower() for c in args.company.split(",") if c.strip()]
         sites = [s for s in sites if any(n in s.name.lower() or n in s.tenant.lower() for n in needles)]
@@ -672,6 +699,7 @@ async def run(args: argparse.Namespace) -> tuple[list[Job], list[tuple[Site, str
     out_of_time = lambda: bool(budget) and time.monotonic() - started > budget  # noqa: E731
     if budget:  # also stops the requests of the sites in progress, see Scraper._request
         scraper.deadline = asyncio.get_running_loop().time() + budget
+    scraper.known = {f"{s.tenant}.{s.instance}/{s.site}".lower() for s in listed}
 
     async def process(batch: list[Site], label: str = "") -> None:
         """Scrape `batch` with args.workers parallel workers, collecting jobs into `results`."""
@@ -708,8 +736,35 @@ async def run(args: argparse.Namespace) -> tuple[list[Job], list[tuple[Site, str
 
         await asyncio.gather(*(worker() for _ in range(args.workers)))
 
+    async def discover() -> None:
+        """Sites that answered 403 / 404 may have been renamed or be private while the tenant has other public career
+        sites: scan the ones its robots.txt names and that are not in the list. The failure of such a site is dropped
+        (the tenant is covered by those sites); a site of this kind that fails the same way is not reported either."""
+        origins = [(s, r) for s, r in scraper.failed if r in DISCOVER_FAILURES]
+        if not origins or out_of_time():
+            return
+        found = await asyncio.gather(*(scraper.discover_sites(s) for s, _ in origins))
+        failing = {f"{s.tenant}.{s.instance}/{s.site}".lower() for s, _ in origins}
+        # covered: robots.txt names a site of the tenant that is not itself one of the failing sites
+        covered = {s.url for (s, _), (_, others) in zip(origins, found)
+                   if any(f"{s.tenant}.{s.instance}/{i}".lower() not in failing for i in others)}
+        new: dict[str, Site] = {}
+        for new_sites, _ in found:
+            for s in new_sites:
+                new.setdefault(f"{s.tenant}.{s.instance}/{s.site}".lower(), s)
+        log(f"discovery: {len(origins)} sites failed with 403/404; robots.txt names other career sites for "
+            f"{len(covered)} of them, {len(new)} of those are not in the list: scanning them")
+        scraper.failed = [(s, r) for s, r in scraper.failed if s.url not in covered]
+        before = len(scraper.failed)
+        await process(list(new.values()), "discovered ")
+        # a site that robots.txt names but that is private (403 / 404 again) is expected, not a failure to report
+        scraper.failed = scraper.failed[:before] + [(s, r) for s, r in scraper.failed[before:] if r not in DISCOVER_FAILURES]
+        scraper.stats["discovered"] = len(new)
+
     try:
         await process(sites)
+        if getattr(args, "discover", False):
+            await discover()
         for n in range(1, args.retry_passes + 1):
             retry = [(s, r) for s, r in scraper.failed if retryable(r)]
             if not retry or out_of_time():
@@ -732,6 +787,8 @@ async def run(args: argparse.Namespace) -> tuple[list[Job], list[tuple[Site, str
     if args.audit:
         log(f"audit of the {st['no_india']} sites without India jobs: {st['audit_cached']} already audited within "
             f"{scraper.audit_days:g} days, {st['audit_hits']} AUDIT-HIT (a site whose text search finds India-located jobs)")
+    if st["discovered"]:
+        log(f"{st['discovered']} career sites found through robots.txt were scanned")
     log(f"requests: {st['req_probe']} probes, {st['req_search']} searches, {st['req_detail']} job details "
         f"({st['cache_hits']} more from cache), {st['http_429']} HTTP 429 | {time.monotonic() - started:.0f}s")
 
@@ -982,6 +1039,9 @@ def main() -> None:
                     help="do not read or write the posting-detail cache (~/.cache/mncs-jobs-scraper/workday-details.sqlite)")
     ap.add_argument("--cache-days", type=int, default=14,
                     help="reuse cached posting details up to N days old (default 14)")
+    ap.add_argument("--no-discover", dest="discover", action="store_false",
+                    help="do not look for other career sites of a tenant whose listed site answers 403 / 404 "
+                         "(by default its robots.txt is read and the sites it names are scanned)")
     ap.add_argument("--rescue", default="", metavar="DIR",
                     help="scan only the sites that failed with a temporary error or the time budget in the shard files "
                          "of DIR (use with --shard I/N so several runners, each with a new IP address, share them)")

@@ -732,6 +732,61 @@ class RunAndOutput(unittest.IsolatedAsyncioTestCase):
         self.assertEqual([s.name for s, _ in failed], ["T0", "T1", "T2"])
         self.assertTrue(all("time budget" in r and not w.retryable(r) for _, r in failed))
 
+    async def test_private_or_renamed_site_is_replaced_by_the_public_sites_in_robots_txt(self):
+        real_client = httpx.AsyncClient
+        robots = ("Sitemap: https://t0.wd1.myworkdayjobs.com/Careers/siteMap.xml\n"
+                  "Sitemap: https://t0.wd1.myworkdayjobs.com/PublicSite/siteMap.xml\n"
+                  "Sitemap: https://t0.wd1.myworkdayjobs.com/PRIVATE/siteMap.xml\n"
+                  "User-agent: *\nDisallow: /refreshFacet/\n")
+        scanned = []
+
+        def handler(req):
+            if req.url.path == "/robots.txt":
+                return httpx.Response(200, text=robots)
+            site = req.url.path.split("/jobs")[0].rsplit("/", 1)[-1]
+            scanned.append(site)
+            if site in ("Careers", "PRIVATE"):
+                return httpx.Response(403, json={"errorCode": "S22"})
+            posts = [{"title": "DevOps Engineer", "externalPath": "/job/x1", "locationsText": "Pune, India",
+                      "postedOn": "Posted Today", "bulletFields": ["R1"]}]
+            return httpx.Response(200, json={"facets": india_facets(), "total": 1, "jobPostings": posts})
+
+        def client(**kw):
+            kw["transport"] = httpx.MockTransport(handler)
+            return real_client(**kw)
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(w.asyncio, "sleep", no_sleep), \
+                mock.patch.object(w.httpx, "AsyncClient", client):
+            jobs, failed = await w.run(self.args(self.write_csv(d, 1), discover=True, match="title"))
+        self.assertEqual([j.title for j in jobs], ["DevOps Engineer"])
+        self.assertIn("PublicSite", scanned)
+        self.assertEqual(failed, [])      # neither the private listed site nor the private one robots.txt names
+
+    async def test_discovery_skips_sites_already_in_the_list_and_stays_off_by_default(self):
+        real_client = httpx.AsyncClient
+        robots = ("Sitemap: https://t0.wd1.myworkdayjobs.com/Careers/siteMap.xml\n"
+                  "Sitemap: https://t0.wd1.myworkdayjobs.com/other/siteMap.xml\n")
+        seen = []
+
+        def handler(req):
+            seen.append(req.url.path)
+            if req.url.path == "/robots.txt":
+                return httpx.Response(200, text=robots)
+            return httpx.Response(404, json={"errorCode": "S21"})
+
+        def client(**kw):
+            kw["transport"] = httpx.MockTransport(handler)
+            return real_client(**kw)
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(w.asyncio, "sleep", no_sleep), \
+                mock.patch.object(w.httpx, "AsyncClient", client):
+            csv_path = Path(d) / "sites.csv"
+            csv_path.write_text("name,slug,url\nT0,t0,https://t0.wd1.myworkdayjobs.com/Careers\n"
+                                "T0b,t0,https://t0.wd1.myworkdayjobs.com/Other\n", encoding="utf-8")
+            await w.run(self.args(csv_path))                            # discover not set: no robots.txt request
+            self.assertNotIn("/robots.txt", seen)
+            _, failed = await w.run(self.args(csv_path, discover=True))
+        # robots.txt only names a site that is itself in the list and failing: it is no replacement, both stay failed
+        self.assertEqual(sorted(s.site for s, _ in failed), ["Careers", "Other"])
+
     async def test_shards_split_the_sites_and_merge_back(self):
         real_client = httpx.AsyncClient
         probed = []
