@@ -493,7 +493,8 @@ class Scraper:
         if cached is not None:
             self.stats["cache_hits"] += 1
             job.location = cached["location"] or job.location
-            job.posted = cached["posted"] or job.posted
+            if posted_date(job.posted) is None:  # the listing's date wins (see below)
+                job.posted = cached["posted"] or job.posted
             job.req_id = cached["req_id"] or job.req_id
             job.description = cached["description"]
             return ""
@@ -509,7 +510,10 @@ class Scraper:
                 if isinstance(v, str) and v.strip()]
         if locs:
             job.location = " | ".join(dict.fromkeys(locs))
-        if info.get("startDate"):
+        # The listing's "Posted N Days Ago" is what Workday shows and it moves when a posting is renewed, while the
+        # detail's startDate stays the first publication date (a posting renewed 6 days ago can say 22 days). The
+        # listing's date therefore decides the --days filter; startDate is only used when the listing has none.
+        if info.get("startDate") and posted_date(job.posted) is None:
             job.posted = str(info["startDate"])
         if info.get("jobReqId"):
             job.req_id = str(info["jobReqId"])
@@ -629,7 +633,11 @@ class Scraper:
 
         if self.details and kept:
             await asyncio.gather(*(self._enrich(site, j) for j in kept if not j.description))
-        kept = [j for j in kept if not too_old(j.posted, self.max_days)]  # exact date from the detail
+        kept = [j for j in kept if not too_old(j.posted, self.max_days)]
+        for j in kept:  # one format for the report: 'Posted 6 Days Ago' -> the date
+            d = posted_date(j.posted)
+            if d:
+                j.posted = d.isoformat()
         if partial:  # keep what was found, but list the site as failed so it is retried / reported
             self.failed.append((site, f"{PARTIAL}{partial}"))
         self.stats["jobs"] += len(kept)

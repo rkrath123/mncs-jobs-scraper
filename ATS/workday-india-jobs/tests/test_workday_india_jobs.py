@@ -11,7 +11,7 @@ import json
 import sys
 import tempfile
 import unittest
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from unittest import mock
 
@@ -483,6 +483,29 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
         cache.db.execute("UPDATE detail SET fetched = fetched - 5 * 86400")   # 8 days later
         await probe()
         self.assertGreater(len(calls), after_first)
+
+    async def test_renewed_posting_is_kept_although_its_first_publication_date_is_old(self):
+        # Workday lists "Posted 6 Days Ago" for a posting that was renewed, while the detail's startDate stays the
+        # original publication date (22 days ago here). The listing's date decides, as in Workday's own list.
+        old = (date.today() - timedelta(days=22)).isoformat()
+        jobs = {"/job/a1": ("Site Reliability Engineer", "Posted 6 Days Ago"),    # keyword in the title
+                "/job/b2": ("Platform Engineer", "Posted 6 Days Ago")}             # keyword only in the description
+
+        def handler(req):
+            if req.method == "POST":
+                body = json.loads(req.content)
+                posts = [] if body["limit"] == 1 else [
+                    {"title": t, "externalPath": p, "locationsText": "Pune, India", "postedOn": posted,
+                     "bulletFields": ["R" + p[-1]]} for p, (t, posted) in jobs.items()]
+                return httpx.Response(200, json={"facets": india_facets(), "total": len(posts), "jobPostings": posts})
+            return httpx.Response(200, json={"jobPostingInfo": {
+                "location": "Pune, India", "startDate": old, "jobReqId": "R1",
+                "jobDescription": "<p>We run DevOps and SRE.</p>"}})
+        s = self.scraper(handler, keywords=("devops", "site reliability"), fetch_all_max=400)
+        found = {j.title: j for j in await s.scrape_site(SITE)}
+        self.assertEqual(set(found), {"Site Reliability Engineer", "Platform Engineer"})
+        expected = (date.today() - timedelta(days=6)).isoformat()
+        self.assertEqual({j.posted for j in found.values()}, {expected})   # shown as the date the listing means
 
     async def test_small_site_is_listed_once_and_matched_on_titles_and_descriptions(self):
         jobs = {"/job/a1": ("Senior DevOps Engineer", "Posted Today"),
