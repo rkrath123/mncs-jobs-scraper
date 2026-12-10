@@ -835,6 +835,21 @@ class RunAndOutput(unittest.IsolatedAsyncioTestCase):
         # t0 recovered; t1's first failure is replaced by the rescue run's one (not duplicated); t2 stays
         self.assertEqual(sorted((s.name, r) for s, r in failed), [("T1", "HTTP 429"), ("T2", "HTTP 404")])
 
+    def test_missing_shard_file_is_reported_as_not_scanned(self):
+        sites = [w.Site(f"T{i}", f"https://t{i}.wd1.myworkdayjobs.com/Careers", f"t{i}", "wd1", "Careers")
+                 for i in range(6)]
+        with tempfile.TemporaryDirectory() as d:
+            w.dump_shard([], [], str(Path(d) / "0.json"))     # shard 1/2 crashed: no 1.json
+            jobs, failed = w.load_shards(d, expect=2, listed=sites)
+            self.assertEqual(sorted((s.name, r) for s, r in failed),
+                             [("T1", w.SHARD_LOST), ("T3", w.SHARD_LOST), ("T5", w.SHARD_LOST)])
+            self.assertFalse(w.rescuable(w.SHARD_LOST))
+            with self.assertRaises(SystemExit):               # without --expect-shards nothing changes
+                w.load_shards(tempfile.mkdtemp())
+        with tempfile.TemporaryDirectory() as d:             # every shard crashed: still a report
+            jobs, failed = w.load_shards(d, expect=2, listed=sites)
+            self.assertEqual((jobs, len(failed)), ([], 6))
+
     async def test_rescue_run_scans_only_the_failed_sites_of_its_shard(self):
         real_client = httpx.AsyncClient
         probed = []

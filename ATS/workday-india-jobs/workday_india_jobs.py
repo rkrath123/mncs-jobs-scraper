@@ -938,10 +938,16 @@ def dump_shard(jobs: list[Job], failed: list[tuple[Site, str]], path: str, rescu
     log(f"{len(jobs)} jobs, {len(failed)} failed sites -> {out}")
 
 
-def load_shards(folder: str) -> tuple[list[Job], list[tuple[Site, str]]]:
-    """Read what dump_shard wrote; a posting found by two shards (same tenant) is merged."""
+SHARD_LOST = "shard did not finish (its runner failed)"  # failure reason of the sites of a missing shard file
+
+
+def load_shards(folder: str, expect: int = 0, listed: list[Site] | None = None) -> tuple[list[Job], list[tuple[Site, str]]]:
+    """Read what dump_shard wrote; a posting found by two shards (same tenant) is merged.
+
+    With `expect` = N (the number of shards of the scrape), a missing `I.json` (its runner crashed or timed out) does
+    not stop the report: the sites of that shard are listed as failed, so they show up as not scanned."""
     files = sorted(Path(folder).expanduser().glob("*.json"))
-    if not files:
+    if not files and not expect:
         sys.exit(f"no shard files (*.json) in {folder}")
     unique: dict[str, Job] = {}
     failed: list[tuple[Site, str]] = []
@@ -964,6 +970,11 @@ def load_shards(folder: str) -> tuple[list[Job], list[tuple[Site, str]]]:
     # a failure that a rescue run has taken over is replaced by that run's own result
     failed.extend((s, why) for s, why in first_failures if not (rescuable(why) and s.url in rescued))
     log(f"merged {len(files)} shard file(s), {len(rescued)} site(s) were scanned again by a rescue run")
+    for i in range(expect):
+        if not (Path(folder).expanduser() / f"{i}.json").exists():
+            lost = pick_shard(listed or [], f"{i}/{expect}")
+            log(f"WARNING: shard {i}/{expect} has no result file; its {len(lost)} sites are listed as not scanned")
+            failed.extend((site, SHARD_LOST) for site in lost)
     return sorted(unique.values(), key=lambda j: (j.company.lower(), j.title.lower())), failed
 
 
@@ -1017,6 +1028,9 @@ def main() -> None:
                          "(for a shard; combine the files with --merge-jobs)")
     ap.add_argument("--merge-jobs", default="", metavar="DIR",
                     help="do not scrape: read the *.json files that --dump-jobs wrote into DIR and build the report")
+    ap.add_argument("--expect-shards", type=int, default=0, metavar="N",
+                    help="with --merge-jobs: the scrape had N shards; a shard without a result file (runner crashed) "
+                         "is reported as not scanned instead of being ignored")
     ap.add_argument("--workers", type=int, default=25, help="sites processed in parallel (default 25)")
     ap.add_argument("--concurrency", type=int, default=25, help="max in-flight HTTP requests (default 25)")
     ap.add_argument("--timeout", type=float, default=30.0, help="HTTP timeout seconds (default 30)")
@@ -1075,7 +1089,8 @@ def main() -> None:
         return
 
     if args.merge_jobs:
-        jobs, failed = load_shards(args.merge_jobs)
+        listed = load_sites(args.csv or str(ensure_local_csv(args.refresh_csv))) if args.expect_shards else None
+        jobs, failed = load_shards(args.merge_jobs, args.expect_shards, listed)
     else:
         rescued = [s.url for s in pick_shard(rescue_sites(args.rescue), args.shard)] if args.rescue else None
         jobs, failed = asyncio.run(run(args))
