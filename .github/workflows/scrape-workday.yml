@@ -9,8 +9,16 @@ on:
         type: string
         default: "Reliability Manager,Lead SRE,sre,site reliability,devops,devsecops,kubernetes,cloud native,terraform,platform engineer,cloud engineer,infrastructure engineer,mlops,llmops,aiops,ai platform,ai infrastructure,ai engineer,machine learning engineer,langchain,langgraph,RAG,FDE,Forward Deployed Engineer"
 
+      minutes:
+        description: "Time budget per runner in minutes. A runner that is still busy then stops and the rescue job scans its unfinished sites again on new runners (lower it only to test that)"
+        type: string
+        default: "12"
+
 permissions:
   contents: write
+
+env:
+  KEYWORDS: ${{ inputs.keywords }}
 
 # Same group as scrape.yml and ats-report.yml: all three publish to gh-pages, so they must not run at the same time.
 concurrency:
@@ -18,9 +26,18 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  workday:
+  # The Workday sites are scanned by 16 parallel jobs, each on its own runner (own IP address, and Workday/Cloudflare
+  # rate-limits per IP, so the limit is not shared). Every job scans every 16th site and uploads its jobs as JSON.
+  # Some runners get an IP address that Workday has already throttled (HTTP 429 on nearly every request): such a
+  # runner stops after --max-minutes and lists the sites it did not finish; the `rescue` job below scans those again
+  # on fresh runners (new IP addresses). The first pass does not retry on the same IP (--retry-passes 0) for that reason.
+  scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     env:
       TZ: Asia/Kolkata  # report times and "today" use IST
     steps:
@@ -34,13 +51,81 @@ jobs:
         run: python3 -m pip install httpx
 
       # Posting details (description, location, date) are cached by the script; keep that cache between runs
-      # so a repeat run only fetches postings it has not seen.
+      # so a repeat run only fetches postings it has not seen. Every shard has its own cache (the site split is
+      # stable); the last restore key seeds a new shard from an earlier cache.
       - name: Restore details cache
         uses: actions/cache@v4
         with:
           path: ~/.cache/mncs-jobs-scraper
-          key: workday-details-${{ github.run_id }}
-          restore-keys: workday-details-
+          key: workday-details-${{ matrix.shard }}-${{ github.run_id }}
+          restore-keys: |
+            workday-details-${{ matrix.shard }}-
+            workday-details-
+
+      - name: Scrape shard ${{ matrix.shard }}/16
+        working-directory: ATS/workday-india-jobs
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --shard ${{ matrix.shard }}/16 --max-minutes ${{ inputs.minutes }} --retry-passes 0 --dump-jobs shards/${{ matrix.shard }}.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: ATS/workday-india-jobs/shards/${{ matrix.shard }}.json
+          retention-days: 1
+
+  # Scans again, on new runners, the sites that failed with a temporary error (HTTP 429, timeout, 5xx) or that a
+  # throttled runner did not reach. Each runner takes every 8th of them. With nothing to rescue it ends in seconds.
+  rescue:
+    needs: scrape
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python3 -m pip install httpx
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          merge-multiple: true
+          path: ATS/workday-india-jobs/shards-in
+
+      - name: Rescue shard ${{ matrix.shard }}/8
+        working-directory: ATS/workday-india-jobs
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --rescue shards-in --shard ${{ matrix.shard }}/8 --max-minutes ${{ inputs.minutes }} --dump-jobs shards/rescue-${{ matrix.shard }}.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-rescue-${{ matrix.shard }}
+          path: ATS/workday-india-jobs/shards/rescue-${{ matrix.shard }}.json
+          retention-days: 1
+
+  # One job merges the shards, builds the report and publishes it.
+  publish:
+    needs: [scrape, rescue]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python3 -m pip install httpx
 
       # The gh-pages branch holds the published site (the other reports live in it too).
       - name: Restore previous site
@@ -52,11 +137,15 @@ jobs:
             mkdir site
           fi
 
-      - name: Build Workday report
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          merge-multiple: true
+          path: ATS/workday-india-jobs/shards
+
+      - name: Merge the shards into one Workday report
         working-directory: ATS/workday-india-jobs
-        env:
-          KEYWORDS: ${{ inputs.keywords }}
-        run: python3 workday_india_jobs.py -k "$KEYWORDS" --open
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --merge-jobs shards
 
       - name: Add report to site
         run: |

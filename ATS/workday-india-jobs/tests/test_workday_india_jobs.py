@@ -41,8 +41,10 @@ def india_facets():
 SITE = w.Site("Acme", "https://acme.wd1.myworkdayjobs.com/Careers", "acme", "wd1", "Careers")
 
 
-def make_scraper(handler, keywords=("devops",), match="description", details=True, max_days=14, rate=0):
-    s = w.Scraper(list(keywords), match, 5, 5.0, details, max_days, rate=rate)
+def make_scraper(handler, keywords=("devops",), match="description", details=True, max_days=14, rate=0,
+                 fetch_all_max=0, probe_days=0):
+    s = w.Scraper(list(keywords), match, 5, 5.0, details, max_days, rate=rate, fetch_all_max=fetch_all_max,
+                  probe_days=probe_days)
     s.client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
     return s
 
@@ -222,6 +224,13 @@ class RequestAndRateLimit(unittest.IsolatedAsyncioTestCase):
         self.assertGreater(s._gate_until, 0)      # a global pause was set
         self.assertGreater(s.interval, 0.1)       # and the request rate was reduced
 
+    async def test_requests_stop_at_the_deadline(self):
+        calls = []
+        s = self.scraper(lambda req: calls.append(1) or httpx.Response(200, json={}))
+        s.deadline = asyncio.get_running_loop().time() - 1
+        resp, reason = await s._request("GET", "https://x.test/a")
+        self.assertEqual((resp, reason, calls), (None, w.BUDGET_REASON, []))
+
     async def test_429_forever_gives_up_with_reason(self):
         calls = []
         s = self.scraper(lambda req: calls.append(1) or httpx.Response(429))
@@ -250,6 +259,40 @@ class RequestAndRateLimit(unittest.IsolatedAsyncioTestCase):
             s._backoff("")
         self.assertEqual(s.interval, 3.0)
         self.assertEqual(s._penalty, 120.0)
+
+    async def test_rare_429s_only_pause_briefly_and_do_not_halve_the_rate(self):
+        s = self.scraper(lambda req: httpx.Response(200), rate=10)
+        s._recent.extend([False] * 30)            # healthy history: this 429 is a request over the limit, not a block
+        s._recent.append(True)
+        s._backoff("")
+        self.assertEqual(s._penalty, 0.0)         # no escalating 10..120s pause
+        self.assertAlmostEqual(s.interval, 0.125)  # only 25% slower (10 req/s -> 8 req/s)
+        loop = asyncio.get_running_loop()
+        self.assertLessEqual(s._gate_until - loop.time(), 1.0)
+
+    async def test_sustained_429s_still_escalate(self):
+        s = self.scraper(lambda req: httpx.Response(200), rate=10)
+        s._recent.extend([True] * 30)
+        s._backoff("")
+        self.assertEqual(s._penalty, 10.0)
+
+    async def test_a_single_429_among_successes_is_retried_without_a_long_wait(self):
+        calls = []
+
+        def handler(req):
+            calls.append(1)
+            return httpx.Response(429) if len(calls) == 25 else httpx.Response(200, json={})
+        slept = []
+
+        async def record(seconds):
+            slept.append(seconds)
+        s = self.scraper(handler, rate=0)
+        with mock.patch.object(w.asyncio, "sleep", record):
+            for _ in range(30):
+                resp, _ = await s._request("GET", "https://x.test/a")
+                self.assertIsNotNone(resp)
+        self.assertEqual(len(calls), 31)
+        self.assertLess(max(slept), 3.0)          # not the 10s pause of a sustained block
 
     async def test_rate_recovers_after_clean_requests_but_not_above_ceiling(self):
         s = self.scraper(lambda req: httpx.Response(200, json={}), rate=10)
@@ -329,6 +372,193 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
         self.assertIn("run DevOps pipelines", jobs["Platform Engineer"].description)
         self.assertEqual(s.failed, [])
         self.assertEqual(s.stats["jobs"], 2)
+
+    async def test_probe_outcome_is_cached(self):
+        calls = []
+        status = {"code": 200}
+
+        def handler(req):
+            calls.append(req.url.host)
+            if status["code"] != 200:
+                return httpx.Response(status["code"])
+            return httpx.Response(200, json={"facets": [], "total": 0, "jobPostings": []})  # no India facet
+        cache = w.DetailCache(":memory:")
+
+        async def probe(code, probe_days=7):
+            status["code"] = code
+            s = self.scraper(handler, probe_days=probe_days)
+            s.cache = cache
+            await s.scrape_site(SITE)
+            return s
+        s = await probe(200)                                  # no India jobs: remembered
+        self.assertEqual((len(calls), s.stats["no_india"]), (1, 1))
+        s = await probe(200)
+        self.assertEqual((len(calls), s.stats["no_india"], s.stats["probe_cached"]), (1, 1, 1))
+        await probe(200, probe_days=0)                        # switched off: probes again
+        self.assertEqual(len(calls), 2)
+
+        cache.db.execute("DELETE FROM detail")
+        calls.clear()
+        await probe(404)                                      # permanent failure: remembered, still reported
+        after_first = len(calls)
+        s = await probe(404)
+        self.assertEqual(len(calls), after_first)
+        self.assertEqual(s.stats["probe_cached"], 1)
+        self.assertEqual([r for _, r in s.failed], ["HTTP 404"])
+
+        cache.db.execute("DELETE FROM detail")
+        calls.clear()
+        await probe(503)                                      # temporary failure: never remembered
+        before = len(calls)
+        s = await probe(503)
+        self.assertGreater(len(calls), before)
+        self.assertEqual(s.stats["probe_cached"], 0)
+
+    async def test_audit_flags_a_site_without_india_filter_that_has_india_jobs(self):
+        def handler(req):
+            body = json.loads(req.content)
+            posts = [{"title": "Engineer", "externalPath": "/job/x1", "locationsText": "Pune", "postedOn": "Posted Today"}] \
+                if body["searchText"] == "India" else []
+            return httpx.Response(200, json={"facets": [], "total": len(posts), "jobPostings": posts})
+        s = make_scraper(handler)
+        self.scrapers.append(s)
+        s.audit = True
+        with mock.patch.object(w, "log") as log:
+            self.assertEqual(await s.scrape_site(SITE), [])
+        self.assertEqual(s.stats["audit_hits"], 1)
+        self.assertTrue(any("AUDIT-HIT" in str(c) for c in log.call_args_list))
+        s2 = self.scraper(handler)                           # audit off: no extra searches
+        await s2.scrape_site(SITE)
+        self.assertEqual(s2.stats["audit_hits"], 0)
+
+    async def test_clean_audit_is_cached_so_repeat_runs_do_not_search_again(self):
+        calls = []
+
+        def handler(req):
+            calls.append(json.loads(req.content)["searchText"])
+            return httpx.Response(200, json={"facets": [], "total": 0, "jobPostings": []})
+        cache = w.DetailCache(":memory:")
+
+        async def run_once():
+            s = self.scraper(handler, probe_days=0)               # probe every time, audit only when due
+            s.cache, s.audit = cache, True
+            await s.scrape_site(SITE)
+            return s
+        await run_once()
+        self.assertEqual(sorted(calls), sorted(["", *w.AUDIT_TERMS]))   # probe + the audit searches
+        calls.clear()
+        s = await run_once()
+        self.assertEqual(calls, [""])                                    # probe only: the audit is cached
+        self.assertEqual(s.stats["audit_cached"], 1)
+
+    async def test_no_india_outcome_expires_but_permanent_failure_lasts_longer(self):
+        calls = []
+        status = {"code": 200}
+
+        def handler(req):
+            calls.append(1)
+            if status["code"] != 200:
+                return httpx.Response(status["code"])
+            return httpx.Response(200, json={"facets": [], "total": 0, "jobPostings": []})
+        cache = w.DetailCache(":memory:")
+
+        async def probe():
+            s = self.scraper(handler, probe_days=0.5)
+            s.cache = cache
+            await s.scrape_site(SITE)
+        await probe()                                          # no India jobs: remembered
+        await probe()
+        self.assertEqual(len(calls), 1)
+        cache.db.execute("UPDATE detail SET fetched = fetched - 13 * 3600")   # 13 hours later
+        await probe()                                          # older than 12 h: probed again
+        self.assertEqual(len(calls), 2)
+
+        cache.db.execute("DELETE FROM detail")
+        status["code"] = 404
+        await probe()
+        after_first = len(calls)
+        cache.db.execute("UPDATE detail SET fetched = fetched - 3 * 86400")   # 3 days later
+        await probe()
+        self.assertEqual(len(calls), after_first)              # still remembered
+        cache.db.execute("UPDATE detail SET fetched = fetched - 5 * 86400")   # 8 days later
+        await probe()
+        self.assertGreater(len(calls), after_first)
+
+    async def test_small_site_is_listed_once_and_matched_on_titles_and_descriptions(self):
+        jobs = {"/job/a1": ("Senior DevOps Engineer", "Posted Today"),
+                "/job/b2": ("Platform Engineer", "Posted 2 Days Ago"),   # keyword only in the description
+                "/job/c3": ("Accountant", "Posted 2 Days Ago"),
+                "/job/d4": ("Old Platform Engineer", "Posted 30+ Days Ago")}   # too old: no detail request
+        searches = []
+
+        def handler(req):
+            if req.method == "POST":
+                body = json.loads(req.content)
+                searches.append(body["searchText"])
+                posts = [] if body["limit"] == 1 else [
+                    {"title": t, "externalPath": p, "locationsText": "Pune, India", "postedOn": posted,
+                     "bulletFields": ["R" + p[-1]]} for p, (t, posted) in jobs.items()]
+                return httpx.Response(200, json={"facets": india_facets(), "total": len(posts), "jobPostings": posts})
+            details.append(req.url.path)
+            text = "We run DevOps." if req.url.path.endswith("b2") else "Bookkeeping."
+            return httpx.Response(200, json={"jobPostingInfo": {
+                "location": "Pune, India", "startDate": date.today().isoformat(), "jobReqId": "R1",
+                "jobDescription": f"<p>{text}</p>"}})
+        details = []
+        s = self.scraper(handler, keywords=("devops", "sre", "kubernetes"), fetch_all_max=400)
+        found = {j.title: j for j in await s.scrape_site(SITE)}
+        self.assertEqual(set(found), {"Senior DevOps Engineer", "Platform Engineer"})
+        self.assertEqual(found["Platform Engineer"].keywords, {"devops"})
+        self.assertFalse(found["Platform Engineer"].in_title)
+        self.assertEqual(searches, ["", ""])             # the probe and ONE listing, not one search per keyword
+        self.assertEqual(s.stats["bulk_sites"], 1)
+        self.assertEqual(sorted(p.rsplit("/", 1)[1] for p in details), ["a1", "b2", "c3"])   # not the too-old d4
+
+        searches.clear()
+        s = self.scraper(handler, keywords=("devops",), match="title", fetch_all_max=400)   # title only: no detail requests
+        details.clear()
+        self.assertEqual([j.title for j in await s.scrape_site(SITE)], ["Senior DevOps Engineer"])
+        self.assertEqual([p for p in details if p.rsplit("/", 1)[1] in ("b2", "c3")], [])
+
+        searches.clear()
+        s = self.scraper(handler, keywords=("devops", "sre", "kubernetes"), fetch_all_max=2)   # 3 India jobs > 2
+        await s.scrape_site(SITE)
+        self.assertEqual(searches, ["", "devops", "sre", "kubernetes"])
+        self.assertEqual(s.stats["bulk_sites"], 0)
+
+    async def test_small_site_with_many_unread_jobs_uses_keyword_search_for_descriptions(self):
+        jobs = {"/job/a1": ("Senior DevOps Engineer", "Posted Today"),
+                "/job/b2": ("Platform Engineer", "Posted 2 Days Ago"),
+                "/job/c3": ("Accountant", "Posted 2 Days Ago"),
+                "/job/d4": ("Nurse", "Posted 2 Days Ago"),
+                "/job/e5": ("Driver", "Posted 2 Days Ago")}
+        searches, details = [], []
+
+        def handler(req):
+            if req.method == "POST":
+                body = json.loads(req.content)
+                text = body["searchText"]
+                searches.append(text)
+                if body["limit"] == 1:
+                    chosen = []
+                elif text == "":
+                    chosen = list(jobs)
+                else:
+                    chosen = ["/job/a1", "/job/b2"]               # what Workday's own full-text search finds
+                posts = [{"title": jobs[p][0], "externalPath": p, "locationsText": "Pune, India",
+                          "postedOn": jobs[p][1], "bulletFields": ["R" + p[-1]]} for p in chosen]
+                return httpx.Response(200, json={"facets": india_facets(), "total": len(posts), "jobPostings": posts})
+            details.append(req.url.path.rsplit("/", 1)[1])
+            text = "We run DevOps." if details[-1] == "b2" else "Other work."
+            return httpx.Response(200, json={"jobPostingInfo": {
+                "location": "Pune, India", "startDate": date.today().isoformat(), "jobReqId": "R1",
+                "jobDescription": f"<p>{text}</p>"}})
+        s = self.scraper(handler, keywords=("devops",), fetch_all_max=400)
+        found = {j.title for j in await s.scrape_site(SITE)}
+        self.assertEqual(found, {"Senior DevOps Engineer", "Platform Engineer"})
+        self.assertEqual(searches, ["", "", "devops"])    # probe, one listing, one keyword search
+        self.assertEqual(sorted(details), ["a1", "b2"])    # 3 unread descriptions (> 1 keyword) were not fetched
+        self.assertEqual(s.stats["bulk_searched"], 1)
 
     async def test_cached_details_are_reused_without_a_detail_request(self):
         detail_calls = []
@@ -413,7 +643,9 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
 
 class RunAndOutput(unittest.IsolatedAsyncioTestCase):
     def args(self, csv_path, **kw):
-        base = dict(keywords="devops", csv=str(csv_path), company=None, max_sites=None, refresh_csv=False,
+        base = dict(keywords="devops", csv=str(csv_path), company=None, max_sites=None, shard="", fetch_all_max=0,
+                    probe_days=0, audit=False,
+                    refresh_csv=False,
                     match="description", concurrency=5, timeout=5.0, no_details=False, days=14, workers=3,
                     rate=0, retry_passes=2, retry_wait=0, no_cache=True, cache_days=14)
         base.update(kw)
@@ -482,6 +714,148 @@ class RunAndOutput(unittest.IsolatedAsyncioTestCase):
             probed.clear()
             await w.run(self.args(csv_path, max_sites=2))
             self.assertEqual(sorted(probed), ["t0", "t1"])
+
+    async def test_time_budget_lists_unscanned_sites_as_failed(self):
+        real_client = httpx.AsyncClient
+        probed = []
+
+        def handler(req):
+            probed.append(req.url.host)
+            return httpx.Response(200, json={"facets": [], "total": 0, "jobPostings": []})
+
+        def client(**kw):
+            kw["transport"] = httpx.MockTransport(handler)
+            return real_client(**kw)
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(w.httpx, "AsyncClient", client):
+            jobs, failed = await w.run(self.args(self.write_csv(d, 3), max_minutes=1e-9))
+        self.assertEqual((jobs, probed), ([], []))
+        self.assertEqual([s.name for s, _ in failed], ["T0", "T1", "T2"])
+        self.assertTrue(all("time budget" in r and not w.retryable(r) for _, r in failed))
+
+    async def test_private_or_renamed_site_is_replaced_by_the_public_sites_in_robots_txt(self):
+        real_client = httpx.AsyncClient
+        robots = ("Sitemap: https://t0.wd1.myworkdayjobs.com/Careers/siteMap.xml\n"
+                  "Sitemap: https://t0.wd1.myworkdayjobs.com/PublicSite/siteMap.xml\n"
+                  "Sitemap: https://t0.wd1.myworkdayjobs.com/PRIVATE/siteMap.xml\n"
+                  "User-agent: *\nDisallow: /refreshFacet/\n")
+        scanned = []
+
+        def handler(req):
+            if req.url.path == "/robots.txt":
+                return httpx.Response(200, text=robots)
+            site = req.url.path.split("/jobs")[0].rsplit("/", 1)[-1]
+            scanned.append(site)
+            if site in ("Careers", "PRIVATE"):
+                return httpx.Response(403, json={"errorCode": "S22"})
+            posts = [{"title": "DevOps Engineer", "externalPath": "/job/x1", "locationsText": "Pune, India",
+                      "postedOn": "Posted Today", "bulletFields": ["R1"]}]
+            return httpx.Response(200, json={"facets": india_facets(), "total": 1, "jobPostings": posts})
+
+        def client(**kw):
+            kw["transport"] = httpx.MockTransport(handler)
+            return real_client(**kw)
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(w.asyncio, "sleep", no_sleep), \
+                mock.patch.object(w.httpx, "AsyncClient", client):
+            jobs, failed = await w.run(self.args(self.write_csv(d, 1), discover=True, match="title"))
+        self.assertEqual([j.title for j in jobs], ["DevOps Engineer"])
+        self.assertIn("PublicSite", scanned)
+        self.assertEqual(failed, [])      # neither the private listed site nor the private one robots.txt names
+
+    async def test_discovery_skips_sites_already_in_the_list_and_stays_off_by_default(self):
+        real_client = httpx.AsyncClient
+        robots = ("Sitemap: https://t0.wd1.myworkdayjobs.com/Careers/siteMap.xml\n"
+                  "Sitemap: https://t0.wd1.myworkdayjobs.com/other/siteMap.xml\n")
+        seen = []
+
+        def handler(req):
+            seen.append(req.url.path)
+            if req.url.path == "/robots.txt":
+                return httpx.Response(200, text=robots)
+            return httpx.Response(404, json={"errorCode": "S21"})
+
+        def client(**kw):
+            kw["transport"] = httpx.MockTransport(handler)
+            return real_client(**kw)
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(w.asyncio, "sleep", no_sleep), \
+                mock.patch.object(w.httpx, "AsyncClient", client):
+            csv_path = Path(d) / "sites.csv"
+            csv_path.write_text("name,slug,url\nT0,t0,https://t0.wd1.myworkdayjobs.com/Careers\n"
+                                "T0b,t0,https://t0.wd1.myworkdayjobs.com/Other\n", encoding="utf-8")
+            await w.run(self.args(csv_path))                            # discover not set: no robots.txt request
+            self.assertNotIn("/robots.txt", seen)
+            _, failed = await w.run(self.args(csv_path, discover=True))
+        # robots.txt only names a site that is itself in the list and failing: it is no replacement, both stay failed
+        self.assertEqual(sorted(s.site for s, _ in failed), ["Careers", "Other"])
+
+    async def test_shards_split_the_sites_and_merge_back(self):
+        real_client = httpx.AsyncClient
+        probed = []
+
+        def handler(req):
+            probed.append(req.url.host.split(".")[0])
+            return httpx.Response(200, json={"facets": [], "total": 0, "jobPostings": []})
+
+        def client(**kw):
+            kw["transport"] = httpx.MockTransport(handler)
+            return real_client(**kw)
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(w.httpx, "AsyncClient", client):
+            csv_path = self.write_csv(d, 5)
+            await w.run(self.args(csv_path, shard="1/2"))
+            self.assertEqual(sorted(probed), ["t1", "t3"])
+            probed.clear()
+            await w.run(self.args(csv_path, shard="0/2"))
+            self.assertEqual(sorted(probed), ["t0", "t2", "t4"])
+
+    def test_dumped_shards_are_merged(self):
+        site = w.Site("T0", "https://t0.wd1.myworkdayjobs.com/Careers", "t0", "wd1", "Careers")
+        with tempfile.TemporaryDirectory() as d:
+            for i, kw in enumerate(("devops", "sre")):
+                job = w.Job("A", "s", "DevOps SRE", "Pune", "2026-12-01", "R1", "https://h.wd1.myworkdayjobs.com/s/job/x",
+                            keywords={kw}, in_title=True, external_path="/job/x")
+                w.dump_shard([job], [(site, "HTTP 429")], str(Path(d) / f"{i}.json"))
+            jobs, failed = w.load_shards(d)
+        self.assertEqual(len(jobs), 1)
+        self.assertEqual(jobs[0].keywords, {"devops", "sre"})
+        self.assertEqual([(s.name, r) for s, r in failed], [("T0", "HTTP 429")] * 2)
+
+    def test_merge_replaces_a_failure_that_a_rescue_run_took_over(self):
+        t0 = w.Site("T0", "https://t0.wd1.myworkdayjobs.com/Careers", "t0", "wd1", "Careers")
+        t1 = w.Site("T1", "https://t1.wd1.myworkdayjobs.com/Careers", "t1", "wd1", "Careers")
+        t2 = w.Site("T2", "https://t2.wd1.myworkdayjobs.com/Careers", "t2", "wd1", "Careers")
+        job = w.Job("A", "s", "DevOps", "Pune", "2026-12-01", "R1", "https://t0.wd1.myworkdayjobs.com/s/job/x",
+                    keywords={"devops"}, in_title=True, external_path="/job/x")
+        with tempfile.TemporaryDirectory() as d:
+            w.dump_shard([], [(t0, w.BUDGET_REASON + ", not scanned"), (t1, "HTTP 429"), (t2, "HTTP 404")],
+                         str(Path(d) / "0.json"))
+            # the rescue run scanned t0 (found a job) and t1 (still rate limited)
+            w.dump_shard([job], [(t1, "HTTP 429")], str(Path(d) / "rescue-0.json"), rescued=[t0.url, t1.url])
+            self.assertEqual([s.name for s in w.rescue_sites(d)], ["T0", "T1"])   # t2 is permanent: not rescued
+            jobs, failed = w.load_shards(d)
+        self.assertEqual(len(jobs), 1)
+        # t0 recovered; t1's first failure is replaced by the rescue run's one (not duplicated); t2 stays
+        self.assertEqual(sorted((s.name, r) for s, r in failed), [("T1", "HTTP 429"), ("T2", "HTTP 404")])
+
+    async def test_rescue_run_scans_only_the_failed_sites_of_its_shard(self):
+        real_client = httpx.AsyncClient
+        probed = []
+
+        def handler(req):
+            probed.append(req.url.host.split(".")[0])
+            return httpx.Response(200, json={"facets": [], "total": 0, "jobPostings": []})
+
+        def client(**kw):
+            kw["transport"] = httpx.MockTransport(handler)
+            return real_client(**kw)
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(w.httpx, "AsyncClient", client):
+            sites = [w.Site(f"T{i}", f"https://t{i}.wd1.myworkdayjobs.com/Careers", f"t{i}", "wd1", "Careers")
+                     for i in range(4)]
+            w.dump_shard([], [(sites[0], "HTTP 429"), (sites[1], w.BUDGET_REASON), (sites[2], "HTTP 404"),
+                              (sites[3], w.PARTIAL + "HTTP 503")], str(Path(d) / "0.json"))
+            await w.run(self.args(self.write_csv(d, 1), rescue=d, shard="0/2"))
+            self.assertEqual(sorted(probed), ["t0", "t3"])      # t0, t1, t3 are rescuable; shard 0/2 = every 2nd
+            probed.clear()
+            await w.run(self.args(self.write_csv(d, 1), rescue=d, shard="1/2"))
+            self.assertEqual(probed, ["t1"])
 
     def test_same_posting_on_two_sites_is_deduplicated(self):
         # run() keys on (host, external_path); two Job objects for one posting merge their keywords
