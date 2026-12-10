@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # the publish job deletes superseded caches
 
 env:
   KEYWORDS: ${{ inputs.keywords }}
@@ -183,3 +184,18 @@ jobs:
           git add -A
           git commit -q -m "Workday report $(date +'%Y-%m-%d %H:%M %Z')"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
+
+      # Every run saves one new details cache per shard (the key holds the run id), and the repository's cache
+      # quota is 10 GB: left alone they pile up (272 caches = 9 GB) and GitHub then evicts the oldest ones, so a
+      # shard starts cold and runs much slower. Only the newest cache of each shard (per branch) is ever restored,
+      # so the older ones are deleted here. (GitHub also drops a cache that was not used for 7 days.)
+      - name: Delete superseded details caches
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh cache list --key workday-details- --limit 1000 --json id,key,ref,createdAt \
+            | jq -r 'map(. + {shard: (.key | capture("^workday-details-(?<s>[0-9]+)-").s)})
+                     | group_by([.ref, .shard])[] | sort_by(.createdAt) | reverse | .[1:][] | .id' \
+            | tee /dev/stderr | xargs -r -n1 gh cache delete
