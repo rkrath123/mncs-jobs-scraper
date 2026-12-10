@@ -422,6 +422,18 @@ class Scraper:
 
     async def _search_all(self, site: Site, applied: dict, text: str) -> tuple[list[dict] | None, str]:
         """All postings of one query, or (None, reason); a failed later page is reported as a reason too."""
+        if len(applied) > 1:
+            # Workday ANDs different facet parameters (and ORs the ids of one), so filters that are alternatives
+            # (the country and a city tree, or one tree per level) must be searched one by one: all together they
+            # match nothing, and the site would look empty.
+            parts = await asyncio.gather(*(self._search_all(site, {param: ids}, text) for param, ids in applied.items()))
+            if all(postings is None for postings, _ in parts):
+                return None, parts[0][1]
+            merged: dict[str, dict] = {}
+            for postings, _ in parts:
+                for p in postings or []:
+                    merged.setdefault(p.get("externalPath") or repr(p), p)
+            return list(merged.values()), next((why for _, why in parts if why), "")
         first, reason = await self._search(site, applied, text, 0, PAGE_LIMIT)
         if first is None:
             return None, reason

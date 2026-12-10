@@ -484,6 +484,34 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
         await probe()
         self.assertGreater(len(calls), after_first)
 
+    async def test_alternative_location_filters_are_searched_one_by_one(self):
+        # Workday ANDs different facet parameters: the country and a city tree together match nothing (General Mills,
+        # Baker Hughes). The jobs live under one of them each, so the results of every parameter are combined.
+        facets = [{"facetParameter": "locationCountry", "descriptor": "Country",
+                   "values": [{"descriptor": "India", "id": "C-IN", "count": 2}]},
+                  {"facetParameter": "locationHierarchy1", "descriptor": "Location",
+                   "values": [{"descriptor": "India", "id": "H-IN", "count": 1}]}]
+        under = {"locationCountry": {"/job/a1"}, "locationHierarchy1": {"/job/b2"}}   # which param finds which job
+        titles = {"/job/a1": "DevOps Engineer", "/job/b2": "SRE DevOps Lead"}
+
+        def handler(req):
+            if req.method == "POST":
+                body = json.loads(req.content)
+                applied = body["appliedFacets"]
+                paths = set.intersection(*(under[p] for p in applied)) if applied else set(titles)
+                posts = [] if body["limit"] == 1 else [
+                    {"title": titles[p], "externalPath": p, "locationsText": "Pune, India", "postedOn": "Posted Today",
+                     "bulletFields": ["R1"]} for p in sorted(paths)]
+                return httpx.Response(200, json={"facets": facets, "total": len(posts), "jobPostings": posts})
+            return httpx.Response(200, json={"jobPostingInfo": {
+                "location": "Pune, India", "startDate": date.today().isoformat(), "jobReqId": "R1",
+                "jobDescription": "<p>x</p>"}})
+        for fetch_all_max in (400, 0):       # listed in full / searched per keyword
+            s = self.scraper(handler, keywords=("devops",), fetch_all_max=fetch_all_max)
+            found = await s.scrape_site(SITE)
+            self.assertEqual(sorted(j.title for j in found), ["DevOps Engineer", "SRE DevOps Lead"], fetch_all_max)
+            self.assertEqual(s.failed, [])
+
     async def test_renewed_posting_is_kept_although_its_first_publication_date_is_old(self):
         # Workday lists "Posted 6 Days Ago" for a posting that was renewed, while the detail's startDate stays the
         # original publication date (22 days ago here). The listing's date decides, as in Workday's own list.
