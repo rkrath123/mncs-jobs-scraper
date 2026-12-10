@@ -224,6 +224,13 @@ class RequestAndRateLimit(unittest.IsolatedAsyncioTestCase):
         self.assertGreater(s._gate_until, 0)      # a global pause was set
         self.assertGreater(s.interval, 0.1)       # and the request rate was reduced
 
+    async def test_requests_stop_at_the_deadline(self):
+        calls = []
+        s = self.scraper(lambda req: calls.append(1) or httpx.Response(200, json={}))
+        s.deadline = asyncio.get_running_loop().time() - 1
+        resp, reason = await s._request("GET", "https://x.test/a")
+        self.assertEqual((resp, reason, calls), (None, w.BUDGET_REASON, []))
+
     async def test_429_forever_gives_up_with_reason(self):
         calls = []
         s = self.scraper(lambda req: calls.append(1) or httpx.Response(429))
@@ -755,6 +762,45 @@ class RunAndOutput(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(jobs), 1)
         self.assertEqual(jobs[0].keywords, {"devops", "sre"})
         self.assertEqual([(s.name, r) for s, r in failed], [("T0", "HTTP 429")] * 2)
+
+    def test_merge_replaces_a_failure_that_a_rescue_run_took_over(self):
+        t0 = w.Site("T0", "https://t0.wd1.myworkdayjobs.com/Careers", "t0", "wd1", "Careers")
+        t1 = w.Site("T1", "https://t1.wd1.myworkdayjobs.com/Careers", "t1", "wd1", "Careers")
+        t2 = w.Site("T2", "https://t2.wd1.myworkdayjobs.com/Careers", "t2", "wd1", "Careers")
+        job = w.Job("A", "s", "DevOps", "Pune", "2026-12-01", "R1", "https://t0.wd1.myworkdayjobs.com/s/job/x",
+                    keywords={"devops"}, in_title=True, external_path="/job/x")
+        with tempfile.TemporaryDirectory() as d:
+            w.dump_shard([], [(t0, w.BUDGET_REASON + ", not scanned"), (t1, "HTTP 429"), (t2, "HTTP 404")],
+                         str(Path(d) / "0.json"))
+            # the rescue run scanned t0 (found a job) and t1 (still rate limited)
+            w.dump_shard([job], [(t1, "HTTP 429")], str(Path(d) / "rescue-0.json"), rescued=[t0.url, t1.url])
+            self.assertEqual([s.name for s in w.rescue_sites(d)], ["T0", "T1"])   # t2 is permanent: not rescued
+            jobs, failed = w.load_shards(d)
+        self.assertEqual(len(jobs), 1)
+        # t0 recovered; t1's first failure is replaced by the rescue run's one (not duplicated); t2 stays
+        self.assertEqual(sorted((s.name, r) for s, r in failed), [("T1", "HTTP 429"), ("T2", "HTTP 404")])
+
+    async def test_rescue_run_scans_only_the_failed_sites_of_its_shard(self):
+        real_client = httpx.AsyncClient
+        probed = []
+
+        def handler(req):
+            probed.append(req.url.host.split(".")[0])
+            return httpx.Response(200, json={"facets": [], "total": 0, "jobPostings": []})
+
+        def client(**kw):
+            kw["transport"] = httpx.MockTransport(handler)
+            return real_client(**kw)
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(w.httpx, "AsyncClient", client):
+            sites = [w.Site(f"T{i}", f"https://t{i}.wd1.myworkdayjobs.com/Careers", f"t{i}", "wd1", "Careers")
+                     for i in range(4)]
+            w.dump_shard([], [(sites[0], "HTTP 429"), (sites[1], w.BUDGET_REASON), (sites[2], "HTTP 404"),
+                              (sites[3], w.PARTIAL + "HTTP 503")], str(Path(d) / "0.json"))
+            await w.run(self.args(self.write_csv(d, 1), rescue=d, shard="0/2"))
+            self.assertEqual(sorted(probed), ["t0", "t3"])      # t0, t1, t3 are rescuable; shard 0/2 = every 2nd
+            probed.clear()
+            await w.run(self.args(self.write_csv(d, 1), rescue=d, shard="1/2"))
+            self.assertEqual(probed, ["t1"])
 
     def test_same_posting_on_two_sites_is_deduplicated(self):
         # run() keys on (host, external_path); two Job objects for one posting merge their keywords

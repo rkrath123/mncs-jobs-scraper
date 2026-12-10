@@ -56,6 +56,7 @@ PARTIAL = "partial: "  # prefix of a failure reason when only some requests of a
 # a probe failing like this is not a hiccup: the site is private / retired / not a career site (same list every run)
 PERMANENT_FAILURES = {"HTTP 401", "HTTP 403", "HTTP 404", "HTTP 422"}
 DEAD_PROBE_DAYS = 7  # how long such a failure is remembered (no probe request in between)
+BUDGET_REASON = "time budget reached"  # failure reason of a request / site cut off by --max-minutes
 AUDIT_DAYS = 7  # a site judged to have no India jobs is double-checked (AUDIT_TERMS searches) once in this many days
 AUDIT_TERMS = ("India", "Bangalore", "Hyderabad")
 MAX_429_WAITS = 12  # a rate-limited request waits and retries this many times before it gives up
@@ -306,6 +307,7 @@ class Scraper:
         # `rate` = max requests started per second (0 = unlimited); a 429 pauses everybody (_backoff).
         self.base_interval = self.interval = 1.0 / rate if rate > 0 else 0.0  # `rate` is the ceiling, see _backoff
         self._ok = 0
+        self.deadline: float | None = None  # loop.time() after which no request is started (--max-minutes)
         self._recent: collections.deque[bool] = collections.deque(maxlen=40)  # last responses, True = HTTP 429
         self._next_slot = 0.0
         self._gate_until = 0.0
@@ -361,6 +363,8 @@ class Scraper:
         reason = "no response"
         attempt = waits_429 = 0
         while attempt < MAX_RETRIES:
+            if self.deadline is not None and asyncio.get_running_loop().time() > self.deadline:
+                return None, BUDGET_REASON  # a blocked IP must not keep in-flight sites alive for many minutes
             await self._pace()
             async with self.sem:
                 try:
@@ -614,6 +618,29 @@ def parse_shard(value: str) -> tuple[int, int]:
     return idx, count
 
 
+def rescuable(reason: str) -> bool:
+    """A failure another runner (another IP address) may not have: temporary errors and the time budget."""
+    return retryable(reason) or BUDGET_REASON in reason
+
+
+def pick_shard(sites: list[Site], value: str) -> list[Site]:
+    """The sites of shard I/N (every N-th); all of them when `value` is empty."""
+    if not value:
+        return sites
+    idx, count = parse_shard(value)
+    return sites[idx::count]
+
+
+def rescue_sites(folder: str) -> list[Site]:
+    """The sites that failed for a reason another runner may not have, in the shard files of `folder`."""
+    found: dict[str, Site] = {}
+    for f in sorted(Path(folder).expanduser().glob("*.json")):
+        for n, u, t, i, s, why in json.loads(f.read_text(encoding="utf-8"))["failed"]:
+            if rescuable(why):
+                found[u] = Site(n, u, t, i, s)
+    return [found[u] for u in sorted(found)]
+
+
 def retryable(reason: str) -> bool:
     """True for failures worth another attempt: rate limit, server errors, timeouts / connection errors."""
     r = reason.removeprefix(PARTIAL)
@@ -625,15 +652,14 @@ async def run(args: argparse.Namespace) -> tuple[list[Job], list[tuple[Site, str
     if not keywords:
         sys.exit("no keywords given")
 
-    sites = load_sites(args.csv or str(ensure_local_csv(args.refresh_csv)))
+    rescue = getattr(args, "rescue", "")
+    sites = rescue_sites(rescue) if rescue else load_sites(args.csv or str(ensure_local_csv(args.refresh_csv)))
     if args.company:
         needles = [c.strip().lower() for c in args.company.split(",") if c.strip()]
         sites = [s for s in sites if any(n in s.name.lower() or n in s.tenant.lower() for n in needles)]
     if args.max_sites:
         sites = sites[: args.max_sites]
-    if args.shard:  # every N-th site, so parallel runners (each with its own IP) split the list evenly
-        idx, count = parse_shard(args.shard)
-        sites = sites[idx::count]
+    sites = pick_shard(sites, args.shard)  # every N-th site, so parallel runners (each with its own IP) split the list
     log(f"{len(sites)} Workday sites | keywords={keywords} | match={args.match} | last {args.days or 'all'} days")
 
     cache = None if args.no_cache else DetailCache(CACHE_PATH, ttl_days=args.cache_days)
@@ -644,6 +670,8 @@ async def run(args: argparse.Namespace) -> tuple[list[Job], list[tuple[Site, str
     started = time.monotonic()
     budget = getattr(args, "max_minutes", 0) * 60  # 0 = no limit
     out_of_time = lambda: bool(budget) and time.monotonic() - started > budget  # noqa: E731
+    if budget:  # also stops the requests of the sites in progress, see Scraper._request
+        scraper.deadline = asyncio.get_running_loop().time() + budget
 
     async def process(batch: list[Site], label: str = "") -> None:
         """Scrape `batch` with args.workers parallel workers, collecting jobs into `results`."""
@@ -660,7 +688,7 @@ async def run(args: argparse.Namespace) -> tuple[list[Job], list[tuple[Site, str
                 except asyncio.QueueEmpty:
                     return
                 if out_of_time():  # a throttled runner: stop, and report the rest as failed instead of hanging
-                    scraper.failed.append((site, f"time budget of {args.max_minutes:g} min reached, not scanned"))
+                    scraper.failed.append((site, f"{BUDGET_REASON} ({args.max_minutes:g} min), not scanned"))
                     done += 1
                     continue
                 try:
@@ -838,11 +866,14 @@ def job_rows(jobs: list[Job]) -> list[dict]:
              "keywords": sorted(j.keywords)} for j in jobs]
 
 
-def dump_shard(jobs: list[Job], failed: list[tuple[Site, str]], path: str) -> None:
-    """Shard result for --merge-jobs: the jobs plus the sites that failed."""
+def dump_shard(jobs: list[Job], failed: list[tuple[Site, str]], path: str, rescued: list[str] | None = None) -> None:
+    """Shard result for --merge-jobs: the jobs plus the sites that failed. `rescued` (a --rescue run): the sites it
+    took over from the other shards, whose earlier failure is replaced by this file's result."""
     out = Path(path).expanduser()
     out.parent.mkdir(parents=True, exist_ok=True)
     data = {"jobs": job_rows(jobs), "failed": [[s.name, s.url, s.tenant, s.instance, s.site, r] for s, r in failed]}
+    if rescued is not None:
+        data["rescued"] = rescued
     out.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     log(f"{len(jobs)} jobs, {len(failed)} failed sites -> {out}")
 
@@ -854,6 +885,8 @@ def load_shards(folder: str) -> tuple[list[Job], list[tuple[Site, str]]]:
         sys.exit(f"no shard files (*.json) in {folder}")
     unique: dict[str, Job] = {}
     failed: list[tuple[Site, str]] = []
+    first_failures: list[tuple[Site, str]] = []   # from the normal shards
+    rescued: set[str] = set()                     # sites a rescue run scanned again
     for f in files:
         data = json.loads(f.read_text(encoding="utf-8"))
         for r in data["jobs"]:
@@ -862,8 +895,15 @@ def load_shards(folder: str) -> tuple[list[Job], list[tuple[Site, str]]]:
                 unique[job.url].keywords |= job.keywords
             else:
                 unique[job.url] = job
-        failed.extend((Site(n, u, t, i, s), why) for n, u, t, i, s, why in data["failed"])
-    log(f"merged {len(files)} shard file(s)")
+        rows = [(Site(n, u, t, i, s), why) for n, u, t, i, s, why in data["failed"]]
+        if "rescued" in data:
+            rescued.update(data["rescued"])
+            failed.extend(rows)
+        else:
+            first_failures.extend(rows)
+    # a failure that a rescue run has taken over is replaced by that run's own result
+    failed.extend((s, why) for s, why in first_failures if not (rescuable(why) and s.url in rescued))
+    log(f"merged {len(files)} shard file(s), {len(rescued)} site(s) were scanned again by a rescue run")
     return sorted(unique.values(), key=lambda j: (j.company.lower(), j.title.lower())), failed
 
 
@@ -942,6 +982,9 @@ def main() -> None:
                     help="do not read or write the posting-detail cache (~/.cache/mncs-jobs-scraper/workday-details.sqlite)")
     ap.add_argument("--cache-days", type=int, default=14,
                     help="reuse cached posting details up to N days old (default 14)")
+    ap.add_argument("--rescue", default="", metavar="DIR",
+                    help="scan only the sites that failed with a temporary error or the time budget in the shard files "
+                         "of DIR (use with --shard I/N so several runners, each with a new IP address, share them)")
     ap.add_argument("--max-minutes", type=float, default=0, metavar="N",
                     help="stop starting new sites after N minutes (a throttled runner); the sites not scanned are "
                          "listed as failed in the report. Default 0 = no limit")
@@ -971,9 +1014,10 @@ def main() -> None:
     if args.merge_jobs:
         jobs, failed = load_shards(args.merge_jobs)
     else:
+        rescued = [s.url for s in pick_shard(rescue_sites(args.rescue), args.shard)] if args.rescue else None
         jobs, failed = asyncio.run(run(args))
         if args.dump_jobs:
-            dump_shard(jobs, failed, args.dump_jobs)
+            dump_shard(jobs, failed, args.dump_jobs, rescued)
             return
     html_path = write_outputs(jobs, failed, args.out, [k.strip() for k in args.keywords.split(",") if k.strip()])
     for j in jobs:
