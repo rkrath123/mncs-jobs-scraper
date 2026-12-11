@@ -142,6 +142,18 @@ class IndiaFilter(unittest.TestCase):
 
 
 class SitesCsv(unittest.TestCase):
+    def test_myworkdaysite_row_is_not_a_duplicate_of_the_same_named_myworkdayjobs_row(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "sites.csv"
+            p.write_text("name,slug,url\n"
+                         "Wf,wf/wellsfargojobs,https://wf.wd1.myworkdayjobs.com/wellsfargojobs\n"
+                         "Wells Fargo,wf/WellsFargoJobs,https://wd1.myworkdaysite.com/recruiting/wf/WellsFargoJobs\n",
+                         encoding="utf-8")
+            sites = w.load_sites(str(p))
+        self.assertEqual([s.shared for s in sites], [False, True])
+        self.assertEqual(sites[0].api, "https://wf.wd1.myworkdayjobs.com/wday/cxs/wf/wellsfargojobs")
+        self.assertEqual(sites[1].api, "https://wd1.myworkdaysite.com/wday/cxs/wf/WellsFargoJobs")
+
     def test_load_sites_parses_dedupes_and_skips_bad_urls(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "sites.csv"
@@ -355,6 +367,31 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
         s = make_scraper(handler, **kw)
         self.scrapers.append(s)
         return s
+
+    async def test_myworkdaysite_site_uses_shared_host_and_tenant_path(self):
+        seen = []
+
+        def handler(req):
+            seen.append(f"{req.method} {req.url.host}{req.url.path}")
+            if req.method == "POST":
+                return httpx.Response(200, json={"facets": india_facets(), "total": 1, "jobPostings": [
+                    {"title": "DevOps Engineer", "externalPath": "/job/Pune/DevOps_R1", "locationsText": "Pune, India",
+                     "postedOn": "Posted Today", "bulletFields": ["R1"]}]})
+            return httpx.Response(200, json={"jobPostingInfo": {
+                "location": "Pune, India", "startDate": date.today().isoformat(), "jobReqId": "R1",
+                "jobDescription": "<p>x</p>"}})
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "sites.csv"
+            p.write_text("name,slug,url\nWells Fargo,wf/WellsFargoJobs,"
+                         "https://wd1.myworkdaysite.com/recruiting/wf/WellsFargoJobs\n", encoding="utf-8")
+            site = w.load_sites(str(p))[0]
+        self.assertEqual((site.tenant, site.instance, site.site), ("wf", "wd1", "WellsFargoJobs"))
+        jobs = await self.scraper(handler).scrape_site(site)
+        self.assertEqual([j.title for j in jobs], ["DevOps Engineer"])
+        self.assertEqual(jobs[0].url, "https://wd1.myworkdaysite.com/recruiting/wf/WellsFargoJobs/job/Pune/DevOps_R1")
+        self.assertIn("POST wd1.myworkdaysite.com/wday/cxs/wf/WellsFargoJobs/jobs", seen)
+        self.assertIn("GET wd1.myworkdaysite.com/wday/cxs/wf/WellsFargoJobs/job/Pune/DevOps_R1", seen)
+        self.assertEqual(await self.scraper(handler).discover_sites(site), ([], []))  # no robots.txt lookup
 
     async def test_title_and_description_matches(self):
         handler = tenant_handler(

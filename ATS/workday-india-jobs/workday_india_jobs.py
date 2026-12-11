@@ -68,6 +68,8 @@ MAX_429_WAITS = 12  # a rate-limited request waits and retries this many times b
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 
 URL_RE = re.compile(r"^https://(?P<tenant>[^.]+)\.(?P<instance>wd\d+)\.myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?(?P<site>[^/?#]+)")
+# "myworkdaysite" tenants share one host per instance; the tenant is in the path: https://wd1.myworkdaysite.com/recruiting/wf/WellsFargoJobs
+SHARED_URL_RE = re.compile(r"^https://(?P<instance>wd\d+)\.myworkdaysite\.com/(?:[a-z]{2}-[A-Z]{2}/)?recruiting/(?P<tenant>[^/?#]+)/(?P<site>[^/?#]+)")
 
 INDIA_CITIES = [
     "India", "Bangalore", "Bengaluru", "Bangaluru", "Bengalooru", "Banglore", "Hyderabad", "Pune",
@@ -102,8 +104,20 @@ class Site:
     site: str
 
     @property
+    def shared(self) -> bool:
+        """True for a myworkdaysite.com site (host shared by many tenants), False for tenant.wdN.myworkdayjobs.com."""
+        return ".myworkdaysite.com/" in self.url
+
+    @property
     def base(self) -> str:
+        if self.shared:
+            return f"https://{self.instance}.myworkdaysite.com"
         return f"https://{self.tenant}.{self.instance}.myworkdayjobs.com"
+
+    @property
+    def web(self) -> str:
+        """Prefix of a posting's web address (the externalPath of the posting follows it)."""
+        return f"{self.base}/recruiting/{self.tenant}/{self.site}" if self.shared else f"{self.base}/{self.site}"
 
     @property
     def api(self) -> str:
@@ -150,10 +164,10 @@ def load_sites(source: str) -> list[Site]:
     seen: set[str] = set()
     for row in csv.DictReader(io.StringIO(text)):
         url = (row.get("url") or "").strip()
-        m = URL_RE.match(url)
+        m = URL_RE.match(url) or SHARED_URL_RE.match(url)
         if not m:
             continue
-        key = f"{m['tenant']}.{m['instance']}/{m['site']}".lower()
+        key = f"{m['tenant']}.{m['instance']}/{m['site']}".lower() + ("#shared" if ".myworkdaysite.com/" in url else "")
         if key in seen:
             continue
         seen.add(key)
@@ -476,6 +490,8 @@ class Scraper:
     async def discover_sites(self, site: Site) -> tuple[list[Site], list[str]]:
         """The other career sites of the tenant of a failing site, from its robots.txt: (sites not in the list yet,
         ids of all other sites robots.txt names). The result is cached for ROBOTS_DAYS."""
+        if site.shared:  # robots.txt of a shared host lists the sites of every tenant, not of this one
+            return [], []
         key = "robots:" + site.base
         cached = self.cache.get(key, ROBOTS_DAYS * 86400) if self.cache else None
         if cached is not None:
@@ -598,7 +614,7 @@ class Scraper:
                         location=p.get("locationsText") or "",
                         posted=p.get("postedOn") or "",
                         req_id=str(bullets[0]) if bullets else "",
-                        url=f"{site.base}/{site.site}{path}",
+                        url=f"{site.web}{path}",
                         time_type=p.get("timeType") or "",
                         remote_type=p.get("remoteType") or "",
                         external_path=path,
