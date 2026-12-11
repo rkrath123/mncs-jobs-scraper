@@ -116,49 +116,9 @@ jobs:
           path: ATS/workday-india-jobs/shards/rescue-${{ matrix.shard }}.json
           retention-days: 1
 
-  # A last attempt, on fresh runners, at what is still failed after the rescue (a site that a throttled rescue runner did
-  # not reach, a rate limit that lasted, HTTP 401/403/422 that may depend on the IP address). With nothing left to
-  # scan it ends in seconds. Only 4 runners and 8 minutes: few sites are left, and this adds to the run time.
-  final-rescue:
-    needs: [scrape, rescue]
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [0, 1, 2, 3]
-    env:
-      TZ: Asia/Kolkata
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install dependencies
-        run: python3 -m pip install httpx
-
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: shard-*
-          merge-multiple: true
-          path: ATS/workday-india-jobs/shards-in
-
-      - name: Final rescue shard ${{ matrix.shard }}/4
-        working-directory: ATS/workday-india-jobs
-        run: python3 workday_india_jobs.py -k "$KEYWORDS" --rescue shards-in --rescue-round 2 --shard ${{ matrix.shard }}/4 --max-minutes 8 --dump-jobs shards/final-${{ matrix.shard }}.json
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: shard-final-${{ matrix.shard }}
-          path: ATS/workday-india-jobs/shards/final-${{ matrix.shard }}.json
-          retention-days: 1
-
   # One job merges the shards, builds the report and publishes it.
   publish:
-    needs: [scrape, rescue, final-rescue]
+    needs: [scrape, rescue]
     if: ${{ !cancelled() }}   # a crashed runner must not stop the report; its sites are listed as not scanned
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -191,8 +151,8 @@ jobs:
           path: ATS/workday-india-jobs/shards
 
       - name: Flag failed runners
-        if: ${{ needs.scrape.result != 'success' || needs.rescue.result != 'success' || needs['final-rescue'].result != 'success' }}
-        run: echo "::warning::A scrape or rescue runner failed (scrape=${{ needs.scrape.result }}, rescue=${{ needs.rescue.result }}, final-rescue=${{ needs['final-rescue'].result }}). The report is still published; sites of a missing scrape shard are listed as not scanned."
+        if: ${{ needs.scrape.result != 'success' || needs.rescue.result != 'success' }}
+        run: echo "::warning::A scrape or rescue runner failed (scrape=${{ needs.scrape.result }}, rescue=${{ needs.rescue.result }}). The report is still published; sites of a missing scrape shard are listed as not scanned."
 
       - name: Merge the shards into one Workday report
         working-directory: ATS/workday-india-jobs
