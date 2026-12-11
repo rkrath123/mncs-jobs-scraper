@@ -953,14 +953,24 @@ class RunAndOutput(unittest.IsolatedAsyncioTestCase):
         with tempfile.TemporaryDirectory() as d:
             w.dump_shard([], [(t0, w.BUDGET_REASON + ", not scanned"), (t1, "HTTP 429"), (t2, "HTTP 404")],
                          str(Path(d) / "0.json"))
+            self.assertEqual([s.name for s in w.rescue_sites(d)], ["T0", "T1", "T2"])   # HTTP 404 is rescued too
             # the rescue run scanned t0 (found a job), t1 (still rate limited) and t2 (still HTTP 404)
             w.dump_shard([job], [(t1, "HTTP 429"), (t2, "HTTP 404")], str(Path(d) / "rescue-0.json"),
                          rescued=[t0.url, t1.url, t2.url])
-            self.assertEqual([s.name for s in w.rescue_sites(d)], ["T0", "T1", "T2"])   # HTTP 404 is rescued too
+            self.assertEqual([s.name for s in w.rescue_sites(d)], ["T1", "T2"])   # t0 is done: only the rest again
             jobs, failed = w.load_shards(d)
-        self.assertEqual(len(jobs), 1)
-        # t0 recovered; the first failures of t1 and t2 are replaced by the rescue run's (not duplicated)
-        self.assertEqual(sorted((s.name, r) for s, r in failed), [("T1", "HTTP 429"), ("T2", "HTTP 404")])
+            self.assertEqual(len(jobs), 1)
+            # t0 recovered; the first failures of t1 and t2 are replaced by the rescue run's (not duplicated)
+            self.assertEqual(sorted((s.name, r) for s, r in failed), [("T1", "HTTP 429"), ("T2", "HTTP 404")])
+            # a final rescue (round 2) scans t1 and t2 again: t1 answers, t2 stays HTTP 404
+            job1 = w.Job("B", "s", "SRE", "Pune", "2026-12-01", "R2", "https://t1.wd1.myworkdayjobs.com/s/job/y",
+                         keywords={"sre"}, in_title=True, external_path="/job/y")
+            w.dump_shard([job1], [(t2, "HTTP 404")], str(Path(d) / "final-0.json"),
+                         rescued=[t1.url, t2.url], rescue_round=2)
+            self.assertEqual([s.name for s in w.rescue_sites(d)], ["T2"])
+            jobs, failed = w.load_shards(d)
+        self.assertEqual(sorted(j.company for j in jobs), ["A", "B"])
+        self.assertEqual([(s.name, r) for s, r in failed], [("T2", "HTTP 404")])   # one entry, from the last round
 
     def test_missing_shard_file_is_reported_as_not_scanned(self):
         sites = [w.Site(f"T{i}", f"https://t{i}.wd1.myworkdayjobs.com/Careers", f"t{i}", "wd1", "Careers")

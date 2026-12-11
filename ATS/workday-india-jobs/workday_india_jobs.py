@@ -696,12 +696,32 @@ def pick_shard(sites: list[Site], value: str) -> list[Site]:
     return sites[idx::count]
 
 
-def rescue_sites(folder: str) -> list[Site]:
-    """The sites that failed for a reason another runner may not have, in the shard files of `folder`."""
-    found: dict[str, Site] = {}
+def shard_results(folder: str) -> list[tuple[int, dict]]:
+    """(round, data) of every shard file in `folder`: round 0 is the scrape, 1, 2 ... are the rescue runs in turn."""
+    out = []
     for f in sorted(Path(folder).expanduser().glob("*.json")):
-        for n, u, t, i, s, why in json.loads(f.read_text(encoding="utf-8"))["failed"]:
-            if rescuable(why):
+        data = json.loads(f.read_text(encoding="utf-8"))
+        out.append((data.get("round", 1 if "rescued" in data else 0), data))
+    return out
+
+
+def latest_round(results: list[tuple[int, dict]]) -> dict[str, int]:
+    """For each site a rescue run took over: the last round that scanned it again."""
+    latest: dict[str, int] = {}
+    for rnd, data in results:
+        for u in data.get("rescued", []):
+            latest[u] = max(latest.get(u, 0), rnd)
+    return latest
+
+
+def rescue_sites(folder: str) -> list[Site]:
+    """The sites whose latest result is a failure for a reason another runner may not have, in the shard files."""
+    results = shard_results(folder)
+    latest = latest_round(results)
+    found: dict[str, Site] = {}
+    for rnd, data in results:
+        for n, u, t, i, s, why in data["failed"]:
+            if rescuable(why) and latest.get(u, 0) <= rnd:   # not already scanned again by a later round
                 found[u] = Site(n, u, t, i, s)
     return [found[u] for u in sorted(found)]
 
@@ -962,14 +982,16 @@ def job_rows(jobs: list[Job]) -> list[dict]:
              "keywords": sorted(j.keywords)} for j in jobs]
 
 
-def dump_shard(jobs: list[Job], failed: list[tuple[Site, str]], path: str, rescued: list[str] | None = None) -> None:
+def dump_shard(jobs: list[Job], failed: list[tuple[Site, str]], path: str, rescued: list[str] | None = None,
+               rescue_round: int = 1) -> None:
     """Shard result for --merge-jobs: the jobs plus the sites that failed. `rescued` (a --rescue run): the sites it
-    took over from the other shards, whose earlier failure is replaced by this file's result."""
+    took over from the earlier rounds, whose earlier failure is replaced by this file's result."""
     out = Path(path).expanduser()
     out.parent.mkdir(parents=True, exist_ok=True)
     data = {"jobs": job_rows(jobs), "failed": [[s.name, s.url, s.tenant, s.instance, s.site, r] for s, r in failed]}
     if rescued is not None:
         data["rescued"] = rescued
+        data["round"] = rescue_round
     out.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     log(f"{len(jobs)} jobs, {len(failed)} failed sites -> {out}")
 
@@ -987,25 +1009,19 @@ def load_shards(folder: str, expect: int = 0, listed: list[Site] | None = None) 
         sys.exit(f"no shard files (*.json) in {folder}")
     unique: dict[str, Job] = {}
     failed: list[tuple[Site, str]] = []
-    first_failures: list[tuple[Site, str]] = []   # from the normal shards
-    rescued: set[str] = set()                     # sites a rescue run scanned again
-    for f in files:
-        data = json.loads(f.read_text(encoding="utf-8"))
+    results = shard_results(folder)
+    latest = latest_round(results)   # sites a rescue run scanned again, and in which round
+    for rnd, data in results:
         for r in data["jobs"]:
             job = Job(**{**r, "keywords": set(r.get("keywords") or [])})
             if job.url in unique:
                 unique[job.url].keywords |= job.keywords
             else:
                 unique[job.url] = job
-        rows = [(Site(n, u, t, i, s), why) for n, u, t, i, s, why in data["failed"]]
-        if "rescued" in data:
-            rescued.update(data["rescued"])
-            failed.extend(rows)
-        else:
-            first_failures.extend(rows)
-    # a failure that a rescue run has taken over is replaced by that run's own result
-    failed.extend((s, why) for s, why in first_failures if not (rescuable(why) and s.url in rescued))
-    log(f"merged {len(files)} shard file(s), {len(rescued)} site(s) were scanned again by a rescue run")
+        # a failure that a later rescue round has taken over is replaced by that round's own result
+        failed.extend((Site(n, u, t, i, s), why) for n, u, t, i, s, why in data["failed"]
+                      if not (rescuable(why) and latest.get(u, 0) > rnd))
+    log(f"merged {len(files)} shard file(s), {len(latest)} site(s) were scanned again by a rescue run")
     for i in range(expect):
         if not (Path(folder).expanduser() / f"{i}.json").exists():
             lost = pick_shard(listed or [], f"{i}/{expect}")
@@ -1098,6 +1114,8 @@ def main() -> None:
     ap.add_argument("--rescue", default="", metavar="DIR",
                     help="scan only the sites that failed with a temporary error or the time budget in the shard files "
                          "of DIR (use with --shard I/N so several runners, each with a new IP address, share them)")
+    ap.add_argument("--rescue-round", type=int, default=1, metavar="N",
+                    help="with --rescue: which rescue this is (1, then 2 for a final one over what is still failed)")
     ap.add_argument("--max-minutes", type=float, default=0, metavar="N",
                     help="stop starting new sites after N minutes (a throttled runner); the sites not scanned are "
                          "listed as failed in the report. Default 0 = no limit")
@@ -1131,7 +1149,7 @@ def main() -> None:
         rescued = [s.url for s in pick_shard(rescue_sites(args.rescue), args.shard)] if args.rescue else None
         jobs, failed = asyncio.run(run(args))
         if args.dump_jobs:
-            dump_shard(jobs, failed, args.dump_jobs, rescued)
+            dump_shard(jobs, failed, args.dump_jobs, rescued, args.rescue_round)
             return
     html_path = write_outputs(jobs, failed, args.out, [k.strip() for k in args.keywords.split(",") if k.strip()])
     for j in jobs:
