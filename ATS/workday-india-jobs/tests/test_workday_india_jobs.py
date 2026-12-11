@@ -675,6 +675,17 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
         self.assertEqual([j.title for j in await s2.scrape_site(SITE)], ["Platform Engineer"])
         cache.close()
 
+    async def test_a_cached_entry_without_description_is_fetched_again(self):
+        handler = tenant_handler(jobs={"/job/a1": ("Platform Engineer", "Posted Today")},
+                                 details={"/job/a1": "<p>We run DevOps.</p>"})
+        cache = w.DetailCache(":memory:")
+        cache.put("https://acme.wd1.myworkdayjobs.com/Careers/job/a1",
+                  {"location": "Pune, India", "posted": "", "req_id": "R1", "description": ""})   # an old, bad entry
+        s = self.scraper(handler)
+        s.cache = cache
+        self.assertEqual([j.title for j in await s.scrape_site(SITE)], ["Platform Engineer"])
+        cache.close()
+
     async def test_cached_details_are_reused_without_a_detail_request(self):
         detail_calls = []
         base = tenant_handler(jobs={"/job/a1": ("Platform Engineer", "Posted Today")},

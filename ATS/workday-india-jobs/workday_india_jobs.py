@@ -523,6 +523,8 @@ class Scraper:
     async def _enrich(self, site: Site, job: Job) -> str:
         """Fetch the posting detail into `job`. Returns "" on success, else the failure reason."""
         cached = self.cache.get(job.url) if self.cache else None
+        if cached is not None and not cached.get("description"):
+            cached = None  # an entry without description (older versions cached those) is fetched again
         if cached is not None:
             self.stats["cache_hits"] += 1
             job.location = cached["location"] or job.location
@@ -640,7 +642,7 @@ class Scraper:
             if bulk and len(need_description) > len(self.queries):
                 # Checking descriptions costs one detail request per job not seen before. When that is more than
                 # the keyword searches would cost, let Workday's full-text search name the candidates instead.
-                free = {j.url for j in need_description if self.cache and self.cache.get(j.url)}  # cached: no request
+                free = {j.url for j in need_description if self.cache and (self.cache.get(j.url) or {}).get("description")}  # cached: no request
                 if len(need_description) - len(free) > len(self.queries):
                     candidates, ok = await self._keyword_paths(site, applied)
                     if ok:
