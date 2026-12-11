@@ -56,8 +56,9 @@ jobs:
       # Posting details (description, location, date) are cached by the script; keep that cache between runs
       # so a repeat run only fetches postings it has not seen. Every shard has its own cache (the site split is
       # stable); the last restore key seeds a new shard from an earlier cache.
-      # --cache-days 2: a cached description is used for 2 days at most. With 14 days, postings whose description
-      # changed (or was cached badly) after the first look stayed hidden: a run without the cache found 12 more jobs.
+      # --cache-days 7: a cached description is used for 7 days at most. GitHub drops a cache unused for 7 days, so a
+      # longer age gains nothing, and a shorter one (2) made every run more than 2 days after the last a cold run
+      # (32 min instead of about 9). A description edited after the first look can stay unseen for up to 7 days.
       - name: Restore details cache
         uses: actions/cache@v4
         with:
@@ -69,7 +70,7 @@ jobs:
 
       - name: Scrape shard ${{ matrix.shard }}/16
         working-directory: ATS/workday-india-jobs
-        run: python3 workday_india_jobs.py -k "$KEYWORDS" --shard ${{ matrix.shard }}/16 --max-minutes ${{ inputs.minutes }} --retry-passes 0 --probe-days 0 --cache-days 2 --dump-jobs shards/${{ matrix.shard }}.json
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --shard ${{ matrix.shard }}/16 --max-minutes ${{ inputs.minutes }} --retry-passes 0 --probe-days 0 --cache-days 7 --dump-jobs shards/${{ matrix.shard }}.json
 
       - uses: actions/upload-artifact@v4
         with:
