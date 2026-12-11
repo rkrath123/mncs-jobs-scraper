@@ -111,6 +111,14 @@ class Helpers(unittest.TestCase):
 
 
 class IndiaFilter(unittest.TestCase):
+    def test_location_named_only_by_state_is_india(self):
+        # Sandoz: the only location facet is "Locations" > "Telangana (Sandoz)": no "India", no city
+        facets = [{"facetParameter": "locationMainGroup", "descriptor": None, "values": [
+            {"descriptor": "Locations", "values": [
+                {"descriptor": "Telangana (Sandoz)", "id": "TG", "count": 12},
+                {"descriptor": "Kundl (Sandoz)", "id": "KU", "count": 5}]}]}]
+        self.assertEqual(w.india_filter(facets), ({"locationMainGroup": ["TG"]}, 12))
+
     def test_country_facet_wins(self):
         facets = [{"facetParameter": "locationCountry", "descriptor": "Country", "values": [
             {"descriptor": "United States", "id": "US", "count": 9}, {"descriptor": "India", "id": "IN", "count": 4}]},
@@ -646,6 +654,26 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(searches, ["", "", "devops"])    # probe, one listing, one keyword search
         self.assertEqual(sorted(details), ["a1", "b2"])    # 3 unread descriptions (> 1 keyword) were not fetched
         self.assertEqual(s.stats["bulk_searched"], 1)
+
+    async def test_an_empty_description_is_not_cached(self):
+        # a hiccup that returns the posting without its description must not hide the posting for the 14 cache days
+        state = {"empty": True}
+        base = tenant_handler(jobs={"/job/a1": ("Platform Engineer", "Posted Today")},
+                              details={"/job/a1": "<p>We run DevOps.</p>"})
+
+        def handler(req):
+            if req.method == "GET" and state["empty"]:
+                return httpx.Response(200, json={"jobPostingInfo": {"location": "Pune, India", "jobReqId": "R1"}})
+            return base(req)
+        cache = w.DetailCache(":memory:")
+        s = self.scraper(handler)
+        s.cache = cache
+        self.assertEqual(await s.scrape_site(SITE), [])
+        state["empty"] = False
+        s2 = self.scraper(handler)
+        s2.cache = cache
+        self.assertEqual([j.title for j in await s2.scrape_site(SITE)], ["Platform Engineer"])
+        cache.close()
 
     async def test_cached_details_are_reused_without_a_detail_request(self):
         detail_calls = []

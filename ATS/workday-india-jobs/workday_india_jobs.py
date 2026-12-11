@@ -82,6 +82,10 @@ INDIA_CITIES = [
     "Lucknow", "Kanpur", "Bhubaneswar", "Bhubaneshwar", "Visakhapatnam", "Vizag", "Vijayawada",
     "Guwahati", "Patna", "Ranchi", "Dehradun", "Goa", "Pondicherry", "Puducherry", "Sriperumbudur",
     "Oragadam", "Tirupati", "Hosur", "Whitefield", "Electronic City",
+    # states: some tenants label a location only by state (Sandoz: "Telangana (Sandoz)", no "India" and no city)
+    "Telangana", "Karnataka", "Maharashtra", "Tamil Nadu", "Kerala", "Gujarat", "Rajasthan", "Uttar Pradesh", "Haryana",
+    "West Bengal", "Andhra Pradesh", "Madhya Pradesh", "Odisha", "Jharkhand", "Chhattisgarh", "Uttarakhand",
+    "Himachal Pradesh", "Kalwe",
 ]
 INDIA_LOCATION_RE = re.compile(
     r"(?<![A-Za-z])(?:" + "|".join(re.escape(c) for c in INDIA_CITIES) + r")(?![A-Za-z])"
@@ -548,7 +552,7 @@ class Scraper:
             job.req_id = str(info["jobReqId"])
         if info.get("jobDescription"):
             job.description = html_to_text(info["jobDescription"])
-        if self.cache and info:
+        if self.cache and info and job.description:  # an empty description (a hiccup) must not be remembered for 14 days
             self.cache.put(job.url, {"location": " | ".join(dict.fromkeys(locs)), "posted": str(info.get("startDate") or ""),
                                      "req_id": str(info.get("jobReqId") or ""), "description": job.description})
         return ""
