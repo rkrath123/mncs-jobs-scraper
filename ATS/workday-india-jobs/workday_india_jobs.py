@@ -53,9 +53,10 @@ RESULT_CAP = 2000  # Workday reports at most 2000 hits per query.
 RETRY_STATUSES = {403, 429, 502, 503, 504}
 MAX_RETRIES = 3
 PARTIAL = "partial: "  # prefix of a failure reason when only some requests of a site failed
-# a probe failing like this is not a hiccup: the site is private / retired / not a career site (same list every run)
+# a probe failing like this is usually permanent (private / retired / not a career site), but it is never remembered
+# between runs: Baxter (585 jobs) was reported as HTTP 401 on every run, yet answers fine without the cache. The rescue
+# job tries these sites again from another IP address.
 PERMANENT_FAILURES = {"HTTP 401", "HTTP 403", "HTTP 404", "HTTP 422"}
-DEAD_PROBE_DAYS = 7  # how long such a failure is remembered (no probe request in between)
 BUDGET_REASON = "time budget reached"  # failure reason of a request / site cut off by --max-minutes
 AUDIT_DAYS = 7  # a site judged to have no India jobs is double-checked (AUDIT_TERMS searches) once in this many days
 AUDIT_TERMS = ("India", "Bangalore", "Hyderabad")
@@ -554,17 +555,11 @@ class Scraper:
 
     async def scrape_site(self, site: Site) -> list[Job]:
         self.stats["sites"] += 1
-        # Sites that fail for good (private / retired) cost a probe every run for nothing: remember them for a week.
         # A site with no India jobs can get its first one any day, so that outcome is remembered only for
         # --probe-days (12 hours by default: repeat runs on the same day skip it, a later run looks again).
+        # A failed probe is never remembered: one hiccup would hide the whole site.
         use_cache = bool(self.cache and self.probe_days)
-        dead_key, none_key = "probe-dead:" + site.url, "probe:" + site.url
-        dead = self.cache.get(dead_key, DEAD_PROBE_DAYS * 86400) if use_cache else None
-        if dead:
-            self.stats["probe_cached"] += 1
-            self.stats["dead"] += 1
-            self.failed.append((site, dead["dead"]))
-            return []
+        none_key = "probe:" + site.url
         if use_cache and self.cache.get(none_key, self.probe_days * 86400):
             self.stats["probe_cached"] += 1
             self.stats["no_india"] += 1
@@ -573,8 +568,6 @@ class Scraper:
         if probe is None:
             self.stats["dead"] += 1
             self.failed.append((site, reason))
-            if use_cache and reason in PERMANENT_FAILURES:
-                self.cache.put(dead_key, {"dead": reason})
             return []
         applied, india_count = india_filter(probe.get("facets") or [])
         if not applied:
@@ -684,8 +677,9 @@ def parse_shard(value: str) -> tuple[int, int]:
 
 
 def rescuable(reason: str) -> bool:
-    """A failure another runner (another IP address) may not have: temporary errors and the time budget."""
-    return retryable(reason) or BUDGET_REASON in reason
+    """A failure another runner (another IP address) may not have: temporary errors, the time budget, and the
+    "permanent" HTTP 401/403/404/422 (an IP address can be refused or served an error that another one is not)."""
+    return retryable(reason) or BUDGET_REASON in reason or reason.removeprefix(PARTIAL) in PERMANENT_FAILURES
 
 
 def pick_shard(sites: list[Site], value: str) -> list[Site]:
@@ -1087,7 +1081,7 @@ def main() -> None:
     ap.add_argument("--probe-days", type=float, default=0.5, metavar="N",
                     help="do not probe again a site that had no India jobs for N days (default 0.5 = 12 hours: a run "
                          "on a later day probes every site again, so a new India job is never hidden; 0 = always "
-                         "probe). Sites that are permanently unreachable (HTTP 401/403/404/422) are skipped for 7 days")
+                         "probe). A site that fails is probed again on every run")
     ap.add_argument("--no-cache", action="store_true",
                     help="do not read or write the posting-detail cache (~/.cache/mncs-jobs-scraper/workday-details.sqlite)")
     ap.add_argument("--cache-days", type=int, default=14,

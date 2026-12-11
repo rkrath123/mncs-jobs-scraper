@@ -436,12 +436,15 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
 
         cache.db.execute("DELETE FROM detail")
         calls.clear()
-        await probe(404)                                      # permanent failure: remembered, still reported
+        await probe(404)                                      # failure: reported, but never remembered
         after_first = len(calls)
         s = await probe(404)
-        self.assertEqual(len(calls), after_first)
-        self.assertEqual(s.stats["probe_cached"], 1)
+        self.assertGreater(len(calls), after_first)           # probed again: a hiccup must not hide a site for days
+        self.assertEqual(s.stats["probe_cached"], 0)
         self.assertEqual([r for _, r in s.failed], ["HTTP 404"])
+        status["code"] = 200                                  # the site works again: its jobs are found at once
+        s = await probe(200)
+        self.assertEqual(s.failed, [])
 
         cache.db.execute("DELETE FROM detail")
         calls.clear()
@@ -488,7 +491,7 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(calls, [""])                                    # probe only: the audit is cached
         self.assertEqual(s.stats["audit_cached"], 1)
 
-    async def test_no_india_outcome_expires_but_permanent_failure_lasts_longer(self):
+    async def test_no_india_outcome_expires_but_a_failure_is_never_remembered(self):
         calls = []
         status = {"code": 200}
 
@@ -514,12 +517,8 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
         status["code"] = 404
         await probe()
         after_first = len(calls)
-        cache.db.execute("UPDATE detail SET fetched = fetched - 3 * 86400")   # 3 days later
         await probe()
-        self.assertEqual(len(calls), after_first)              # still remembered
-        cache.db.execute("UPDATE detail SET fetched = fetched - 5 * 86400")   # 8 days later
-        await probe()
-        self.assertGreater(len(calls), after_first)
+        self.assertGreater(len(calls), after_first)            # a failed probe is tried again at once
 
     async def test_alternative_location_filters_are_searched_one_by_one(self):
         # Workday ANDs different facet parameters: the country and a city tree together match nothing (General Mills,
@@ -915,12 +914,13 @@ class RunAndOutput(unittest.IsolatedAsyncioTestCase):
         with tempfile.TemporaryDirectory() as d:
             w.dump_shard([], [(t0, w.BUDGET_REASON + ", not scanned"), (t1, "HTTP 429"), (t2, "HTTP 404")],
                          str(Path(d) / "0.json"))
-            # the rescue run scanned t0 (found a job) and t1 (still rate limited)
-            w.dump_shard([job], [(t1, "HTTP 429")], str(Path(d) / "rescue-0.json"), rescued=[t0.url, t1.url])
-            self.assertEqual([s.name for s in w.rescue_sites(d)], ["T0", "T1"])   # t2 is permanent: not rescued
+            # the rescue run scanned t0 (found a job), t1 (still rate limited) and t2 (still HTTP 404)
+            w.dump_shard([job], [(t1, "HTTP 429"), (t2, "HTTP 404")], str(Path(d) / "rescue-0.json"),
+                         rescued=[t0.url, t1.url, t2.url])
+            self.assertEqual([s.name for s in w.rescue_sites(d)], ["T0", "T1", "T2"])   # HTTP 404 is rescued too
             jobs, failed = w.load_shards(d)
         self.assertEqual(len(jobs), 1)
-        # t0 recovered; t1's first failure is replaced by the rescue run's one (not duplicated); t2 stays
+        # t0 recovered; the first failures of t1 and t2 are replaced by the rescue run's (not duplicated)
         self.assertEqual(sorted((s.name, r) for s, r in failed), [("T1", "HTTP 429"), ("T2", "HTTP 404")])
 
     def test_missing_shard_file_is_reported_as_not_scanned(self):
@@ -955,10 +955,10 @@ class RunAndOutput(unittest.IsolatedAsyncioTestCase):
             w.dump_shard([], [(sites[0], "HTTP 429"), (sites[1], w.BUDGET_REASON), (sites[2], "HTTP 404"),
                               (sites[3], w.PARTIAL + "HTTP 503")], str(Path(d) / "0.json"))
             await w.run(self.args(self.write_csv(d, 1), rescue=d, shard="0/2"))
-            self.assertEqual(sorted(probed), ["t0", "t3"])      # t0, t1, t3 are rescuable; shard 0/2 = every 2nd
+            self.assertEqual(sorted(probed), ["t0", "t2"])      # all four are rescuable (404 too); shard 0/2 = every 2nd
             probed.clear()
             await w.run(self.args(self.write_csv(d, 1), rescue=d, shard="1/2"))
-            self.assertEqual(probed, ["t1"])
+            self.assertEqual(sorted(probed), ["t1", "t3"])
 
     def test_same_posting_on_two_sites_is_deduplicated(self):
         # run() keys on (host, external_path); two Job objects for one posting merge their keywords
