@@ -67,7 +67,7 @@ jobs:
 
       - name: Scrape shard ${{ matrix.shard }}/16
         working-directory: ATS/workday-india-jobs
-        run: python3 workday_india_jobs.py -k "$KEYWORDS" --shard ${{ matrix.shard }}/16 --max-minutes ${{ inputs.minutes }} --retry-passes 0 --probe-days 0 --dump-jobs shards/${{ matrix.shard }}.json
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --shard ${{ matrix.shard }}/16 --max-minutes ${{ inputs.minutes }} --retry-passes 0 --probe-days 0 --no-cache --dump-jobs shards/${{ matrix.shard }}.json
 
       - uses: actions/upload-artifact@v4
         with:
