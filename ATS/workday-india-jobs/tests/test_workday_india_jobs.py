@@ -11,7 +11,7 @@ import json
 import sys
 import tempfile
 import unittest
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from unittest import mock
 
@@ -111,6 +111,14 @@ class Helpers(unittest.TestCase):
 
 
 class IndiaFilter(unittest.TestCase):
+    def test_location_named_only_by_state_is_india(self):
+        # Sandoz: the only location facet is "Locations" > "Telangana (Sandoz)": no "India", no city
+        facets = [{"facetParameter": "locationMainGroup", "descriptor": None, "values": [
+            {"descriptor": "Locations", "values": [
+                {"descriptor": "Telangana (Sandoz)", "id": "TG", "count": 12},
+                {"descriptor": "Kundl (Sandoz)", "id": "KU", "count": 5}]}]}]
+        self.assertEqual(w.india_filter(facets), ({"locationMainGroup": ["TG"]}, 12))
+
     def test_country_facet_wins(self):
         facets = [{"facetParameter": "locationCountry", "descriptor": "Country", "values": [
             {"descriptor": "United States", "id": "US", "count": 9}, {"descriptor": "India", "id": "IN", "count": 4}]},
@@ -142,6 +150,18 @@ class IndiaFilter(unittest.TestCase):
 
 
 class SitesCsv(unittest.TestCase):
+    def test_myworkdaysite_row_is_not_a_duplicate_of_the_same_named_myworkdayjobs_row(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "sites.csv"
+            p.write_text("name,slug,url\n"
+                         "Wf,wf/wellsfargojobs,https://wf.wd1.myworkdayjobs.com/wellsfargojobs\n"
+                         "Wells Fargo,wf/WellsFargoJobs,https://wd1.myworkdaysite.com/recruiting/wf/WellsFargoJobs\n",
+                         encoding="utf-8")
+            sites = w.load_sites(str(p))
+        self.assertEqual([s.shared for s in sites], [False, True])
+        self.assertEqual(sites[0].api, "https://wf.wd1.myworkdayjobs.com/wday/cxs/wf/wellsfargojobs")
+        self.assertEqual(sites[1].api, "https://wd1.myworkdaysite.com/wday/cxs/wf/WellsFargoJobs")
+
     def test_load_sites_parses_dedupes_and_skips_bad_urls(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "sites.csv"
@@ -356,6 +376,31 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
         self.scrapers.append(s)
         return s
 
+    async def test_myworkdaysite_site_uses_shared_host_and_tenant_path(self):
+        seen = []
+
+        def handler(req):
+            seen.append(f"{req.method} {req.url.host}{req.url.path}")
+            if req.method == "POST":
+                return httpx.Response(200, json={"facets": india_facets(), "total": 1, "jobPostings": [
+                    {"title": "DevOps Engineer", "externalPath": "/job/Pune/DevOps_R1", "locationsText": "Pune, India",
+                     "postedOn": "Posted Today", "bulletFields": ["R1"]}]})
+            return httpx.Response(200, json={"jobPostingInfo": {
+                "location": "Pune, India", "startDate": date.today().isoformat(), "jobReqId": "R1",
+                "jobDescription": "<p>x</p>"}})
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "sites.csv"
+            p.write_text("name,slug,url\nWells Fargo,wf/WellsFargoJobs,"
+                         "https://wd1.myworkdaysite.com/recruiting/wf/WellsFargoJobs\n", encoding="utf-8")
+            site = w.load_sites(str(p))[0]
+        self.assertEqual((site.tenant, site.instance, site.site), ("wf", "wd1", "WellsFargoJobs"))
+        jobs = await self.scraper(handler).scrape_site(site)
+        self.assertEqual([j.title for j in jobs], ["DevOps Engineer"])
+        self.assertEqual(jobs[0].url, "https://wd1.myworkdaysite.com/recruiting/wf/WellsFargoJobs/job/Pune/DevOps_R1")
+        self.assertIn("POST wd1.myworkdaysite.com/wday/cxs/wf/WellsFargoJobs/jobs", seen)
+        self.assertIn("GET wd1.myworkdaysite.com/wday/cxs/wf/WellsFargoJobs/job/Pune/DevOps_R1", seen)
+        self.assertEqual(await self.scraper(handler).discover_sites(site), ([], []))  # no robots.txt lookup
+
     async def test_title_and_description_matches(self):
         handler = tenant_handler(
             jobs={"/job/a1": ("Senior DevOps Engineer", "Posted Today"),
@@ -399,12 +444,15 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
 
         cache.db.execute("DELETE FROM detail")
         calls.clear()
-        await probe(404)                                      # permanent failure: remembered, still reported
+        await probe(404)                                      # failure: reported, but never remembered
         after_first = len(calls)
         s = await probe(404)
-        self.assertEqual(len(calls), after_first)
-        self.assertEqual(s.stats["probe_cached"], 1)
+        self.assertGreater(len(calls), after_first)           # probed again: a hiccup must not hide a site for days
+        self.assertEqual(s.stats["probe_cached"], 0)
         self.assertEqual([r for _, r in s.failed], ["HTTP 404"])
+        status["code"] = 200                                  # the site works again: its jobs are found at once
+        s = await probe(200)
+        self.assertEqual(s.failed, [])
 
         cache.db.execute("DELETE FROM detail")
         calls.clear()
@@ -451,7 +499,7 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(calls, [""])                                    # probe only: the audit is cached
         self.assertEqual(s.stats["audit_cached"], 1)
 
-    async def test_no_india_outcome_expires_but_permanent_failure_lasts_longer(self):
+    async def test_no_india_outcome_expires_but_a_failure_is_never_remembered(self):
         calls = []
         status = {"code": 200}
 
@@ -477,12 +525,59 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
         status["code"] = 404
         await probe()
         after_first = len(calls)
-        cache.db.execute("UPDATE detail SET fetched = fetched - 3 * 86400")   # 3 days later
         await probe()
-        self.assertEqual(len(calls), after_first)              # still remembered
-        cache.db.execute("UPDATE detail SET fetched = fetched - 5 * 86400")   # 8 days later
-        await probe()
-        self.assertGreater(len(calls), after_first)
+        self.assertGreater(len(calls), after_first)            # a failed probe is tried again at once
+
+    async def test_alternative_location_filters_are_searched_one_by_one(self):
+        # Workday ANDs different facet parameters: the country and a city tree together match nothing (General Mills,
+        # Baker Hughes). The jobs live under one of them each, so the results of every parameter are combined.
+        facets = [{"facetParameter": "locationCountry", "descriptor": "Country",
+                   "values": [{"descriptor": "India", "id": "C-IN", "count": 2}]},
+                  {"facetParameter": "locationHierarchy1", "descriptor": "Location",
+                   "values": [{"descriptor": "India", "id": "H-IN", "count": 1}]}]
+        under = {"locationCountry": {"/job/a1"}, "locationHierarchy1": {"/job/b2"}}   # which param finds which job
+        titles = {"/job/a1": "DevOps Engineer", "/job/b2": "SRE DevOps Lead"}
+
+        def handler(req):
+            if req.method == "POST":
+                body = json.loads(req.content)
+                applied = body["appliedFacets"]
+                paths = set.intersection(*(under[p] for p in applied)) if applied else set(titles)
+                posts = [] if body["limit"] == 1 else [
+                    {"title": titles[p], "externalPath": p, "locationsText": "Pune, India", "postedOn": "Posted Today",
+                     "bulletFields": ["R1"]} for p in sorted(paths)]
+                return httpx.Response(200, json={"facets": facets, "total": len(posts), "jobPostings": posts})
+            return httpx.Response(200, json={"jobPostingInfo": {
+                "location": "Pune, India", "startDate": date.today().isoformat(), "jobReqId": "R1",
+                "jobDescription": "<p>x</p>"}})
+        for fetch_all_max in (400, 0):       # listed in full / searched per keyword
+            s = self.scraper(handler, keywords=("devops",), fetch_all_max=fetch_all_max)
+            found = await s.scrape_site(SITE)
+            self.assertEqual(sorted(j.title for j in found), ["DevOps Engineer", "SRE DevOps Lead"], fetch_all_max)
+            self.assertEqual(s.failed, [])
+
+    async def test_renewed_posting_is_kept_although_its_first_publication_date_is_old(self):
+        # Workday lists "Posted 6 Days Ago" for a posting that was renewed, while the detail's startDate stays the
+        # original publication date (22 days ago here). The listing's date decides, as in Workday's own list.
+        old = (date.today() - timedelta(days=22)).isoformat()
+        jobs = {"/job/a1": ("Site Reliability Engineer", "Posted 6 Days Ago"),    # keyword in the title
+                "/job/b2": ("Platform Engineer", "Posted 6 Days Ago")}             # keyword only in the description
+
+        def handler(req):
+            if req.method == "POST":
+                body = json.loads(req.content)
+                posts = [] if body["limit"] == 1 else [
+                    {"title": t, "externalPath": p, "locationsText": "Pune, India", "postedOn": posted,
+                     "bulletFields": ["R" + p[-1]]} for p, (t, posted) in jobs.items()]
+                return httpx.Response(200, json={"facets": india_facets(), "total": len(posts), "jobPostings": posts})
+            return httpx.Response(200, json={"jobPostingInfo": {
+                "location": "Pune, India", "startDate": old, "jobReqId": "R1",
+                "jobDescription": "<p>We run DevOps and SRE.</p>"}})
+        s = self.scraper(handler, keywords=("devops", "site reliability"), fetch_all_max=400)
+        found = {j.title: j for j in await s.scrape_site(SITE)}
+        self.assertEqual(set(found), {"Site Reliability Engineer", "Platform Engineer"})
+        expected = (date.today() - timedelta(days=6)).isoformat()
+        self.assertEqual({j.posted for j in found.values()}, {expected})   # shown as the date the listing means
 
     async def test_small_site_is_listed_once_and_matched_on_titles_and_descriptions(self):
         jobs = {"/job/a1": ("Senior DevOps Engineer", "Posted Today"),
@@ -559,6 +654,37 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(searches, ["", "", "devops"])    # probe, one listing, one keyword search
         self.assertEqual(sorted(details), ["a1", "b2"])    # 3 unread descriptions (> 1 keyword) were not fetched
         self.assertEqual(s.stats["bulk_searched"], 1)
+
+    async def test_an_empty_description_is_not_cached(self):
+        # a hiccup that returns the posting without its description must not hide the posting for the 14 cache days
+        state = {"empty": True}
+        base = tenant_handler(jobs={"/job/a1": ("Platform Engineer", "Posted Today")},
+                              details={"/job/a1": "<p>We run DevOps.</p>"})
+
+        def handler(req):
+            if req.method == "GET" and state["empty"]:
+                return httpx.Response(200, json={"jobPostingInfo": {"location": "Pune, India", "jobReqId": "R1"}})
+            return base(req)
+        cache = w.DetailCache(":memory:")
+        s = self.scraper(handler)
+        s.cache = cache
+        self.assertEqual(await s.scrape_site(SITE), [])
+        state["empty"] = False
+        s2 = self.scraper(handler)
+        s2.cache = cache
+        self.assertEqual([j.title for j in await s2.scrape_site(SITE)], ["Platform Engineer"])
+        cache.close()
+
+    async def test_a_cached_entry_without_description_is_fetched_again(self):
+        handler = tenant_handler(jobs={"/job/a1": ("Platform Engineer", "Posted Today")},
+                                 details={"/job/a1": "<p>We run DevOps.</p>"})
+        cache = w.DetailCache(":memory:")
+        cache.put("https://acme.wd1.myworkdayjobs.com/Careers/job/a1",
+                  {"location": "Pune, India", "posted": "", "req_id": "R1", "description": ""})   # an old, bad entry
+        s = self.scraper(handler)
+        s.cache = cache
+        self.assertEqual([j.title for j in await s.scrape_site(SITE)], ["Platform Engineer"])
+        cache.close()
 
     async def test_cached_details_are_reused_without_a_detail_request(self):
         detail_calls = []
@@ -827,12 +953,13 @@ class RunAndOutput(unittest.IsolatedAsyncioTestCase):
         with tempfile.TemporaryDirectory() as d:
             w.dump_shard([], [(t0, w.BUDGET_REASON + ", not scanned"), (t1, "HTTP 429"), (t2, "HTTP 404")],
                          str(Path(d) / "0.json"))
-            # the rescue run scanned t0 (found a job) and t1 (still rate limited)
-            w.dump_shard([job], [(t1, "HTTP 429")], str(Path(d) / "rescue-0.json"), rescued=[t0.url, t1.url])
-            self.assertEqual([s.name for s in w.rescue_sites(d)], ["T0", "T1"])   # t2 is permanent: not rescued
+            # the rescue run scanned t0 (found a job), t1 (still rate limited) and t2 (still HTTP 404)
+            w.dump_shard([job], [(t1, "HTTP 429"), (t2, "HTTP 404")], str(Path(d) / "rescue-0.json"),
+                         rescued=[t0.url, t1.url, t2.url])
+            self.assertEqual([s.name for s in w.rescue_sites(d)], ["T0", "T1", "T2"])   # HTTP 404 is rescued too
             jobs, failed = w.load_shards(d)
         self.assertEqual(len(jobs), 1)
-        # t0 recovered; t1's first failure is replaced by the rescue run's one (not duplicated); t2 stays
+        # t0 recovered; the first failures of t1 and t2 are replaced by the rescue run's (not duplicated)
         self.assertEqual(sorted((s.name, r) for s, r in failed), [("T1", "HTTP 429"), ("T2", "HTTP 404")])
 
     def test_missing_shard_file_is_reported_as_not_scanned(self):
@@ -867,10 +994,10 @@ class RunAndOutput(unittest.IsolatedAsyncioTestCase):
             w.dump_shard([], [(sites[0], "HTTP 429"), (sites[1], w.BUDGET_REASON), (sites[2], "HTTP 404"),
                               (sites[3], w.PARTIAL + "HTTP 503")], str(Path(d) / "0.json"))
             await w.run(self.args(self.write_csv(d, 1), rescue=d, shard="0/2"))
-            self.assertEqual(sorted(probed), ["t0", "t3"])      # t0, t1, t3 are rescuable; shard 0/2 = every 2nd
+            self.assertEqual(sorted(probed), ["t0", "t2"])      # all four are rescuable (404 too); shard 0/2 = every 2nd
             probed.clear()
             await w.run(self.args(self.write_csv(d, 1), rescue=d, shard="1/2"))
-            self.assertEqual(probed, ["t1"])
+            self.assertEqual(sorted(probed), ["t1", "t3"])
 
     def test_same_posting_on_two_sites_is_deduplicated(self):
         # run() keys on (host, external_path); two Job objects for one posting merge their keywords

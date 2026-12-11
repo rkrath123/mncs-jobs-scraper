@@ -53,9 +53,10 @@ RESULT_CAP = 2000  # Workday reports at most 2000 hits per query.
 RETRY_STATUSES = {403, 429, 502, 503, 504}
 MAX_RETRIES = 3
 PARTIAL = "partial: "  # prefix of a failure reason when only some requests of a site failed
-# a probe failing like this is not a hiccup: the site is private / retired / not a career site (same list every run)
+# a probe failing like this is usually permanent (private / retired / not a career site), but it is never remembered
+# between runs: Baxter (585 jobs) was reported as HTTP 401 on every run, yet answers fine without the cache. The rescue
+# job tries these sites again from another IP address.
 PERMANENT_FAILURES = {"HTTP 401", "HTTP 403", "HTTP 404", "HTTP 422"}
-DEAD_PROBE_DAYS = 7  # how long such a failure is remembered (no probe request in between)
 BUDGET_REASON = "time budget reached"  # failure reason of a request / site cut off by --max-minutes
 AUDIT_DAYS = 7  # a site judged to have no India jobs is double-checked (AUDIT_TERMS searches) once in this many days
 AUDIT_TERMS = ("India", "Bangalore", "Hyderabad")
@@ -68,6 +69,8 @@ MAX_429_WAITS = 12  # a rate-limited request waits and retries this many times b
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 
 URL_RE = re.compile(r"^https://(?P<tenant>[^.]+)\.(?P<instance>wd\d+)\.myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?(?P<site>[^/?#]+)")
+# "myworkdaysite" tenants share one host per instance; the tenant is in the path: https://wd1.myworkdaysite.com/recruiting/wf/WellsFargoJobs
+SHARED_URL_RE = re.compile(r"^https://(?P<instance>wd\d+)\.myworkdaysite\.com/(?:[a-z]{2}-[A-Z]{2}/)?recruiting/(?P<tenant>[^/?#]+)/(?P<site>[^/?#]+)")
 
 INDIA_CITIES = [
     "India", "Bangalore", "Bengaluru", "Bangaluru", "Bengalooru", "Banglore", "Hyderabad", "Pune",
@@ -79,6 +82,10 @@ INDIA_CITIES = [
     "Lucknow", "Kanpur", "Bhubaneswar", "Bhubaneshwar", "Visakhapatnam", "Vizag", "Vijayawada",
     "Guwahati", "Patna", "Ranchi", "Dehradun", "Goa", "Pondicherry", "Puducherry", "Sriperumbudur",
     "Oragadam", "Tirupati", "Hosur", "Whitefield", "Electronic City",
+    # states: some tenants label a location only by state (Sandoz: "Telangana (Sandoz)", no "India" and no city)
+    "Telangana", "Karnataka", "Maharashtra", "Tamil Nadu", "Kerala", "Gujarat", "Rajasthan", "Uttar Pradesh", "Haryana",
+    "West Bengal", "Andhra Pradesh", "Madhya Pradesh", "Odisha", "Jharkhand", "Chhattisgarh", "Uttarakhand",
+    "Himachal Pradesh", "Kalwe",
 ]
 INDIA_LOCATION_RE = re.compile(
     r"(?<![A-Za-z])(?:" + "|".join(re.escape(c) for c in INDIA_CITIES) + r")(?![A-Za-z])"
@@ -102,8 +109,20 @@ class Site:
     site: str
 
     @property
+    def shared(self) -> bool:
+        """True for a myworkdaysite.com site (host shared by many tenants), False for tenant.wdN.myworkdayjobs.com."""
+        return ".myworkdaysite.com/" in self.url
+
+    @property
     def base(self) -> str:
+        if self.shared:
+            return f"https://{self.instance}.myworkdaysite.com"
         return f"https://{self.tenant}.{self.instance}.myworkdayjobs.com"
+
+    @property
+    def web(self) -> str:
+        """Prefix of a posting's web address (the externalPath of the posting follows it)."""
+        return f"{self.base}/recruiting/{self.tenant}/{self.site}" if self.shared else f"{self.base}/{self.site}"
 
     @property
     def api(self) -> str:
@@ -150,10 +169,10 @@ def load_sites(source: str) -> list[Site]:
     seen: set[str] = set()
     for row in csv.DictReader(io.StringIO(text)):
         url = (row.get("url") or "").strip()
-        m = URL_RE.match(url)
+        m = URL_RE.match(url) or SHARED_URL_RE.match(url)
         if not m:
             continue
-        key = f"{m['tenant']}.{m['instance']}/{m['site']}".lower()
+        key = f"{m['tenant']}.{m['instance']}/{m['site']}".lower() + ("#shared" if ".myworkdaysite.com/" in url else "")
         if key in seen:
             continue
         seen.add(key)
@@ -422,6 +441,18 @@ class Scraper:
 
     async def _search_all(self, site: Site, applied: dict, text: str) -> tuple[list[dict] | None, str]:
         """All postings of one query, or (None, reason); a failed later page is reported as a reason too."""
+        if len(applied) > 1:
+            # Workday ANDs different facet parameters (and ORs the ids of one), so filters that are alternatives
+            # (the country and a city tree, or one tree per level) must be searched one by one: all together they
+            # match nothing, and the site would look empty.
+            parts = await asyncio.gather(*(self._search_all(site, {param: ids}, text) for param, ids in applied.items()))
+            if all(postings is None for postings, _ in parts):
+                return None, parts[0][1]
+            merged: dict[str, dict] = {}
+            for postings, _ in parts:
+                for p in postings or []:
+                    merged.setdefault(p.get("externalPath") or repr(p), p)
+            return list(merged.values()), next((why for _, why in parts if why), "")
         first, reason = await self._search(site, applied, text, 0, PAGE_LIMIT)
         if first is None:
             return None, reason
@@ -464,6 +495,8 @@ class Scraper:
     async def discover_sites(self, site: Site) -> tuple[list[Site], list[str]]:
         """The other career sites of the tenant of a failing site, from its robots.txt: (sites not in the list yet,
         ids of all other sites robots.txt names). The result is cached for ROBOTS_DAYS."""
+        if site.shared:  # robots.txt of a shared host lists the sites of every tenant, not of this one
+            return [], []
         key = "robots:" + site.base
         cached = self.cache.get(key, ROBOTS_DAYS * 86400) if self.cache else None
         if cached is not None:
@@ -490,10 +523,13 @@ class Scraper:
     async def _enrich(self, site: Site, job: Job) -> str:
         """Fetch the posting detail into `job`. Returns "" on success, else the failure reason."""
         cached = self.cache.get(job.url) if self.cache else None
+        if cached is not None and not cached.get("description"):
+            cached = None  # an entry without description (older versions cached those) is fetched again
         if cached is not None:
             self.stats["cache_hits"] += 1
             job.location = cached["location"] or job.location
-            job.posted = cached["posted"] or job.posted
+            if posted_date(job.posted) is None:  # the listing's date wins (see below)
+                job.posted = cached["posted"] or job.posted
             job.req_id = cached["req_id"] or job.req_id
             job.description = cached["description"]
             return ""
@@ -509,30 +545,27 @@ class Scraper:
                 if isinstance(v, str) and v.strip()]
         if locs:
             job.location = " | ".join(dict.fromkeys(locs))
-        if info.get("startDate"):
+        # The listing's "Posted N Days Ago" is what Workday shows and it moves when a posting is renewed, while the
+        # detail's startDate stays the first publication date (a posting renewed 6 days ago can say 22 days). The
+        # listing's date therefore decides the --days filter; startDate is only used when the listing has none.
+        if info.get("startDate") and posted_date(job.posted) is None:
             job.posted = str(info["startDate"])
         if info.get("jobReqId"):
             job.req_id = str(info["jobReqId"])
         if info.get("jobDescription"):
             job.description = html_to_text(info["jobDescription"])
-        if self.cache and info:
+        if self.cache and info and job.description:  # an empty description (a hiccup) must not be remembered for 14 days
             self.cache.put(job.url, {"location": " | ".join(dict.fromkeys(locs)), "posted": str(info.get("startDate") or ""),
                                      "req_id": str(info.get("jobReqId") or ""), "description": job.description})
         return ""
 
     async def scrape_site(self, site: Site) -> list[Job]:
         self.stats["sites"] += 1
-        # Sites that fail for good (private / retired) cost a probe every run for nothing: remember them for a week.
         # A site with no India jobs can get its first one any day, so that outcome is remembered only for
         # --probe-days (12 hours by default: repeat runs on the same day skip it, a later run looks again).
+        # A failed probe is never remembered: one hiccup would hide the whole site.
         use_cache = bool(self.cache and self.probe_days)
-        dead_key, none_key = "probe-dead:" + site.url, "probe:" + site.url
-        dead = self.cache.get(dead_key, DEAD_PROBE_DAYS * 86400) if use_cache else None
-        if dead:
-            self.stats["probe_cached"] += 1
-            self.stats["dead"] += 1
-            self.failed.append((site, dead["dead"]))
-            return []
+        none_key = "probe:" + site.url
         if use_cache and self.cache.get(none_key, self.probe_days * 86400):
             self.stats["probe_cached"] += 1
             self.stats["no_india"] += 1
@@ -541,8 +574,6 @@ class Scraper:
         if probe is None:
             self.stats["dead"] += 1
             self.failed.append((site, reason))
-            if use_cache and reason in PERMANENT_FAILURES:
-                self.cache.put(dead_key, {"dead": reason})
             return []
         applied, india_count = india_filter(probe.get("facets") or [])
         if not applied:
@@ -582,7 +613,7 @@ class Scraper:
                         location=p.get("locationsText") or "",
                         posted=p.get("postedOn") or "",
                         req_id=str(bullets[0]) if bullets else "",
-                        url=f"{site.base}/{site.site}{path}",
+                        url=f"{site.web}{path}",
                         time_type=p.get("timeType") or "",
                         remote_type=p.get("remoteType") or "",
                         external_path=path,
@@ -611,7 +642,7 @@ class Scraper:
             if bulk and len(need_description) > len(self.queries):
                 # Checking descriptions costs one detail request per job not seen before. When that is more than
                 # the keyword searches would cost, let Workday's full-text search name the candidates instead.
-                free = {j.url for j in need_description if self.cache and self.cache.get(j.url)}  # cached: no request
+                free = {j.url for j in need_description if self.cache and (self.cache.get(j.url) or {}).get("description")}  # cached: no request
                 if len(need_description) - len(free) > len(self.queries):
                     candidates, ok = await self._keyword_paths(site, applied)
                     if ok:
@@ -629,7 +660,11 @@ class Scraper:
 
         if self.details and kept:
             await asyncio.gather(*(self._enrich(site, j) for j in kept if not j.description))
-        kept = [j for j in kept if not too_old(j.posted, self.max_days)]  # exact date from the detail
+        kept = [j for j in kept if not too_old(j.posted, self.max_days)]
+        for j in kept:  # one format for the report: 'Posted 6 Days Ago' -> the date
+            d = posted_date(j.posted)
+            if d:
+                j.posted = d.isoformat()
         if partial:  # keep what was found, but list the site as failed so it is retried / reported
             self.failed.append((site, f"{PARTIAL}{partial}"))
         self.stats["jobs"] += len(kept)
@@ -648,8 +683,9 @@ def parse_shard(value: str) -> tuple[int, int]:
 
 
 def rescuable(reason: str) -> bool:
-    """A failure another runner (another IP address) may not have: temporary errors and the time budget."""
-    return retryable(reason) or BUDGET_REASON in reason
+    """A failure another runner (another IP address) may not have: temporary errors, the time budget, and the
+    "permanent" HTTP 401/403/404/422 (an IP address can be refused or served an error that another one is not)."""
+    return retryable(reason) or BUDGET_REASON in reason or reason.removeprefix(PARTIAL) in PERMANENT_FAILURES
 
 
 def pick_shard(sites: list[Site], value: str) -> list[Site]:
@@ -1051,7 +1087,7 @@ def main() -> None:
     ap.add_argument("--probe-days", type=float, default=0.5, metavar="N",
                     help="do not probe again a site that had no India jobs for N days (default 0.5 = 12 hours: a run "
                          "on a later day probes every site again, so a new India job is never hidden; 0 = always "
-                         "probe). Sites that are permanently unreachable (HTTP 401/403/404/422) are skipped for 7 days")
+                         "probe). A site that fails is probed again on every run")
     ap.add_argument("--no-cache", action="store_true",
                     help="do not read or write the posting-detail cache (~/.cache/mncs-jobs-scraper/workday-details.sqlite)")
     ap.add_argument("--cache-days", type=int, default=14,

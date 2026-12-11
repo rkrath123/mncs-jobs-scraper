@@ -32,6 +32,8 @@ jobs:
   # Some runners get an IP address that Workday has already throttled (HTTP 429 on nearly every request): such a
   # runner stops after --max-minutes and lists the sites it did not finish; the `rescue` job below scans those again
   # on fresh runners (new IP addresses). The first pass does not retry on the same IP (--retry-passes 0) for that reason.
+  # --probe-days 0: every run probes every site again. With the default (12 hours) a second run on the same day would
+  # skip the sites that had no India job at the first one, and miss a job posted in between.
   scrape:
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -54,6 +56,9 @@ jobs:
       # Posting details (description, location, date) are cached by the script; keep that cache between runs
       # so a repeat run only fetches postings it has not seen. Every shard has its own cache (the site split is
       # stable); the last restore key seeds a new shard from an earlier cache.
+      # --cache-days 7: a cached description is used for 7 days at most. GitHub drops a cache unused for 7 days, so a
+      # longer age gains nothing, and a shorter one (2) made every run more than 2 days after the last a cold run
+      # (32 min instead of about 9). A description edited after the first look can stay unseen for up to 7 days.
       - name: Restore details cache
         uses: actions/cache@v4
         with:
@@ -65,7 +70,7 @@ jobs:
 
       - name: Scrape shard ${{ matrix.shard }}/16
         working-directory: ATS/workday-india-jobs
-        run: python3 workday_india_jobs.py -k "$KEYWORDS" --shard ${{ matrix.shard }}/16 --max-minutes ${{ inputs.minutes }} --retry-passes 0 --dump-jobs shards/${{ matrix.shard }}.json
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --shard ${{ matrix.shard }}/16 --max-minutes ${{ inputs.minutes }} --retry-passes 0 --probe-days 0 --cache-days 7 --dump-jobs shards/${{ matrix.shard }}.json
 
       - uses: actions/upload-artifact@v4
         with:
