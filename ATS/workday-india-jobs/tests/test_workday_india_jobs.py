@@ -418,6 +418,23 @@ class ScrapeSite(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(s.failed, [])
         self.assertEqual(s.stats["jobs"], 2)
 
+    async def test_keyword_shard_searches_only_its_share_of_the_keywords(self):
+        searched = []
+
+        def handler(req):
+            if req.method == "POST":
+                text = json.loads(req.content)["searchText"]
+                searched.append(text)
+                return httpx.Response(200, json={"facets": india_facets(), "total": 0, "jobPostings": []})
+            return httpx.Response(404)
+        kws = ("devops", "sre", "terraform", "kubernetes")
+        for i, expected in ((0, ["devops", "terraform"]), (1, ["sre", "kubernetes"])):
+            searched.clear()
+            s = self.scraper(handler, keywords=kws)
+            s.keyword_shard = (i, 2)
+            await s.scrape_site(SITE)
+            self.assertEqual([t for t in searched if t], expected)   # "" is the probe
+
     async def test_probe_outcome_is_cached(self):
         calls = []
         status = {"code": 200}
@@ -961,6 +978,51 @@ class RunAndOutput(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(jobs), 1)
         # t0 recovered; the first failures of t1 and t2 are replaced by the rescue run's (not duplicated)
         self.assertEqual(sorted((s.name, r) for s, r in failed), [("T1", "HTTP 429"), ("T2", "HTTP 404")])
+
+    async def test_heavy_sites_are_left_to_the_heavy_runners(self):
+        real_client = httpx.AsyncClient
+        probed = []
+        searched = []
+
+        def handler(req):
+            probed.append(req.url.host.split(".")[0])
+            if req.method == "POST" and json.loads(req.content)["searchText"]:
+                searched.append(json.loads(req.content)["searchText"])
+            return httpx.Response(200, json={"facets": india_facets(), "total": 0, "jobPostings": []})
+
+        def client(**kw):
+            kw["transport"] = httpx.MockTransport(handler)
+            return real_client(**kw)
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(w.httpx, "AsyncClient", client):
+            p = Path(d) / "sites.csv"
+            p.write_text("name,slug,url\nAccenture,accenture/ac,https://accenture.wd103.myworkdayjobs.com/ac\n"
+                         "Avanade,accenture/av,https://accenture.wd103.myworkdayjobs.com/av\n"
+                         "Acme,acme/c,https://acme.wd1.myworkdayjobs.com/c\n", encoding="utf-8")
+            kws = "devops,sre,terraform,kubernetes"
+            await w.run(self.args(p, keywords=kws, heavy="accenture"))                  # a normal runner
+            self.assertEqual(sorted(set(probed)), ["acme"])
+            probed.clear()
+            searched.clear()
+            await w.run(self.args(p, keywords=kws, heavy="accenture", keyword_shard="1/2"))   # a heavy runner
+            self.assertEqual(sorted(set(probed)), ["accenture"])                       # both Accenture sites, not Acme
+            self.assertEqual(sorted(set(searched)), ["kubernetes", "sre"])
+
+    def test_merge_expects_the_heavy_runners_and_merges_their_jobs(self):
+        ac = w.Site("Accenture", "https://accenture.wd103.myworkdayjobs.com/ac", "accenture", "wd103", "ac")
+        other = w.Site("Acme", "https://acme.wd1.myworkdayjobs.com/c", "acme", "wd1", "c")
+        job = lambda kw: w.Job("Accenture", "ac", "SRE", "Pune", "2026-12-01", "R1",     # noqa: E731
+                               "https://accenture.wd103.myworkdayjobs.com/ac/job/x", keywords={kw},
+                               in_title=True, external_path="/job/x")
+        with tempfile.TemporaryDirectory() as d:
+            w.dump_shard([], [], str(Path(d) / "0.json"))
+            w.dump_shard([job("sre")], [], str(Path(d) / "heavy-0.json"))
+            w.dump_shard([job("devops")], [], str(Path(d) / "heavy-1.json"))   # the same posting, found by both
+            jobs, failed = w.load_shards(d, 1, [ac, other], expect_heavy=2, heavy="accenture")
+            self.assertEqual([(j.title, sorted(j.keywords)) for j in jobs], [("SRE", ["devops", "sre"])])
+            self.assertEqual(failed, [])
+            (Path(d) / "heavy-1.json").unlink()                                 # a heavy runner crashed
+            jobs, failed = w.load_shards(d, 1, [ac, other], expect_heavy=2, heavy="accenture")
+            self.assertEqual([(s.name, r) for s, r in failed], [("Accenture", w.SHARD_LOST)])   # not Acme
 
     def test_missing_shard_file_is_reported_as_not_scanned(self):
         sites = [w.Site(f"T{i}", f"https://t{i}.wd1.myworkdayjobs.com/Careers", f"t{i}", "wd1", "Careers")
