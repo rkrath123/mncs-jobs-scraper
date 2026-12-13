@@ -883,9 +883,13 @@ th,td{padding:9px 12px;border-bottom:1px solid #e7eaf0;text-align:left;vertical-
 th{position:sticky;top:0;background:#eef2f8;white-space:nowrap;cursor:pointer}th.s-asc:after{content:" \\25B2"}th.s-desc:after{content:" \\25BC"}
 tr:hover td{background:#f8faff}a{color:#2457d6;font-weight:650;text-decoration:none}a:hover{text-decoration:underline}
 .kw{display:inline-block;background:#e8efff;color:#2457d6;border-radius:5px;padding:0 6px;margin:0 3px 2px 0;font-size:12px}
+.banner{background:#fff8c5;border:1px solid #d4a72c;border-radius:6px;padding:10px 14px;margin-bottom:12px}
+.banner p{margin:4px 0}.banner ul{margin:4px 0 8px;padding-left:20px}.banner summary{cursor:pointer;font-weight:650}
+.banner a{font-weight:400}
 </style></head><body>
 <header><h1>Workday India jobs</h1><p>Generated __GENERATED__ &middot; search keywords: __KEYWORDS__</p></header>
 <main>
+<div id="failed" class="banner" hidden></div>
 <div class="toolbar">
  <input type="search" id="q" placeholder="Filter by title, company, location, req id (space = AND)">
  <select id="company"><option value="">All companies</option></select>
@@ -903,6 +907,7 @@ tr:hover td{background:#f8faff}a{color:#2457d6;font-weight:650;text-decoration:n
 </main>
 <script>
 const JOBS = __DATA__;
+const FAILED = __FAILED__;
 const COLS = [["company","Company"],["title","Title"],["location","Location"],["date","Posted"],["keywords","Keywords"],["time_type","Type"],["req_id","Req id"]];
 const $ = id => document.getElementById(id);
 const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -938,20 +943,63 @@ function render(){
 const today = new Date(); today.setHours(0,0,0,0);
 JOBS.forEach(j => j._age = j.date ? Math.max(0, Math.round((today - new Date(j.date+"T00:00:00"))/864e5)) : null);
 JOBS.forEach(j => j._h = [j.company,j.title,j.location,j.req_id,j.keywords.join(" ")].join(" ").toLowerCase());
+function el(tag, text, parent){ const e = document.createElement(tag); if(text) e.textContent = text; if(parent) parent.append(e); return e; }
+function siteLink(f, parent){ const a = el("a", f.name, parent);
+  if(/^https:[/][/]/.test(f.url)){ a.href = f.url; a.target = "_blank"; a.rel = "noopener noreferrer"; } return a; }
+if(FAILED.length){
+  const box = $("failed"), temp = FAILED.filter(f => !f.permanent), perm = FAILED.filter(f => f.permanent);
+  box.hidden = false;
+  if(temp.length){
+    el("p", `${temp.length} site(s) could not be fully scanned in this run (temporary error), so some of their jobs are missing. Run again later:`, box);
+    const ul = el("ul", "", box);
+    temp.forEach(f => { const li = el("li", "", ul); siteLink(f, li); li.append(` - ${f.reason}`); });
+  }
+  if(perm.length){
+    const codes = [...new Set(perm.map(f => f.reason.replace(/^partial: /, "")))].sort();
+    const d = el("details", "", box);
+    el("summary", `${perm.length} site(s) cannot be scanned, Workday itself answers with an error (retrying does not help): ` +
+      codes.map(c => `${c} x${perm.filter(f => f.reason.replace(/^partial: /, "") === c).length}`).join(", ") + " - click for the sites", d);
+    codes.forEach(c => { const group = perm.filter(f => f.reason.replace(/^partial: /, "") === c);
+      const p = el("p", "", d); el("b", c, p); p.append(` - ${group[0].meaning} (${group.length}): `);
+      group.forEach((f, i) => { if(i) p.append(", "); siteLink(f, p); }); });
+  }
+}
 render();
 </script></body></html>
 """
 
 
-def render_html(jobs: list[dict], keywords: list[str]) -> str:
-    """Self-contained HTML page (data embedded) with text, company, city, type and keyword filters."""
+PERMANENT_MEANING = {  # what Workday means by the answers a rescue cannot change
+    "HTTP 401": "Workday cannot verify the credentials of the career site (private or misconfigured site)",
+    "HTTP 403": "permission denied: the career site is not public",
+    "HTTP 404": "career site not found",
+    "HTTP 422": "career site deactivated or does not exist",
+}
+
+
+def failed_rows(failed: list[tuple[Site, str]]) -> list[dict]:
+    """The sites the report could not scan, one row per site, for the banner: `permanent` = Workday itself answers
+    with an error (HTTP 401/403/404/422), anything else (rate limit, time budget, 5xx, a runner that crashed) is
+    temporary and means jobs are missing from this run."""
+    rows: dict[str, dict] = {}
+    for site, why in failed:
+        code = why.removeprefix(PARTIAL)
+        rows[site.url] = {"name": site.name, "url": site.url, "reason": why, "permanent": code in PERMANENT_FAILURES,
+                          "meaning": PERMANENT_MEANING.get(code, "")}
+    return sorted(rows.values(), key=lambda r: (r["name"].lower(), r["url"]))
+
+
+def render_html(jobs: list[dict], keywords: list[str], failed: list[tuple[Site, str]] | None = None) -> str:
+    """Self-contained HTML page (data embedded) with text, company, city, type and keyword filters, and a banner
+    with the sites that could not be scanned."""
     rows = [{**{c: j.get(c, "") for c in ("company", "title", "location", "posted", "req_id", "time_type", "url")},
              "in_title": bool(j.get("in_title")),
              "keywords": sorted(j.get("keywords") or []),
              "cities": cities_of(j.get("location", "")),
              "date": str(posted_date(j.get("posted", "")) or "")} for j in jobs]
     data = json.dumps(rows, ensure_ascii=False).replace("</", "<\\/")
-    return (HTML_TEMPLATE.replace("__DATA__", data)
+    failed_data = json.dumps(failed_rows(failed or []), ensure_ascii=False).replace("</", "<\\/")
+    return (HTML_TEMPLATE.replace("__DATA__", data).replace("__FAILED__", failed_data)
             .replace("__GENERATED__", datetime.now().strftime("%Y-%m-%d %H:%M"))
             .replace("__KEYWORDS__", html.escape(", ".join(keywords))))
 
@@ -1032,7 +1080,7 @@ def write_outputs(jobs: list[Job], failed: list[tuple[Site, str]], out: str, key
     with json_path.open("w", encoding="utf-8") as fh:
         json.dump(rows, fh, indent=2, ensure_ascii=False)
     html_path = base / f"workday_india_jobs_{stamp}.html"
-    html_path.write_text(render_html(rows, keywords), encoding="utf-8")
+    html_path.write_text(render_html(rows, keywords, failed), encoding="utf-8")
     failed_path = base / f"workday_failed_sites_{stamp}.csv"
     with failed_path.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
