@@ -20,6 +20,10 @@ permissions:
 
 env:
   KEYWORDS: ${{ inputs.keywords }}
+  # Sites too large for one runner: Accenture alone has about 2,300 matching jobs, which takes one IP address (about
+  # 6 requests/s) far more than the time budget, so it used to be cut off and then redone from scratch by the rescue
+  # (29 min runs). The `scrape-heavy` runners scan it instead, 4 in parallel, each searching a quarter of the keywords.
+  HEAVY: accenture
 
 # Same group as scrape.yml and ats-report.yml: all three publish to gh-pages, so they must not run at the same time.
 concurrency:
@@ -70,7 +74,7 @@ jobs:
 
       - name: Scrape shard ${{ matrix.shard }}/16
         working-directory: ATS/workday-india-jobs
-        run: python3 workday_india_jobs.py -k "$KEYWORDS" --shard ${{ matrix.shard }}/16 --max-minutes ${{ inputs.minutes }} --retry-passes 0 --probe-days 0 --cache-days 7 --dump-jobs shards/${{ matrix.shard }}.json
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --shard ${{ matrix.shard }}/16 --max-minutes ${{ inputs.minutes }} --heavy "$HEAVY" --retry-passes 0 --probe-days 0 --cache-days 7 --dump-jobs shards/${{ matrix.shard }}.json
 
       - uses: actions/upload-artifact@v4
         with:
@@ -78,10 +82,53 @@ jobs:
           path: ATS/workday-india-jobs/shards/${{ matrix.shard }}.json
           retention-days: 1
 
+  # The heavy sites (HEAVY above), each runner with its own IP address, own details cache and a quarter of the keywords.
+  # A posting's keywords come from its whole title and description, so any runner reports the same ones and the merge
+  # needs nothing but the URL.
+  scrape-heavy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python3 -m pip install httpx
+
+      # The last restore key seeds the first run from the cache of the normal shard that used to scan Accenture.
+      - name: Restore details cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/mncs-jobs-scraper
+          key: workday-details-heavy-${{ matrix.shard }}-${{ github.run_id }}
+          restore-keys: |
+            workday-details-heavy-${{ matrix.shard }}-
+            workday-details-heavy-
+            workday-details-8-
+
+      - name: Scrape heavy sites, keywords ${{ matrix.shard }}/4
+        working-directory: ATS/workday-india-jobs
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --heavy "$HEAVY" --keyword-shard ${{ matrix.shard }}/4 --max-minutes ${{ inputs.minutes }} --retry-passes 0 --probe-days 0 --cache-days 7 --dump-jobs shards/heavy-${{ matrix.shard }}.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-heavy-${{ matrix.shard }}
+          path: ATS/workday-india-jobs/shards/heavy-${{ matrix.shard }}.json
+          retention-days: 1
+
   # Scans again, on new runners, the sites that failed with a temporary error (HTTP 429, timeout, 5xx) or that a
   # throttled runner did not reach. Each runner takes every 8th of them. With nothing to rescue it ends in seconds.
   rescue:
-    needs: scrape
+    needs: [scrape, scrape-heavy]
     if: ${{ !cancelled() }}   # also when a scrape runner crashed: the other shards still have sites to rescue
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -109,7 +156,7 @@ jobs:
 
       - name: Rescue shard ${{ matrix.shard }}/8
         working-directory: ATS/workday-india-jobs
-        run: python3 workday_india_jobs.py -k "$KEYWORDS" --rescue shards-in --shard ${{ matrix.shard }}/8 --max-minutes ${{ inputs.minutes }} --dump-jobs shards/rescue-${{ matrix.shard }}.json
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --rescue shards-in --heavy "$HEAVY" --shard ${{ matrix.shard }}/8 --max-minutes ${{ inputs.minutes }} --dump-jobs shards/rescue-${{ matrix.shard }}.json
 
       - uses: actions/upload-artifact@v4
         with:
@@ -117,9 +164,58 @@ jobs:
           path: ATS/workday-india-jobs/shards/rescue-${{ matrix.shard }}.json
           retention-days: 1
 
+  # Heavy runner I failed on a request (HTTP 500 / 429 / its time budget): it scans its quarter of the keywords again, with
+  # the details cache of its first pass (restored, so only the searches and the details that failed are requested).
+  # A heavy runner that did not fail has nothing to do and ends in seconds. The normal `rescue` leaves heavy sites out.
+  rescue-heavy:
+    needs: [scrape, scrape-heavy]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python3 -m pip install httpx
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          merge-multiple: true
+          path: ATS/workday-india-jobs/shards-in
+
+      - name: Restore details cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/mncs-jobs-scraper
+          key: workday-details-heavy-${{ matrix.shard }}-${{ github.run_id }}
+          restore-keys: |
+            workday-details-heavy-${{ matrix.shard }}-
+            workday-details-heavy-
+
+      - name: Rescue heavy sites, keywords ${{ matrix.shard }}/4
+        working-directory: ATS/workday-india-jobs
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --heavy "$HEAVY" --keyword-shard ${{ matrix.shard }}/4 --rescue shards-in --max-minutes ${{ inputs.minutes }} --cache-days 7 --dump-jobs shards/heavy-rescue-${{ matrix.shard }}.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-heavy-rescue-${{ matrix.shard }}
+          path: ATS/workday-india-jobs/shards/heavy-rescue-${{ matrix.shard }}.json
+          retention-days: 1
+
   # One job merges the shards, builds the report and publishes it.
   publish:
-    needs: [scrape, rescue]
+    needs: [scrape, scrape-heavy, rescue, rescue-heavy]
     if: ${{ !cancelled() }}   # a crashed runner must not stop the report; its sites are listed as not scanned
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -152,12 +248,12 @@ jobs:
           path: ATS/workday-india-jobs/shards
 
       - name: Flag failed runners
-        if: ${{ needs.scrape.result != 'success' || needs.rescue.result != 'success' }}
-        run: echo "::warning::A scrape or rescue runner failed (scrape=${{ needs.scrape.result }}, rescue=${{ needs.rescue.result }}). The report is still published; sites of a missing scrape shard are listed as not scanned."
+        if: ${{ needs.scrape.result != 'success' || needs['scrape-heavy'].result != 'success' || needs.rescue.result != 'success' || needs['rescue-heavy'].result != 'success' }}
+        run: echo "::warning::A scrape or rescue runner failed (scrape=${{ needs.scrape.result }}, scrape-heavy=${{ needs['scrape-heavy'].result }}, rescue=${{ needs.rescue.result }}, rescue-heavy=${{ needs['rescue-heavy'].result }}). The report is still published; sites of a missing scrape shard are listed as not scanned."
 
       - name: Merge the shards into one Workday report
         working-directory: ATS/workday-india-jobs
-        run: python3 workday_india_jobs.py -k "$KEYWORDS" --merge-jobs shards --expect-shards 16
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --merge-jobs shards --expect-shards 16 --heavy "$HEAVY" --expect-heavy 4
 
       - name: Add report to site
         run: |
@@ -201,6 +297,6 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           gh cache list --key workday-details- --limit 1000 --json id,key,ref,createdAt \
-            | jq -r 'map(. + {shard: (.key | capture("^workday-details-(?<s>[0-9]+)-").s)})
+            | jq -r 'map(. + {shard: (.key | capture("^workday-details-(?<s>.+)-[0-9]+$").s)})
                      | group_by([.ref, .shard])[] | sort_by(.createdAt) | reverse | .[1:][] | .id' \
             | tee /dev/stderr | xargs -r -n1 gh cache delete
