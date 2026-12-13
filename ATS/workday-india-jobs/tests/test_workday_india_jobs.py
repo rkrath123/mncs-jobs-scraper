@@ -1037,6 +1037,21 @@ class RunAndOutput(unittest.IsolatedAsyncioTestCase):
             (Path(d) / "heavy-1.json").unlink()                                 # a heavy runner crashed
             jobs, failed = w.load_shards(d, 1, [ac, other], expect_heavy=2, heavy="accenture")
             self.assertEqual([(s.name, r) for s, r in failed], [("Accenture", w.SHARD_LOST)])   # not Acme
+    def test_report_banner_lists_failed_sites_with_their_error(self):
+        a = w.Site("Dell", "https://dell.wd1.myworkdayjobs.com/external", "dell", "wd1", "external")
+        b = w.Site("Visa", "https://visa.wd5.myworkdayjobs.com/Visa", "visa", "wd5", "Visa")
+        c = w.Site("Evil</script>", "https://e.wd1.myworkdayjobs.com/x", "e", "wd1", "x")
+        failed = [(a, "HTTP 422"), (b, w.PARTIAL + "HTTP 429"), (c, "HTTP 403"), (a, "HTTP 422")]
+        rows = w.failed_rows(failed)
+        self.assertEqual([(r["name"], r["reason"], r["permanent"]) for r in rows],
+                         [("Dell", "HTTP 422", True), ("Evil</script>", "HTTP 403", True),
+                          ("Visa", "partial: HTTP 429", False)])      # one row per site; 429 is temporary
+        self.assertIn("deactivated", rows[0]["meaning"])
+        page = w.render_html([], ["devops"], failed)
+        self.assertIn('id="failed"', page)
+        self.assertIn('"name": "Dell"', page)
+        self.assertNotIn("Evil</script>", page)                      # cannot close the script tag
+        self.assertIn("const FAILED = [];", w.render_html([], ["devops"]))   # no failures: banner stays hidden
 
     def test_missing_shard_file_is_reported_as_not_scanned(self):
         sites = [w.Site(f"T{i}", f"https://t{i}.wd1.myworkdayjobs.com/Careers", f"t{i}", "wd1", "Careers")
