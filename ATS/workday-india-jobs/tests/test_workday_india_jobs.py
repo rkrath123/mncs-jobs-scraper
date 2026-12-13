@@ -1007,6 +1007,20 @@ class RunAndOutput(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(sorted(set(probed)), ["accenture"])                       # both Accenture sites, not Acme
             self.assertEqual(sorted(set(searched)), ["kubernetes", "sre"])
 
+    def test_heavy_rescue_takes_over_only_what_its_own_heavy_runner_failed(self):
+        ac = w.Site("Accenture", "https://accenture.wd103.myworkdayjobs.com/ac", "accenture", "wd103", "ac")
+        other = w.Site("Acme", "https://acme.wd1.myworkdayjobs.com/c", "acme", "wd1", "c")
+        listed = [ac, other]
+        with tempfile.TemporaryDirectory() as d:
+            w.dump_shard([], [(ac, w.PARTIAL + "HTTP 500")], str(Path(d) / "heavy-0.json"))   # heavy runner 0 failed
+            w.dump_shard([], [], str(Path(d) / "heavy-1.json"))
+            w.dump_shard([], [(other, "HTTP 429")], str(Path(d) / "3.json"))
+            sites = lambda **kw: [s.name for s in w.sites_to_scan(self.args(Path(d) / "x.csv", rescue=d, **kw), listed)]  # noqa: E731
+            self.assertEqual(sites(heavy="accenture", keyword_shard="0/2"), ["Accenture"])
+            self.assertEqual(sites(heavy="accenture", keyword_shard="1/2"), [])         # runner 1 had nothing to redo
+            self.assertEqual(sites(heavy="accenture"), ["Acme"])                         # the normal rescue leaves it out
+            self.assertEqual(sites(), ["Accenture", "Acme"])
+
     def test_merge_expects_the_heavy_runners_and_merges_their_jobs(self):
         ac = w.Site("Accenture", "https://accenture.wd103.myworkdayjobs.com/ac", "accenture", "wd103", "ac")
         other = w.Site("Acme", "https://acme.wd1.myworkdayjobs.com/c", "acme", "wd1", "c")

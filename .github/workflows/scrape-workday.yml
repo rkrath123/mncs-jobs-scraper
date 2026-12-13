@@ -156,7 +156,7 @@ jobs:
 
       - name: Rescue shard ${{ matrix.shard }}/8
         working-directory: ATS/workday-india-jobs
-        run: python3 workday_india_jobs.py -k "$KEYWORDS" --rescue shards-in --shard ${{ matrix.shard }}/8 --max-minutes ${{ inputs.minutes }} --dump-jobs shards/rescue-${{ matrix.shard }}.json
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --rescue shards-in --heavy "$HEAVY" --shard ${{ matrix.shard }}/8 --max-minutes ${{ inputs.minutes }} --dump-jobs shards/rescue-${{ matrix.shard }}.json
 
       - uses: actions/upload-artifact@v4
         with:
@@ -164,9 +164,58 @@ jobs:
           path: ATS/workday-india-jobs/shards/rescue-${{ matrix.shard }}.json
           retention-days: 1
 
+  # Heavy runner I failed on a request (HTTP 500 / 429 / its time budget): it scans its quarter of the keywords again, with
+  # the details cache of its first pass (restored, so only the searches and the details that failed are requested).
+  # A heavy runner that did not fail has nothing to do and ends in seconds. The normal `rescue` leaves heavy sites out.
+  rescue-heavy:
+    needs: [scrape, scrape-heavy]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python3 -m pip install httpx
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          merge-multiple: true
+          path: ATS/workday-india-jobs/shards-in
+
+      - name: Restore details cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/mncs-jobs-scraper
+          key: workday-details-heavy-${{ matrix.shard }}-${{ github.run_id }}
+          restore-keys: |
+            workday-details-heavy-${{ matrix.shard }}-
+            workday-details-heavy-
+
+      - name: Rescue heavy sites, keywords ${{ matrix.shard }}/4
+        working-directory: ATS/workday-india-jobs
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --heavy "$HEAVY" --keyword-shard ${{ matrix.shard }}/4 --rescue shards-in --max-minutes ${{ inputs.minutes }} --cache-days 7 --dump-jobs shards/heavy-rescue-${{ matrix.shard }}.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-heavy-rescue-${{ matrix.shard }}
+          path: ATS/workday-india-jobs/shards/heavy-rescue-${{ matrix.shard }}.json
+          retention-days: 1
+
   # One job merges the shards, builds the report and publishes it.
   publish:
-    needs: [scrape, scrape-heavy, rescue]
+    needs: [scrape, scrape-heavy, rescue, rescue-heavy]
     if: ${{ !cancelled() }}   # a crashed runner must not stop the report; its sites are listed as not scanned
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -199,8 +248,8 @@ jobs:
           path: ATS/workday-india-jobs/shards
 
       - name: Flag failed runners
-        if: ${{ needs.scrape.result != 'success' || needs['scrape-heavy'].result != 'success' || needs.rescue.result != 'success' }}
-        run: echo "::warning::A scrape or rescue runner failed (scrape=${{ needs.scrape.result }}, scrape-heavy=${{ needs['scrape-heavy'].result }}, rescue=${{ needs.rescue.result }}). The report is still published; sites of a missing scrape shard are listed as not scanned."
+        if: ${{ needs.scrape.result != 'success' || needs['scrape-heavy'].result != 'success' || needs.rescue.result != 'success' || needs['rescue-heavy'].result != 'success' }}
+        run: echo "::warning::A scrape or rescue runner failed (scrape=${{ needs.scrape.result }}, scrape-heavy=${{ needs['scrape-heavy'].result }}, rescue=${{ needs.rescue.result }}, rescue-heavy=${{ needs['rescue-heavy'].result }}). The report is still published; sites of a missing scrape shard are listed as not scanned."
 
       - name: Merge the shards into one Workday report
         working-directory: ATS/workday-india-jobs

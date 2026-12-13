@@ -705,10 +705,11 @@ def pick_shard(sites: list[Site], value: str) -> list[Site]:
     return sites[idx::count]
 
 
-def rescue_sites(folder: str) -> list[Site]:
-    """The sites that failed for a reason another runner may not have, in the shard files of `folder`."""
+def rescue_sites(folder: str, only: str = "*.json") -> list[Site]:
+    """The sites that failed for a reason another runner may not have, in the shard files of `folder` (`only`: a
+    glob for some of the files, e.g. the one of a heavy runner)."""
     found: dict[str, Site] = {}
-    for f in sorted(Path(folder).expanduser().glob("*.json")):
+    for f in sorted(Path(folder).expanduser().glob(only)):
         for n, u, t, i, s, why in json.loads(f.read_text(encoding="utf-8"))["failed"]:
             if rescuable(why):
                 found[u] = Site(n, u, t, i, s)
@@ -721,26 +722,39 @@ def retryable(reason: str) -> bool:
     return r.startswith(("HTTP 429", "HTTP 5")) or r.endswith(("Timeout", "Error")) and not r.startswith("HTTP")
 
 
+def sites_to_scan(args: argparse.Namespace, listed: list[Site]) -> list[Site]:
+    """The sites this runner scans: its shard of the list, or of what a rescue takes over from the shard files.
+
+    --heavy NAMES: the normal runners leave those sites out (after the split, so the split of the others does not
+    move and their caches stay valid). With --keyword-shard I/N a runner scans nothing else; its rescue
+    (--rescue DIR) takes over only what heavy runner I reported as failed."""
+    rescue, heavy, kw_shard = getattr(args, "rescue", ""), getattr(args, "heavy", ""), getattr(args, "keyword_shard", "")
+    if rescue:
+        sites = rescue_sites(rescue, f"heavy-{parse_shard(kw_shard)[0]}.json" if heavy and kw_shard else "*.json")
+    else:
+        sites = listed
+    if args.company:
+        sites = [s for s in sites if named(s, args.company)]
+    if args.max_sites:
+        sites = sites[: args.max_sites]
+    if heavy and kw_shard and not rescue:   # a heavy runner: only those sites
+        sites = [s for s in sites if named(s, heavy)]
+    sites = pick_shard(sites, args.shard)  # every N-th site, so parallel runners (each with its own IP) split the list
+    if heavy and not kw_shard:   # a normal runner leaves the heavy sites to the heavy runners
+        sites = [s for s in sites if not named(s, heavy)]
+    return sites
+
+
 async def run(args: argparse.Namespace) -> tuple[list[Job], list[tuple[Site, str]]]:
     keywords = [k.strip() for k in args.keywords.split(",") if k.strip()]
     if not keywords:
         sys.exit("no keywords given")
 
-    rescue = getattr(args, "rescue", "")
     listed = load_sites(args.csv or str(ensure_local_csv(args.refresh_csv)))  # the whole list, also for a shard
-    sites = rescue_sites(rescue) if rescue else listed
-    if args.company:
-        sites = [s for s in sites if named(s, args.company)]
-    if args.max_sites:
-        sites = sites[: args.max_sites]
-    heavy, kw_shard = getattr(args, "heavy", ""), getattr(args, "keyword_shard", "")
-    if heavy and kw_shard:   # a heavy-site runner: only those sites, and only its share of the keywords
-        sites = [s for s in sites if named(s, heavy)]
-    sites = pick_shard(sites, args.shard)  # every N-th site, so parallel runners (each with its own IP) split the list
-    if heavy and not kw_shard:   # the normal runners leave the heavy sites to the heavy runners
-        sites = [s for s in sites if not named(s, heavy)]
+    sites = sites_to_scan(args, listed)
     log(f"{len(sites)} Workday sites | keywords={keywords} | match={args.match} | last {args.days or 'all'} days")
 
+    kw_shard = getattr(args, "keyword_shard", "")
     cache = None if args.no_cache else DetailCache(CACHE_PATH, ttl_days=args.cache_days)
     scraper = Scraper(keywords, args.match, args.concurrency, args.timeout, not args.no_details, args.days,
                       rate=args.rate, cache=cache, fetch_all_max=args.fetch_all_max, probe_days=args.probe_days,
@@ -1160,7 +1174,9 @@ def main() -> None:
                   if args.expect_shards or args.expect_heavy else None)
         jobs, failed = load_shards(args.merge_jobs, args.expect_shards, listed, args.expect_heavy, args.heavy)
     else:
-        rescued = [s.url for s in pick_shard(rescue_sites(args.rescue), args.shard)] if args.rescue else None
+        rescued = None
+        if args.rescue:   # the sites this run takes over: their earlier failure is replaced by this run's result
+            rescued = [s.url for s in sites_to_scan(args, load_sites(args.csv or str(ensure_local_csv(args.refresh_csv))))]
         jobs, failed = asyncio.run(run(args))
         if args.dump_jobs:
             dump_shard(jobs, failed, args.dump_jobs, rescued)
