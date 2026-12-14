@@ -604,8 +604,11 @@ def eightfold_pcsx(url, delay):
 
 
 def fetch_eightfold(c, a):
-    """Eightfold career sites: HSBC uses the 'apply' API; Eaton, Worley use 'pcsx' (set "api": "pcsx")."""
-    host, jobs = c["host"], {}
+    """Eightfold career sites: HSBC uses the 'apply' API; Eaton, Worley use 'pcsx' (set "api": "pcsx").
+    A site whose job page shows another date than postedTs / t_create names it: "date_field" (a field of
+    the search result, e.g. Worley's creationTs) or "detail_date" (a custom_JD.data_fields entry that only the
+    job's own record carries, e.g. HSBC's postingStartDate: one extra request per matching job)."""
+    host, jobs, detail_dates = c["host"], {}, {}
     pcsx = c.get("api") == "pcsx"
     # A rate-limited site (Microsoft) gets ONE search for all keywords joined with OR (about 5 requests
     # instead of 2-3 per keyword); the keyword of each job is then read from its title.
@@ -629,8 +632,21 @@ def fetch_eightfold(c, a):
                 locs = "; ".join(p.get("locations") or [p.get("location", "")])
                 if not loc_ok(locs, a):
                     continue
-                ts = p.get("postedTs") or p.get("t_create")
+                ts = p.get(c.get("date_field", "postedTs")) or p.get("postedTs") or p.get("t_create")
                 created = date.fromtimestamp(ts) if ts else None
+                if c.get("detail_date"):
+                    if p["id"] not in detail_dates:
+                        try:
+                            rec = http_json(f"https://{host}/api/apply/v2/jobs/{p['id']}?domain={c['domain']}",
+                                            retries=2)
+                            fields = (rec.get("custom_JD") or {}).get("data_fields") or {}
+                            shown = (fields.get(c["detail_date"]) or [""])[0]
+                            detail_dates[p["id"]] = iso_date(shown)
+                        except Exception as e:  # keep the list's date for this job
+                            log.debug("posting date fetch failed for %s: %s", p["id"], e)
+                            detail_dates[p["id"]] = ""
+                    if detail_dates[p["id"]]:
+                        created = date.fromisoformat(detail_dates[p["id"]])
                 url = (p.get("canonicalPositionUrl")
                        or f"https://{host}{p.get('positionUrl') or '/careers/job/' + str(p['id'])}")
                 for t in ((kw_hits(p["name"], a) or [UNION_TERM]) if union else [term]):
@@ -1033,8 +1049,19 @@ def fetch_atlassian(c, a):
 
 # --------------------------------------------------------------------------- Avature
 AVATURE_ARTICLE_RE = re.compile(r"<article\b[^>]*>(.*?)(?=<article\b|</section>|\Z)", re.S)
-AVATURE_LINK_RE = re.compile(r'<a\b[^>]*href="([^"]*/JobDetail/[^"]*)"[^>]*>(.*?)</a>', re.S)
-AVATURE_POSTED_RE = re.compile(r"(?:Date )?Posted:?\s*(\d{1,2}-[A-Za-z]{3}-\d{4})")
+AVATURE_LINK_RE = re.compile(r'<a\b[^>]*href="([^"]*/JobDetail[/?][^"]*)"[^>]*>(.*?)</a>', re.S)
+# "Date Posted 17-Apr-2026", "Posted since 12-Oct-2026" (Siemens), "Date 14-Oct-2026" (Macquarie)
+AVATURE_POSTED_RE = re.compile(r"(?:(?:Date )?Posted(?: since)?:?|\bDate)\s*(\d{1,2}-[A-Za-z]{3}-\d{4})")
+
+
+def avature_key(url):
+    """A posting's identity: its URL without the query, except '/JobDetail?jobId=24493' where the query is the id."""
+    return url if "jobId=" in url else url.split("?")[0]
+
+
+def avature_id(key):
+    m = re.search(r"jobId=(\d+)", key)
+    return m.group(1) if m else key.rstrip("/").rsplit("/", 1)[-1]
 
 
 def avature_date(text):
@@ -1052,7 +1079,9 @@ def avature_posting(url):
     page = http_text(url)
     text = strip_tags(page)
     m = re.search(r"Country\s+(.+?)\s+(?:City|State|Location)\s+(.+?)\s+(?:Date Posted|Job Category)", text)
-    return ((", ".join(g.strip() for g in (m.group(2), m.group(1))) if m else ""),
+    loc = (", ".join(g.strip() for g in (m.group(2), m.group(1))) if m
+           else (re.search(r"[Ll]ocations?\s+(.+?)\s+Job ID", text) or [None, ""])[1].strip())  # Macquarie
+    return (loc,
             avature_date(text) or page_posted(page))
 
 
@@ -1073,7 +1102,7 @@ def avature_feed(base, query, limit=100):
                 day = parsedate_to_datetime(pub).date()
             except (TypeError, ValueError):
                 continue
-            jid = link.split("?")[0].rstrip("/").rsplit("/", 1)[-1]
+            jid = avature_id(avature_key(link))
             if jid and jid not in dates:
                 dates[jid], new = day, new + 1
         if not new:
@@ -1097,22 +1126,22 @@ def fetch_avature(c, a):
             for block in AVATURE_ARTICLE_RE.findall(page):
                 link = AVATURE_LINK_RE.search(block)
                 url = htmllib.unescape(link.group(1)) if link else ""
-                if not url or url.split("?")[0] in seen:
+                if not url or avature_key(url) in seen:
                     continue
-                seen.add(url.split("?")[0])
+                seen.add(avature_key(url))
                 loc = strip_tags((re.search(r'class="list-item-location"[^>]*>(.*?)</span>', block, re.S)
                                   or re.search(r'article__header__text__subtitle">\s*<span>(.*?)</span>',
                                                block, re.S) or [None, ""])[1])
                 rows.append((block, url, strip_tags(link.group(2)), loc))
             todo = [u for b, u, _, loc in rows
                     if (not loc or (loc_ok(loc, a) and not avature_date(strip_tags(b))))
-                    and u.split("?")[0] not in details]
+                    and avature_key(u) not in details]
             if todo:  # no location or date in the list: read the posting pages (in parallel)
                 with cf.ThreadPoolExecutor(8) as ex:
                     for u, res in zip(todo, ex.map(avature_posting, todo)):
-                        details[u.split("?")[0]] = res
+                        details[avature_key(u)] = res
             for block, url, title, loc in rows:
-                key = url.split("?")[0]
+                key = avature_key(url)
                 posted = avature_date(strip_tags(block))
                 if key in details:
                     found_loc, found = details[key]
@@ -1122,15 +1151,50 @@ def fetch_avature(c, a):
                 if not posted:  # EA: only the RSS feed has the date
                     if feed is None:
                         feed = avature_feed(base, term + " " + a.country, a.max_per_term)
-                    posted = feed.get(key.rstrip("/").rsplit("/", 1)[-1])
+                    posted = feed.get(avature_id(key))
                 body = re.search(r'article__content">(.*?)</div>', block, re.S)
                 merge(jobs, make_job(c["name"], "avature", title, loc,
                                      posted.isoformat() if posted else "",
                                      (date.today() - posted).days if posted else None,
-                                     url, key.rstrip("/").rsplit("/", 1)[-1], term,
+                                     url, avature_id(key), term,
                                      text=strip_tags(body.group(1)) if body else ""))
             offset += len(rows)
             if not rows:
+                break
+    return list(jobs.values())
+
+
+# --------------------------------------------------------------------------- Avature "folder" portal (Siemens Energy)
+AVATURE_FOLDER_RE = re.compile(r'<article class="article article--result">(.*?)(?=<article class="article article--result">|</section>|\Z)', re.S)
+
+
+def fetch_avature_folder(c, a):
+    """Siemens Energy's Omterra marketplace: an Avature portal whose search lives at <base>/Jobs/<query>
+    (20 per page, folderOffset) and whose result cards carry location, 'Date Posted' and a summary."""
+    base, jobs = c["base"].rstrip("/"), {}
+    for term in a.keywords:
+        offset = 0
+        while offset < a.max_per_term:
+            page = http_text(f"{base}/Jobs/{urllib.parse.quote(term + ' ' + a.country)}"
+                             f"?listFilterMode=1&folderRecordsPerPage=20&folderOffset={offset}")
+            blocks = AVATURE_FOLDER_RE.findall(page)
+            for block in blocks:
+                link = re.search(r'<a\b[^>]*href="([^"]*/FolderDetail/[^"]*/(\d+))"[^>]*>(.*?)</a>', block, re.S)
+                if not link:
+                    continue
+                loc = strip_tags((re.search(r'article__header__text__location">(.*?)</p>', block, re.S)
+                                  or [None, ""])[1])
+                if not loc_ok(loc, a):
+                    continue
+                posted = avature_date(strip_tags(block))
+                body = re.search(r'article__header__text__description">(.*?)</p>', block, re.S)
+                merge(jobs, make_job(c["name"], "avature", strip_tags(link.group(3)), loc,
+                                     posted.isoformat() if posted else "",
+                                     (date.today() - posted).days if posted else None,
+                                     htmllib.unescape(link.group(1)), link.group(2), term,
+                                     text=strip_tags(body.group(1)) if body else ""))
+            offset += len(blocks)
+            if not blocks:
                 break
     return list(jobs.values())
 
@@ -1382,13 +1446,85 @@ def fetch_sap(c, a):
     return list(jobs.values())
 
 
+# --------------------------------------------------------------------------- Coveo (SLB)
+def fetch_coveo(c, a):
+    """Sites whose job list is a Coveo search (SLB). The page carries the public search token and the
+    index source in hidden inputs. There is no keyword search, so every job of the country is read
+    and matched on title and description."""
+    page = http_text(c["page"])
+    val = {k: (re.search(r'id="%s"\s+value="([^"]*)"' % k, page) or [None, ""])[1]
+           for k in ("organizationId", "accessToken", "searchHub", "searchsource")}
+    if not (val["organizationId"] and val["accessToken"]):
+        raise ValueError("Coveo token not found on " + c["page"])
+    url = f"https://{val['organizationId']}.org.coveo.com/rest/search/v2"
+    hdr = {"Authorization": "Bearer " + val["accessToken"]}
+    jobs, first = {}, 0
+    while True:
+        data = http_json(url, {"q": "", "cq": '@source=="%s"' % val["searchsource"],
+                               "searchHub": val["searchHub"], "aq": '@country=="%s"' % a.country,
+                               "numberOfResults": 100, "firstResult": first}, hdr)
+        res = data.get("results", [])
+        for r in res:
+            raw = r.get("raw") or {}
+            link = (r.get("clickUri") or "").split()[0] if r.get("clickUri") else ""
+            title = r.get("title") or raw.get("title") or ""
+            if not link or not title:
+                continue
+            ms = raw.get("jobposteddate")
+            posted = date.fromtimestamp(int(ms) / 1000).isoformat() if ms else ""
+            loc = ", ".join(x for x in (raw.get("city"), a.country) if x)
+            text = strip_tags(raw.get("description") or r.get("excerpt") or "")
+            jid = (re.search(r"id=([^&]+)", link) or [None, ""])[1]
+            for term in kw_hits(f"{title} {text}", a):
+                merge(jobs, make_job(c["name"], "coveo", title, loc, posted, age_from_iso(posted),
+                                     link, jid, term, text=text))
+        first += len(res)
+        if not res or first >= data.get("totalCount", 0) or first >= 2000:
+            break
+    return list(jobs.values())
+
+
+# --------------------------------------------------------------------------- AtkinsRéalis (ConnectID)
+def fetch_connectid(c, a):
+    """AtkinsRéalis: careers.atkinsrealis.com is a single-page app over a token-protected JSON API.
+    There is no keyword search, so every job of the country is read and matched locally. The posting
+    date is created_at (the job page's datePosted); start_date is the Workday effective date."""
+    site = c["site"]  # https://careers.atkinsrealis.com
+    api = c["api"]  # https://atkinsats-prod-api.connectid.cloud/api/jobs
+    hdr = {"Origin": site, "Referer": site + "/"}
+    hdr["Authorization"] = "Bearer " + http_json(f"{api}/token", None, hdr)["token"]
+    jobs, page = {}, 1
+    while True:
+        data = http_json(f"{api}/jobs", {"limit": 100, "page": page, "language": "en",
+                                         "location_paths": [a.country]}, hdr)
+        for j in data.get("jobs", []):
+            title, rid = j.get("job_posting_title") or "", j.get("job_requisition_id") or ""
+            if not title or not rid:
+                continue
+            slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+            link = f"{site}/en/jobs/{slug}-{rid.lower()}"
+            posted = (j.get("created_at") or j.get("start_date") or "")[:10]
+            loc = ", ".join(x for x in (j.get("cities"), j.get("countries")) if x)
+            text = strip_tags(" ".join(j.get(k) or "" for k in (
+                "job_overview", "job_responsibilities", "person_requirements")))
+            for term in kw_hits(f"{title} {text}", a):
+                merge(jobs, make_job(c["name"], "connectid", title, loc, posted, age_from_iso(posted),
+                                     link, rid, term, text=text))
+        if page >= (data.get("meta") or {}).get("totalPages", 1) or page >= 50:
+            break
+        page += 1
+    return list(jobs.values())
+
+
 FETCHERS = {"workday": fetch_workday, "oracle": fetch_oracle, "greenhouse": fetch_greenhouse,
             "jibe": fetch_jibe, "sf_rss": fetch_sf_rss, "eightfold": fetch_eightfold,
             "phenom": fetch_phenom, "goldman": fetch_goldman, "radancy": fetch_radancy,
             "icims": fetch_icims, "brassring": fetch_brassring, "deshaw": fetch_deshaw,
             "smartrecruiters": fetch_smartrecruiters, "lever": fetch_lever, "bofa": fetch_bofa,
             "amazon": fetch_amazon, "atlassian": fetch_atlassian, "avature": fetch_avature,
-            "cornerstone": fetch_cornerstone, "apple": fetch_apple, "taleo": fetch_taleo, "google": fetch_google, "meta": fetch_meta, "ibm": fetch_ibm, "sap": fetch_sap}
+            "cornerstone": fetch_cornerstone, "apple": fetch_apple, "taleo": fetch_taleo, "google": fetch_google, "meta": fetch_meta, "ibm": fetch_ibm, "sap": fetch_sap,
+            "coveo": fetch_coveo, "connectid": fetch_connectid,
+            "avature_folder": fetch_avature_folder}
 
 
 # --------------------------------------------------------------------------- state / output
@@ -1445,7 +1581,9 @@ def add_skills(jobs, a, state=None):
         if j["detail"] and not j["text"] and j["url"] not in cache:
             try:
                 d_host = urllib.parse.urlsplit(j["detail"]).netloc
-                data = http_json(j["detail"], headers={"Origin": f"https://{d_host}"}, retries=2, timeout=10)
+                # an undated job gets more retries: this page is its only source of a posting date
+                data = http_json(j["detail"], headers={"Origin": f"https://{d_host}"},
+                                 retries=2 if j["posted"] else 5, timeout=10)
                 if "jobPostingInfo" in data:  # Workday
                     info = data["jobPostingInfo"]
                     j["text"] = strip_tags(info.get("jobDescription", ""))
@@ -1482,25 +1620,72 @@ def add_skills(jobs, a, state=None):
             j["relevance"] = "title"
 
 
-def dump_jobs(path, jobs, n_sites, errors):
-    """Shard result for --merge-jobs: jobs without their (large) description text."""
+def dump_jobs(path, jobs, n_sites, errors, rescued=None):
+    """Shard result for --merge-jobs: jobs without their (large) description text. `rescued` (a --rescue run):
+    the sites it scanned again, whose earlier failure is replaced by this file's result."""
     out = [{**{k: v for k, v in j.items() if k not in ("text", "detail")},
             "matched": sorted(j["matched"]), **({"_sk": sorted(j["_sk"])} if "_sk" in j else {})} for j in jobs]
+    data = {"sites": n_sites, "errors": errors, "jobs": out}
+    if rescued is not None:
+        data["rescued"] = rescued
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps({"sites": n_sites, "errors": errors, "jobs": out}, ensure_ascii=False),
-                    encoding="utf-8")
+    path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
 
 
-def load_shards(folder):
-    """Read what dump_jobs wrote; the same job found by two shards is merged."""
-    merged, n_sites, errors = {}, 0, {}
+def is_retryable_error(err):
+    """False for answers another attempt cannot change (site gone, private, down for maintenance)."""
+    return not any(code in err for code in ("HTTP Error 400", "HTTP Error 401", "HTTP Error 403", "HTTP Error 404",
+                                            "HTTP Error 422", "DNS lookup failed", "nodename nor servname",
+                                            "Name or service not known", "site is down for maintenance"))
+
+
+SHARD_LOST = "shard did not finish (its runner failed)"  # error of the sites of a missing shard file
+
+
+def shard_tasks(tasks, idx, count):
+    """The tasks of shard idx/count: every count-th one of the sorted list."""
+    return [t for i, t in enumerate(sorted(tasks, key=lambda t: (t[0], t[1]["name"]))) if i % count == idx]
+
+
+def lost_shards(folder, tasks, expect):
+    """{company name: SHARD_LOST} for the sites of the shards 0..expect-1 that have no result file `I.json`
+    (their runner crashed or timed out)."""
+    lost = {}
+    for i in range(expect):
+        if not (folder / f"{i}.json").exists():
+            names = [c["name"] for _k, c in shard_tasks(tasks, i, expect)]
+            print(f"WARNING: shard {i}/{expect} has no result file; its {len(names)} sites are listed as failed",
+                  file=sys.stderr)
+            lost.update(dict.fromkeys(names, SHARD_LOST))
+    return lost
+
+
+def rescue_names(folder, tasks, expect=0):
+    """The companies a --rescue run takes over: those that failed in the shard files of `folder` with an error
+    another runner may not get (rate limit, timeout, 5xx), and those of a missing shard file."""
+    failed = lost_shards(folder, tasks, expect)
+    for f in sorted(folder.glob("*.json")):
+        failed.update(json.loads(f.read_text(encoding="utf-8"))["errors"])
+    return {n for n, err in failed.items() if is_retryable_error(err)}
+
+
+def load_shards(folder, tasks=(), expect=0):
+    """Read what dump_jobs wrote; the same job found by two shards is merged.
+
+    A site that a --rescue run scanned again takes that run's result, not its first error. With `expect` = N, a
+    missing `I.json` (its runner crashed) does not stop the report: its sites are listed as failed (`tasks`: all)."""
+    merged, n_sites, errors, first_errors, rescued = {}, 0, {}, {}, set()
     files = sorted(folder.glob("*.json"))
-    if not files:
+    if not files and not expect:
         sys.exit(f"No shard files (*.json) in {folder}")
     for f in files:
         d = json.loads(f.read_text(encoding="utf-8"))
-        n_sites += d["sites"]
-        errors.update(d["errors"])
+        if "rescued" in d:   # its sites are already counted by the shard they failed in
+            rescued.update(d["rescued"])
+            errors.update(d["errors"])
+        else:
+            n_sites += d["sites"]
+            first_errors.update(d["errors"])
         for j in d["jobs"]:
             j["matched"] = set(j["matched"])
             if "_sk" in j:
@@ -1508,6 +1693,10 @@ def load_shards(folder):
             j.setdefault("text", "")
             j.setdefault("detail", "")
             merge(merged, j)
+    lost = lost_shards(folder, tasks, expect)
+    n_sites += len(lost)
+    first_errors.update(lost)
+    errors.update({n: e for n, e in first_errors.items() if not (n in rescued and is_retryable_error(e))})
     return list(merged.values()), n_sites, errors
 
 
@@ -1752,6 +1941,13 @@ def main(sector, config, output_dir):
     ap.add_argument("--merge-jobs", default="", metavar="DIR",
                     help="do not scrape: read the *.json files that --dump-jobs wrote into DIR, "
                          "then update the state and write the reports as usual")
+    ap.add_argument("--rescue", default="", metavar="DIR",
+                    help="scan again only the sites that failed with a temporary error (rate limit, timeout, 5xx) "
+                         "in the shard files of DIR, on this runner (a new IP address); use with --dump-jobs, "
+                         "and --shard I/N to split them over several runners")
+    ap.add_argument("--expect-shards", type=int, default=0, metavar="N",
+                    help="with --rescue / --merge-jobs: the number of shards of the scan; the sites of a shard "
+                         "without its result file (runner crashed) are rescued, or listed as failed")
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args()
     a.sector = sector
@@ -1772,10 +1968,16 @@ def main(sector, config, output_dir):
              if not wanted or any(w in c["name"].lower() for w in wanted)]
     manual = [m for m in cfg.get("manual", [])
               if not wanted or any(w in m["name"].lower() for w in wanted)]
+    if a.rescue:
+        if not a.dump_jobs:
+            ap.error("--rescue needs --dump-jobs")
+        names = rescue_names(Path(a.rescue), tasks, a.expect_shards)
+        print(f"{len(names)} site(s) to rescue", file=sys.stderr)
+        tasks = [t for t in tasks if t[1]["name"] in names]
     if a.shard:
         idx, count = (int(x) for x in a.shard.split("/"))
-        tasks = [t for i, t in enumerate(sorted(tasks, key=lambda t: (t[0], t[1]["name"]))) if i % count == idx]
-    if not tasks and not a.merge_jobs:
+        tasks = shard_tasks(tasks, idx, count)
+    if not tasks and not a.merge_jobs and not a.rescue:   # a rescue with nothing to do is fine
         sys.exit("No companies matched.")
 
     out_root = Path(a.output_dir)
@@ -1784,7 +1986,7 @@ def main(sector, config, output_dir):
     skills_key = ",".join(sorted(x.lower() for x in a.skills))
     sector_of = {c["name"]: c["sector"] for k in FETCHERS for c in cfg.get(k, []) if c.get("sector")}
     if a.merge_jobs:
-        jobs, n_sites, errors = load_shards(Path(a.merge_jobs))
+        jobs, n_sites, errors = load_shards(Path(a.merge_jobs), tasks, a.expect_shards)
         failed = sorted(errors)
     else:
         merged = {}
@@ -1807,14 +2009,6 @@ def main(sector, config, output_dir):
             return errors
 
         errors = run(tasks)
-        def is_retryable_error(err_str):
-            if any(code in err_str for code in ("HTTP Error 400", "HTTP Error 401", "HTTP Error 403",
-                                                "HTTP Error 404", "HTTP Error 422", "DNS lookup failed",
-                                                "nodename nor servname", "Name or service not known",
-                                                "site is down for maintenance")):
-                return False
-            return True
-
         for attempt in range(a.retry_failed):
             retryable = {name: err for name, err in errors.items() if is_retryable_error(err)}
             if not retryable:
@@ -1849,7 +2043,8 @@ def main(sector, config, output_dir):
         jobs = [j for j in jobs if not a.title_only or j["relevance"] == "title"]
         n_sites = len(tasks)
         if a.dump_jobs:
-            dump_jobs(Path(a.dump_jobs), jobs, n_sites, errors)
+            dump_jobs(Path(a.dump_jobs), jobs, n_sites, errors,
+                      sorted({c["name"] for _k, c in tasks}) if a.rescue else None)
             print(f"{n_sites} sites scanned, {len(errors)} failed, {len(jobs)} job(s) written to {a.dump_jobs}.")
             return
 

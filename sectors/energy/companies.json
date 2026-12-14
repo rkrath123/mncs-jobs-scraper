@@ -257,6 +257,11 @@
    "name": "First Solar",
    "host": "fa-esbv-saasfaprod1.fa.ocs.oraclecloud.com",
    "site": "CX_2001"
+  },
+  {
+   "name": "Weatherford",
+   "host": "fa-exmi-saasfaprod1.fa.ocs.oraclecloud.com",
+   "site": "CX"
   }
  ],
  "sf_rss": [
@@ -320,7 +325,8 @@
    "name": "Worley",
    "host": "jobs.worley.com",
    "domain": "worley.com",
-   "api": "pcsx"
+   "api": "pcsx",
+   "date_field": "creationTs"
   },
   {
    "name": "Fluor",
@@ -348,39 +354,39 @@
  ],
  "manual": [
   {
-   "name": "SLB",
-   "platform": "In-house (no public API found)",
-   "url": "https://careers.slb.com/job-listing"
-  },
-  {
    "name": "TotalEnergies",
-   "platform": "Avature (not supported yet)",
+   "platform": "Avature, different page layout. Checked every posting on 2026-12: none is in India, so nothing to scrape",
    "url": "https://totalenergies.avature.net/en_US/careers/SearchJobs"
   },
   {
    "name": "Jacobs",
-   "platform": "Avature (not supported yet)",
+   "platform": "Own site blocked by an AWS WAF bot challenge (no Workday or Avature tenant found); not scrapable",
    "url": "https://careers.jacobs.com/en_US/careers/SearchJobs"
-  },
-  {
-   "name": "Siemens Energy",
-   "platform": "In-house (site unreachable from scraper)",
-   "url": "https://jobs.siemens-energy.com"
-  },
+  }
+ ],
+ "avature": [
   {
    "name": "Siemens",
-   "platform": "In-house (site unreachable from scraper)",
-   "url": "https://jobs.siemens.com"
-  },
+   "base": "https://jobs.siemens.com/en_US/externaljobs"
+  }
+ ],
+ "coveo": [
   {
-   "name": "Weatherford",
-   "platform": "Unknown (blocks bots)",
-   "url": "https://careers.weatherford.com"
-  },
+   "name": "SLB",
+   "page": "https://careers.slb.com/job-listing"
+  }
+ ],
+ "connectid": [
   {
    "name": "AtkinsRéalis",
-   "platform": "In-house (no public API found)",
-   "url": "https://careers.atkinsrealis.com/en/search-jobs"
+   "site": "https://careers.atkinsrealis.com",
+   "api": "https://atkinsats-prod-api.connectid.cloud/api/jobs"
+  }
+ ],
+ "avature_folder": [
+  {
+   "name": "Siemens Energy",
+   "base": "https://jobs.omterra.com/en_US/jobs"
   }
  ]
 }

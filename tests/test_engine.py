@@ -12,7 +12,7 @@ import urllib.error
 import urllib.parse
 from argparse import Namespace
 from contextlib import redirect_stderr, redirect_stdout
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from unittest import mock
 
@@ -314,6 +314,25 @@ class NewPlatforms(unittest.TestCase):
         self.assertEqual(next(j for j in jobs if j["job_id"] == "3")["location"], "Bengaluru, India")
         self.assertEqual(next(j for j in jobs if j["job_id"] == "1")["posted"], "2026-11-02")
 
+    def test_avature_jobid_links_and_posted_since_dates(self):
+        # Macquarie: '/JobDetail?jobId=N' (every posting would collapse into one without the query) and
+        # 'Additional office locations <city> Job ID N Date 14-Oct-2026'; Siemens: 'Posted since 12-Oct-2026'
+        listing = """<article class="article"><div class="article__header">
+            <a href="https://x.avature.net/careers/JobDetail?jobId=11">Eng A</a></div></article>
+            <article class="article"><div class="article__header">
+            <a href="https://x.avature.net/careers/JobDetail?jobId=12">Eng B</a></div></article>"""
+        pages = {"11": "<p>Additional office locations Hyderabad Job ID 11 Date 14-Oct-2026 Permanent</p>",
+                 "12": "<p>Additional office locations Sydney Job ID 12 Date 15-Oct-2026 Permanent</p>"}
+
+        def fake(url, *a, **k):
+            if "SearchJobs" in url:
+                return listing if "jobOffset=0" in url else ""
+            return pages[url.rsplit("=", 1)[-1]]
+        with mock.patch.object(je, "http_text", fake):
+            jobs = je.fetch_avature({"name": "X", "base": "https://x.avature.net/careers"}, args())
+        self.assertEqual([(j["job_id"], j["location"], j["posted"]) for j in jobs], [("11", "Hyderabad", "2026-10-14")])
+        self.assertEqual(je.avature_date("Job ID 525375 Posted since 12-Oct-2026 Organization"), date(2026, 10, 12))
+
     def test_posting_date_is_read_when_the_list_has_none(self):
         # Tesco-style avature list without a date, iCIMS list without a date: the posting page has JSON-LD
         ld = '<script type="application/ld+json">{"datePosted": "2026-07-24T00:00:00+00:00"}</script>'
@@ -456,6 +475,69 @@ class PostingDates(unittest.TestCase):
         self.assertEqual(default[0]["posted"], date.today().isoformat())
         self.assertEqual(fixed[0]["posted"], "2026-10-21")
 
+    def test_coveo_reads_token_from_page_and_posted_date_from_epoch_ms(self):
+        page = ('<input type="hidden" id="organizationId" value="org1" />'
+                '<input type="hidden" id="accessToken" value="tok" />'
+                '<input type="hidden" id="searchHub" value="Hub" />'
+                '<input type="hidden" id="searchsource" value="Src - Prod" />')
+        ms = int(datetime(2026, 11, 20, 12).timestamp() * 1000)
+        res = {"totalCount": 2, "results": [
+            {"title": "SRE Engineer", "clickUri": "https://careers.x.com/jobdescription.aspx?id=EF1-en_US 1",
+             "raw": {"jobposteddate": str(ms), "city": "Pune", "description": "<![CDATA[ Kubernetes ]]>"}},
+            {"title": "Cook", "clickUri": "https://careers.x.com/jobdescription.aspx?id=EF2-en_US",
+             "raw": {"jobposteddate": str(ms), "city": "Pune"}}]}
+        seen = []
+
+        def fake(url, body=None, headers=None, **k):
+            seen.append((url, body, headers))
+            return res
+        a = args(keywords=["sre"], max_per_term=20)
+        with mock.patch.object(je, "http_text", lambda *x, **k: page), mock.patch.object(je, "http_json", fake):
+            jobs = je.fetch_coveo({"name": "SLB", "page": "https://careers.x.com/jobs"}, a)
+        self.assertEqual(seen[0][0], "https://org1.org.coveo.com/rest/search/v2")
+        self.assertEqual(seen[0][2], {"Authorization": "Bearer tok"})
+        self.assertEqual(seen[0][1]["cq"], '@source=="Src - Prod"')
+        self.assertEqual(len(jobs), 1)
+        self.assertEqual((jobs[0]["posted"], jobs[0]["location"]), ("2026-11-20", "Pune, India"))
+        self.assertEqual(jobs[0]["url"], "https://careers.x.com/jobdescription.aspx?id=EF1-en_US")
+
+    def test_connectid_uses_created_at_and_builds_slug_url(self):
+        job = {"job_posting_title": "SRE / Platform Engineer (Cloud)", "job_requisition_id": "R-1",
+               "cities": "Mumbai", "countries": "India", "created_at": "2026-09-15T07:03:50.733Z",
+               "start_date": "2026-09-01T00:00:00.000Z", "job_overview": "<p>Kubernetes</p>"}
+
+        def fake(url, body=None, headers=None, **k):
+            if url.endswith("/token"):
+                return {"token": "T"}
+            self.assertEqual(headers["Authorization"], "Bearer T")
+            self.assertEqual(body["location_paths"], ["India"])
+            return {"jobs": [job], "meta": {"totalPages": 1}}
+        a = args(keywords=["sre"], max_per_term=20)
+        cfg = {"name": "AtkinsRéalis", "site": "https://careers.x.com", "api": "https://api.x.com/api/jobs"}
+        with mock.patch.object(je, "http_json", fake):
+            jobs = je.fetch_connectid(cfg, a)
+        self.assertEqual(jobs[0]["posted"], "2026-09-15")
+        self.assertEqual(jobs[0]["url"], "https://careers.x.com/en/jobs/sre-platform-engineer-cloud-r-1")
+        self.assertEqual(jobs[0]["location"], "Mumbai, India")
+
+    def test_avature_folder_reads_cards_and_filters_country(self):
+        def card(title, loc, ref, posted):
+            return (f'<article class="article article--result"><a href="https://j.x/en_US/jobs/FolderDetail/{title}/{ref}">'
+                    f'{title}</a><p class="article__header__text__location"> {loc} </p>'
+                    f'<span><strong>Date Posted:</strong> {posted}</span>'
+                    f'<p class="article__header__text__description">Kubernetes work</p></article>')
+        page = card("SRE", "Pune, India", 11, "19-Nov-2026") + card("SRE-DE", "Berlin, Germany", 12, "19-Nov-2026")
+        calls = []
+
+        def fake(url, *a, **k):
+            calls.append(url)
+            return page if "folderOffset=0" in url else ""
+        with mock.patch.object(je, "http_text", fake):
+            jobs = je.fetch_avature_folder({"name": "Siemens Energy", "base": "https://j.x/en_US/jobs"},
+                                           args(keywords=["sre"], max_per_term=40))
+        self.assertEqual([(j["title"], j["posted"], j["job_id"]) for j in jobs], [("SRE", "2026-11-19", "11")])
+        self.assertIn("/Jobs/sre%20India?listFilterMode=1", calls[0])
+
     def test_relative_workday_age_is_shown_as_a_date(self):
         def fetcher(c, a):
             return [je.make_job(c["name"], "workday", "DevOps", "Pune", "6 Days Ago", 6, f"https://x/{c['name']}", 1,
@@ -550,6 +632,38 @@ class RateLimitedEightfold(unittest.TestCase):
         self.assertEqual(by_url["https://ms/1"]["matched"], {"sre"})
         self.assertEqual(by_url["https://ms/1"]["relevance"], "title")
         self.assertEqual(by_url["https://ms/2"]["matched"], {je.UNION_TERM})
+
+    def _apply_api(self, detail_ok=True):
+        t_create = int(datetime(2026, 12, 1, 12).timestamp())
+        creation = int(datetime(2026, 10, 5, 12).timestamp())
+        pos = [{"id": 7, "name": "SRE", "locations": ["Pune, India"], "t_create": t_create,
+                "creationTs": creation, "canonicalPositionUrl": "https://h/7"}]
+
+        def fake(url, *x, **k):
+            if "/jobs/7" in url:
+                if not detail_ok:
+                    raise OSError("boom")
+                return {"custom_JD": {"data_fields": {"postingStartDate": ["14 December 2026"]}}}
+            return {"count": 1, "positions": pos}
+        return fake
+
+    def test_date_field_names_another_field_of_the_search_result(self):
+        c = {"name": "Worley", "host": "h", "domain": "d", "date_field": "creationTs"}
+        with mock.patch.object(je, "http_json", side_effect=self._apply_api()):
+            jobs = je.fetch_eightfold(c, args(keywords=["sre"]))
+        self.assertEqual(jobs[0]["posted"], "2026-10-05")
+
+    def test_detail_date_reads_the_date_the_job_page_shows(self):
+        c = {"name": "HSBC", "host": "h", "domain": "d", "detail_date": "postingStartDate"}
+        with mock.patch.object(je, "http_json", side_effect=self._apply_api()):
+            jobs = je.fetch_eightfold(c, args(keywords=["sre"]))
+        self.assertEqual(jobs[0]["posted"], "2026-12-14")
+
+    def test_detail_date_falls_back_to_list_date_when_detail_fails(self):
+        c = {"name": "HSBC", "host": "h", "domain": "d", "detail_date": "postingStartDate"}
+        with mock.patch.object(je, "http_json", side_effect=self._apply_api(detail_ok=False)):
+            jobs = je.fetch_eightfold(c, args(keywords=["sre"]))
+        self.assertEqual(jobs[0]["posted"], "2026-12-01")
 
 
 class Pacing(unittest.TestCase):
@@ -713,6 +827,75 @@ class MainRun(unittest.TestCase):
         self.assertEqual(sorted(r["company"] for r in rows), ["Good", "Third"])
         self.assertEqual({r["company"]: r["sector"] for r in rows}, {"Good": "fintech", "Third": "energy"})
 
+    def run_shards(self, d, cfg, runs, fetcher):
+        """Run main once per argv of `runs` (each a list of flags); return the output of the last one."""
+        out = io.StringIO()
+        for argv in runs:
+            out = io.StringIO()
+            with mock.patch.object(sys, "argv", ["prog", "--config", str(cfg), "--output-dir", str(Path(d) / "out"),
+                                                 "--show-all", "--retry-failed", "0", "--keywords", "devops"] + argv), \
+                    mock.patch.dict(je.FETCHERS, {"workday": fetcher}), \
+                    redirect_stdout(out), redirect_stderr(io.StringIO()):
+                je.main("Test", str(cfg), str(Path(d) / "out"))
+        return out.getvalue()
+
+    def rescue_cfg(self, d):
+        cfg = Path(d) / "c.json"
+        cfg.write_text(json.dumps({"workday": [
+            {"name": n, "host": "h", "tenant": "t", "site": "s"} for n in ("A", "B", "C", "D")]}))
+        return cfg
+
+    def test_rescue_scans_failed_sites_again_and_replaces_their_error(self):
+        calls = {"B": 0}
+
+        def fetcher(c, a):
+            if c["name"] == "B" and calls["B"] == 0:   # first pass: rate limited; the rescue runner gets through
+                calls["B"] += 1
+                raise RuntimeError("HTTP Error 429")
+            if c["name"] == "C":
+                raise RuntimeError("HTTP Error 404")   # permanent: a rescue cannot change it
+            return [self.job(c["name"])]
+
+        with tempfile.TemporaryDirectory() as d:
+            cfg = self.rescue_cfg(d)
+            sh = f"{d}/shards"
+            out = self.run_shards(d, cfg, [["--shard", "0/2", "--dump-jobs", f"{sh}/0.json"],
+                                           ["--shard", "1/2", "--dump-jobs", f"{sh}/1.json"],
+                                           ["--rescue", sh, "--dump-jobs", f"{sh}/rescue-0.json"],
+                                           ["--merge-jobs", sh]], fetcher)
+            rescue = json.loads((Path(d) / "shards" / "rescue-0.json").read_text())
+            with open(next((Path(d) / "out").glob("*/jobs.csv"))) as f:
+                rows = list(csv.DictReader(f))
+        self.assertEqual(rescue["rescued"], ["B"])   # only the temporary failure, not the 404
+        self.assertEqual(sorted(r["company"] for r in rows), ["A", "B", "D"])
+        self.assertIn("4 sites scanned, 1 failed, 3 matching", out)
+        self.assertEqual(calls["B"], 1)
+
+    def test_rescue_with_nothing_to_rescue_writes_an_empty_result(self):
+        with tempfile.TemporaryDirectory() as d:
+            cfg = self.rescue_cfg(d)
+            sh = f"{d}/shards"
+            self.run_shards(d, cfg, [["--dump-jobs", f"{sh}/0.json"],
+                                     ["--rescue", sh, "--shard", "3/4", "--dump-jobs", f"{sh}/rescue-3.json"]],
+                            lambda c, a: [self.job(c["name"])])
+            rescue = json.loads((Path(d) / "shards" / "rescue-3.json").read_text())
+        self.assertEqual((rescue["rescued"], rescue["jobs"], rescue["errors"]), ([], [], {}))
+
+    def test_missing_shard_file_is_rescued_instead_of_stopping_the_report(self):
+        def fetcher(c, a):
+            return [self.job(c["name"])]
+
+        with tempfile.TemporaryDirectory() as d:
+            cfg = self.rescue_cfg(d)
+            sh = f"{d}/shards"
+            # shard 1/2 (B, D) crashed: it has no 1.json
+            out = self.run_shards(d, cfg, [["--shard", "0/2", "--dump-jobs", f"{sh}/0.json"],
+                                           ["--merge-jobs", sh, "--expect-shards", "2"]], fetcher)
+            self.assertIn("4 sites scanned, 2 failed, 2 matching", out)
+            out = self.run_shards(d, cfg, [["--rescue", sh, "--expect-shards", "2", "--dump-jobs", f"{sh}/rescue-0.json"],
+                                           ["--merge-jobs", sh, "--expect-shards", "2"]], fetcher)
+        self.assertIn("4 sites scanned, 0 failed, 4 matching", out)
+
     def test_descriptions_of_known_jobs_are_not_fetched_again(self):
         calls = []
 
@@ -815,7 +998,8 @@ class Configs(unittest.TestCase):
                 "greenhouse": ("board",), "smartrecruiters": ("company_id",), "lever": ("company_id",),
                 "jibe": ("host",), "eightfold": ("host", "domain"), "radancy": ("host", "path"),
                 "phenom": ("host", "lang", "page_id", "region"), "avature": ("base",),
-                "cornerstone": ("host", "site", "corp"), "taleo": ("host",), "manual": ("platform", "url")}
+                "cornerstone": ("host", "site", "corp"), "taleo": ("host",), "coveo": ("page",),
+                "connectid": ("site", "api"), "avature_folder": ("base",), "manual": ("platform", "url")}
         for sector, cfg in self.data.items():
             for kind, items in cfg.items():
                 for c in items:
@@ -850,7 +1034,7 @@ class Configs(unittest.TestCase):
                    if k != "manual" for c in v}
         # service-type configs the user has not yet decided on are tracked in the README
         pending = {"worley", "wood", "kbr", "fluor", "parsons", "fugro", "bureau veritas", "dnv",
-                   "intertek", "sgs", "tüv süd", "aon", "gallagher", "marsh mclennan",
+                   "intertek", "sgs", "tüv süd", "aon", "gallagher", "marsh mclennan", "atkinsréalis",
                    # also on the excluded list but scraped: needs the user's decision
                    "technip energies", "johnson controls", "labcorp"}
         self.assertEqual(sorted((flat & scraped) - pending), [])

@@ -492,6 +492,11 @@
    "name": "Mashreq Bank",
    "host": "hcld.fa.em2.oraclecloud.com",
    "site": "CX_1"
+  },
+  {
+   "name": "Societe Generale",
+   "host": "fa-erng-saasfaprod1.fa.ocs.oraclecloud.com",
+   "site": "CX_1"
   }
  ],
  "greenhouse": [
@@ -562,6 +567,18 @@
   {
    "board": "toast",
    "name": "Toast"
+  },
+  {
+   "name": "Tower Research Capital",
+   "board": "towerresearchcapital"
+  },
+  {
+   "name": "Hudson River Trading",
+   "board": "wehrtyou"
+  },
+  {
+   "name": "Jump Trading",
+   "board": "jumptrading"
   }
  ],
  "jibe": [
@@ -616,13 +633,27 @@
   {
    "name": "Sumitomo Mitsui Banking Corporation",
    "host": "careerasia.smbc.co.jp"
+  },
+  {
+   "name": "Nomura",
+   "host": "careers.nomura.com"
+  },
+  {
+   "name": "Scotiabank",
+   "host": "jobs.scotiabank.com"
   }
  ],
  "eightfold": [
   {
    "name": "HSBC",
    "host": "hsbc.eightfold.ai",
-   "domain": "hsbc.com"
+   "domain": "hsbc.com",
+   "detail_date": "postingStartDate"
+  },
+  {
+   "name": "Millennium Management",
+   "host": "mlp.eightfold.ai",
+   "domain": "mlp.com"
   }
  ],
  "phenom": [
@@ -646,6 +677,13 @@
    "lang": "en_us",
    "page_id": "page18",
    "region": "global/en"
+  },
+  {
+   "name": "RBC",
+   "host": "jobs.rbc.com",
+   "lang": "en_ca",
+   "page_id": "page16",
+   "region": "ca/en"
   }
  ],
  "goldman": [
@@ -677,74 +715,24 @@
  ],
  "manual": [
   {
-   "name": "Societe Generale",
-   "platform": "Taleo / Algolia (not scrapable)",
-   "url": "https://careers.societegenerale.com/en/Technical/all-job-offers"
-  },
-  {
    "name": "Revolut",
-   "platform": "In-house (blocks bots)",
+   "platform": "Cloudflare bot challenge on the site and its data endpoints; not scrapable",
    "url": "https://www.revolut.com/en-IN/careers/"
   },
   {
    "name": "BNP Paribas",
-   "platform": "Unknown (blocks bots)",
+   "platform": "Akamai blocks (403/503) on the site and its Avature portal; not scrapable",
    "url": "https://group.bnpparibas/en/careers/all-job-offers"
   },
   {
-   "name": "MetLife",
-   "platform": "Avature",
-   "url": "https://www.metlifecareers.com/en_US/ml/in"
-  },
-  {
-   "name": "Nomura",
-   "platform": "SAP SuccessFactors",
-   "url": "https://careers.nomura.com/"
-  },
-  {
-   "name": "RBC",
-   "platform": "Custom / Workday",
-   "url": "https://jobs.rbc.com/"
-  },
-  {
-   "name": "Scotiabank",
-   "platform": "SAP SuccessFactors / Custom",
-   "url": "https://jobs.scotiabank.com/"
-  },
-  {
-   "name": "Macquarie Group",
-   "platform": "PageUp / Custom",
-   "url": "https://recruitment.macquarie.com/"
-  },
-  {
-   "name": "Millennium Management",
-   "platform": "In-house / Custom",
-   "url": "https://www.mlp.com/careers/"
-  },
-  {
    "name": "Balyasny Asset Management",
-   "platform": "In-house / Custom",
+   "platform": "Salesforce Aura job list is readable, but none of its 133 postings (2026-12) is in India, so nothing to scrape",
    "url": "https://www.bamfunds.com/careers/"
   },
   {
    "name": "Citadel Securities",
-   "platform": "In-house / Custom",
+   "platform": "Cloudflare bot challenge on every path; not scrapable",
    "url": "https://www.citadelsecurities.com/careers/"
-  },
-  {
-   "name": "Tower Research Capital",
-   "platform": "Greenhouse (embedded)",
-   "url": "https://tower-research.com/open-positions/"
-  },
-  {
-   "name": "Hudson River Trading",
-   "platform": "Greenhouse (embedded)",
-   "url": "https://www.hudsonrivertrading.com/careers/"
-  },
-  {
-   "name": "Jump Trading",
-   "platform": "Greenhouse (embedded)",
-   "url": "https://www.jumptrading.com/careers/"
   }
  ],
  "icims": [
@@ -811,6 +799,16 @@
  "bofa": [
   {
    "name": "Bank of America"
+  }
+ ],
+ "avature": [
+  {
+   "name": "MetLife",
+   "base": "https://www.metlifecareers.com/en_US/ml"
+  },
+  {
+   "name": "Macquarie Group",
+   "base": "https://recruitment.macquarie.com/en_US/careers"
   }
  ]
 }
