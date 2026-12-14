@@ -725,7 +725,7 @@
   },
   {
    "name": "Balyasny Asset Management",
-   "platform": "Salesforce Experience Cloud (Aura) page; the job-list call could not be identified",
+   "platform": "Salesforce Aura job list is readable, but none of its 133 postings (2026-12) is in India, so nothing to scrape",
    "url": "https://www.bamfunds.com/careers/"
   },
   {
