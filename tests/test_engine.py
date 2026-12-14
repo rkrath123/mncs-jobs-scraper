@@ -827,6 +827,75 @@ class MainRun(unittest.TestCase):
         self.assertEqual(sorted(r["company"] for r in rows), ["Good", "Third"])
         self.assertEqual({r["company"]: r["sector"] for r in rows}, {"Good": "fintech", "Third": "energy"})
 
+    def run_shards(self, d, cfg, runs, fetcher):
+        """Run main once per argv of `runs` (each a list of flags); return the output of the last one."""
+        out = io.StringIO()
+        for argv in runs:
+            out = io.StringIO()
+            with mock.patch.object(sys, "argv", ["prog", "--config", str(cfg), "--output-dir", str(Path(d) / "out"),
+                                                 "--show-all", "--retry-failed", "0", "--keywords", "devops"] + argv), \
+                    mock.patch.dict(je.FETCHERS, {"workday": fetcher}), \
+                    redirect_stdout(out), redirect_stderr(io.StringIO()):
+                je.main("Test", str(cfg), str(Path(d) / "out"))
+        return out.getvalue()
+
+    def rescue_cfg(self, d):
+        cfg = Path(d) / "c.json"
+        cfg.write_text(json.dumps({"workday": [
+            {"name": n, "host": "h", "tenant": "t", "site": "s"} for n in ("A", "B", "C", "D")]}))
+        return cfg
+
+    def test_rescue_scans_failed_sites_again_and_replaces_their_error(self):
+        calls = {"B": 0}
+
+        def fetcher(c, a):
+            if c["name"] == "B" and calls["B"] == 0:   # first pass: rate limited; the rescue runner gets through
+                calls["B"] += 1
+                raise RuntimeError("HTTP Error 429")
+            if c["name"] == "C":
+                raise RuntimeError("HTTP Error 404")   # permanent: a rescue cannot change it
+            return [self.job(c["name"])]
+
+        with tempfile.TemporaryDirectory() as d:
+            cfg = self.rescue_cfg(d)
+            sh = f"{d}/shards"
+            out = self.run_shards(d, cfg, [["--shard", "0/2", "--dump-jobs", f"{sh}/0.json"],
+                                           ["--shard", "1/2", "--dump-jobs", f"{sh}/1.json"],
+                                           ["--rescue", sh, "--dump-jobs", f"{sh}/rescue-0.json"],
+                                           ["--merge-jobs", sh]], fetcher)
+            rescue = json.loads((Path(d) / "shards" / "rescue-0.json").read_text())
+            with open(next((Path(d) / "out").glob("*/jobs.csv"))) as f:
+                rows = list(csv.DictReader(f))
+        self.assertEqual(rescue["rescued"], ["B"])   # only the temporary failure, not the 404
+        self.assertEqual(sorted(r["company"] for r in rows), ["A", "B", "D"])
+        self.assertIn("4 sites scanned, 1 failed, 3 matching", out)
+        self.assertEqual(calls["B"], 1)
+
+    def test_rescue_with_nothing_to_rescue_writes_an_empty_result(self):
+        with tempfile.TemporaryDirectory() as d:
+            cfg = self.rescue_cfg(d)
+            sh = f"{d}/shards"
+            self.run_shards(d, cfg, [["--dump-jobs", f"{sh}/0.json"],
+                                     ["--rescue", sh, "--shard", "3/4", "--dump-jobs", f"{sh}/rescue-3.json"]],
+                            lambda c, a: [self.job(c["name"])])
+            rescue = json.loads((Path(d) / "shards" / "rescue-3.json").read_text())
+        self.assertEqual((rescue["rescued"], rescue["jobs"], rescue["errors"]), ([], [], {}))
+
+    def test_missing_shard_file_is_rescued_instead_of_stopping_the_report(self):
+        def fetcher(c, a):
+            return [self.job(c["name"])]
+
+        with tempfile.TemporaryDirectory() as d:
+            cfg = self.rescue_cfg(d)
+            sh = f"{d}/shards"
+            # shard 1/2 (B, D) crashed: it has no 1.json
+            out = self.run_shards(d, cfg, [["--shard", "0/2", "--dump-jobs", f"{sh}/0.json"],
+                                           ["--merge-jobs", sh, "--expect-shards", "2"]], fetcher)
+            self.assertIn("4 sites scanned, 2 failed, 2 matching", out)
+            out = self.run_shards(d, cfg, [["--rescue", sh, "--expect-shards", "2", "--dump-jobs", f"{sh}/rescue-0.json"],
+                                           ["--merge-jobs", sh, "--expect-shards", "2"]], fetcher)
+        self.assertIn("4 sites scanned, 0 failed, 4 matching", out)
+
     def test_descriptions_of_known_jobs_are_not_fetched_again(self):
         calls = []
 
