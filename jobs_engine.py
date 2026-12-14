@@ -604,8 +604,11 @@ def eightfold_pcsx(url, delay):
 
 
 def fetch_eightfold(c, a):
-    """Eightfold career sites: HSBC uses the 'apply' API; Eaton, Worley use 'pcsx' (set "api": "pcsx")."""
-    host, jobs = c["host"], {}
+    """Eightfold career sites: HSBC uses the 'apply' API; Eaton, Worley use 'pcsx' (set "api": "pcsx").
+    A site whose job page shows another date than postedTs / t_create names it: "date_field" (a field of
+    the search result, e.g. Worley's creationTs) or "detail_date" (a custom_JD.data_fields entry that only the
+    job's own record carries, e.g. HSBC's postingStartDate: one extra request per matching job)."""
+    host, jobs, detail_dates = c["host"], {}, {}
     pcsx = c.get("api") == "pcsx"
     # A rate-limited site (Microsoft) gets ONE search for all keywords joined with OR (about 5 requests
     # instead of 2-3 per keyword); the keyword of each job is then read from its title.
@@ -629,8 +632,21 @@ def fetch_eightfold(c, a):
                 locs = "; ".join(p.get("locations") or [p.get("location", "")])
                 if not loc_ok(locs, a):
                     continue
-                ts = p.get("postedTs") or p.get("t_create")
+                ts = p.get(c.get("date_field", "postedTs")) or p.get("postedTs") or p.get("t_create")
                 created = date.fromtimestamp(ts) if ts else None
+                if c.get("detail_date"):
+                    if p["id"] not in detail_dates:
+                        try:
+                            rec = http_json(f"https://{host}/api/apply/v2/jobs/{p['id']}?domain={c['domain']}",
+                                            retries=2)
+                            fields = (rec.get("custom_JD") or {}).get("data_fields") or {}
+                            shown = (fields.get(c["detail_date"]) or [""])[0]
+                            detail_dates[p["id"]] = iso_date(shown)
+                        except Exception as e:  # keep the list's date for this job
+                            log.debug("posting date fetch failed for %s: %s", p["id"], e)
+                            detail_dates[p["id"]] = ""
+                    if detail_dates[p["id"]]:
+                        created = date.fromisoformat(detail_dates[p["id"]])
                 url = (p.get("canonicalPositionUrl")
                        or f"https://{host}{p.get('positionUrl') or '/careers/job/' + str(p['id'])}")
                 for t in ((kw_hits(p["name"], a) or [UNION_TERM]) if union else [term]):
@@ -1565,7 +1581,9 @@ def add_skills(jobs, a, state=None):
         if j["detail"] and not j["text"] and j["url"] not in cache:
             try:
                 d_host = urllib.parse.urlsplit(j["detail"]).netloc
-                data = http_json(j["detail"], headers={"Origin": f"https://{d_host}"}, retries=2, timeout=10)
+                # an undated job gets more retries: this page is its only source of a posting date
+                data = http_json(j["detail"], headers={"Origin": f"https://{d_host}"},
+                                 retries=2 if j["posted"] else 5, timeout=10)
                 if "jobPostingInfo" in data:  # Workday
                     info = data["jobPostingInfo"]
                     j["text"] = strip_tags(info.get("jobDescription", ""))

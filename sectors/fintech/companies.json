@@ -647,7 +647,8 @@
   {
    "name": "HSBC",
    "host": "hsbc.eightfold.ai",
-   "domain": "hsbc.com"
+   "domain": "hsbc.com",
+   "detail_date": "postingStartDate"
   },
   {
    "name": "Millennium Management",

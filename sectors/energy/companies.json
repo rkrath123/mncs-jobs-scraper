@@ -325,7 +325,8 @@
    "name": "Worley",
    "host": "jobs.worley.com",
    "domain": "worley.com",
-   "api": "pcsx"
+   "api": "pcsx",
+   "date_field": "creationTs"
   },
   {
    "name": "Fluor",

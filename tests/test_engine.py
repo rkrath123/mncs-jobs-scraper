@@ -633,6 +633,38 @@ class RateLimitedEightfold(unittest.TestCase):
         self.assertEqual(by_url["https://ms/1"]["relevance"], "title")
         self.assertEqual(by_url["https://ms/2"]["matched"], {je.UNION_TERM})
 
+    def _apply_api(self, detail_ok=True):
+        t_create = int(datetime(2026, 12, 1, 12).timestamp())
+        creation = int(datetime(2026, 10, 5, 12).timestamp())
+        pos = [{"id": 7, "name": "SRE", "locations": ["Pune, India"], "t_create": t_create,
+                "creationTs": creation, "canonicalPositionUrl": "https://h/7"}]
+
+        def fake(url, *x, **k):
+            if "/jobs/7" in url:
+                if not detail_ok:
+                    raise OSError("boom")
+                return {"custom_JD": {"data_fields": {"postingStartDate": ["14 December 2026"]}}}
+            return {"count": 1, "positions": pos}
+        return fake
+
+    def test_date_field_names_another_field_of_the_search_result(self):
+        c = {"name": "Worley", "host": "h", "domain": "d", "date_field": "creationTs"}
+        with mock.patch.object(je, "http_json", side_effect=self._apply_api()):
+            jobs = je.fetch_eightfold(c, args(keywords=["sre"]))
+        self.assertEqual(jobs[0]["posted"], "2026-10-05")
+
+    def test_detail_date_reads_the_date_the_job_page_shows(self):
+        c = {"name": "HSBC", "host": "h", "domain": "d", "detail_date": "postingStartDate"}
+        with mock.patch.object(je, "http_json", side_effect=self._apply_api()):
+            jobs = je.fetch_eightfold(c, args(keywords=["sre"]))
+        self.assertEqual(jobs[0]["posted"], "2026-12-14")
+
+    def test_detail_date_falls_back_to_list_date_when_detail_fails(self):
+        c = {"name": "HSBC", "host": "h", "domain": "d", "detail_date": "postingStartDate"}
+        with mock.patch.object(je, "http_json", side_effect=self._apply_api(detail_ok=False)):
+            jobs = je.fetch_eightfold(c, args(keywords=["sre"]))
+        self.assertEqual(jobs[0]["posted"], "2026-12-01")
+
 
 class Pacing(unittest.TestCase):
     def test_requests_to_one_host_are_spaced_apart_even_from_parallel_threads(self):
