@@ -34,6 +34,18 @@ class PageLocation(unittest.TestCase):
         body = f'<script type="application/ld+json">{json.dumps(ld)}</script>'
         self.assertEqual(page_location(body), ("Bengaluru, Karnātaka, India", "India"))
 
+    def test_avature_lists_the_places_under_the_title(self):  # Deloitte US (its JSON-LD address is empty)
+        ld = {"jobLocation": {"@type": "Place", "address": {"addressLocality": "", "addressRegion": None}}}
+        body = (f'<script type="application/ld+json">{json.dumps(ld)}</script>'
+                '<div class="article__header--locations article__header--locations-none" >'
+                '<div class="fluid-cols fluid-cols--cols2"><p class="paragraph">McLean, Virginia, United States</p>'
+                '<p class="paragraph">Rosslyn, Virginia, United States</p></div></div></div>')
+        self.assertEqual(page_location(body), ("McLean, Virginia, United States; Rosslyn, Virginia, United States", ""))
+
+    def test_json_ld_with_a_raw_newline_in_a_string_is_still_read(self):
+        ld = '{"description": "line one\nline two", "jobLocation": {"address": {"addressLocality": "Pune"}}}'
+        self.assertEqual(page_location(f'<script type="application/ld+json">{ld}</script>'), ("Pune", ""))
+
     def test_empty_json_ld_address_and_no_markup_name_no_place(self):
         body = '<script type="application/ld+json">{"jobLocation":[{"@type":"Place","address":{}}]}</script>'
         self.assertEqual(page_location(body), ("", ""))

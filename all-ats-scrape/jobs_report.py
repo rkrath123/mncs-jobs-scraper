@@ -702,15 +702,22 @@ def fill_workday_locations(d):
 
 
 # ATSs whose job page names the place when the dataset has none: SuccessFactors sites that redirect to the employer's
-# career site (schema.org markup: HSBC, Capgemini) or show "City:" / "State/Province:" (Wipro), and Phenom (JSON-LD).
-# The other ATSs with no dataset location (manatal, zoho_recruit, teamtailor, avature, ...) show none on the page either.
-PAGE_LOC_ATS = {"successfactors", "phenom"}
+# career site (schema.org markup: HSBC, Capgemini) or show "City:" / "State/Province:" (Wipro), Phenom (JSON-LD) and
+# Avature (the list of places under the title, e.g. Deloitte US). The other ATSs with no dataset location (manatal,
+# zoho_recruit, teamtailor, ...) show none on the page either.
+PAGE_LOC_ATS = {"successfactors", "phenom", "avature"}
+INDIA_STATES = re.compile(
+    r"\b(andhra pradesh|arunachal pradesh|assam|bihar|chhattisgarh|goa|gujarat|haryana|himachal pradesh|jharkhand|karnataka|"
+    r"kerala|madhya pradesh|maharashtra|manipur|meghalaya|mizoram|nagaland|odisha|orissa|rajasthan|sikkim|tamil nadu|"
+    r"telangana|tripura|uttar pradesh|uttarakhand|west bengal|jammu and kashmir|ladakh|puducherry|pondicherry|"
+    r"andaman and nicobar)\b")
 PLOC_BUDGET = 300  # seconds for these page lookups per run; what is left is done in the next run
 
 
 def page_location(body):
-    """A job page -> (place text, country) from its JSON-LD jobLocation, schema.org itemprop markup or labelled
-    'City:' / 'State/Province:' / 'Country/Region:' fields. ('', '') when the page names no place."""
+    """A job page -> (place text, countries joined by ';') from its JSON-LD jobLocation, schema.org itemprop markup,
+    labelled 'City:' / 'State/Province:' / 'Country/Region:' fields or Avature's list of places under the title.
+    ('', '') when the page names no place."""
     found = []  # (locality, region, country) of each place
 
     def add(locality, region, country):
@@ -720,7 +727,7 @@ def page_location(body):
 
     for m in re.finditer(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', body, re.S):
         try:
-            blocks = json.loads(m.group(1))
+            blocks = json.loads(m.group(1), strict=False)
         except ValueError:
             continue
         for b in blocks if isinstance(blocks, list) else [blocks]:
@@ -737,8 +744,13 @@ def page_location(body):
         add(*(m.group(1) if (m := re.search(rf'>\s*{lab}:?\s*</span>\s*<span[^>]*>\s*([^<]+?)\s*</span>', body)) else ""
               for lab in ("City", "State/Province", "Country/Region")))
     if not found:
+        for block in re.findall(r'article__header--locations[^>]*>(.*?)</div>\s*</div>', body, re.S):
+            for p in re.findall(r'<p class="paragraph">\s*([^<]+?)\s*</p>', block):
+                add(p, "", "")
+    if not found:
         return "", ""
-    return "; ".join(", ".join(dict.fromkeys(p for p in place if p)) for place in found), found[0][2]
+    return ("; ".join(", ".join(dict.fromkeys(p for p in place if p)) for place in found),
+            ";".join(dict.fromkeys(place[2] for place in found if place[2])))
 
 
 def page_location_lookup(url):
@@ -754,7 +766,7 @@ def page_location_lookup(url):
 def fill_page_locations(d):
     """Jobs the dataset gives no location for (ww=3) on the ATSs of PAGE_LOC_ATS: read the place from the job's own page
     (cached as 'ploc:<url>'; once per job, with a time budget). A place in India -> an India job with that location. A
-    place in another country (the page names the country) -> left out. Any other place is shown, the job stays ww=3."""
+    place that nothing ties to India (no Indian city or state, no India / IN) -> left out: the job is somewhere else."""
     if "ww" not in d:
         return d
     cache = json.loads(DATES_CACHE.read_text()) if DATES_CACHE.exists() else {}
@@ -782,15 +794,14 @@ def fill_page_locations(d):
     got = d["url"].map(lambda u: cache.get("ploc:" + u) or ["", ""])
     text, country = got.map(lambda g: g[0]), got.map(lambda g: g[1])
     named = cand & text.ne("")
-    india = named & (text.map(lambda t: bool(re.search(r"\bindia\b", t.lower())) or bool(job_cities(t)))
-                     | country.str.upper().isin(["IN", "IND", "INDIA"]))
-    elsewhere = named & ~india & country.ne("")
-    shown = named & ~elsewhere
-    d.loc[shown, "location"] = [t + ("" if re.search(r"\bindia\b", t.lower()) else ", India") if i else t
-                                for t, i in zip(text[shown], india[shown])]
+    india = named & (text.map(lambda t: bool(re.search(r"\bindia\b", t.lower()) or INDIA_STATES.search(t.lower())
+                                             or job_cities(t)))
+                     | country.map(lambda c: any(x.strip().upper() in ("IN", "IND", "INDIA") for x in c.split(";"))))
+    elsewhere = named & ~india
+    d.loc[india, "location"] = [t + ("" if re.search(r"\bindia\b", t.lower()) else ", India") for t in text[india]]
     d.loc[india, "ww"] = 0
     print(f"  page locations: {int(india.sum())} in India, {int(elsewhere.sum())} elsewhere (left out), "
-          f"{int((shown & ~india).sum())} shown as given, {int((cand & ~named).sum())} with none", flush=True)
+          f"{int((cand & ~named).sum())} with none", flush=True)
     return d[~elsewhere]
 
 
