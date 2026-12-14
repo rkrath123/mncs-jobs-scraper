@@ -492,6 +492,11 @@
    "name": "Mashreq Bank",
    "host": "hcld.fa.em2.oraclecloud.com",
    "site": "CX_1"
+  },
+  {
+   "name": "Societe Generale",
+   "host": "fa-erng-saasfaprod1.fa.ocs.oraclecloud.com",
+   "site": "CX_1"
   }
  ],
  "greenhouse": [
@@ -708,11 +713,6 @@
   }
  ],
  "manual": [
-  {
-   "name": "Societe Generale",
-   "platform": "Custom site over a Taleo shell with no search API; not scrapable",
-   "url": "https://careers.societegenerale.com/en/Technical/all-job-offers"
-  },
   {
    "name": "Revolut",
    "platform": "Cloudflare bot challenge on the site and its data endpoints; not scrapable",
