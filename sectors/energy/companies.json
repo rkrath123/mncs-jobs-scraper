@@ -257,6 +257,11 @@
    "name": "First Solar",
    "host": "fa-esbv-saasfaprod1.fa.ocs.oraclecloud.com",
    "site": "CX_2001"
+  },
+  {
+   "name": "Weatherford",
+   "host": "fa-exmi-saasfaprod1.fa.ocs.oraclecloud.com",
+   "site": "CX"
   }
  ],
  "sf_rss": [
@@ -348,40 +353,39 @@
  ],
  "manual": [
   {
-   "name": "SLB",
-   "platform": "In-house (no public API found)",
-   "url": "https://careers.slb.com/job-listing"
-  },
-  {
    "name": "TotalEnergies",
-   "platform": "Avature (different page layout; country filter needs JavaScript)",
+   "platform": "Avature, different page layout. Checked every posting on 2026-12: none is in India, so nothing to scrape",
    "url": "https://totalenergies.avature.net/en_US/careers/SearchJobs"
   },
   {
    "name": "Jacobs",
-   "platform": "Avature (blocked by an AWS bot challenge)",
+   "platform": "Own site blocked by an AWS WAF bot challenge (no Workday or Avature tenant found); not scrapable",
    "url": "https://careers.jacobs.com/en_US/careers/SearchJobs"
-  },
-  {
-   "name": "Siemens Energy",
-   "platform": "Avature (moved to jobs.omterra.com; not covered yet)",
-   "url": "https://jobs.siemens-energy.com"
-  },
-  {
-   "name": "Weatherford",
-   "platform": "Unknown (blocks bots)",
-   "url": "https://careers.weatherford.com"
-  },
-  {
-   "name": "AtkinsRéalis",
-   "platform": "In-house (no public API found)",
-   "url": "https://careers.atkinsrealis.com/en/search-jobs"
   }
  ],
  "avature": [
   {
    "name": "Siemens",
    "base": "https://jobs.siemens.com/en_US/externaljobs"
+  }
+ ],
+ "coveo": [
+  {
+   "name": "SLB",
+   "page": "https://careers.slb.com/job-listing"
+  }
+ ],
+ "connectid": [
+  {
+   "name": "AtkinsRéalis",
+   "site": "https://careers.atkinsrealis.com",
+   "api": "https://atkinsats-prod-api.connectid.cloud/api/jobs"
+  }
+ ],
+ "avature_folder": [
+  {
+   "name": "Siemens Energy",
+   "base": "https://jobs.omterra.com/en_US/jobs"
   }
  ]
 }

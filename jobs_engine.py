@@ -1148,6 +1148,41 @@ def fetch_avature(c, a):
     return list(jobs.values())
 
 
+# --------------------------------------------------------------------------- Avature "folder" portal (Siemens Energy)
+AVATURE_FOLDER_RE = re.compile(r'<article class="article article--result">(.*?)(?=<article class="article article--result">|</section>|\Z)', re.S)
+
+
+def fetch_avature_folder(c, a):
+    """Siemens Energy's Omterra marketplace: an Avature portal whose search lives at <base>/Jobs/<query>
+    (20 per page, folderOffset) and whose result cards carry location, 'Date Posted' and a summary."""
+    base, jobs = c["base"].rstrip("/"), {}
+    for term in a.keywords:
+        offset = 0
+        while offset < a.max_per_term:
+            page = http_text(f"{base}/Jobs/{urllib.parse.quote(term + ' ' + a.country)}"
+                             f"?listFilterMode=1&folderRecordsPerPage=20&folderOffset={offset}")
+            blocks = AVATURE_FOLDER_RE.findall(page)
+            for block in blocks:
+                link = re.search(r'<a\b[^>]*href="([^"]*/FolderDetail/[^"]*/(\d+))"[^>]*>(.*?)</a>', block, re.S)
+                if not link:
+                    continue
+                loc = strip_tags((re.search(r'article__header__text__location">(.*?)</p>', block, re.S)
+                                  or [None, ""])[1])
+                if not loc_ok(loc, a):
+                    continue
+                posted = avature_date(strip_tags(block))
+                body = re.search(r'article__header__text__description">(.*?)</p>', block, re.S)
+                merge(jobs, make_job(c["name"], "avature", strip_tags(link.group(3)), loc,
+                                     posted.isoformat() if posted else "",
+                                     (date.today() - posted).days if posted else None,
+                                     htmllib.unescape(link.group(1)), link.group(2), term,
+                                     text=strip_tags(body.group(1)) if body else ""))
+            offset += len(blocks)
+            if not blocks:
+                break
+    return list(jobs.values())
+
+
 # --------------------------------------------------------------------------- Cornerstone
 def fetch_cornerstone(c, a):
     """Cornerstone OnDemand career sites (Linde, Henkel): the career page hands out a bearer token
@@ -1395,13 +1430,85 @@ def fetch_sap(c, a):
     return list(jobs.values())
 
 
+# --------------------------------------------------------------------------- Coveo (SLB)
+def fetch_coveo(c, a):
+    """Sites whose job list is a Coveo search (SLB). The page carries the public search token and the
+    index source in hidden inputs. There is no keyword search, so every job of the country is read
+    and matched on title and description."""
+    page = http_text(c["page"])
+    val = {k: (re.search(r'id="%s"\s+value="([^"]*)"' % k, page) or [None, ""])[1]
+           for k in ("organizationId", "accessToken", "searchHub", "searchsource")}
+    if not (val["organizationId"] and val["accessToken"]):
+        raise ValueError("Coveo token not found on " + c["page"])
+    url = f"https://{val['organizationId']}.org.coveo.com/rest/search/v2"
+    hdr = {"Authorization": "Bearer " + val["accessToken"]}
+    jobs, first = {}, 0
+    while True:
+        data = http_json(url, {"q": "", "cq": '@source=="%s"' % val["searchsource"],
+                               "searchHub": val["searchHub"], "aq": '@country=="%s"' % a.country,
+                               "numberOfResults": 100, "firstResult": first}, hdr)
+        res = data.get("results", [])
+        for r in res:
+            raw = r.get("raw") or {}
+            link = (r.get("clickUri") or "").split()[0] if r.get("clickUri") else ""
+            title = r.get("title") or raw.get("title") or ""
+            if not link or not title:
+                continue
+            ms = raw.get("jobposteddate")
+            posted = date.fromtimestamp(int(ms) / 1000).isoformat() if ms else ""
+            loc = ", ".join(x for x in (raw.get("city"), a.country) if x)
+            text = strip_tags(raw.get("description") or r.get("excerpt") or "")
+            jid = (re.search(r"id=([^&]+)", link) or [None, ""])[1]
+            for term in kw_hits(f"{title} {text}", a):
+                merge(jobs, make_job(c["name"], "coveo", title, loc, posted, age_from_iso(posted),
+                                     link, jid, term, text=text))
+        first += len(res)
+        if not res or first >= data.get("totalCount", 0) or first >= 2000:
+            break
+    return list(jobs.values())
+
+
+# --------------------------------------------------------------------------- AtkinsRéalis (ConnectID)
+def fetch_connectid(c, a):
+    """AtkinsRéalis: careers.atkinsrealis.com is a single-page app over a token-protected JSON API.
+    There is no keyword search, so every job of the country is read and matched locally. The posting
+    date is created_at (the job page's datePosted); start_date is the Workday effective date."""
+    site = c["site"]  # https://careers.atkinsrealis.com
+    api = c["api"]  # https://atkinsats-prod-api.connectid.cloud/api/jobs
+    hdr = {"Origin": site, "Referer": site + "/"}
+    hdr["Authorization"] = "Bearer " + http_json(f"{api}/token", None, hdr)["token"]
+    jobs, page = {}, 1
+    while True:
+        data = http_json(f"{api}/jobs", {"limit": 100, "page": page, "language": "en",
+                                         "location_paths": [a.country]}, hdr)
+        for j in data.get("jobs", []):
+            title, rid = j.get("job_posting_title") or "", j.get("job_requisition_id") or ""
+            if not title or not rid:
+                continue
+            slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+            link = f"{site}/en/jobs/{slug}-{rid.lower()}"
+            posted = (j.get("created_at") or j.get("start_date") or "")[:10]
+            loc = ", ".join(x for x in (j.get("cities"), j.get("countries")) if x)
+            text = strip_tags(" ".join(j.get(k) or "" for k in (
+                "job_overview", "job_responsibilities", "person_requirements")))
+            for term in kw_hits(f"{title} {text}", a):
+                merge(jobs, make_job(c["name"], "connectid", title, loc, posted, age_from_iso(posted),
+                                     link, rid, term, text=text))
+        if page >= (data.get("meta") or {}).get("totalPages", 1) or page >= 50:
+            break
+        page += 1
+    return list(jobs.values())
+
+
 FETCHERS = {"workday": fetch_workday, "oracle": fetch_oracle, "greenhouse": fetch_greenhouse,
             "jibe": fetch_jibe, "sf_rss": fetch_sf_rss, "eightfold": fetch_eightfold,
             "phenom": fetch_phenom, "goldman": fetch_goldman, "radancy": fetch_radancy,
             "icims": fetch_icims, "brassring": fetch_brassring, "deshaw": fetch_deshaw,
             "smartrecruiters": fetch_smartrecruiters, "lever": fetch_lever, "bofa": fetch_bofa,
             "amazon": fetch_amazon, "atlassian": fetch_atlassian, "avature": fetch_avature,
-            "cornerstone": fetch_cornerstone, "apple": fetch_apple, "taleo": fetch_taleo, "google": fetch_google, "meta": fetch_meta, "ibm": fetch_ibm, "sap": fetch_sap}
+            "cornerstone": fetch_cornerstone, "apple": fetch_apple, "taleo": fetch_taleo, "google": fetch_google, "meta": fetch_meta, "ibm": fetch_ibm, "sap": fetch_sap,
+            "coveo": fetch_coveo, "connectid": fetch_connectid,
+            "avature_folder": fetch_avature_folder}
 
 
 # --------------------------------------------------------------------------- state / output

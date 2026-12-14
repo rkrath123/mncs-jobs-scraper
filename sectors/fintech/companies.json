@@ -643,6 +643,11 @@
    "name": "HSBC",
    "host": "hsbc.eightfold.ai",
    "domain": "hsbc.com"
+  },
+  {
+   "name": "Millennium Management",
+   "host": "mlp.eightfold.ai",
+   "domain": "mlp.com"
   }
  ],
  "phenom": [
@@ -705,32 +710,27 @@
  "manual": [
   {
    "name": "Societe Generale",
-   "platform": "Taleo / Algolia (not scrapable)",
+   "platform": "Custom site over a Taleo shell with no search API; not scrapable",
    "url": "https://careers.societegenerale.com/en/Technical/all-job-offers"
   },
   {
    "name": "Revolut",
-   "platform": "In-house (blocks bots)",
+   "platform": "Cloudflare bot challenge on the site and its data endpoints; not scrapable",
    "url": "https://www.revolut.com/en-IN/careers/"
   },
   {
    "name": "BNP Paribas",
-   "platform": "Unknown (blocks bots)",
+   "platform": "Akamai blocks (403/503) on the site and its Avature portal; not scrapable",
    "url": "https://group.bnpparibas/en/careers/all-job-offers"
   },
   {
-   "name": "Millennium Management",
-   "platform": "In-house / Custom",
-   "url": "https://www.mlp.com/careers/"
-  },
-  {
    "name": "Balyasny Asset Management",
-   "platform": "In-house / Custom",
+   "platform": "Salesforce Experience Cloud (Aura) page; the job-list call could not be identified",
    "url": "https://www.bamfunds.com/careers/"
   },
   {
    "name": "Citadel Securities",
-   "platform": "In-house / Custom",
+   "platform": "Cloudflare bot challenge on every path; not scrapable",
    "url": "https://www.citadelsecurities.com/careers/"
   }
  ],
