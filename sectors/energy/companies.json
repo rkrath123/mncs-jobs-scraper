@@ -354,23 +354,18 @@
   },
   {
    "name": "TotalEnergies",
-   "platform": "Avature (not supported yet)",
+   "platform": "Avature (different page layout; country filter needs JavaScript)",
    "url": "https://totalenergies.avature.net/en_US/careers/SearchJobs"
   },
   {
    "name": "Jacobs",
-   "platform": "Avature (not supported yet)",
+   "platform": "Avature (blocked by an AWS bot challenge)",
    "url": "https://careers.jacobs.com/en_US/careers/SearchJobs"
   },
   {
    "name": "Siemens Energy",
-   "platform": "In-house (site unreachable from scraper)",
+   "platform": "Avature (moved to jobs.omterra.com; not covered yet)",
    "url": "https://jobs.siemens-energy.com"
-  },
-  {
-   "name": "Siemens",
-   "platform": "In-house (site unreachable from scraper)",
-   "url": "https://jobs.siemens.com"
   },
   {
    "name": "Weatherford",
@@ -381,6 +376,12 @@
    "name": "AtkinsRéalis",
    "platform": "In-house (no public API found)",
    "url": "https://careers.atkinsrealis.com/en/search-jobs"
+  }
+ ],
+ "avature": [
+  {
+   "name": "Siemens",
+   "base": "https://jobs.siemens.com/en_US/externaljobs"
   }
  ]
 }

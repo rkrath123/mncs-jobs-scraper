@@ -314,6 +314,25 @@ class NewPlatforms(unittest.TestCase):
         self.assertEqual(next(j for j in jobs if j["job_id"] == "3")["location"], "Bengaluru, India")
         self.assertEqual(next(j for j in jobs if j["job_id"] == "1")["posted"], "2026-11-02")
 
+    def test_avature_jobid_links_and_posted_since_dates(self):
+        # Macquarie: '/JobDetail?jobId=N' (every posting would collapse into one without the query) and
+        # 'Additional office locations <city> Job ID N Date 14-Oct-2026'; Siemens: 'Posted since 12-Oct-2026'
+        listing = """<article class="article"><div class="article__header">
+            <a href="https://x.avature.net/careers/JobDetail?jobId=11">Eng A</a></div></article>
+            <article class="article"><div class="article__header">
+            <a href="https://x.avature.net/careers/JobDetail?jobId=12">Eng B</a></div></article>"""
+        pages = {"11": "<p>Additional office locations Hyderabad Job ID 11 Date 14-Oct-2026 Permanent</p>",
+                 "12": "<p>Additional office locations Sydney Job ID 12 Date 15-Oct-2026 Permanent</p>"}
+
+        def fake(url, *a, **k):
+            if "SearchJobs" in url:
+                return listing if "jobOffset=0" in url else ""
+            return pages[url.rsplit("=", 1)[-1]]
+        with mock.patch.object(je, "http_text", fake):
+            jobs = je.fetch_avature({"name": "X", "base": "https://x.avature.net/careers"}, args())
+        self.assertEqual([(j["job_id"], j["location"], j["posted"]) for j in jobs], [("11", "Hyderabad", "2026-10-14")])
+        self.assertEqual(je.avature_date("Job ID 525375 Posted since 12-Oct-2026 Organization"), date(2026, 10, 12))
+
     def test_posting_date_is_read_when_the_list_has_none(self):
         # Tesco-style avature list without a date, iCIMS list without a date: the posting page has JSON-LD
         ld = '<script type="application/ld+json">{"datePosted": "2026-07-24T00:00:00+00:00"}</script>'

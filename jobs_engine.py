@@ -1033,8 +1033,19 @@ def fetch_atlassian(c, a):
 
 # --------------------------------------------------------------------------- Avature
 AVATURE_ARTICLE_RE = re.compile(r"<article\b[^>]*>(.*?)(?=<article\b|</section>|\Z)", re.S)
-AVATURE_LINK_RE = re.compile(r'<a\b[^>]*href="([^"]*/JobDetail/[^"]*)"[^>]*>(.*?)</a>', re.S)
-AVATURE_POSTED_RE = re.compile(r"(?:Date )?Posted:?\s*(\d{1,2}-[A-Za-z]{3}-\d{4})")
+AVATURE_LINK_RE = re.compile(r'<a\b[^>]*href="([^"]*/JobDetail[/?][^"]*)"[^>]*>(.*?)</a>', re.S)
+# "Date Posted 17-Apr-2026", "Posted since 12-Oct-2026" (Siemens), "Date 14-Oct-2026" (Macquarie)
+AVATURE_POSTED_RE = re.compile(r"(?:(?:Date )?Posted(?: since)?:?|\bDate)\s*(\d{1,2}-[A-Za-z]{3}-\d{4})")
+
+
+def avature_key(url):
+    """A posting's identity: its URL without the query, except '/JobDetail?jobId=24493' where the query is the id."""
+    return url if "jobId=" in url else url.split("?")[0]
+
+
+def avature_id(key):
+    m = re.search(r"jobId=(\d+)", key)
+    return m.group(1) if m else key.rstrip("/").rsplit("/", 1)[-1]
 
 
 def avature_date(text):
@@ -1052,7 +1063,9 @@ def avature_posting(url):
     page = http_text(url)
     text = strip_tags(page)
     m = re.search(r"Country\s+(.+?)\s+(?:City|State|Location)\s+(.+?)\s+(?:Date Posted|Job Category)", text)
-    return ((", ".join(g.strip() for g in (m.group(2), m.group(1))) if m else ""),
+    loc = (", ".join(g.strip() for g in (m.group(2), m.group(1))) if m
+           else (re.search(r"[Ll]ocations?\s+(.+?)\s+Job ID", text) or [None, ""])[1].strip())  # Macquarie
+    return (loc,
             avature_date(text) or page_posted(page))
 
 
@@ -1073,7 +1086,7 @@ def avature_feed(base, query, limit=100):
                 day = parsedate_to_datetime(pub).date()
             except (TypeError, ValueError):
                 continue
-            jid = link.split("?")[0].rstrip("/").rsplit("/", 1)[-1]
+            jid = avature_id(avature_key(link))
             if jid and jid not in dates:
                 dates[jid], new = day, new + 1
         if not new:
@@ -1097,22 +1110,22 @@ def fetch_avature(c, a):
             for block in AVATURE_ARTICLE_RE.findall(page):
                 link = AVATURE_LINK_RE.search(block)
                 url = htmllib.unescape(link.group(1)) if link else ""
-                if not url or url.split("?")[0] in seen:
+                if not url or avature_key(url) in seen:
                     continue
-                seen.add(url.split("?")[0])
+                seen.add(avature_key(url))
                 loc = strip_tags((re.search(r'class="list-item-location"[^>]*>(.*?)</span>', block, re.S)
                                   or re.search(r'article__header__text__subtitle">\s*<span>(.*?)</span>',
                                                block, re.S) or [None, ""])[1])
                 rows.append((block, url, strip_tags(link.group(2)), loc))
             todo = [u for b, u, _, loc in rows
                     if (not loc or (loc_ok(loc, a) and not avature_date(strip_tags(b))))
-                    and u.split("?")[0] not in details]
+                    and avature_key(u) not in details]
             if todo:  # no location or date in the list: read the posting pages (in parallel)
                 with cf.ThreadPoolExecutor(8) as ex:
                     for u, res in zip(todo, ex.map(avature_posting, todo)):
-                        details[u.split("?")[0]] = res
+                        details[avature_key(u)] = res
             for block, url, title, loc in rows:
-                key = url.split("?")[0]
+                key = avature_key(url)
                 posted = avature_date(strip_tags(block))
                 if key in details:
                     found_loc, found = details[key]
@@ -1122,12 +1135,12 @@ def fetch_avature(c, a):
                 if not posted:  # EA: only the RSS feed has the date
                     if feed is None:
                         feed = avature_feed(base, term + " " + a.country, a.max_per_term)
-                    posted = feed.get(key.rstrip("/").rsplit("/", 1)[-1])
+                    posted = feed.get(avature_id(key))
                 body = re.search(r'article__content">(.*?)</div>', block, re.S)
                 merge(jobs, make_job(c["name"], "avature", title, loc,
                                      posted.isoformat() if posted else "",
                                      (date.today() - posted).days if posted else None,
-                                     url, key.rstrip("/").rsplit("/", 1)[-1], term,
+                                     url, avature_id(key), term,
                                      text=strip_tags(body.group(1)) if body else ""))
             offset += len(rows)
             if not rows:

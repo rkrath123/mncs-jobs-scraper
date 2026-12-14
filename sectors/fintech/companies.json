@@ -562,6 +562,18 @@
   {
    "board": "toast",
    "name": "Toast"
+  },
+  {
+   "name": "Tower Research Capital",
+   "board": "towerresearchcapital"
+  },
+  {
+   "name": "Hudson River Trading",
+   "board": "wehrtyou"
+  },
+  {
+   "name": "Jump Trading",
+   "board": "jumptrading"
   }
  ],
  "jibe": [
@@ -616,6 +628,14 @@
   {
    "name": "Sumitomo Mitsui Banking Corporation",
    "host": "careerasia.smbc.co.jp"
+  },
+  {
+   "name": "Nomura",
+   "host": "careers.nomura.com"
+  },
+  {
+   "name": "Scotiabank",
+   "host": "jobs.scotiabank.com"
   }
  ],
  "eightfold": [
@@ -646,6 +666,13 @@
    "lang": "en_us",
    "page_id": "page18",
    "region": "global/en"
+  },
+  {
+   "name": "RBC",
+   "host": "jobs.rbc.com",
+   "lang": "en_ca",
+   "page_id": "page16",
+   "region": "ca/en"
   }
  ],
  "goldman": [
@@ -692,31 +719,6 @@
    "url": "https://group.bnpparibas/en/careers/all-job-offers"
   },
   {
-   "name": "MetLife",
-   "platform": "Avature",
-   "url": "https://www.metlifecareers.com/en_US/ml/in"
-  },
-  {
-   "name": "Nomura",
-   "platform": "SAP SuccessFactors",
-   "url": "https://careers.nomura.com/"
-  },
-  {
-   "name": "RBC",
-   "platform": "Custom / Workday",
-   "url": "https://jobs.rbc.com/"
-  },
-  {
-   "name": "Scotiabank",
-   "platform": "SAP SuccessFactors / Custom",
-   "url": "https://jobs.scotiabank.com/"
-  },
-  {
-   "name": "Macquarie Group",
-   "platform": "PageUp / Custom",
-   "url": "https://recruitment.macquarie.com/"
-  },
-  {
    "name": "Millennium Management",
    "platform": "In-house / Custom",
    "url": "https://www.mlp.com/careers/"
@@ -730,21 +732,6 @@
    "name": "Citadel Securities",
    "platform": "In-house / Custom",
    "url": "https://www.citadelsecurities.com/careers/"
-  },
-  {
-   "name": "Tower Research Capital",
-   "platform": "Greenhouse (embedded)",
-   "url": "https://tower-research.com/open-positions/"
-  },
-  {
-   "name": "Hudson River Trading",
-   "platform": "Greenhouse (embedded)",
-   "url": "https://www.hudsonrivertrading.com/careers/"
-  },
-  {
-   "name": "Jump Trading",
-   "platform": "Greenhouse (embedded)",
-   "url": "https://www.jumptrading.com/careers/"
   }
  ],
  "icims": [
@@ -811,6 +798,16 @@
  "bofa": [
   {
    "name": "Bank of America"
+  }
+ ],
+ "avature": [
+  {
+   "name": "MetLife",
+   "base": "https://www.metlifecareers.com/en_US/ml"
+  },
+  {
+   "name": "Macquarie Group",
+   "base": "https://recruitment.macquarie.com/en_US/careers"
   }
  ]
 }
