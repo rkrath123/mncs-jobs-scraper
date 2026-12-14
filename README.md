@@ -160,15 +160,20 @@ subprocess) stops with an error.
 
 ## GitHub Actions: sharded run
 
-`.github/workflows/scrape.yml` splits the scan over 4 parallel jobs so that each one has its own runner and IP address
-(the career sites rate-limit per IP, so more workers on one runner did not help):
+`.github/workflows/scrape.yml` splits the scan over 16 parallel jobs so that each one has its own runner and IP address
+(the career sites rate-limit per IP, so more workers on one runner did not help). A `rescue` step then scans the sites
+that failed on a rate limit, timeout or 5xx again on 4 fresh runners (new IP addresses):
 
 ```bash
-python3 scrape_all.py -k "sre,devops" --shard 0/4 --dump-jobs shards/0.json   # every 4th site, starting at 0; writes JSON only
-python3 scrape_all.py -k "sre,devops" --merge-jobs shards                      # no scraping: merge, update state, write reports
+python3 scrape_all.py -k "sre,devops" --shard 0/16 --dump-jobs shards/0.json   # every 16th site, starting at 0; writes JSON only
+python3 scrape_all.py -k "sre,devops" --rescue shards --expect-shards 16 --shard 0/4 --dump-jobs shards/rescue-0.json
+python3 scrape_all.py -k "sre,devops" --merge-jobs shards --expect-shards 16   # no scraping: merge, update state, write reports
 ```
 
 - A shard writes neither the state nor a report; the `publish` job merges the `shards/*.json` files and does both.
+- A site that a rescue run scanned again takes the rescue's result instead of its first error. 404/403/DNS answers are
+  not repeated. With `--expect-shards`, the sites of a shard whose runner crashed (no `I.json`) are rescued too, or
+  listed as failed if the rescue fails as well; the report is still published.
 - The description of a job (skills, work mode, posting date) is kept in `seen_jobs.json`, so later runs fetch only the
   descriptions of new jobs. Changing `--skills` makes every job be read again once.
 - Scheduled and manual runs publish to gh-pages (the `publish` box is ticked by default). Untick it to test a branch

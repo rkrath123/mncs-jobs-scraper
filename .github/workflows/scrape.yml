@@ -23,8 +23,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # The career sites are scanned by SHARDS parallel jobs, each on its own runner (own IP address, so the
-  # sites' per-IP rate limits are not shared). Every job scans every 16th site and uploads its jobs as JSON.
+  # The career sites are scanned by 16 parallel jobs, each on its own runner (own IP address, so the
+  # sites' per-IP rate limits are not shared). Every job scans every 16th site and uploads its jobs as JSON,
+  # with the sites that failed. The `rescue` job below scans those again on fresh runners.
   scrape:
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -62,9 +63,57 @@ jobs:
           path: shards/${{ matrix.shard }}.json
           retention-days: 1
 
+  # Scans again, on new runners (new IP addresses), the sites that failed with a temporary error (HTTP 429, timeout,
+  # 5xx) and the sites of a shard whose runner crashed. Permanent answers (404, 403 ...) are not repeated. Each runner
+  # takes every 4th of them; with nothing to rescue it ends in seconds.
+  rescue:
+    needs: scrape
+    if: ${{ !cancelled() }}   # also when a scrape runner crashed: the other shards still have sites to rescue
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore the "already seen" state
+        run: |
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git clone -q --depth 1 --filter=blob:none --sparse --branch gh-pages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site
+            git -C site sparse-checkout set state
+            if [ -f site/state/seen_jobs.json ]; then
+              mkdir -p output/all
+              cp site/state/seen_jobs.json output/all/seen_jobs.json
+            fi
+          fi
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          merge-multiple: true
+          path: shards-in
+
+      - name: Rescue shard ${{ matrix.shard }}/4
+        run: python3 scrape_all.py --keywords "$KEYWORDS" --rescue shards-in --expect-shards 16 --shard ${{ matrix.shard }}/4 --dump-jobs shards/rescue-${{ matrix.shard }}.json --workers 12 --retry-failed 2 --retry-wait 15
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-rescue-${{ matrix.shard }}
+          path: shards/rescue-${{ matrix.shard }}.json
+          retention-days: 1
+
   # One job merges the shards, updates the state, builds the site and publishes it.
   publish:
-    needs: scrape
+    needs: [scrape, rescue]
+    if: ${{ !cancelled() }}   # a crashed runner must not stop the report; its sites are listed as failed
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -96,8 +145,12 @@ jobs:
           merge-multiple: true
           path: shards
 
+      - name: Flag failed runners
+        if: ${{ needs.scrape.result != 'success' || needs.rescue.result != 'success' }}
+        run: echo "::warning::A scrape or rescue runner failed (scrape=${{ needs.scrape.result }}, rescue=${{ needs.rescue.result }}). The report is still published; the sites of a missing shard are listed as failed."
+
       - name: Merge the shards into one report
-        run: python3 scrape_all.py --keywords "$KEYWORDS" --merge-jobs shards
+        run: python3 scrape_all.py --keywords "$KEYWORDS" --merge-jobs shards --expect-shards 16
 
       - name: Build site
         run: python3 tools/build_site.py site --keep-days 30

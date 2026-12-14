@@ -1482,25 +1482,72 @@ def add_skills(jobs, a, state=None):
             j["relevance"] = "title"
 
 
-def dump_jobs(path, jobs, n_sites, errors):
-    """Shard result for --merge-jobs: jobs without their (large) description text."""
+def dump_jobs(path, jobs, n_sites, errors, rescued=None):
+    """Shard result for --merge-jobs: jobs without their (large) description text. `rescued` (a --rescue run):
+    the sites it scanned again, whose earlier failure is replaced by this file's result."""
     out = [{**{k: v for k, v in j.items() if k not in ("text", "detail")},
             "matched": sorted(j["matched"]), **({"_sk": sorted(j["_sk"])} if "_sk" in j else {})} for j in jobs]
+    data = {"sites": n_sites, "errors": errors, "jobs": out}
+    if rescued is not None:
+        data["rescued"] = rescued
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps({"sites": n_sites, "errors": errors, "jobs": out}, ensure_ascii=False),
-                    encoding="utf-8")
+    path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
 
 
-def load_shards(folder):
-    """Read what dump_jobs wrote; the same job found by two shards is merged."""
-    merged, n_sites, errors = {}, 0, {}
+def is_retryable_error(err):
+    """False for answers another attempt cannot change (site gone, private, down for maintenance)."""
+    return not any(code in err for code in ("HTTP Error 400", "HTTP Error 401", "HTTP Error 403", "HTTP Error 404",
+                                            "HTTP Error 422", "DNS lookup failed", "nodename nor servname",
+                                            "Name or service not known", "site is down for maintenance"))
+
+
+SHARD_LOST = "shard did not finish (its runner failed)"  # error of the sites of a missing shard file
+
+
+def shard_tasks(tasks, idx, count):
+    """The tasks of shard idx/count: every count-th one of the sorted list."""
+    return [t for i, t in enumerate(sorted(tasks, key=lambda t: (t[0], t[1]["name"]))) if i % count == idx]
+
+
+def lost_shards(folder, tasks, expect):
+    """{company name: SHARD_LOST} for the sites of the shards 0..expect-1 that have no result file `I.json`
+    (their runner crashed or timed out)."""
+    lost = {}
+    for i in range(expect):
+        if not (folder / f"{i}.json").exists():
+            names = [c["name"] for _k, c in shard_tasks(tasks, i, expect)]
+            print(f"WARNING: shard {i}/{expect} has no result file; its {len(names)} sites are listed as failed",
+                  file=sys.stderr)
+            lost.update(dict.fromkeys(names, SHARD_LOST))
+    return lost
+
+
+def rescue_names(folder, tasks, expect=0):
+    """The companies a --rescue run takes over: those that failed in the shard files of `folder` with an error
+    another runner may not get (rate limit, timeout, 5xx), and those of a missing shard file."""
+    failed = lost_shards(folder, tasks, expect)
+    for f in sorted(folder.glob("*.json")):
+        failed.update(json.loads(f.read_text(encoding="utf-8"))["errors"])
+    return {n for n, err in failed.items() if is_retryable_error(err)}
+
+
+def load_shards(folder, tasks=(), expect=0):
+    """Read what dump_jobs wrote; the same job found by two shards is merged.
+
+    A site that a --rescue run scanned again takes that run's result, not its first error. With `expect` = N, a
+    missing `I.json` (its runner crashed) does not stop the report: its sites are listed as failed (`tasks`: all)."""
+    merged, n_sites, errors, first_errors, rescued = {}, 0, {}, {}, set()
     files = sorted(folder.glob("*.json"))
-    if not files:
+    if not files and not expect:
         sys.exit(f"No shard files (*.json) in {folder}")
     for f in files:
         d = json.loads(f.read_text(encoding="utf-8"))
-        n_sites += d["sites"]
-        errors.update(d["errors"])
+        if "rescued" in d:   # its sites are already counted by the shard they failed in
+            rescued.update(d["rescued"])
+            errors.update(d["errors"])
+        else:
+            n_sites += d["sites"]
+            first_errors.update(d["errors"])
         for j in d["jobs"]:
             j["matched"] = set(j["matched"])
             if "_sk" in j:
@@ -1508,6 +1555,10 @@ def load_shards(folder):
             j.setdefault("text", "")
             j.setdefault("detail", "")
             merge(merged, j)
+    lost = lost_shards(folder, tasks, expect)
+    n_sites += len(lost)
+    first_errors.update(lost)
+    errors.update({n: e for n, e in first_errors.items() if not (n in rescued and is_retryable_error(e))})
     return list(merged.values()), n_sites, errors
 
 
@@ -1752,6 +1803,13 @@ def main(sector, config, output_dir):
     ap.add_argument("--merge-jobs", default="", metavar="DIR",
                     help="do not scrape: read the *.json files that --dump-jobs wrote into DIR, "
                          "then update the state and write the reports as usual")
+    ap.add_argument("--rescue", default="", metavar="DIR",
+                    help="scan again only the sites that failed with a temporary error (rate limit, timeout, 5xx) "
+                         "in the shard files of DIR, on this runner (a new IP address); use with --dump-jobs, "
+                         "and --shard I/N to split them over several runners")
+    ap.add_argument("--expect-shards", type=int, default=0, metavar="N",
+                    help="with --rescue / --merge-jobs: the number of shards of the scan; the sites of a shard "
+                         "without its result file (runner crashed) are rescued, or listed as failed")
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args()
     a.sector = sector
@@ -1772,10 +1830,16 @@ def main(sector, config, output_dir):
              if not wanted or any(w in c["name"].lower() for w in wanted)]
     manual = [m for m in cfg.get("manual", [])
               if not wanted or any(w in m["name"].lower() for w in wanted)]
+    if a.rescue:
+        if not a.dump_jobs:
+            ap.error("--rescue needs --dump-jobs")
+        names = rescue_names(Path(a.rescue), tasks, a.expect_shards)
+        print(f"{len(names)} site(s) to rescue", file=sys.stderr)
+        tasks = [t for t in tasks if t[1]["name"] in names]
     if a.shard:
         idx, count = (int(x) for x in a.shard.split("/"))
-        tasks = [t for i, t in enumerate(sorted(tasks, key=lambda t: (t[0], t[1]["name"]))) if i % count == idx]
-    if not tasks and not a.merge_jobs:
+        tasks = shard_tasks(tasks, idx, count)
+    if not tasks and not a.merge_jobs and not a.rescue:   # a rescue with nothing to do is fine
         sys.exit("No companies matched.")
 
     out_root = Path(a.output_dir)
@@ -1784,7 +1848,7 @@ def main(sector, config, output_dir):
     skills_key = ",".join(sorted(x.lower() for x in a.skills))
     sector_of = {c["name"]: c["sector"] for k in FETCHERS for c in cfg.get(k, []) if c.get("sector")}
     if a.merge_jobs:
-        jobs, n_sites, errors = load_shards(Path(a.merge_jobs))
+        jobs, n_sites, errors = load_shards(Path(a.merge_jobs), tasks, a.expect_shards)
         failed = sorted(errors)
     else:
         merged = {}
@@ -1807,14 +1871,6 @@ def main(sector, config, output_dir):
             return errors
 
         errors = run(tasks)
-        def is_retryable_error(err_str):
-            if any(code in err_str for code in ("HTTP Error 400", "HTTP Error 401", "HTTP Error 403",
-                                                "HTTP Error 404", "HTTP Error 422", "DNS lookup failed",
-                                                "nodename nor servname", "Name or service not known",
-                                                "site is down for maintenance")):
-                return False
-            return True
-
         for attempt in range(a.retry_failed):
             retryable = {name: err for name, err in errors.items() if is_retryable_error(err)}
             if not retryable:
@@ -1849,7 +1905,8 @@ def main(sector, config, output_dir):
         jobs = [j for j in jobs if not a.title_only or j["relevance"] == "title"]
         n_sites = len(tasks)
         if a.dump_jobs:
-            dump_jobs(Path(a.dump_jobs), jobs, n_sites, errors)
+            dump_jobs(Path(a.dump_jobs), jobs, n_sites, errors,
+                      sorted({c["name"] for _k, c in tasks}) if a.rescue else None)
             print(f"{n_sites} sites scanned, {len(errors)} failed, {len(jobs)} job(s) written to {a.dump_jobs}.")
             return
 
