@@ -442,6 +442,20 @@ class PostingDates(unittest.TestCase):
         self.assertEqual(jobs[0]["posted"], "2026-11-20")
         self.assertEqual(jobs[0]["age_days"], (date.today() - date(2026, 11, 20)).days)
 
+    def test_phenom_date_field_overrides_refresh_stamped_posted_date(self):
+        # Orange: postedDate is the index refresh time (today for every job); dateCreated is the real date
+        res = {"refineSearch": {"totalHits": 1, "data": {"jobs": [
+            {"title": "Engineer", "location": "Bangalore", "country": "India", "jobSeqNo": "S1", "reqId": "R1",
+             "postedDate": date.today().isoformat() + "T02:36:14.000+0000",
+             "dateCreated": "2026-10-21T06:26:18.053+0000"}]}}}
+        a = args(keywords=["sre"], max_per_term=20)
+        base = {"name": "Orange", "host": "orange.jobs"}
+        with mock.patch.object(je, "http_json", return_value=res):
+            default = je.fetch_phenom(base, a)
+            fixed = je.fetch_phenom({**base, "date_field": "dateCreated"}, a)
+        self.assertEqual(default[0]["posted"], date.today().isoformat())
+        self.assertEqual(fixed[0]["posted"], "2026-10-21")
+
     def test_relative_workday_age_is_shown_as_a_date(self):
         def fetcher(c, a):
             return [je.make_job(c["name"], "workday", "DevOps", "Pune", "6 Days Ago", 6, f"https://x/{c['name']}", 1,
