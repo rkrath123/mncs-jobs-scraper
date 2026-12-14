@@ -667,7 +667,9 @@ def fetch_phenom(c, a):
                 if (j.get("country") or "").lower() not in (a.country.lower(),
                                                            c.get("country_value", a.country).lower()):
                     continue
-                posted = j.get("postedDate") or ""
+                # Orange's postedDate is the index refresh time (identical for every job, i.e. "today"),
+                # so its config sets date_field to the real creation date
+                posted = j.get(c.get("date_field", "postedDate")) or ""
                 merge(jobs, make_job(
                     c["name"], "phenom", j["title"], j.get("location", ""), posted[:10],
                     age_from_iso(posted),
