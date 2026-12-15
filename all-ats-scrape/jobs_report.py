@@ -16,6 +16,7 @@ Output goes to all-ats-scrape/output/<date>/: snapshot.txt, india_raw.parquet, i
 import argparse
 import datetime as dt
 import email.utils
+import html as htmllib
 import json
 import re
 import subprocess
@@ -700,14 +701,118 @@ def fill_workday_locations(d):
     return d[~out]
 
 
+# ATSs whose job page names the place when the dataset has none: SuccessFactors sites that redirect to the employer's
+# career site (schema.org markup: HSBC, Capgemini) or show "City:" / "State/Province:" (Wipro), Phenom (JSON-LD) and
+# Avature (the list of places under the title, e.g. Deloitte US). The other ATSs with no dataset location (manatal,
+# zoho_recruit, teamtailor, ...) show none on the page either.
+PAGE_LOC_ATS = {"successfactors", "phenom", "avature"}
+INDIA_STATES = re.compile(
+    r"\b(andhra pradesh|arunachal pradesh|assam|bihar|chhattisgarh|goa|gujarat|haryana|himachal pradesh|jharkhand|karnataka|"
+    r"kerala|madhya pradesh|maharashtra|manipur|meghalaya|mizoram|nagaland|odisha|orissa|rajasthan|sikkim|tamil nadu|"
+    r"telangana|tripura|uttar pradesh|uttarakhand|west bengal|jammu and kashmir|ladakh|puducherry|pondicherry|"
+    r"andaman and nicobar)\b")
+PLOC_BUDGET = 300  # seconds for these page lookups per run; what is left is done in the next run
+
+
+def page_location(body):
+    """A job page -> (place text, countries joined by ';') from its JSON-LD jobLocation, schema.org itemprop markup,
+    labelled 'City:' / 'State/Province:' / 'Country/Region:' fields or Avature's list of places under the title.
+    ('', '') when the page names no place."""
+    found = []  # (locality, region, country) of each place
+
+    def add(locality, region, country):
+        place = tuple(htmllib.unescape(p).strip() if isinstance(p, str) else "" for p in (locality, region, country))
+        if any(place):
+            found.append(place)
+
+    for m in re.finditer(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', body, re.S):
+        try:
+            blocks = json.loads(m.group(1), strict=False)
+        except ValueError:
+            continue
+        for b in blocks if isinstance(blocks, list) else [blocks]:
+            locs = b.get("jobLocation") or [] if isinstance(b, dict) else []
+            for loc in locs if isinstance(locs, list) else [locs]:
+                a = (loc or {}).get("address") if isinstance(loc, dict) else None
+                if isinstance(a, dict):
+                    c = a.get("addressCountry")
+                    add(a.get("addressLocality"), a.get("addressRegion"), c.get("name") if isinstance(c, dict) else c)
+    if not found:
+        add(*(m.group(1) if (m := re.search(rf'itemprop="{k}"\s+content="([^"]*)"', body)) else ""
+              for k in ("addressLocality", "addressRegion", "addressCountry")))
+    if not found:
+        add(*(m.group(1) if (m := re.search(rf'>\s*{lab}:?\s*</span>\s*<span[^>]*>\s*([^<]+?)\s*</span>', body)) else ""
+              for lab in ("City", "State/Province", "Country/Region")))
+    if not found:
+        for block in re.findall(r'article__header--locations[^>]*>(.*?)</div>\s*</div>', body, re.S):
+            for p in re.findall(r'<p class="paragraph">\s*([^<]+?)\s*</p>', block):
+                add(p, "", "")
+    if not found:
+        return "", ""
+    return ("; ".join(", ".join(dict.fromkeys(p for p in place if p)) for place in found),
+            ";".join(dict.fromkeys(place[2] for place in found if place[2])))
+
+
+def page_location_lookup(url):
+    """-> (cacheable, [place text, country]); a job that was taken down has no place."""
+    code, body = http_get(url)
+    if code in ("404", "410"):
+        return True, ["", ""]
+    if code != "200":
+        return False, None
+    return True, list(page_location(body))
+
+
+def fill_page_locations(d):
+    """Jobs the dataset gives no location for (ww=3) on the ATSs of PAGE_LOC_ATS: read the place from the job's own page
+    (cached as 'ploc:<url>'; once per job, with a time budget). A place in India -> an India job with that location. A
+    place that nothing ties to India (no Indian city or state, no India / IN) -> left out: the job is somewhere else."""
+    if "ww" not in d:
+        return d
+    cache = json.loads(DATES_CACHE.read_text()) if DATES_CACHE.exists() else {}
+    cand = d["ats_type"].isin(PAGE_LOC_ATS) & d["ww"].astype(str).eq("3") & d["location"].eq("")
+    todo = [u for u in d.loc[cand, "url"] if "ploc:" + u not in cache]
+    if todo:
+        print(f"Looking up the location of {len(todo)} jobs from their own pages ...", flush=True)
+        deadline = time.time() + PLOC_BUDGET
+        pool = ThreadPoolExecutor(max_workers=8)
+        done = 0
+        try:
+            for n in range(0, len(todo), 100):
+                if time.time() > deadline:
+                    print(f"  time budget used up: {len(todo) - done} jobs are looked up in the next run", flush=True)
+                    break
+                batch = todo[n:n + 100]
+                for u, (ok, place) in zip(batch, pool.map(page_location_lookup, batch)):
+                    if ok:
+                        cache["ploc:" + u] = place
+                done += len(batch)
+                print(f"  {done}/{len(todo)}", flush=True)
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)
+            DATES_CACHE.write_text(json.dumps(cache))
+    got = d["url"].map(lambda u: cache.get("ploc:" + u) or ["", ""])
+    text, country = got.map(lambda g: g[0]), got.map(lambda g: g[1])
+    named = cand & text.ne("")
+    india = named & (text.map(lambda t: bool(re.search(r"\bindia\b", t.lower()) or INDIA_STATES.search(t.lower())
+                                             or job_cities(t)))
+                     | country.map(lambda c: any(x.strip().upper() in ("IN", "IND", "INDIA") for x in c.split(";"))))
+    elsewhere = named & ~india
+    d.loc[india, "location"] = [t + ("" if re.search(r"\bindia\b", t.lower()) else ", India") for t in text[india]]
+    d.loc[india, "ww"] = 0
+    print(f"  page locations: {int(india.sum())} in India, {int(elsewhere.sum())} elsewhere (left out), "
+          f"{int((cand & ~named).sum())} with none", flush=True)
+    return d[~elsewhere]
+
+
 def place_from_text(d):
     """Jobs the dataset gives no location for (ww=3), once Workday's are resolved: look for the place elsewhere.
     A known Indian city in the title -> an India job at that city. India or an Indian city named in the description ->
     kept, with that place shown (tagged 'India named in the description'). Everything else stays 'location not given':
-    it is not dropped, because some ATSs (Wipro's SuccessFactors) have no location anywhere, not even on the job page."""
+    it is not dropped, because some ATSs (manatal, zoho_recruit, ...) have no location anywhere, not even on the job page."""
     if "ww" not in d:
         return d
-    no_loc = d["ww"].astype(str).eq("3")
+    no_loc = d["ww"].astype(str).eq("3") & d["location"].eq("")
     if not no_loc.any():
         return d
     tc = d["title"].map(job_cities)
@@ -746,6 +851,7 @@ d.loc[d.posted_at.dt.year < 2000, "posted_at"] = pd.NaT
 d = d[~(d.posted_at < pd.Timestamp.now(tz="UTC").normalize() - pd.Timedelta(days=MAX_AGE_DAYS))]
 if not cli.skip_page_dates:
     d = fill_workday_locations(d)
+    d = fill_page_locations(d)
 d = place_from_text(d)
 if not cli.skip_page_dates:
     d = drop_closed_undated(d)
