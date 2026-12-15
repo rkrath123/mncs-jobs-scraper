@@ -60,6 +60,12 @@
    "tenant": "alliance",
    "site": "nissanjobs",
    "name": "Nissan"
+  },
+  {
+   "name": "Renault",
+   "host": "alliancewd.wd3.myworkdayjobs.com",
+   "tenant": "alliancewd",
+   "site": "renault-group-careers"
   }
  ],
  "smartrecruiters": [
