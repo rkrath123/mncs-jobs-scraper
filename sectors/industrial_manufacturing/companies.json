@@ -156,6 +156,12 @@
    "host": "lighting.wd3.myworkdayjobs.com",
    "tenant": "lighting",
    "site": "jobs-and-careers"
+  },
+  {
+   "name": "Hillenbrand",
+   "host": "hillenbrand.wd3.myworkdayjobs.com",
+   "tenant": "hillenbrand",
+   "site": "global"
   }
  ],
  "greenhouse": [
@@ -248,6 +254,14 @@
   {
    "name": "Kennametal",
    "host": "jobs.kennametal.com"
+  },
+  {
+   "name": "Omron",
+   "host": "careers.omron.com"
+  },
+  {
+   "name": "Newell Brands",
+   "host": "jobs.newellbrands.com"
   }
  ],
  "eightfold": [
@@ -272,6 +286,10 @@
   {
    "company_id": "konecranes",
    "name": "Konecranes"
+  },
+  {
+   "name": "Smiths Group",
+   "company_id": "smithsgroup2"
   }
  ],
  "jibe": [

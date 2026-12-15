@@ -137,6 +137,12 @@
    "tenant": "gn",
    "site": "GN-Careers",
    "name": "GN Store Nord"
+  },
+  {
+   "name": "Altera",
+   "host": "altera.wd1.myworkdayjobs.com",
+   "tenant": "altera",
+   "site": "altera"
   }
  ],
  "smartrecruiters": [
