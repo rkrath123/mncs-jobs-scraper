@@ -102,5 +102,15 @@
    "name": "McAfee",
    "host": "careers.mcafee.com"
   }
+ ],
+ "ashby": [
+  {
+   "name": "Sophos",
+   "board": "sophos"
+  },
+  {
+   "name": "Gen Digital",
+   "board": "gen-digital"
+  }
  ]
 }

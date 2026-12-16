@@ -932,6 +932,31 @@ def fetch_lever(c, a):
     return list(jobs.values())
 
 
+# --------------------------------------------------------------------------- Ashby
+def fetch_ashby(c, a):
+    """Ashby job boards (OpenAI, Sophos, Verint): the public posting API returns every listed job with its description."""
+    jobs = {}
+    data = http_json(f"https://api.ashbyhq.com/posting-api/job-board/{c['board']}")
+    for p in data.get("jobs", []):
+        if p.get("isListed") is False:
+            continue
+        places = [p.get("location") or ""] + [
+            (x.get("location") if isinstance(x, dict) else x) or "" for x in p.get("secondaryLocations") or []]
+        loc = "; ".join(x for x in places if x)
+        country = ((p.get("address") or {}).get("postalAddress") or {}).get("addressCountry") or ""
+        if not loc_ok(loc, a) and country.lower() != a.country.lower():
+            continue
+        if country and country.lower() == a.country.lower() and not loc_ok(loc, a):
+            loc = f"{loc}; {country}" if loc else country  # the city line may name only a city abroad
+        text = p.get("descriptionPlain") or strip_tags(p.get("descriptionHtml") or "")
+        posted = p.get("publishedAt") or ""
+        for term in kw_hits(p["title"] + " " + text, a):
+            merge(jobs, make_job(c["name"], "ashby", p["title"], loc, posted[:10], age_from_iso(posted),
+                                 p.get("jobUrl") or f"https://jobs.ashbyhq.com/{c['board']}/{p['id']}",
+                                 p["id"], term, text=text))
+    return list(jobs.values())
+
+
 # --------------------------------------------------------------------------- Bank of America
 def fetch_bofa(c, a):
     """Bank of America: careers.bankofamerica.com search servlet. It exposes only the newest 100
@@ -1520,7 +1545,7 @@ FETCHERS = {"workday": fetch_workday, "oracle": fetch_oracle, "greenhouse": fetc
             "jibe": fetch_jibe, "sf_rss": fetch_sf_rss, "eightfold": fetch_eightfold,
             "phenom": fetch_phenom, "goldman": fetch_goldman, "radancy": fetch_radancy,
             "icims": fetch_icims, "brassring": fetch_brassring, "deshaw": fetch_deshaw,
-            "smartrecruiters": fetch_smartrecruiters, "lever": fetch_lever, "bofa": fetch_bofa,
+            "smartrecruiters": fetch_smartrecruiters, "lever": fetch_lever, "ashby": fetch_ashby, "bofa": fetch_bofa,
             "amazon": fetch_amazon, "atlassian": fetch_atlassian, "avature": fetch_avature,
             "cornerstone": fetch_cornerstone, "apple": fetch_apple, "taleo": fetch_taleo, "google": fetch_google, "meta": fetch_meta, "ibm": fetch_ibm, "sap": fetch_sap,
             "coveo": fetch_coveo, "connectid": fetch_connectid,
@@ -1702,7 +1727,7 @@ def load_shards(folder, tasks=(), expect=0):
 
 def split_terms(a, kind, c, parts=4):
     """Per-term search sites run the keyword list in parallel chunks; others run once."""
-    if (kind in ("greenhouse", "deshaw", "brassring", "lever", "bofa", "atlassian") or c.get("delay")
+    if (kind in ("greenhouse", "deshaw", "brassring", "lever", "ashby", "bofa", "atlassian") or c.get("delay")
             or len(a.keywords) < 2 * parts):
         return [a]
     chunks = []

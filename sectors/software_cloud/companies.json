@@ -554,5 +554,27 @@
    "company_id": "coupa",
    "name": "Coupa"
   }
+ ],
+ "ashby": [
+  {
+   "name": "Verint",
+   "board": "verint"
+  },
+  {
+   "name": "SurveyMonkey",
+   "board": "surveymonkey"
+  },
+  {
+   "name": "UiPath",
+   "board": "uipath"
+  },
+  {
+   "name": "OpenAI",
+   "board": "openai"
+  },
+  {
+   "name": "Harvey",
+   "board": "harvey"
+  }
  ]
 }

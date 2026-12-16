@@ -29,7 +29,7 @@ def words(name):
 
 def ident(platform, cfg):
     return {"workday": lambda c: c["tenant"], "oracle": lambda c: c["host"], "greenhouse": lambda c: c["board"],
-            "lever": lambda c: c["company_id"], "smartrecruiters": lambda c: c["company_id"],
+            "lever": lambda c: c["company_id"], "ashby": lambda c: c["board"], "smartrecruiters": lambda c: c["company_id"],
             "eightfold": lambda c: c["host"], "phenom": lambda c: c["host"], "sf_rss": lambda c: c["host"],
             "jibe": lambda c: c["host"]}[platform](cfg).lower()
 

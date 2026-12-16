@@ -17,6 +17,7 @@ URL = {
     "oracle": lambda c: f"https://{c['host']}/hcmUI/CandidateExperience/en/sites/{c['site']}",
     "greenhouse": lambda c: f"https://boards.greenhouse.io/{c['board']}",
     "lever": lambda c: f"https://jobs.lever.co/{c['company_id']}",
+    "ashby": lambda c: f"https://jobs.ashbyhq.com/{c['board']}",
     "smartrecruiters": lambda c: f"https://jobs.smartrecruiters.com/{c['company_id']}",
     "jibe": lambda c: f"https://{c['host']}/jobs",
     "sf_rss": lambda c: f"https://{c['host']}/search/",

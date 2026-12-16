@@ -227,6 +227,29 @@ class Workday(unittest.TestCase):
         self.assertEqual((j["age_days"], j["job_id"], j["relevance"]), (2, "R1", "title"))
         self.assertEqual(calls[1]["appliedFacets"], {"locations": ["abc123"]})
 
+    def test_fetch_ashby_keeps_india_postings_and_reads_country_from_address(self):
+        rows = {"jobs": [
+            {"id": "1", "title": "SRE", "location": "Bengaluru", "secondaryLocations": [],
+             "publishedAt": "2026-12-01T00:00:00.000+00:00", "isListed": True,
+             "jobUrl": "https://jobs.ashbyhq.com/acme/1", "descriptionPlain": "sre on call"},
+            {"id": "2", "title": "SRE", "location": "Remote", "secondaryLocations": [],
+             "address": {"postalAddress": {"addressCountry": "India"}}, "isListed": True,
+             "descriptionPlain": "sre"},
+            {"id": "3", "title": "SRE", "location": "Austin", "secondaryLocations": [{"location": "Pune"}],
+             "isListed": True, "descriptionPlain": "sre"},
+            {"id": "4", "title": "SRE", "location": "London", "secondaryLocations": [], "isListed": True,
+             "descriptionPlain": "sre"},
+            {"id": "5", "title": "SRE", "location": "Pune", "secondaryLocations": [], "isListed": False,
+             "descriptionPlain": "sre"}]}
+        with mock.patch.object(je, "http_json", lambda *a, **k: rows):
+            jobs = je.fetch_ashby({"name": "Acme", "board": "acme"}, args(keywords=["sre"]))
+        by_id = {j["job_id"]: j for j in jobs}
+        self.assertEqual(sorted(by_id), ["1", "2", "3"])
+        self.assertEqual(by_id["1"]["url"], "https://jobs.ashbyhq.com/acme/1")
+        self.assertIn("India", by_id["2"]["location"])
+        self.assertEqual(by_id["2"]["url"], "https://jobs.ashbyhq.com/acme/2")
+        self.assertIn("Pune", by_id["3"]["location"])
+
     def test_fetch_workday_text_fallback_filters_non_india(self):
         def fake(url, body=None, headers=None, **kw):
             if body["limit"] == 1:
@@ -996,7 +1019,7 @@ class Configs(unittest.TestCase):
     def test_required_fields_per_ats(self):
         need = {"workday": ("host", "tenant", "site"), "oracle": ("host", "site"), "sf_rss": ("host",),
                 "greenhouse": ("board",), "smartrecruiters": ("company_id",), "lever": ("company_id",),
-                "jibe": ("host",), "eightfold": ("host", "domain"), "radancy": ("host", "path"),
+                "ashby": ("board",), "jibe": ("host",), "eightfold": ("host", "domain"), "radancy": ("host", "path"),
                 "phenom": ("host", "lang", "page_id", "region"), "avature": ("base",),
                 "cornerstone": ("host", "site", "corp"), "taleo": ("host",), "coveo": ("page",),
                 "connectid": ("site", "api"), "avature_folder": ("base",), "manual": ("platform", "url")}
@@ -1019,7 +1042,8 @@ class Configs(unittest.TestCase):
                     ident = {"workday": (c.get("host"), c.get("tenant"), c.get("site")),
                              "greenhouse": (c.get("board"),),
                              "smartrecruiters": (c.get("company_id"),),
-                             "lever": (c.get("company_id"),)}.get(kind)
+                             "lever": (c.get("company_id"),),
+                             "ashby": (c.get("board"),)}.get(kind)
                     if ident:
                         ident = (kind,) + ident
                         other = ids.setdefault(ident, c["name"])
