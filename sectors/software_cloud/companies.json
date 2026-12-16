@@ -309,6 +309,18 @@
   {
    "board": "deliveroo",
    "name": "Deliveroo"
+  },
+  {
+   "name": "Esri",
+   "board": "esri"
+  },
+  {
+   "name": "Fastly",
+   "board": "fastly"
+  },
+  {
+   "name": "GoDaddy",
+   "board": "godaddy"
   }
  ],
  "smartrecruiters": [
