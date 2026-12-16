@@ -322,6 +322,13 @@
   "results": [],
   "unsupported": []
  },
+ "Daikin": {
+  "hosts": [
+   "www.daikin.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Daikin Industries": {
   "hosts": [
    "careers.daikinindustries.com",
@@ -438,6 +445,14 @@
     "found_on": "careers.donaldson.com"
    }
   ],
+  "unsupported": []
+ },
+ "ESAB": {
+  "hosts": [
+   "www.esab.com",
+   "esab.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Ebara": {
@@ -646,6 +661,15 @@
   ],
   "unsupported": []
  },
+ "Generac": {
+  "hosts": [
+   "careers.generac.com",
+   "www.generac.com",
+   "generac.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Generac Holdings": {
   "hosts": [
    "careers.generac.com",
@@ -704,6 +728,26 @@
    "glatt.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Graco": {
+  "hosts": [
+   "www.graco.com",
+   "graco.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Graco",
+     "host": "graco.wd501.myworkdayjobs.com",
+     "tenant": "graco",
+     "site": "Graco_Careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.graco.com"
+   }
+  ],
   "unsupported": []
  },
  "Graphic Packaging Holding": {
@@ -797,6 +841,14 @@
    "hager.com",
    "careers.hagergroup.com",
    "www.hagergroup.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Haier": {
+  "hosts": [
+   "www.haier.com",
+   "haier.com"
   ],
   "results": [],
   "unsupported": []
@@ -988,6 +1040,14 @@
   "hosts": [
    "www.hyundai.com",
    "hyundai.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "IDEX": {
+  "hosts": [
+   "www.idex.com",
+   "idex.com"
   ],
   "results": [],
   "unsupported": []
@@ -1351,6 +1411,14 @@
   "results": [],
   "unsupported": []
  },
+ "Makita": {
+  "hosts": [
+   "www.makita.com",
+   "makita.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Markem-Imaje": {
   "hosts": [
    "www.markemimaje.com",
@@ -1444,6 +1512,15 @@
    "careers.middleby.com",
    "www.middleby.com",
    "middleby.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Midea": {
+  "hosts": [
+   "careers.midea.com",
+   "www.midea.com",
+   "midea.com"
   ],
   "results": [],
   "unsupported": []
@@ -1558,10 +1635,21 @@
  },
  "Nordson": {
   "hosts": [
-   "www.nordson.com",
-   "nordson.com"
+   "www.nordson.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Nordson",
+     "host": "nordsonhcm.wd501.myworkdayjobs.com",
+     "tenant": "nordsonhcm",
+     "site": "nordsoncareers"
+    },
+    "india_jobs": 16,
+    "found_on": "www.nordson.com"
+   }
+  ],
   "unsupported": []
  },
  "Oshkosh": {
@@ -1910,6 +1998,19 @@
    }
   ],
   "unsupported": []
+ },
+ "Snap-on": {
+  "hosts": [
+   "www.snapon.com",
+   "snapon.com",
+   "www.snap-on.com",
+   "snap-on.com",
+   "careers.snap.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "icims"
+  ]
  },
  "Sonae SGPS": {
   "hosts": [
@@ -2285,6 +2386,40 @@
    "ww-grainger.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Watts Water": {
+  "hosts": [
+   "www.wattswater.com",
+   "wattswater.com",
+   "www.watts-water.com",
+   "watts-water.com",
+   "www.watts.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Watts Water",
+     "host": "wattswater.wd5.myworkdayjobs.com",
+     "tenant": "wattswater",
+     "site": "External"
+    },
+    "india_jobs": 0,
+    "found_on": "www.watts.com"
+   },
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Watts Water",
+     "host": "wattswater.wd5.myworkdayjobs.com",
+     "tenant": "wattswater",
+     "site": "Intern-External"
+    },
+    "india_jobs": 0,
+    "found_on": "www.watts.com"
+   }
+  ],
   "unsupported": []
  },
  "Wesfarmers": {

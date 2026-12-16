@@ -130,6 +130,14 @@
   "results": [],
   "unsupported": []
  },
+ "American Electric Power": {
+  "hosts": [
+   "www.american.com",
+   "american.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Anadarko Petroleum": {
   "hosts": [
    "anadarko.com"
@@ -340,6 +348,25 @@
   "results": [],
   "unsupported": []
  },
+ "Cheniere": {
+  "hosts": [
+   "www.cheniere.com",
+   "cheniere.com"
+  ],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Cheniere",
+     "host": "hcgi.fa.us2.oraclecloud.com",
+     "site": "CX_2"
+    },
+    "india_jobs": 0,
+    "found_on": "www.cheniere.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Chesapeake Energy": {
   "hosts": [
    "www.chesapeakeenergy.com",
@@ -415,7 +442,19 @@
    "www.conocophillips.com",
    "conocophillips.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "ConocoPhillips",
+     "host": "conocophillips.wd1.myworkdayjobs.com",
+     "tenant": "conocophillips",
+     "site": "External"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.conocophillips.com"
+   }
+  ],
   "unsupported": []
  },
  "Consolidated Edison": {
@@ -794,6 +833,14 @@
   "results": [],
   "unsupported": []
  },
+ "Enphase": {
+  "hosts": [
+   "www.enphase.com",
+   "enphase.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Enphase Energy": {
   "hosts": [
    "www.enphaseenergy.com",
@@ -1098,6 +1145,16 @@
   "results": [],
   "unsupported": []
  },
+ "Hess": {
+  "hosts": [
+   "careers.hess.com",
+   "jobs.hess.com",
+   "www.hess.com",
+   "hess.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Hokkaido Electric Power": {
   "hosts": [
    "careers.hokkaidoelectricpower.com",
@@ -1167,7 +1224,19 @@
    "www.iberdrola.com",
    "iberdrola.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Iberdrola",
+     "host": "iberdrola.wd3.myworkdayjobs.com",
+     "tenant": "iberdrola",
+     "site": "Iberdrola"
+    },
+    "india_jobs": 0,
+    "found_on": "www.iberdrola.com"
+   }
+  ],
   "unsupported": []
  },
  "Idemitsu Kosan": {
@@ -1434,7 +1503,19 @@
    "www.marathon.com",
    "marathon.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Marathon Petroleum",
+     "host": "mpc.wd1.myworkdayjobs.com",
+     "tenant": "mpc",
+     "site": "MPCCareers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.marathonpetroleum.com"
+   }
+  ],
   "unsupported": []
  },
  "Masdar": {
@@ -1921,13 +2002,21 @@
  },
  "Plug Power": {
   "hosts": [
-   "www.plugpower.com",
-   "plugpower.com",
-   "careers.plug-power.com",
-   "jobs.plug-power.com",
-   "www.plug-power.com"
+   "www.plugpower.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Plug Power",
+     "host": "plugpower.wd5.myworkdayjobs.com",
+     "tenant": "plugpower",
+     "site": "Plug_Power_Inc"
+    },
+    "india_jobs": 1,
+    "found_on": "www.plugpower.com"
+   }
+  ],
   "unsupported": []
  },
  "Pogo Producing": {
@@ -2096,6 +2185,11 @@
   "results": [],
   "unsupported": []
  },
+ "SSE": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Santos": {
   "hosts": [
    "www.santos.com",
@@ -2152,6 +2246,14 @@
     "found_on": "www.scottishpower.com"
    }
   ],
+  "unsupported": []
+ },
+ "Sempra": {
+  "hosts": [
+   "www.sempra.com",
+   "sempra.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Sempra Energy": {
@@ -2579,6 +2681,16 @@
   ],
   "results": [],
   "unsupported": []
+ },
+ "Valero": {
+  "hosts": [
+   "www.valero.com",
+   "valero.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "taleo"
+  ]
  },
  "Valero Energy": {
   "hosts": [

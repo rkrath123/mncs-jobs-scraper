@@ -162,6 +162,30 @@
    "host": "hillenbrand.wd3.myworkdayjobs.com",
    "tenant": "hillenbrand",
    "site": "global"
+  },
+  {
+   "host": "generac.wd5.myworkdayjobs.com",
+   "tenant": "generac",
+   "site": "ExternalCareers",
+   "name": "Generac"
+  },
+  {
+   "name": "Nordson",
+   "host": "nordsonhcm.wd501.myworkdayjobs.com",
+   "tenant": "nordsonhcm",
+   "site": "nordsoncareers"
+  },
+  {
+   "host": "electrolux.wd3.myworkdayjobs.com",
+   "tenant": "electrolux",
+   "site": "ElectroluxCareerSite",
+   "name": "Electrolux"
+  },
+  {
+   "host": "esab.wd5.myworkdayjobs.com",
+   "tenant": "esab",
+   "site": "esabcareers",
+   "name": "ESAB"
   }
  ],
  "greenhouse": [

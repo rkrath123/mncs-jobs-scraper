@@ -434,13 +434,21 @@
  },
  "Church & Dwight": {
   "hosts": [
-   "careers.churchdwight.com",
-   "jobs.churchdwight.com",
-   "www.churchdwight.com",
-   "churchdwight.com",
-   "careers.church-dwight.com"
+   "careers.churchdwight.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Church & Dwight",
+     "host": "churchdwight.wd1.myworkdayjobs.com",
+     "tenant": "churchdwight",
+     "site": "chdcareers"
+    },
+    "india_jobs": 1,
+    "found_on": "careers.churchdwight.com"
+   }
+  ],
   "unsupported": []
  },
  "Clorox": {
@@ -542,6 +550,15 @@
   "results": [],
   "unsupported": []
  },
+ "Conagra": {
+  "hosts": [
+   "jobs.conagra.com",
+   "www.conagra.com",
+   "conagra.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Conagra Brands": {
   "hosts": [
    "careers.conagrabrands.com",
@@ -574,8 +591,22 @@
    "constellation-brands.com",
    "careers.constellation.com"
   ],
-  "results": [],
-  "unsupported": []
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Constellation Brands",
+     "host": "cbrands.wd5.myworkdayjobs.com",
+     "tenant": "cbrands",
+     "site": "CBI_External_Careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.constellationbrands.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
  },
  "Costa Coffee": {
   "hosts": [
@@ -681,6 +712,14 @@
    "careers.edgewell.com",
    "www.edgewell.com",
    "edgewell.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Energizer": {
+  "hosts": [
+   "www.energizer.com",
+   "energizer.com"
   ],
   "results": [],
   "unsupported": []
@@ -1083,6 +1122,17 @@
   "results": [],
   "unsupported": []
  },
+ "Imperial Brands": {
+  "hosts": [
+   "careers.imperialbrands.com",
+   "jobs.imperialbrands.com",
+   "www.imperialbrands.com",
+   "imperialbrands.com",
+   "careers.imperial-brands.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Imperial Tobacco Group": {
   "hosts": [
    "www.imperialtobacco.com",
@@ -1108,7 +1158,30 @@
    "www.jmsmucker.com",
    "jmsmucker.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "J.M. Smucker",
+     "host": "smucker.wd5.myworkdayjobs.com",
+     "tenant": "smucker",
+     "site": "US_External_Careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.jmsmucker.com"
+   },
+   {
+    "platform": "workday",
+    "config": {
+     "name": "J.M. Smucker",
+     "host": "smucker.wd5.myworkdayjobs.com",
+     "tenant": "smucker",
+     "site": "Canada_External_Careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.jmsmucker.com"
+   }
+  ],
   "unsupported": []
  },
  "JBS": {
@@ -1220,7 +1293,7 @@
     "config": {
      "name": "Kerry Group",
      "host": "jobs.kerry.com",
-     "lang": "en_gb",
+     "lang": "en_us",
      "page_id": "page1",
      "region": "global/en"
     },
@@ -1442,6 +1515,14 @@
     "found_on": "jobs.molsoncoors.com"
    }
   ],
+  "unsupported": []
+ },
+ "Mondelez": {
+  "hosts": [
+   "www.mondelez.com",
+   "mondelez.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Mondelez International": {
@@ -1833,6 +1914,14 @@
     "found_on": "www.smithfieldfoods.com"
    }
   ],
+  "unsupported": []
+ },
+ "Smucker": {
+  "hosts": [
+   "www.smucker.com",
+   "smucker.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Snow Brand Milk": {

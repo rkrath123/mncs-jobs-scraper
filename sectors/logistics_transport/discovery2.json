@@ -110,6 +110,28 @@
   "results": [],
   "unsupported": []
  },
+ "BNSF": {
+  "hosts": [
+   "jobs.bnsf.com",
+   "www.bnsf.com",
+   "bnsf.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "BNSF",
+     "host": "jobs.bnsf.com",
+     "lang": "en_us",
+     "page_id": "page19",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.bnsf.com"
+   }
+  ],
+  "unsupported": []
+ },
  "BNSF Railway": {
   "hosts": [
    "jobs.bnsf.com",
@@ -208,10 +230,30 @@
  "CSX": {
   "hosts": [
    "careers.csx.com",
-   "www.csx.com",
-   "csx.com"
+   "www.csx.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "CSX",
+     "host": "fa-eowa-saasfaprod1.fa.ocs.oraclecloud.com",
+     "site": "CSXCareers"
+    },
+    "india_jobs": 1,
+    "found_on": "www.csx.com"
+   },
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "CSX",
+     "host": "fa-eowa-saasfaprod1.fa.ocs.oraclecloud.com",
+     "site": "CX"
+    },
+    "india_jobs": 1,
+    "found_on": "www.csx.com"
+   }
+  ],
   "unsupported": []
  },
  "Canadian National": {
@@ -323,6 +365,26 @@
     },
     "india_jobs": 3,
     "found_on": "jobs.dsv.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Descartes": {
+  "hosts": [
+   "careers.descartes.com",
+   "jobs.descartes.com",
+   "www.descartes.com",
+   "descartes.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Descartes",
+     "host": "jobs.descartes.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.descartes.com"
    }
   ],
   "unsupported": []
@@ -450,6 +512,15 @@
    "jobs.gxo.com",
    "www.gxo.com",
    "gxo.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Geotab": {
+  "hosts": [
+   "careers.geotab.com",
+   "www.geotab.com",
+   "geotab.com"
   ],
   "results": [],
   "unsupported": []
@@ -604,6 +675,14 @@
  },
  "Keio Electric Railway": {
   "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Kinaxis": {
+  "hosts": [
+   "www.kinaxis.com",
+   "kinaxis.com"
+  ],
   "results": [],
   "unsupported": []
  },
@@ -778,7 +857,17 @@
    "www.nscorp.com",
    "nscorp.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Norfolk Southern",
+     "host": "jobs.nscorp.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.nscorp.com"
+   }
+  ],
   "unsupported": []
  },
  "Ocean Network Express": {
@@ -810,6 +899,16 @@
   ],
   "results": [],
   "unsupported": []
+ },
+ "Penske": {
+  "hosts": [
+   "www.penske.com",
+   "penske.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "icims"
+  ]
  },
  "Poste Italiane": {
   "hosts": [
@@ -876,6 +975,30 @@
   ],
   "unsupported": []
  },
+ "Ryder": {
+  "hosts": [
+   "careers.ryder.com",
+   "jobs.ryder.com",
+   "www.ryder.com",
+   "ryder.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Ryder",
+     "host": "ryder.wd5.myworkdayjobs.com",
+     "tenant": "ryder",
+     "site": "RyderCareers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.ryder.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
+ },
  "Ryder System": {
   "hosts": [
    "careers.ryder.com",
@@ -884,7 +1007,19 @@
    "ryder.com",
    "www.rydersystem.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Ryder System",
+     "host": "ryder.wd5.myworkdayjobs.com",
+     "tenant": "ryder",
+     "site": "RyderCareers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.ryder.com"
+   }
+  ],
   "unsupported": [
    "icims"
   ]
@@ -998,7 +1133,7 @@
      "host": "iaziqy.fa.ocs.oraclecloud.com",
      "site": "UberCareers"
     },
-    "india_jobs": 14,
+    "india_jobs": 9,
     "found_on": "jobs.uber.com"
    }
   ],
@@ -1086,6 +1221,14 @@
  },
  "ZIM": {
   "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "project44": {
+  "hosts": [
+   "www.project44.com",
+   "project44.com"
+  ],
   "results": [],
   "unsupported": []
  }

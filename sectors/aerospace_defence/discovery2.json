@@ -48,8 +48,7 @@
    "careers.bombardier.com",
    "jobs.bombardier.com",
    "www.bombardier.com",
-   "bombardier.com",
-   "jobs.bombardier.io"
+   "bombardier.com"
   ],
   "results": [
    {
@@ -112,9 +111,7 @@
  "Embraer": {
   "hosts": [
    "www.embraer.com",
-   "embraer.com",
-   "jobs.embraer.io",
-   "careers.embraer.io"
+   "embraer.com"
   ],
   "results": [],
   "unsupported": []
@@ -162,9 +159,9 @@
   "hosts": [
    "www.gd.com",
    "gd.com",
-   "gdcareers.com",
-   "jobs.gd.io",
-   "careers.gd.io"
+   "www.generaldynamics.com",
+   "generaldynamics.com",
+   "careers.general-dynamics.com"
   ],
   "results": [],
   "unsupported": []
@@ -285,9 +282,7 @@
  "Leonardo": {
   "hosts": [
    "www.leonardo.com",
-   "leonardo.com",
-   "jobs.leonardo.io",
-   "careers.leonardo.io"
+   "leonardo.com"
   ],
   "results": [],
   "unsupported": []
@@ -296,9 +291,9 @@
   "hosts": [
    "www.lockheedmartin.com",
    "lockheedmartin.com",
-   "lockheedmartincareers.com",
    "www.lockheed-martin.com",
-   "lockheed-martin.com"
+   "lockheed-martin.com",
+   "www.lockheed.com"
   ],
   "results": [
    {
@@ -475,9 +470,7 @@
  "Spirit AeroSystems": {
   "hosts": [
    "www.spiritaerosystems.com",
-   "careers.spirit.com",
-   "jobs.spirit.io",
-   "careers.spirit.io"
+   "careers.spirit.com"
   ],
   "results": [
    {
@@ -510,8 +503,7 @@
    "careers.textron.com",
    "jobs.textron.com",
    "www.textron.com",
-   "textron.com",
-   "careers.textron.net"
+   "textron.com"
   ],
   "results": [],
   "unsupported": [

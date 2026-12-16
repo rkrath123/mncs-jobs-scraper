@@ -191,6 +191,36 @@
    "host": "veradigm.wd12.myworkdayjobs.com",
    "tenant": "veradigm",
    "site": "VR"
+  },
+  {
+   "host": "genesys.wd1.myworkdayjobs.com",
+   "tenant": "genesys",
+   "site": "Genesys",
+   "name": "Genesys"
+  },
+  {
+   "name": "Blackline",
+   "host": "blackline.wd108.myworkdayjobs.com",
+   "tenant": "blackline",
+   "site": "BlackLineCareers"
+  },
+  {
+   "host": "vertexinc.wd1.myworkdayjobs.com",
+   "tenant": "vertexinc",
+   "site": "Referrals",
+   "name": "Vertex Inc"
+  },
+  {
+   "host": "automationanywhere.wd5.myworkdayjobs.com",
+   "tenant": "automationanywhere",
+   "site": "AutomationAnywhereJobs",
+   "name": "Automation Anywhere"
+  },
+  {
+   "host": "rocket.wd5.myworkdayjobs.com",
+   "tenant": "rocket",
+   "site": "rocket_careers",
+   "name": "Rocket Software"
   }
  ],
  "greenhouse": [
@@ -321,6 +351,22 @@
   {
    "name": "GoDaddy",
    "board": "godaddy"
+  },
+  {
+   "board": "appian",
+   "name": "Appian"
+  },
+  {
+   "board": "celonis",
+   "name": "Celonis"
+  },
+  {
+   "board": "smartsheet",
+   "name": "Smartsheet"
+  },
+  {
+   "board": "zuora",
+   "name": "Zuora"
   }
  ],
  "smartrecruiters": [
@@ -503,6 +549,10 @@
   {
    "company_id": "sonatype",
    "name": "Sonatype"
+  },
+  {
+   "company_id": "coupa",
+   "name": "Coupa"
   }
  ]
 }

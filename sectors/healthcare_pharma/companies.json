@@ -274,6 +274,24 @@
    "host": "teladoc.wd503.myworkdayjobs.com",
    "tenant": "teladoc",
    "site": "teladochealth_is_hiring"
+  },
+  {
+   "host": "convatec.wd1.myworkdayjobs.com",
+   "tenant": "convatec",
+   "site": "ConvaTec",
+   "name": "Convatec"
+  },
+  {
+   "host": "sartorius.wd3.myworkdayjobs.com",
+   "tenant": "sartorius",
+   "site": "sartoriuscareers",
+   "name": "Sartorius"
+  },
+  {
+   "host": "cgm.wd3.myworkdayjobs.com",
+   "tenant": "cgm",
+   "site": "cgm",
+   "name": "CompuGroup Medical"
   }
  ],
  "smartrecruiters": [
@@ -366,6 +384,13 @@
    "page_id": "page37",
    "region": "fr/fr",
    "country_value": "India"
+  },
+  {
+   "name": "Eli Lilly",
+   "host": "careers.lilly.com",
+   "lang": "en_us",
+   "page_id": "page7",
+   "region": "global/en"
   }
  ],
  "oracle": [

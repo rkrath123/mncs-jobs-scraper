@@ -95,6 +95,14 @@
   ],
   "unsupported": []
  },
+ "Comscore": {
+  "hosts": [
+   "www.comscore.com",
+   "comscore.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Cox Communications": {
   "hosts": [
    "www.coxcommunications.com",
@@ -231,6 +239,16 @@
    "www.ea.com",
    "ea.com",
    "www.electronicarts.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Fubo": {
+  "hosts": [
+   "careers.fubo.com",
+   "jobs.fubo.com",
+   "www.fubo.com",
+   "fubo.com"
   ],
   "results": [],
   "unsupported": []
@@ -417,7 +435,7 @@
      "tenant": "comcast",
      "site": "Comcast_Careers"
     },
-    "india_jobs": 30,
+    "india_jobs": 17,
     "found_on": "jobs.comcast.com"
    }
   ],
@@ -485,6 +503,25 @@
    "www.paramount.com",
    "paramount.com"
   ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Paramount",
+     "host": "careers.paramount.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.paramount.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Pinterest": {
+  "hosts": [
+   "careers.pinterest.com",
+   "www.pinterest.com",
+   "pinterest.com"
+  ],
   "results": [],
   "unsupported": []
  },
@@ -546,6 +583,26 @@
  "RR Donnelley & Sons": {
   "hosts": [],
   "results": [],
+  "unsupported": []
+ },
+ "Reddit": {
+  "hosts": [
+   "careers.reddit.com",
+   "jobs.reddit.com",
+   "www.reddit.com",
+   "reddit.com"
+  ],
+  "results": [
+   {
+    "platform": "greenhouse",
+    "config": {
+     "name": "Reddit",
+     "board": "reddit"
+    },
+    "india_jobs": 0,
+    "found_on": "www.reddit.com"
+   }
+  ],
   "unsupported": []
  },
  "Reed Elsevier": {
@@ -622,6 +679,27 @@
   "results": [],
   "unsupported": []
  },
+ "SiriusXM": {
+  "hosts": [
+   "careers.siriusxm.com",
+   "www.siriusxm.com",
+   "siriusxm.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "SiriusXM",
+     "host": "careers.siriusxm.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.siriusxm.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
+ },
  "Sky": {
   "hosts": [],
   "results": [],
@@ -638,6 +716,17 @@
  },
  "Sogecable": {
   "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Sony Pictures": {
+  "hosts": [
+   "www.sonypictures.com",
+   "sonypictures.com",
+   "www.sony-pictures.com",
+   "sony-pictures.com",
+   "careers.sony.com"
+  ],
   "results": [],
   "unsupported": []
  },
@@ -680,6 +769,15 @@
  },
  "Tribune": {
   "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Universal Music": {
+  "hosts": [
+   "www.universalmusic.com",
+   "universalmusic.com",
+   "www.universal-music.com"
+  ],
   "results": [],
   "unsupported": []
  },
@@ -751,6 +849,27 @@
     },
     "india_jobs": 0,
     "found_on": "careers.washingtonpost.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "iHeartMedia": {
+  "hosts": [
+   "careers.iheartmedia.com",
+   "www.iheartmedia.com",
+   "iheartmedia.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "iHeartMedia",
+     "host": "iheartmedia.wd5.myworkdayjobs.com",
+     "tenant": "iheartmedia",
+     "site": "External_iHM"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.iheartmedia.com"
    }
   ],
   "unsupported": []

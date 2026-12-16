@@ -219,6 +219,20 @@
  "Cooper Industries": [],
  "Crane": [],
  "Daewoo Ship & Marine": [],
+ "Daikin": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "daikin.wd12.myworkdayjobs.com",
+    "tenant": "daikin",
+    "site": "DaikinManufacturing_External",
+    "name": "Daikin"
+   },
+   "india_jobs": 0,
+   "site_total": 52,
+   "facet": false
+  }
+ ],
  "Daikin Industries": [
   {
    "platform": "workday",
@@ -229,7 +243,7 @@
     "name": "Daikin Industries"
    },
    "india_jobs": 0,
-   "site_total": 48,
+   "site_total": 52,
    "facet": false
   }
  ],
@@ -256,6 +270,20 @@
    "facet": false
   }
  ],
+ "ESAB": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "esab.wd5.myworkdayjobs.com",
+    "tenant": "esab",
+    "site": "esabcareers",
+    "name": "ESAB"
+   },
+   "india_jobs": 11,
+   "site_total": 93,
+   "facet": false
+  }
+ ],
  "Ebara": [],
  "Ecolab": [
   {
@@ -271,7 +299,44 @@
    "facet": false
   }
  ],
- "Electrolux": [],
+ "Electrolux": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "electrolux.wd3.myworkdayjobs.com",
+    "tenant": "electrolux",
+    "site": "ElectroluxCareerSite",
+    "name": "Electrolux"
+   },
+   "india_jobs": 12,
+   "site_total": 321,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "electrolux.wd3.myworkdayjobs.com",
+    "tenant": "electrolux",
+    "site": "AdHocAfterAdvertising",
+    "name": "Electrolux"
+   },
+   "india_jobs": 0,
+   "site_total": 37,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "electrolux.wd3.myworkdayjobs.com",
+    "tenant": "electrolux",
+    "site": "OpenJobsHourlyUS",
+    "name": "Electrolux"
+   },
+   "india_jobs": 0,
+   "site_total": 76,
+   "facet": false
+  }
+ ],
  "Emerson Electric": [
   {
    "platform": "workday",
@@ -372,7 +437,58 @@
  "GKN": [],
  "Gamesa": [],
  "Geberit": [],
- "Generac Holdings": [],
+ "Generac": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "generac.wd5.myworkdayjobs.com",
+    "tenant": "generac",
+    "site": "ExternalCareers",
+    "name": "Generac"
+   },
+   "india_jobs": 20,
+   "site_total": 89,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "generac.wd5.myworkdayjobs.com",
+    "tenant": "generac",
+    "site": "External",
+    "name": "Generac"
+   },
+   "india_jobs": 0,
+   "site_total": 524,
+   "facet": false
+  }
+ ],
+ "Generac Holdings": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "generac.wd5.myworkdayjobs.com",
+    "tenant": "generac",
+    "site": "ExternalCareers",
+    "name": "Generac Holdings"
+   },
+   "india_jobs": 20,
+   "site_total": 89,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "generac.wd5.myworkdayjobs.com",
+    "tenant": "generac",
+    "site": "External",
+    "name": "Generac Holdings"
+   },
+   "india_jobs": 0,
+   "site_total": 524,
+   "facet": false
+  }
+ ],
  "General Electric": [
   {
    "platform": "greenhouse",
@@ -387,6 +503,20 @@
  "Genuine Parts": [],
  "Gestamp": [],
  "Glatt": [],
+ "Graco": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "graco.wd501.myworkdayjobs.com",
+    "tenant": "graco",
+    "site": "Graco_Careers",
+    "name": "Graco"
+   },
+   "india_jobs": 0,
+   "site_total": 154,
+   "facet": false
+  }
+ ],
  "Graphic Packaging Holding": [],
  "Gree Electric Appliances": [],
  "Greif": [],
@@ -396,6 +526,20 @@
  "Grupo Imsa": [],
  "Guala Closures": [],
  "Hager Group": [],
+ "Haier": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "haier.wd3.myworkdayjobs.com",
+    "tenant": "haier",
+    "site": "Affiliate_Roper",
+    "name": "Haier"
+   },
+   "india_jobs": 0,
+   "site_total": 1,
+   "facet": false
+  }
+ ],
  "Haier Smart Home": [
   {
    "platform": "workday",
@@ -502,6 +646,20 @@
   }
  ],
  "Hyundai Heavy Industries": [],
+ "IDEX": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "idex.wd3.myworkdayjobs.com",
+    "tenant": "idex",
+    "site": "toutes-nos-offres-demploi",
+    "name": "IDEX"
+   },
+   "india_jobs": 0,
+   "site_total": 533,
+   "facet": false
+  }
+ ],
  "IHI": [],
  "ITT Inc.": [
   {
@@ -526,7 +684,7 @@
     "name": "Illinois Tool Works"
    },
    "india_jobs": 0,
-   "site_total": 774,
+   "site_total": 718,
    "facet": false
   }
  ],
@@ -651,6 +809,7 @@
  "Mabuchi Motor": [],
  "Mahle": [],
  "Makino": [],
+ "Makita": [],
  "Markem-Imaje": [],
  "Masco": [
   {
@@ -696,6 +855,7 @@
  "Maytag": [],
  "Merloni Elettrodomestici": [],
  "Middleby": [],
+ "Midea": [],
  "Midea Group": [],
  "Miele": [
   {
@@ -718,7 +878,20 @@
  "Navistar International": [],
  "Newell Brands": [],
  "Nexans": [],
- "Nidec": [],
+ "Nidec": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "nidec.wd1.myworkdayjobs.com",
+    "tenant": "nidec",
+    "site": "Nidec",
+    "name": "Nidec"
+   },
+   "india_jobs": 0,
+   "site_total": 327,
+   "facet": false
+  }
+ ],
  "Nippon Paint": [],
  "Nordson": [],
  "Oshkosh": [],
@@ -859,6 +1032,7 @@
    "facet": false
   }
  ],
+ "Snap-on": [],
  "Sonae SGPS": [],
  "Sonoco Products": [],
  "Stanley Black & Decker": [
@@ -1033,6 +1207,32 @@
    },
    "india_jobs": 0,
    "site_total": 97
+  }
+ ],
+ "Watts Water": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "wattswater.wd5.myworkdayjobs.com",
+    "tenant": "wattswater",
+    "site": "External",
+    "name": "Watts Water"
+   },
+   "india_jobs": 0,
+   "site_total": 250,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "wattswater.wd5.myworkdayjobs.com",
+    "tenant": "wattswater",
+    "site": "Intern-External",
+    "name": "Watts Water"
+   },
+   "india_jobs": 0,
+   "site_total": 35,
+   "facet": false
   }
  ],
  "Wesfarmers": [],

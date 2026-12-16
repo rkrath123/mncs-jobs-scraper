@@ -158,7 +158,9 @@
    "careers.best-buy.com"
   ],
   "results": [],
-  "unsupported": []
+  "unsupported": [
+   "brassring"
+  ]
  },
  "Big Food Group": {
   "hosts": [
@@ -669,6 +671,15 @@
   "results": [],
   "unsupported": []
  },
+ "Instacart": {
+  "hosts": [
+   "careers.instacart.com",
+   "www.instacart.com",
+   "instacart.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "InterActiveCorp": {
   "hosts": [],
   "results": [],
@@ -915,7 +926,18 @@
    "jobs.macy-s.com",
    "www.macy-s.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Macy's",
+     "host": "ebwh.fa.us2.oraclecloud.com",
+     "site": "CX_1001"
+    },
+    "india_jobs": 0,
+    "found_on": "www.macys.com"
+   }
+  ],
   "unsupported": []
  },
  "Marks & Spencer": {
@@ -942,6 +964,29 @@
  "May Dept Stores": {
   "hosts": [],
   "results": [],
+  "unsupported": []
+ },
+ "Mercado Libre": {
+  "hosts": [
+   "jobs.mercadolibre.com",
+   "www.mercadolibre.com",
+   "mercadolibre.com",
+   "www.mercado.com",
+   "mercado.com"
+  ],
+  "results": [
+   {
+    "platform": "eightfold",
+    "config": {
+     "name": "Mercado Libre",
+     "host": "mercadolibre.eightfold.ai",
+     "domain": "mercadolibre.com",
+     "api": "pcsx"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.mercadolibre.com"
+   }
+  ],
   "unsupported": []
  },
  "Metro AG": {
@@ -1074,6 +1119,27 @@
   "results": [],
   "unsupported": []
  },
+ "Petco": {
+  "hosts": [
+   "careers.petco.com",
+   "www.petco.com",
+   "petco.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Petco",
+     "host": "petco.wd504.myworkdayjobs.com",
+     "tenant": "petco",
+     "site": "External"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.petco.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Petsmart": {
   "hosts": [
    "careers.petsmart.com",
@@ -1110,6 +1176,11 @@
    "www.pinault.com",
    "pinault.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "RH": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -1247,6 +1318,14 @@
   "results": [],
   "unsupported": []
  },
+ "Sea Limited": {
+  "hosts": [
+   "www.sealimited.com",
+   "sealimited.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Sears Roebuck": {
   "hosts": [
    "careers.sears.com",
@@ -1260,6 +1339,25 @@
  "Seiyu": {
   "hosts": [],
   "results": [],
+  "unsupported": []
+ },
+ "Sephora": {
+  "hosts": [
+   "jobs.sephora.com",
+   "www.sephora.com",
+   "sephora.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Sephora",
+     "host": "jobs.sephora.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.sephora.com"
+   }
+  ],
   "unsupported": []
  },
  "Shinsegae": {

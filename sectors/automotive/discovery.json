@@ -10,7 +10,7 @@
     "name": "Allison Transmission"
    },
    "india_jobs": 0,
-   "site_total": 95,
+   "site_total": 89,
    "facet": false
   },
   {
@@ -22,7 +22,7 @@
     "name": "Allison Transmission"
    },
    "india_jobs": 0,
-   "site_total": 5,
+   "site_total": 4,
    "facet": false
   }
  ],
@@ -193,6 +193,32 @@
    "facet": false
   }
  ],
+ "Gentex": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "gentex.wd5.myworkdayjobs.com",
+    "tenant": "gentex",
+    "site": "Gentex",
+    "name": "Gentex"
+   },
+   "india_jobs": 0,
+   "site_total": 76,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "gentex.wd5.myworkdayjobs.com",
+    "tenant": "gentex",
+    "site": "GentexPrivatePostings",
+    "name": "Gentex"
+   },
+   "india_jobs": 0,
+   "site_total": 3,
+   "facet": false
+  }
+ ],
  "Goodyear": [
   {
    "platform": "workday",
@@ -209,6 +235,7 @@
  ],
  "Harley-Davidson": [],
  "Harman": [],
+ "Hella": [],
  "Honda": [],
  "Honda Motor": [],
  "Hyundai": [],
@@ -230,6 +257,7 @@
  "Kia": [],
  "LKQ": [],
  "Lamborghini": [],
+ "Lear": [],
  "Lear Corporation": [],
  "MAN Truck & Bus": [],
  "MANN+HUMMEL": [],
@@ -264,6 +292,7 @@
   }
  ],
  "Modine": [],
+ "Nexteer": [],
  "Nissan": [],
  "Nissan Motor": [],
  "Panasonic Automotive": [],
@@ -336,6 +365,7 @@
   }
  ],
  "Visteon": [],
+ "Volkswagen": [],
  "Volkswagen Group": [],
  "Volvo Cars": [
   {

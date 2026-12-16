@@ -165,6 +165,14 @@
   "results": [],
   "unsupported": []
  },
+ "Arm Holdings": {
+  "hosts": [
+   "www.armholdings.com",
+   "armholdings.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Arrow Electronics": {
   "hosts": [
    "www.arrowelectronics.com",
@@ -282,6 +290,29 @@
    "benq.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Bose": {
+  "hosts": [
+   "careers.bose.com",
+   "jobs.bose.com",
+   "www.bose.com",
+   "bose.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Bose",
+     "host": "careers.bose.com",
+     "lang": "en_us",
+     "page_id": "page17",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.bose.com"
+   }
+  ],
   "unsupported": []
  },
  "Brother Industries": {
@@ -579,6 +610,14 @@
   "results": [],
   "unsupported": []
  },
+ "Fujitsu": {
+  "hosts": [
+   "jobs.fujitsu.com",
+   "www.fujitsu.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Future Electronics": {
   "hosts": [
    "www.futureelectronics.com",
@@ -865,7 +904,6 @@
  },
  "Lattice Semiconductor": {
   "hosts": [
-   "www.latticesemiconductor.com",
    "www.lattice-semiconductor.com",
    "lattice-semiconductor.com",
    "www.lattice.com",
@@ -957,7 +995,19 @@
    "www.lumentum.com",
    "lumentum.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Lumentum",
+     "host": "lumentum.wd5.myworkdayjobs.com",
+     "tenant": "lumentum",
+     "site": "LITE"
+    },
+    "india_jobs": 0,
+    "found_on": "www.lumentum.com"
+   }
+  ],
   "unsupported": []
  },
  "Lumileds": {
@@ -1168,6 +1218,26 @@
   "results": [],
   "unsupported": []
  },
+ "Nordic Semiconductor": {
+  "hosts": [
+   "www.nordicsemiconductor.com",
+   "nordicsemiconductor.com",
+   "www.nordic.com",
+   "nordic.com"
+  ],
+  "results": [
+   {
+    "platform": "greenhouse",
+    "config": {
+     "name": "Nordic Semiconductor",
+     "board": "nordicnaturals"
+    },
+    "india_jobs": 0,
+    "found_on": "www.nordic.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Nortel Networks": {
   "hosts": [
    "www.nortelnetworks.com",
@@ -1298,7 +1368,17 @@
    "www.qorvo.com",
    "qorvo.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Qorvo",
+     "host": "careers.qorvo.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.qorvo.com"
+   }
+  ],
   "unsupported": []
  },
  "Quanta Computer": {
@@ -1606,6 +1686,14 @@
   "results": [],
   "unsupported": []
  },
+ "Skyworks": {
+  "hosts": [
+   "www.skyworks.com",
+   "skyworks.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Skyworks Solutions": {
   "hosts": [
    "www.skyworkssolutions.com",
@@ -1635,10 +1723,10 @@
      "name": "Sonos",
      "host": "sonos.wd1.myworkdayjobs.com",
      "tenant": "sonos",
-     "site": "sonos"
+     "site": "Sonos"
     },
     "india_jobs": 0,
-    "found_on": "jobs.sonos.com"
+    "found_on": "careers.sonos.com"
    },
    {
     "platform": "workday",
@@ -1646,7 +1734,7 @@
      "name": "Sonos",
      "host": "sonos.wd1.myworkdayjobs.com",
      "tenant": "sonos",
-     "site": "Sonos"
+     "site": "sonos"
     },
     "india_jobs": 0,
     "found_on": "jobs.sonos.com"
@@ -1692,7 +1780,17 @@
    "www.sony.com",
    "sony.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "greenhouse",
+    "config": {
+     "name": "Sony",
+     "board": "asubsidiaryofsca"
+    },
+    "india_jobs": 0,
+    "found_on": "www.sony.com"
+   }
+  ],
   "unsupported": []
  },
  "Storage Technology": {
@@ -2045,7 +2143,7 @@
      "host": "hctz.fa.us2.oraclecloud.com",
      "site": "CX_1001"
     },
-    "india_jobs": 2,
+    "india_jobs": 1,
     "found_on": "www.onsemi.com"
    }
   ],

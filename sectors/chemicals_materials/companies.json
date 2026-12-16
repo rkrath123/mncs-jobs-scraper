@@ -72,6 +72,12 @@
    "tenant": "momentive",
    "site": "MC",
    "name": "Momentive"
+  },
+  {
+   "host": "axalta.wd1.myworkdayjobs.com",
+   "tenant": "axalta",
+   "site": "Axalta",
+   "name": "Axalta"
   }
  ],
  "sf_rss": [

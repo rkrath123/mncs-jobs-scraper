@@ -277,7 +277,7 @@
     "name": "Bausch Health"
    },
    "india_jobs": 0,
-   "site_total": 8,
+   "site_total": 1,
    "facet": false
   }
  ],
@@ -379,13 +379,49 @@
   {
    "platform": "workday",
    "config": {
+    "host": "cvshealth.wd1.myworkdayjobs.com",
+    "tenant": "cvshealth",
+    "site": "CVS_Health_Careers",
+    "name": "CVS Health"
+   },
+   "india_jobs": 0,
+   "site_total": 18382,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "cvshealth.wd1.myworkdayjobs.com",
+    "tenant": "cvshealth",
+    "site": "Private_Postings_Intern_Conversion_ONLY",
+    "name": "CVS Health"
+   },
+   "india_jobs": 0,
+   "site_total": 11,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "cvshealth.wd1.myworkdayjobs.com",
+    "tenant": "cvshealth",
+    "site": "Private_Postings_Mergers_and_Acquisitions_ONLY",
+    "name": "CVS Health"
+   },
+   "india_jobs": 0,
+   "site_total": 42,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
     "host": "health.wd105.myworkdayjobs.com",
     "tenant": "health",
     "site": "External",
     "name": "CVS Health"
    },
    "india_jobs": 0,
-   "site_total": 8,
+   "site_total": 1,
    "facet": false
   }
  ],
@@ -440,7 +476,20 @@
   }
  ],
  "Caremark Rx": [],
- "Catalent": [],
+ "Catalent": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "catalent.wd1.myworkdayjobs.com",
+    "tenant": "catalent",
+    "site": "External",
+    "name": "Catalent"
+   },
+   "india_jobs": 0,
+   "site_total": 360,
+   "facet": false
+  }
+ ],
  "Celesio": [],
  "Cencora": [
   {
@@ -468,6 +517,17 @@
   }
  ],
  "Cephalon": [],
+ "Charles River": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "charles",
+    "name": "Charles River"
+   },
+   "india_jobs": 0,
+   "site_total": 3
+  }
+ ],
  "Chiron": [],
  "Cigna": [
   {
@@ -509,6 +569,32 @@
    },
    "india_jobs": 0,
    "site_total": 1,
+   "facet": false
+  }
+ ],
+ "Convatec": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "convatec.wd1.myworkdayjobs.com",
+    "tenant": "convatec",
+    "site": "ConvaTec",
+    "name": "Convatec"
+   },
+   "india_jobs": 7,
+   "site_total": 107,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "convatec.wd1.myworkdayjobs.com",
+    "tenant": "convatec",
+    "site": "180Medical",
+    "name": "Convatec"
+   },
+   "india_jobs": 0,
+   "site_total": 3,
    "facet": false
   }
  ],
@@ -885,6 +971,18 @@
  ],
  "Henry Schein": [
   {
+   "platform": "workday",
+   "config": {
+    "host": "henryschein.wd1.myworkdayjobs.com",
+    "tenant": "henryschein",
+    "site": "External_Careers",
+    "name": "Henry Schein"
+   },
+   "india_jobs": 0,
+   "site_total": 227,
+   "facet": false
+  },
+  {
    "platform": "smartrecruiters",
    "config": {
     "company_id": "henryschein",
@@ -910,7 +1008,32 @@
   }
  ],
  "Hologic": [],
- "Humana": [],
+ "Humana": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "humana.wd5.myworkdayjobs.com",
+    "tenant": "humana",
+    "site": "Humana_External_Career_Site",
+    "name": "Humana"
+   },
+   "india_jobs": 0,
+   "site_total": 414,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "humana.wd5.myworkdayjobs.com",
+    "tenant": "humana",
+    "site": "CenterWell_External_Career_Site",
+    "name": "Humana"
+   },
+   "india_jobs": 0,
+   "site_total": 1885,
+   "facet": false
+  }
+ ],
  "IDEXX Laboratories": [],
  "IMS Health": [
   {
@@ -941,6 +1064,7 @@
   }
  ],
  "IVAX": [],
+ "Idexx": [],
  "Illumina": [
   {
    "platform": "workday",
@@ -1129,7 +1253,20 @@
   }
  ],
  "Merck KGaA": [],
- "Moderna": [],
+ "Moderna": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "modernatx.wd1.myworkdayjobs.com",
+    "tenant": "modernatx",
+    "site": "M_tx",
+    "name": "Moderna"
+   },
+   "india_jobs": 0,
+   "site_total": 233,
+   "facet": false
+  }
+ ],
  "Molina Healthcare": [
   {
    "platform": "workday",
@@ -1175,6 +1312,17 @@
   }
  ],
  "Mylan Laboratories": [],
+ "Natera": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "natera",
+    "name": "Natera"
+   },
+   "india_jobs": 0,
+   "site_total": 200
+  }
+ ],
  "Nobel Biocare": [],
  "Novartis": [
   {
@@ -1503,6 +1651,7 @@
    "facet": false
   }
  ],
+ "Samsung Biologics": [],
  "Sankyo (pharma)": [],
  "Sanofi": [
   {
@@ -1529,6 +1678,20 @@
    },
    "india_jobs": 66,
    "site_total": 1184,
+   "facet": true
+  }
+ ],
+ "Sartorius": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "sartorius.wd3.myworkdayjobs.com",
+    "tenant": "sartorius",
+    "site": "sartoriuscareers",
+    "name": "Sartorius"
+   },
+   "india_jobs": 18,
+   "site_total": 217,
    "facet": true
   }
  ],
@@ -1764,7 +1927,7 @@
     "name": "Vertex Pharmaceuticals"
    },
    "india_jobs": 0,
-   "site_total": 239,
+   "site_total": 245,
    "facet": false
   },
   {
@@ -1776,7 +1939,7 @@
     "name": "Vertex Pharmaceuticals"
    },
    "india_jobs": 0,
-   "site_total": 11,
+   "site_total": 5,
    "facet": false
   },
   {
@@ -1800,11 +1963,24 @@
     "name": "Vertex Pharmaceuticals"
    },
    "india_jobs": 0,
-   "site_total": 6,
+   "site_total": 11,
    "facet": false
   }
  ],
- "Viatris": [],
+ "Viatris": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "viatris.wd5.myworkdayjobs.com",
+    "tenant": "viatris",
+    "site": "External",
+    "name": "Viatris"
+   },
+   "india_jobs": 0,
+   "site_total": 291,
+   "facet": false
+  }
+ ],
  "Walgreens Boots Alliance": [
   {
    "platform": "greenhouse",
@@ -1887,5 +2063,6 @@
    "site_total": 13,
    "facet": false
   }
- ]
+ ],
+ "bioMerieux": []
 }

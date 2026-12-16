@@ -1,4 +1,5 @@
 {
+ "ADNOC": [],
  "AEM": [],
  "AES Corporation": [],
  "AWG": [
@@ -144,6 +145,20 @@
    "facet": false
   }
  ],
+ "American Electric Power": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "american.wd1.myworkdayjobs.com",
+    "tenant": "american",
+    "site": "AU",
+    "name": "American Electric Power"
+   },
+   "india_jobs": 0,
+   "site_total": 100,
+   "facet": false
+  }
+ ],
  "Anadarko Petroleum": [],
  "Apache": [],
  "Aquila": [],
@@ -191,17 +206,32 @@
     "name": "Centrica"
    },
    "india_jobs": 0,
-   "site_total": 58,
+   "site_total": 55,
    "facet": false
   }
  ],
  "Cepsa": [],
  "Cez": [],
+ "Cheniere": [],
  "Chesapeake Energy": [],
  "ChevronTexaco": [],
  "Chubu Electric Power": [],
  "Chugoku Electric Power": [],
  "Cinergy": [],
+ "ConocoPhillips": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "conocophillips.wd1.myworkdayjobs.com",
+    "tenant": "conocophillips",
+    "site": "External",
+    "name": "ConocoPhillips"
+   },
+   "india_jobs": 0,
+   "site_total": 23,
+   "facet": false
+  }
+ ],
  "Consolidated Edison": [],
  "Constellation Energy": [],
  "Cosmo Oil": [],
@@ -223,8 +253,36 @@
  ],
  "Dominion Energy": [],
  "Dominion Resources": [],
- "Duke Energy": [],
+ "Duke Energy": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "dukeenergy.wd1.myworkdayjobs.com",
+    "tenant": "dukeenergy",
+    "site": "Search",
+    "name": "Duke Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 79,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "dukeenergy.wd1.myworkdayjobs.com",
+    "tenant": "dukeenergy",
+    "site": "nosearch",
+    "name": "Duke Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 4,
+   "facet": false
+  }
+ ],
  "Dynegy": [],
+ "E.ON": [],
+ "EDF": [],
+ "EDF Renewables": [],
  "EDP-Elec de Portugal": [
   {
    "platform": "greenhouse",
@@ -260,8 +318,12 @@
  ],
  "Enbridge": [],
  "Endesa Group": [],
+ "Enel": [],
  "Energy East": [],
  "Energy Transfer": [],
+ "Eni": [],
+ "Enphase": [],
+ "Enphase Energy": [],
  "Ensco International": [
   {
    "platform": "greenhouse",
@@ -274,6 +336,20 @@
   }
  ],
  "Entergy": [],
+ "Equinor": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "equinor.wd3.myworkdayjobs.com",
+    "tenant": "equinor",
+    "site": "EQNR",
+    "name": "Equinor"
+   },
+   "india_jobs": 0,
+   "site_total": 1,
+   "facet": false
+  }
+ ],
  "Equitable Resources": [],
  "Exelon": [],
  "FPL Group": [],
@@ -310,11 +386,26 @@
  ],
  "Hawaiian Electric": [],
  "Hellenic Petroleum": [],
+ "Hess": [],
  "Hokkaido Electric Power": [],
  "Hokuriku Electric Power": [],
  "Hong Kong & China Gas": [],
  "Hongkong Electric": [],
  "Husky Energy": [],
+ "Iberdrola": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "iberdrola.wd3.myworkdayjobs.com",
+    "tenant": "iberdrola",
+    "site": "Iberdrola",
+    "name": "Iberdrola"
+   },
+   "india_jobs": 0,
+   "site_total": 223,
+   "facet": false
+  }
+ ],
  "Idemitsu Kosan": [],
  "International Power": [],
  "Jinko Solar": [],
@@ -368,6 +459,17 @@
    "site_total": 5
   }
  ],
+ "National Grid": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "national",
+    "name": "National Grid"
+   },
+   "india_jobs": 0,
+   "site_total": 5
+  }
+ ],
  "National Grid Transco": [
   {
    "platform": "greenhouse",
@@ -403,6 +505,7 @@
  "Northumbrian Water": [],
  "OGE Energy": [],
  "OMV Group": [],
+ "Occidental Petroleum": [],
  "Oneok": [
   {
    "platform": "workday",
@@ -465,8 +568,8 @@
     "site": "1000",
     "name": "PG&E"
    },
-   "india_jobs": 30,
-   "site_total": 809,
+   "india_jobs": 34,
+   "site_total": 802,
    "facet": true
   },
   {
@@ -497,6 +600,7 @@
  ],
  "Pepco Holdings": [],
  "Petro-Canada": [],
+ "Petrobras": [],
  "Petrobras-Petrsleo Brasil": [],
  "Petrol Ofisi": [],
  "Petroleum Geo-Services": [],
@@ -517,6 +621,32 @@
   }
  ],
  "Pioneer Natural Resources": [],
+ "Plug Power": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "plugpower.wd5.myworkdayjobs.com",
+    "tenant": "plugpower",
+    "site": "Plug_Power_Inc",
+    "name": "Plug Power"
+   },
+   "india_jobs": 1,
+   "site_total": 90,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "plugpower.wd5.myworkdayjobs.com",
+    "tenant": "plugpower",
+    "site": "Indeed",
+    "name": "Plug Power"
+   },
+   "india_jobs": 1,
+   "site_total": 12,
+   "facet": false
+  }
+ ],
  "Pogo Producing": [],
  "Premcor": [],
  "Progress Energy": [],
@@ -534,6 +664,7 @@
  ],
  "Puget Energy": [],
  "Questar": [],
+ "RWE": [],
  "Red Eectrica de Espaqa": [
   {
    "platform": "workday",
@@ -628,15 +759,20 @@
  "S-Oil South": [],
  "SBM Offshore": [],
  "SK Corporation": [],
+ "SSE": [],
+ "Santos": [],
+ "Saudi Aramco": [],
  "Scana": [],
  "Scottish & Southern": [],
  "Scottish Power": [],
+ "Sempra": [],
  "Sempra Energy": [],
  "Severn Trent": [],
  "Shikoku Electric Power": [],
  "Sibneft": [],
  "Sierra Pacific Resources": [],
  "Smith International": [],
+ "SolarEdge": [],
  "Southern Company": [],
  "Statoil Group": [],
  "Suncor Energy": [],
@@ -662,6 +798,7 @@
  "Unisn Fenosa": [],
  "United Utilities": [],
  "Unocal": [],
+ "Valero": [],
  "Valero Energy": [],
  "Vattenfall Europe": [
   {

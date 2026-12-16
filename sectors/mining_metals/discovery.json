@@ -26,7 +26,7 @@
     "name": "Alcoa"
    },
    "india_jobs": 0,
-   "site_total": 116,
+   "site_total": 95,
    "facet": false
   }
  ],
@@ -41,7 +41,7 @@
     "name": "Anglo American"
    },
    "india_jobs": 0,
-   "site_total": 92,
+   "site_total": 100,
    "facet": false
   }
  ],
@@ -361,6 +361,7 @@
  "Umicore": [],
  "Vale": [],
  "Vale do Rio Doce": [],
+ "Vulcan Materials": [],
  "WMC Resources": [],
  "Weyerhaeuser": [],
  "Xstrata": [],

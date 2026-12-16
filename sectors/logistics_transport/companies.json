@@ -58,6 +58,10 @@
   {
    "board": "flexport",
    "name": "Flexport"
+  },
+  {
+   "board": "project44",
+   "name": "project44"
   }
  ],
  "sf_rss": [

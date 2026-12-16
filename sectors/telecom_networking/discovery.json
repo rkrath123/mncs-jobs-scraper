@@ -26,6 +26,32 @@
   }
  ],
  "AT&T Wireless": [],
+ "Adtran": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "adtran.wd3.myworkdayjobs.com",
+    "tenant": "adtran",
+    "site": "ANS",
+    "name": "Adtran"
+   },
+   "india_jobs": 0,
+   "site_total": 6,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "adtran.wd3.myworkdayjobs.com",
+    "tenant": "adtran",
+    "site": "ADTRAN",
+    "name": "Adtran"
+   },
+   "india_jobs": 1,
+   "site_total": 39,
+   "facet": false
+  }
+ ],
  "Advanced Info Service": [],
  "Alltel": [],
  "Amdocs": [],
@@ -47,6 +73,32 @@
  "BellSouth": [],
  "Brasil Telecom": [],
  "Cable & Wireless": [],
+ "Calix": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "calix.wd1.myworkdayjobs.com",
+    "tenant": "calix",
+    "site": "External",
+    "name": "Calix"
+   },
+   "india_jobs": 0,
+   "site_total": 11,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "calix.wd1.myworkdayjobs.com",
+    "tenant": "calix",
+    "site": "ExternalInternational",
+    "name": "Calix"
+   },
+   "india_jobs": 10,
+   "site_total": 11,
+   "facet": false
+  }
+ ],
  "Carso Global Telecom": [],
  "CenturyTel": [],
  "Cesky Telecom": [],
@@ -102,6 +154,7 @@
  "Far EasTone Telecom": [],
  "France Telecom": [],
  "Hellenic Telecom": [],
+ "Iridium": [],
  "Juniper Networks": [],
  "KDDI": [],
  "KT": [],
@@ -161,7 +214,7 @@
     "name": "Netcracker"
    },
    "india_jobs": 0,
-   "site_total": 14
+   "site_total": 15
   }
  ],
  "Nextel Communications": [],
@@ -188,6 +241,44 @@
  "Portugal Telecom": [],
  "Qualcomm": [],
  "Qwest Communications": [],
+ "Rakuten Mobile": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "rakuten.wd1.myworkdayjobs.com",
+    "tenant": "rakuten",
+    "site": "RakutenAsia",
+    "name": "Rakuten Mobile"
+   },
+   "india_jobs": 0,
+   "site_total": 24,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "rakuten.wd1.myworkdayjobs.com",
+    "tenant": "rakuten",
+    "site": "Kobo",
+    "name": "Rakuten Mobile"
+   },
+   "india_jobs": 0,
+   "site_total": 14,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "rakuten.wd1.myworkdayjobs.com",
+    "tenant": "rakuten",
+    "site": "RakutenMobile",
+    "name": "Rakuten Mobile"
+   },
+   "india_jobs": 0,
+   "site_total": 51,
+   "facet": false
+  }
+ ],
  "Ribbon Communications": [
   {
    "platform": "lever",
@@ -247,7 +338,45 @@
    "facet": false
   }
  ],
- "T-Mobile": [],
+ "Synchronoss": [],
+ "T-Mobile": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "tmobile.wd1.myworkdayjobs.com",
+    "tenant": "tmobile",
+    "site": "External",
+    "name": "T-Mobile"
+   },
+   "india_jobs": 0,
+   "site_total": 2000,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "tmobile.wd1.myworkdayjobs.com",
+    "tenant": "tmobile",
+    "site": "Alumni",
+    "name": "T-Mobile"
+   },
+   "india_jobs": 0,
+   "site_total": 1554,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "tmobile.wd1.myworkdayjobs.com",
+    "tenant": "tmobile",
+    "site": "ContractorConversion",
+    "name": "T-Mobile"
+   },
+   "india_jobs": 0,
+   "site_total": 3,
+   "facet": false
+  }
+ ],
  "TDC Group": [],
  "Taiwan Cellular": [],
  "Tele & Data Systems": [],
@@ -261,6 +390,7 @@
  "Telekom Indonesia": [],
  "Telekom Malaysia": [],
  "Telenor": [],
+ "Telia": [],
  "TeliaSonera Group": [],
  "Telkom": [],
  "Telstra": [

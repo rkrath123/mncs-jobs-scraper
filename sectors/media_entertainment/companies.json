@@ -35,6 +35,12 @@
    "tenant": "dowjones",
    "site": "News_Corp_Careers",
    "name": "Dow Jones"
+  },
+  {
+   "host": "comscore.wd5.myworkdayjobs.com",
+   "tenant": "comscore",
+   "site": "External",
+   "name": "Comscore"
   }
  ],
  "lever": [

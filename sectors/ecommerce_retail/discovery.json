@@ -114,7 +114,7 @@
     "name": "CarMax"
    },
    "india_jobs": 0,
-   "site_total": 1179,
+   "site_total": 1185,
    "facet": false
   }
  ],
@@ -127,7 +127,7 @@
     "name": "Carvana"
    },
    "india_jobs": 0,
-   "site_total": 1638
+   "site_total": 1510
   }
  ],
  "Chewy": [
@@ -140,7 +140,7 @@
     "name": "Chewy"
    },
    "india_jobs": 0,
-   "site_total": 9,
+   "site_total": 10,
    "facet": false
   },
   {
@@ -152,7 +152,7 @@
     "name": "Chewy"
    },
    "india_jobs": 0,
-   "site_total": 238,
+   "site_total": 207,
    "facet": false
   }
  ],
@@ -250,7 +250,32 @@
    "site_total": 1
   }
  ],
- "Dollar Tree": [],
+ "Dollar Tree": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "dollartree.wd5.myworkdayjobs.com",
+    "tenant": "dollartree",
+    "site": "dollartreeus",
+    "name": "Dollar Tree"
+   },
+   "india_jobs": 0,
+   "site_total": 18191,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "dollartree.wd5.myworkdayjobs.com",
+    "tenant": "dollartree",
+    "site": "dollartreeca",
+    "name": "Dollar Tree"
+   },
+   "india_jobs": 0,
+   "site_total": 422,
+   "facet": false
+  }
+ ],
  "Dollar Tree Stores": [
   {
    "platform": "workday",
@@ -261,7 +286,7 @@
     "name": "Dollar Tree Stores"
    },
    "india_jobs": 0,
-   "site_total": 18210,
+   "site_total": 18191,
    "facet": false
   },
   {
@@ -286,23 +311,11 @@
    "config": {
     "host": "etsy.wd5.myworkdayjobs.com",
     "tenant": "etsy",
-    "site": "Depop_Careers",
-    "name": "Etsy"
-   },
-   "india_jobs": 0,
-   "site_total": 21,
-   "facet": false
-  },
-  {
-   "platform": "workday",
-   "config": {
-    "host": "etsy.wd5.myworkdayjobs.com",
-    "tenant": "etsy",
     "site": "Etsy_Careers",
     "name": "Etsy"
    },
    "india_jobs": 0,
-   "site_total": 68,
+   "site_total": 56,
    "facet": false
   },
   {
@@ -314,7 +327,7 @@
     "name": "Etsy"
    },
    "india_jobs": 0,
-   "site_total": 74,
+   "site_total": 64,
    "facet": false
   }
  ],
@@ -441,7 +454,7 @@
     "name": "Home Depot"
    },
    "india_jobs": 0,
-   "site_total": 939,
+   "site_total": 910,
    "facet": false
   },
   {
@@ -453,12 +466,23 @@
     "name": "Home Depot"
    },
    "india_jobs": 0,
-   "site_total": 461,
+   "site_total": 287,
    "facet": false
   }
  ],
  "IKEA": [],
  "Inditex": [],
+ "Instacart": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "instacart",
+    "name": "Instacart"
+   },
+   "india_jobs": 0,
+   "site_total": 107
+  }
+ ],
  "InterActiveCorp": [],
  "Isetan": [],
  "Ito-Yokado": [],
@@ -595,6 +619,7 @@
    "site_total": 191
   }
  ],
+ "Mercado Libre": [],
  "Metro AG": [
   {
    "platform": "greenhouse",
@@ -703,7 +728,7 @@
     "name": "Nordstrom"
    },
    "india_jobs": 0,
-   "site_total": 1247,
+   "site_total": 534,
    "facet": false
   }
  ],
@@ -721,8 +746,10 @@
  "Otto Group": [],
  "Pandora": [],
  "Performance Food": [],
+ "Petco": [],
  "Petsmart": [],
  "Pinault-Printemps-Redoute": [],
+ "RH": [],
  "RadioShack": [],
  "Rakuten": [
   {
@@ -859,8 +886,10 @@
    "facet": false
   }
  ],
+ "Sea Limited": [],
  "Sears Roebuck": [],
  "Seiyu": [],
+ "Sephora": [],
  "Shinsegae": [],
  "Shoppers Drug Mart": [],
  "Signet Group": [],
@@ -1046,7 +1075,7 @@
     "name": "Zalando"
    },
    "india_jobs": 0,
-   "site_total": 166,
+   "site_total": 150,
    "facet": false
   }
  ],

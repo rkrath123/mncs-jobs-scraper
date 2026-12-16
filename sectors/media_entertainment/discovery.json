@@ -28,6 +28,20 @@
   }
  ],
  "Comcast": [],
+ "Comscore": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "comscore.wd5.myworkdayjobs.com",
+    "tenant": "comscore",
+    "site": "External",
+    "name": "Comscore"
+   },
+   "india_jobs": 13,
+   "site_total": 26,
+   "facet": false
+  }
+ ],
  "Cox Communications": [
   {
    "platform": "workday",
@@ -158,6 +172,7 @@
    "site_total": 9
   }
  ],
+ "Fubo": [],
  "Fuji Television Network": [],
  "Gannett": [],
  "Getty Images": [
@@ -296,6 +311,17 @@
  ],
  "Oriental Land": [],
  "Paramount": [],
+ "Pinterest": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "pinterest",
+    "name": "Pinterest"
+   },
+   "india_jobs": 0,
+   "site_total": 136
+  }
+ ],
  "Pixar": [
   {
    "platform": "workday",
@@ -336,6 +362,17 @@
    "site_total": 611
   }
  ],
+ "Reddit": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "reddit",
+    "name": "Reddit"
+   },
+   "india_jobs": 0,
+   "site_total": 183
+  }
+ ],
  "Reed Elsevier": [
   {
    "platform": "workday",
@@ -346,7 +383,7 @@
     "name": "Reed Elsevier"
    },
    "india_jobs": 0,
-   "site_total": 59,
+   "site_total": 63,
    "facet": false
   },
   {
@@ -358,7 +395,7 @@
     "name": "Reed Elsevier"
    },
    "india_jobs": 0,
-   "site_total": 91,
+   "site_total": 87,
    "facet": false
   },
   {
@@ -412,9 +449,11 @@
   }
  ],
  "Singapore Press": [],
+ "SiriusXM": [],
  "Sky": [],
  "Snap": [],
  "Sogecable": [],
+ "Sony Pictures": [],
  "Spotify": [
   {
    "platform": "lever",
@@ -476,6 +515,17 @@
  ],
  "Toppan Printing": [],
  "Tribune": [],
+ "Universal Music": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "universal",
+    "name": "Universal Music"
+   },
+   "india_jobs": 0,
+   "site_total": 2
+  }
+ ],
  "Universal Music Group": [
   {
    "platform": "workday",
@@ -486,7 +536,7 @@
     "name": "Universal Music Group"
    },
    "india_jobs": 0,
-   "site_total": 10,
+   "site_total": 14,
    "facet": false
   },
   {
@@ -498,7 +548,7 @@
     "name": "Universal Music Group"
    },
    "india_jobs": 0,
-   "site_total": 44,
+   "site_total": 34,
    "facet": false
   },
   {
@@ -510,7 +560,7 @@
     "name": "Universal Music Group"
    },
    "india_jobs": 0,
-   "site_total": 9,
+   "site_total": 6,
    "facet": false
   },
   {
@@ -529,7 +579,7 @@
     "name": "Universal Music Group"
    },
    "india_jobs": 0,
-   "site_total": 5
+   "site_total": 2
   }
  ],
  "Univision Communications": [
@@ -609,5 +659,40 @@
   }
  ],
  "Warner Music Group": [],
- "Washington Post": []
+ "Washington Post": [],
+ "iHeartMedia": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "iheartmedia.wd5.myworkdayjobs.com",
+    "tenant": "iheartmedia",
+    "site": "External_iHM",
+    "name": "iHeartMedia"
+   },
+   "india_jobs": 0,
+   "site_total": 294,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "iheartmedia.wd5.myworkdayjobs.com",
+    "tenant": "iheartmedia",
+    "site": "Katz",
+    "name": "iHeartMedia"
+   },
+   "india_jobs": 0,
+   "site_total": 12,
+   "facet": false
+  },
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "iheartmedia",
+    "name": "iHeartMedia"
+   },
+   "india_jobs": 0,
+   "site_total": 4
+  }
+ ]
 }

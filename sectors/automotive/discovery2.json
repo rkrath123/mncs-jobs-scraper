@@ -11,11 +11,23 @@
   "hosts": [
    "www.allisontransmission.com",
    "allisontransmission.com",
-   "allisontransmissioncareers.com",
    "allison-transmission.com",
-   "www.allison.com"
+   "www.allison.com",
+   "allison.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Allison Transmission",
+     "host": "allisontransmission.wd1.myworkdayjobs.com",
+     "tenant": "allisontransmission",
+     "site": "ATI-External"
+    },
+    "india_jobs": 0,
+    "found_on": "www.allisontransmission.com"
+   }
+  ],
   "unsupported": []
  },
  "Aston Martin": {
@@ -117,10 +129,7 @@
  "Denso": {
   "hosts": [
    "careers.denso.com",
-   "www.denso.com",
-   "densocareers.com",
-   "jobs.denso.io",
-   "careers.denso.io"
+   "www.denso.com"
   ],
   "results": [],
   "unsupported": []
@@ -253,6 +262,27 @@
   ],
   "unsupported": []
  },
+ "Gentex": {
+  "hosts": [
+   "careers.gentex.com",
+   "www.gentex.com",
+   "gentex.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Gentex",
+     "host": "gentex.wd5.myworkdayjobs.com",
+     "tenant": "gentex",
+     "site": "Gentex"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.gentex.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Harley-Davidson": {
   "hosts": [
    "jobs.harley-davidson.com",
@@ -261,7 +291,17 @@
    "www.harleydavidson.com",
    "harleydavidson.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Harley-Davidson",
+     "host": "jobs.harley-davidson.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.harley-davidson.com"
+   }
+  ],
   "unsupported": []
  },
  "Harman": {
@@ -275,13 +315,21 @@
   "results": [],
   "unsupported": []
  },
+ "Hella": {
+  "hosts": [
+   "jobs.hella.com",
+   "www.hella.com",
+   "hella.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Honda": {
   "hosts": [
    "careers.honda.com",
    "jobs.honda.com",
    "www.honda.com",
-   "honda.com",
-   "jobs.honda.io"
+   "honda.com"
   ],
   "results": [
    {
@@ -401,13 +449,32 @@
   "results": [],
   "unsupported": []
  },
+ "Lear": {
+  "hosts": [
+   "jobs.lear.com",
+   "www.lear.com",
+   "lear.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Lear",
+     "host": "jobs.lear.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.lear.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Lear Corporation": {
   "hosts": [
    "jobs.lear.com",
    "www.lear.com",
    "lear.com",
-   "careers.lear.net",
-   "jobs.lear.io"
+   "careers.learcorporation.com",
+   "jobs.learcorporation.com"
   ],
   "results": [
    {
@@ -530,6 +597,25 @@
    "modine.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Nexteer": {
+  "hosts": [
+   "jobs.nexteer.com",
+   "www.nexteer.com",
+   "nexteer.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Nexteer",
+     "host": "jobs.nexteer.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.nexteer.com"
+   }
+  ],
   "unsupported": []
  },
  "Nissan": {
@@ -703,10 +789,7 @@
  "Tesla": {
   "hosts": [
    "www.tesla.com",
-   "tesla.com",
-   "teslacareers.com",
-   "jobs.tesla.io",
-   "careers.tesla.io"
+   "tesla.com"
   ],
   "results": [],
   "unsupported": []
@@ -716,21 +799,9 @@
    "careers.toyota.com",
    "jobs.toyota.com",
    "www.toyota.com",
-   "toyota.com",
-   "careers.toyota.net"
+   "toyota.com"
   ],
   "results": [
-   {
-    "platform": "workday",
-    "config": {
-     "name": "Toyota",
-     "host": "toyota.wd503.myworkdayjobs.com",
-     "tenant": "toyota",
-     "site": "TMNA"
-    },
-    "india_jobs": 0,
-    "found_on": "careers.toyota.com"
-   },
    {
     "platform": "phenom",
     "config": {
@@ -760,8 +831,15 @@
  "Visteon": {
   "hosts": [
    "www.visteon.com",
-   "visteon.com",
-   "visteoncareers.com"
+   "visteon.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Volkswagen": {
+  "hosts": [
+   "www.volkswagen.com",
+   "volkswagen.com"
   ],
   "results": [],
   "unsupported": []
@@ -772,7 +850,7 @@
    "volkswagen.com",
    "www.vwgroup.com",
    "vwgroup.com",
-   "vwgroupcareers.com"
+   "www.volkswagengroup.com"
   ],
   "results": [],
   "unsupported": []

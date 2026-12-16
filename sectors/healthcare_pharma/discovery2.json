@@ -337,7 +337,19 @@
    "careers.bectondickinson.com",
    "jobs.bectondickinson.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Becton Dickinson",
+     "host": "bdx.wd1.myworkdayjobs.com",
+     "tenant": "bdx",
+     "site": "EXTERNAL_CAREER_SITE_USA"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.bd.com"
+   }
+  ],
   "unsupported": []
  },
  "Bio-Rad": {
@@ -540,6 +552,17 @@
   "results": [],
   "unsupported": []
  },
+ "Charles River": {
+  "hosts": [
+   "www.charlesriver.com",
+   "charlesriver.com",
+   "www.charles-river.com",
+   "charles-river.com",
+   "www.charles.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Chiron": {
   "hosts": [
    "www.chiron.com",
@@ -582,6 +605,26 @@
    "www.community-health.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Convatec": {
+  "hosts": [
+   "careers.convatec.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Convatec",
+     "host": "careers.convatec.com",
+     "lang": "gb_global",
+     "page_id": "page7",
+     "region": "global/en"
+    },
+    "india_jobs": 3,
+    "found_on": "careers.convatec.com"
+   }
+  ],
   "unsupported": []
  },
  "CooperCompanies": {
@@ -727,13 +770,22 @@
  },
  "Eli Lilly": {
   "hosts": [
-   "careers.lilly.com",
-   "jobs.lilly.com",
-   "www.lilly.com",
-   "lilly.com",
-   "www.elililly.com"
+   "careers.lilly.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Eli Lilly",
+     "host": "careers.lilly.com",
+     "lang": "en_us",
+     "page_id": "page7",
+     "region": "global/en"
+    },
+    "india_jobs": 9,
+    "found_on": "careers.lilly.com"
+   }
+  ],
   "unsupported": []
  },
  "Eli Lilly and Co": {
@@ -1068,6 +1120,16 @@
   "results": [],
   "unsupported": []
  },
+ "Idexx": {
+  "hosts": [
+   "careers.idexx.com",
+   "jobs.idexx.com",
+   "www.idexx.com",
+   "idexx.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Insulet": {
   "hosts": [
    "www.insulet.com",
@@ -1225,7 +1287,19 @@
    "www.moderna.com",
    "moderna.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Moderna",
+     "host": "modernatx.wd1.myworkdayjobs.com",
+     "tenant": "modernatx",
+     "site": "M_tx"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.modernatx.com"
+   }
+  ],
   "unsupported": []
  },
  "Molina Healthcare": {
@@ -1258,6 +1332,24 @@
    "mylan.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Natera": {
+  "hosts": [
+   "www.natera.com",
+   "natera.com"
+  ],
+  "results": [
+   {
+    "platform": "greenhouse",
+    "config": {
+     "name": "Natera",
+     "board": "natera"
+    },
+    "india_jobs": 0,
+    "found_on": "www.natera.com"
+   }
+  ],
   "unsupported": []
  },
  "Nobel Biocare": {
@@ -1425,6 +1517,27 @@
   ],
   "unsupported": []
  },
+ "Samsung Biologics": {
+  "hosts": [
+   "www.samsungbiologics.com",
+   "samsungbiologics.com",
+   "www.samsung.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Samsung Biologics",
+     "host": "sec.wd3.myworkdayjobs.com",
+     "tenant": "sec",
+     "site": "Samsung_Careers"
+    },
+    "india_jobs": 29,
+    "found_on": "www.samsung.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Sankyo (pharma)": {
   "hosts": [
    "www.sankyopharma.com",
@@ -1445,6 +1558,25 @@
    "sanofi.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Sartorius": {
+  "hosts": [
+   "www.sartorius.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Sartorius",
+     "host": "sartorius.wd3.myworkdayjobs.com",
+     "tenant": "sartorius",
+     "site": "sartoriuscareers"
+    },
+    "india_jobs": 11,
+    "found_on": "www.sartorius.com"
+   }
+  ],
   "unsupported": []
  },
  "Schering Group": {
@@ -1791,8 +1923,22 @@
    "vrtx.com",
    "www.vertex.com"
   ],
-  "results": [],
-  "unsupported": []
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Vertex Pharmaceuticals",
+     "host": "vrtx.wd501.myworkdayjobs.com",
+     "tenant": "vrtx",
+     "site": "vertex_careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.vrtx.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
  },
  "Viatris": {
   "hosts": [
@@ -1914,6 +2060,15 @@
    "zimmer.com",
    "www.zimmerholdings.com",
    "zimmerholdings.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "bioMerieux": {
+  "hosts": [
+   "careers.biomerieux.com",
+   "www.biomerieux.com",
+   "biomerieux.com"
   ],
   "results": [],
   "unsupported": []

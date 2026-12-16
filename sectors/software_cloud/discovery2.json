@@ -127,6 +127,14 @@
   "results": [],
   "unsupported": []
  },
+ "Airtable": {
+  "hosts": [
+   "www.airtable.com",
+   "airtable.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Akamai Technologies": {
   "hosts": [
    "jobs.akamai.com",
@@ -218,6 +226,15 @@
   ],
   "unsupported": []
  },
+ "Appian": {
+  "hosts": [
+   "careers.appian.com",
+   "www.appian.com",
+   "appian.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Apple": {
   "hosts": [
    "careers.apple.com",
@@ -274,6 +291,16 @@
   ],
   "unsupported": []
  },
+ "Asana": {
+  "hosts": [
+   "careers.asana.com",
+   "jobs.asana.com",
+   "www.asana.com",
+   "asana.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Aspen Technology": {
   "hosts": [
    "www.aspen.com",
@@ -317,6 +344,17 @@
    "www.adp.com",
    "adp.com",
    "www.automaticdataprocessing.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Automation Anywhere": {
+  "hosts": [
+   "www.automationanywhere.com",
+   "automationanywhere.com",
+   "jobs.automation.com",
+   "www.automation.com",
+   "automation.com"
   ],
   "results": [],
   "unsupported": []
@@ -403,6 +441,15 @@
   "results": [],
   "unsupported": []
  },
+ "BigCommerce": {
+  "hosts": [
+   "careers.bigcommerce.com",
+   "www.bigcommerce.com",
+   "bigcommerce.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Blackbaud": {
   "hosts": [
    "careers.blackbaud.com"
@@ -419,6 +466,25 @@
     },
     "india_jobs": 15,
     "found_on": "careers.blackbaud.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Blackline": {
+  "hosts": [
+   "careers.blackline.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Blackline",
+     "host": "blackline.wd108.myworkdayjobs.com",
+     "tenant": "blackline",
+     "site": "BlackLineCareers"
+    },
+    "india_jobs": 8,
+    "found_on": "careers.blackline.com"
    }
   ],
   "unsupported": []
@@ -441,6 +507,14 @@
     "found_on": "careers.blueyonder.com"
    }
   ],
+  "unsupported": []
+ },
+ "Boomi": {
+  "hosts": [
+   "www.boomi.com",
+   "boomi.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Bottomline": {
@@ -509,6 +583,16 @@
  },
  "Cap Gemini Ernst & Young": {
   "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Celonis": {
+  "hosts": [
+   "careers.celonis.com",
+   "jobs.celonis.com",
+   "www.celonis.com",
+   "celonis.com"
+  ],
   "results": [],
   "unsupported": []
  },
@@ -678,6 +762,16 @@
   "results": [],
   "unsupported": []
  },
+ "Coupa": {
+  "hosts": [
+   "careers.coupa.com",
+   "jobs.coupa.com",
+   "www.coupa.com",
+   "coupa.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Criteo": {
   "hosts": [
    "careers.criteo.com"
@@ -747,6 +841,15 @@
   "results": [],
   "unsupported": []
  },
+ "Dayforce": {
+  "hosts": [
+   "careers.dayforce.com",
+   "www.dayforce.com",
+   "dayforce.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Deepwatch": {
   "hosts": [
    "www.deepwatch.com",
@@ -781,6 +884,14 @@
    "digitalrealty.com",
    "www.digital-realty.com",
    "digital-realty.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Docker": {
+  "hosts": [
+   "www.docker.com",
+   "docker.com"
   ],
   "results": [],
   "unsupported": []
@@ -880,6 +991,19 @@
   "results": [],
   "unsupported": []
  },
+ "Epic Systems": {
+  "hosts": [
+   "careers.epic.com",
+   "www.epic.com",
+   "epic.com",
+   "careers.epicsystems.com",
+   "www.epicsystems.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "avature"
+  ]
+ },
  "Epicor": {
   "hosts": [
    "jobs.epicor.com"
@@ -956,6 +1080,24 @@
   "results": [],
   "unsupported": []
  },
+ "Figma": {
+  "hosts": [
+   "www.figma.com",
+   "figma.com"
+  ],
+  "results": [
+   {
+    "platform": "greenhouse",
+    "config": {
+     "name": "Figma",
+     "board": "figma"
+    },
+    "india_jobs": 0,
+    "found_on": "www.figma.com"
+   }
+  ],
+  "unsupported": []
+ },
  "First Data": {
   "hosts": [
    "www.firstdata.com",
@@ -1023,10 +1165,21 @@
  },
  "Genesys": {
   "hosts": [
-   "www.genesys.com",
-   "genesys.com"
+   "www.genesys.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Genesys",
+     "host": "genesys.wd1.myworkdayjobs.com",
+     "tenant": "genesys",
+     "site": "Genesys"
+    },
+    "india_jobs": 13,
+    "found_on": "www.genesys.com"
+   }
+  ],
   "unsupported": []
  },
  "GitHub": {
@@ -1065,6 +1218,14 @@
    "jobs.google.com",
    "www.google.com",
    "google.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Grammarly": {
+  "hosts": [
+   "www.grammarly.com",
+   "grammarly.com"
   ],
   "results": [],
   "unsupported": []
@@ -1156,6 +1317,7 @@
  },
  "HubSpot": {
   "hosts": [
+   "careers.hubspot.com",
    "jobs.hubspot.com",
    "www.hubspot.com",
    "hubspot.com"
@@ -1384,10 +1546,41 @@
   "results": [],
   "unsupported": []
  },
+ "Medallia": {
+  "hosts": [
+   "jobs.medallia.com",
+   "www.medallia.com",
+   "medallia.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "Medallia",
+     "host": "jobs.medallia.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.medallia.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
+ },
  "MicroStrategy": {
   "hosts": [
    "www.microstrategy.com",
    "microstrategy.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Miro": {
+  "hosts": [
+   "careers.miro.com",
+   "jobs.miro.com",
+   "www.miro.com",
+   "miro.com"
   ],
   "results": [],
   "unsupported": []
@@ -1427,6 +1620,17 @@
   "hosts": [
    "www.mobileum.com",
    "mobileum.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Monday.com": {
+  "hosts": [
+   "www.mondaycom.com",
+   "mondaycom.com",
+   "jobs.monday.com",
+   "www.monday.com",
+   "monday.com"
   ],
   "results": [],
   "unsupported": []
@@ -1564,6 +1768,16 @@
   "results": [],
   "unsupported": []
  },
+ "Notion": {
+  "hosts": [
+   "www.notion.com",
+   "notion.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "ashby"
+  ]
+ },
  "Numerator": {
   "hosts": [
    "www.numerator.com",
@@ -1612,11 +1826,55 @@
   ],
   "unsupported": []
  },
+ "OutSystems": {
+  "hosts": [
+   "careers.outsystems.com",
+   "www.outsystems.com",
+   "outsystems.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "PagerDuty": {
   "hosts": [
    "careers.pagerduty.com",
    "www.pagerduty.com",
    "pagerduty.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Palantir": {
+  "hosts": [
+   "www.palantir.com",
+   "palantir.com"
+  ],
+  "results": [
+   {
+    "platform": "lever",
+    "config": {
+     "name": "Palantir",
+     "company_id": "palantir"
+    },
+    "india_jobs": 0,
+    "found_on": "www.palantir.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Paycom": {
+  "hosts": [
+   "jobs.paycom.com",
+   "www.paycom.com",
+   "paycom.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Paylocity": {
+  "hosts": [
+   "www.paylocity.com",
+   "paylocity.com"
   ],
   "results": [],
   "unsupported": []
@@ -1686,6 +1944,16 @@
   "hosts": [
    "www.qlik.com",
    "qlik.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Qualtrics": {
+  "hosts": [
+   "careers.qualtrics.com",
+   "jobs.qualtrics.com",
+   "www.qualtrics.com",
+   "qualtrics.com"
   ],
   "results": [],
   "unsupported": []
@@ -1812,6 +2080,17 @@
   "results": [],
   "unsupported": []
  },
+ "SAS Institute": {
+  "hosts": [
+   "www.sasinstitute.com",
+   "sasinstitute.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "avature",
+   "icims"
+  ]
+ },
  "SOTI": {
   "hosts": [
    "careers.soti.com",
@@ -1896,6 +2175,14 @@
   "results": [],
   "unsupported": []
  },
+ "Smartsheet": {
+  "hosts": [
+   "www.smartsheet.com",
+   "smartsheet.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Software AG": {
   "hosts": [
    "www.software.com",
@@ -1971,6 +2258,16 @@
   ],
   "unsupported": []
  },
+ "Squarespace": {
+  "hosts": [
+   "careers.squarespace.com",
+   "jobs.squarespace.com",
+   "www.squarespace.com",
+   "squarespace.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Sumo Logic": {
   "hosts": [
    "careers.sumologic.com",
@@ -1987,6 +2284,16 @@
    "jobs.sungard.com",
    "www.sungard.com",
    "sungard.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "SurveyMonkey": {
+  "hosts": [
+   "careers.surveymonkey.com",
+   "jobs.surveymonkey.com",
+   "www.surveymonkey.com",
+   "surveymonkey.com"
   ],
   "results": [],
   "unsupported": []
@@ -2018,6 +2325,14 @@
   "unsupported": [
    "icims"
   ]
+ },
+ "TIBCO": {
+  "hosts": [
+   "www.tibco.com",
+   "tibco.com"
+  ],
+  "results": [],
+  "unsupported": []
  },
  "Tencent": {
   "hosts": [
@@ -2096,6 +2411,17 @@
   "results": [],
   "unsupported": []
  },
+ "UiPath": {
+  "hosts": [
+   "careers.uipath.com",
+   "www.uipath.com",
+   "uipath.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "ashby"
+  ]
+ },
  "Unisys": {
   "hosts": [
    "jobs.unisys.com"
@@ -2165,6 +2491,15 @@
    "ashby"
   ]
  },
+ "Verisign": {
+  "hosts": [
+   "careers.verisign.com",
+   "www.verisign.com",
+   "verisign.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Veritas": {
   "hosts": [
    "www.veritas.com",
@@ -2181,6 +2516,27 @@
   "results": [],
   "unsupported": []
  },
+ "Vertex Inc": {
+  "hosts": [
+   "www.vertex.com",
+   "vertex.com",
+   "www.vertexinc.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Vertex Inc",
+     "host": "vertexinc.wd1.myworkdayjobs.com",
+     "tenant": "vertexinc",
+     "site": "VertexInc"
+    },
+    "india_jobs": 26,
+    "found_on": "www.vertexinc.com"
+   }
+  ],
+  "unsupported": []
+ },
  "WiseTech Global": {
   "hosts": [
    "www.wisetechglobal.com",
@@ -2188,6 +2544,11 @@
    "www.wisetech.com",
    "wisetech.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "Wix": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -2303,6 +2664,14 @@
   "hosts": [
    "www.zoominfo.com",
    "zoominfo.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Zuora": {
+  "hosts": [
+   "www.zuora.com",
+   "zuora.com"
   ],
   "results": [],
   "unsupported": []

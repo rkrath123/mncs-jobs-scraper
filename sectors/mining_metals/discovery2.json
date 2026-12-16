@@ -36,7 +36,30 @@
    "www.alcoa.com",
    "alcoa.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Alcoa",
+     "host": "alcoa.wd5.myworkdayjobs.com",
+     "tenant": "alcoa",
+     "site": "Careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.alcoa.com"
+   },
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Alcoa",
+     "host": "alcoa.wd5.myworkdayjobs.com",
+     "tenant": "alcoa",
+     "site": "careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.alcoa.com"
+   }
+  ],
   "unsupported": []
  },
  "Amer International Group": {
@@ -121,7 +144,17 @@
    "www.bhp.com",
    "bhp.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "BHP",
+     "host": "careers.bhp.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.bhp.com"
+   }
+  ],
   "unsupported": []
  },
  "BHP Billiton": {
@@ -298,7 +331,17 @@
    "www.freeportmcmoran.com",
    "freeportmcmoran.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Freeport-McMoRan",
+     "host": "jobs.fcx.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.fcx.com"
+   }
+  ],
   "unsupported": []
  },
  "Georgia-Pacific": {
@@ -654,7 +697,17 @@
    "www.nucor.com",
    "nucor.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Nucor",
+     "host": "jobs.nucor.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.nucor.com"
+   }
+  ],
   "unsupported": []
  },
  "Oji Paper": {
@@ -984,9 +1037,20 @@
      "domain": "vale.com"
     },
     "india_jobs": 0,
-    "found_on": "www.vale.com"
+    "found_on": "vale.com"
    }
   ],
+  "unsupported": []
+ },
+ "Vulcan Materials": {
+  "hosts": [
+   "careers.vulcanmaterials.com",
+   "jobs.vulcanmaterials.com",
+   "www.vulcanmaterials.com",
+   "vulcanmaterials.com",
+   "careers.vulcan-materials.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "WMC Resources": {

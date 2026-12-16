@@ -4,6 +4,26 @@
   "results": [],
   "unsupported": []
  },
+ "Adtran": {
+  "hosts": [
+   "www.adtran.com",
+   "adtran.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Adtran",
+     "host": "adtran.wd3.myworkdayjobs.com",
+     "tenant": "adtran",
+     "site": "ADTRAN"
+    },
+    "india_jobs": 0,
+    "found_on": "www.adtran.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Advanced Info Service": {
   "hosts": [],
   "results": [],
@@ -46,6 +66,14 @@
  },
  "Cable & Wireless": {
   "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Calix": {
+  "hosts": [
+   "www.calix.com",
+   "calix.com"
+  ],
   "results": [],
   "unsupported": []
  },
@@ -139,6 +167,16 @@
   "hosts": [],
   "results": [],
   "unsupported": []
+ },
+ "Iridium": {
+  "hosts": [
+   "www.iridium.com",
+   "iridium.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "icims"
+  ]
  },
  "Juniper Networks": {
   "hosts": [
@@ -291,6 +329,29 @@
   "results": [],
   "unsupported": []
  },
+ "Rakuten Mobile": {
+  "hosts": [
+   "www.rakutenmobile.com",
+   "rakutenmobile.com",
+   "www.rakuten-mobile.com",
+   "rakuten-mobile.com",
+   "www.rakuten.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Rakuten Mobile",
+     "host": "rakuten.wd1.myworkdayjobs.com",
+     "tenant": "rakuten",
+     "site": "RakutenRewards"
+    },
+    "india_jobs": 0,
+    "found_on": "www.rakuten.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Ribbon Communications": {
   "hosts": [
    "www.ribboncommunications.com",
@@ -303,8 +364,24 @@
   "unsupported": []
  },
  "Rogers Communications": {
-  "hosts": [],
-  "results": [],
+  "hosts": [
+   "www.rogerscommunications.com",
+   "rogerscommunications.com",
+   "jobs.rogers.com",
+   "www.rogers.com",
+   "rogers.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Rogers Communications",
+     "host": "jobs.rogers.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.rogers.com"
+   }
+  ],
   "unsupported": []
  },
  "Royal KPN": {
@@ -372,6 +449,16 @@
   "results": [],
   "unsupported": []
  },
+ "Synchronoss": {
+  "hosts": [
+   "www.synchronoss.com",
+   "synchronoss.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "icims"
+  ]
+ },
  "T-Mobile": {
   "hosts": [
    "careers.tmobile.com",
@@ -380,7 +467,19 @@
    "careers.t-mobile.com",
    "jobs.t-mobile.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "T-Mobile",
+     "host": "tmobile.wd1.myworkdayjobs.com",
+     "tenant": "tmobile",
+     "site": "External"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.tmobile.com"
+   }
+  ],
   "unsupported": []
  },
  "TDC Group": {
@@ -458,12 +557,27 @@
   "unsupported": []
  },
  "Telenor": {
-  "hosts": [],
+  "hosts": [
+   "careers.telenor.com",
+   "www.telenor.com",
+   "telenor.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Telia": {
+  "hosts": [
+   "www.telia.com",
+   "telia.com"
+  ],
   "results": [],
   "unsupported": []
  },
  "TeliaSonera Group": {
-  "hosts": [],
+  "hosts": [
+   "www.teliasonera.com",
+   "teliasonera.com"
+  ],
   "results": [],
   "unsupported": []
  },
@@ -473,8 +587,33 @@
   "unsupported": []
  },
  "Telus": {
-  "hosts": [],
-  "results": [],
+  "hosts": [
+   "careers.telus.com",
+   "www.telus.com",
+   "telus.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Telus",
+     "host": "careers.telus.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.telus.com"
+   },
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Telus",
+     "host": "lifeworks.wd3.myworkdayjobs.com",
+     "tenant": "lifeworks",
+     "site": "External"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.telus.com"
+   }
+  ],
   "unsupported": []
  },
  "Turkcell": {

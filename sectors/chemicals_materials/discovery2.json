@@ -67,6 +67,14 @@
   "results": [],
   "unsupported": []
  },
+ "Ardagh": {
+  "hosts": [
+   "www.ardagh.com",
+   "ardagh.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Arkema": {
   "hosts": [
    "careers.arkema.com",
@@ -92,6 +100,15 @@
    "www.asahi-kasei.com",
    "www.asahi.com",
    "asahi.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Axalta": {
+  "hosts": [
+   "careers.axalta.com",
+   "www.axalta.com",
+   "axalta.com"
   ],
   "results": [],
   "unsupported": []
@@ -129,7 +146,6 @@
   "hosts": [
    "www.berryglobal.com",
    "berryglobal.com",
-   "careers.berryglobal.net",
    "www.berry.com",
    "berry.com"
   ],
@@ -178,7 +194,9 @@
    "celanese.com"
   ],
   "results": [],
-  "unsupported": []
+  "unsupported": [
+   "icims"
+  ]
  },
  "Cemex": {
   "hosts": [
@@ -249,8 +267,8 @@
    "jobs.crowncork.com",
    "www.crowncork.com",
    "crowncork.com",
-   "careers.crowncork.net",
-   "www.crown.com"
+   "www.crown.com",
+   "crown.com"
   ],
   "results": [
    {
@@ -390,7 +408,30 @@
    "www.heidelberg-materials.com",
    "heidelberg-materials.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Heidelberg Materials",
+     "host": "heidelbergmaterials.wd3.myworkdayjobs.com",
+     "tenant": "heidelbergmaterials",
+     "site": "Global_HM_Career_Site"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.heidelbergmaterials.com"
+   },
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Heidelberg Materials",
+     "host": "heidelbergmaterials.wd3.myworkdayjobs.com",
+     "tenant": "heidelbergmaterials",
+     "site": "hm_career_introduce_yourself"
+    },
+    "india_jobs": 0,
+    "found_on": "www.heidelbergmaterials.com"
+   }
+  ],
   "unsupported": []
  },
  "Holcim": {
@@ -510,6 +551,11 @@
   "results": [],
   "unsupported": []
  },
+ "Mohawk": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Momentive": {
   "hosts": [
    "www.momentive.com"
@@ -551,9 +597,7 @@
  "Mosaic": {
   "hosts": [
    "www.mosaic.com",
-   "mosaic.com",
-   "careers.mosaic.net",
-   "mosaiccareers.com"
+   "mosaic.com"
   ],
   "results": [],
   "unsupported": []
@@ -636,9 +680,19 @@
    "jobs.owenscorning.com",
    "www.owenscorning.com",
    "owenscorning.com",
-   "owenscorningcareers.com"
+   "www.owens-corning.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Owens Corning",
+     "host": "careers.owenscorning.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.owenscorning.com"
+   }
+  ],
   "unsupported": []
  },
  "PPG": {
@@ -646,8 +700,7 @@
    "careers.ppg.com",
    "jobs.ppg.com",
    "www.ppg.com",
-   "ppg.com",
-   "ppgcareers.com"
+   "ppg.com"
   ],
   "results": [
    {
@@ -787,12 +840,19 @@
  "Sealed Air": {
   "hosts": [
    "careers.sealedair.com",
-   "jobs.sealedair.com",
-   "www.sealedair.com",
-   "sealedair.com",
-   "sealedaircareers.com"
+   "jobs.sealedair.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Sealed Air",
+     "host": "jobs.sealedair.com"
+    },
+    "india_jobs": 4,
+    "found_on": "jobs.sealedair.com"
+   }
+  ],
   "unsupported": []
  },
  "Sherwin-Williams": {
@@ -941,13 +1001,32 @@
   "results": [],
   "unsupported": []
  },
+ "Wacker": {
+  "hosts": [
+   "careers.wacker.com",
+   "jobs.wacker.com",
+   "www.wacker.com",
+   "wacker.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Wacker",
+     "host": "jobs.wacker.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.wacker.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Wacker Chemie": {
   "hosts": [
    "www.wackerchemie.com",
    "wackerchemie.com",
    "www.wacker-chemie.com",
-   "wacker-chemie.com",
-   "careers.wacker.com"
+   "wacker-chemie.com"
   ],
   "results": [],
   "unsupported": []

@@ -355,8 +355,8 @@
    "www.aresmanagement.com",
    "aresmanagement.com",
    "ares-management.com",
-   "careers.ares.com",
-   "jobs.ares.com"
+   "www.ares.com",
+   "ares.com"
   ],
   "results": [],
   "unsupported": []
@@ -423,6 +423,16 @@
   "results": [],
   "unsupported": []
  },
+ "BBVA": {
+  "hosts": [
+   "careers.bbva.com",
+   "jobs.bbva.com",
+   "www.bbva.com",
+   "bbva.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "BBVA-Banco Bilbao Vizcaya": {
   "hosts": [
    "careers.bbva.com",
@@ -443,6 +453,11 @@
    "www.bgcpartners.com",
    "bgcpartners.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "BMO": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -1013,6 +1028,26 @@
   "results": [],
   "unsupported": []
  },
+ "Carlyle": {
+  "hosts": [
+   "www.carlyle.com",
+   "carlyle.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Carlyle",
+     "host": "carlyle.wd1.myworkdayjobs.com",
+     "tenant": "carlyle",
+     "site": "Carlyle"
+    },
+    "india_jobs": 0,
+    "found_on": "www.carlyle.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Carta": {
   "hosts": [
    "www.carta.com",
@@ -1239,6 +1274,11 @@
   "results": [],
   "unsupported": []
  },
+ "DWS": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "DWS Group": {
   "hosts": [
    "www.dwsgroup.com",
@@ -1349,6 +1389,17 @@
   "results": [],
   "unsupported": []
  },
+ "Discover Financial": {
+  "hosts": [
+   "www.discoverfinancial.com",
+   "discoverfinancial.com",
+   "jobs.discover.com",
+   "www.discover.com",
+   "discover.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Discover Financial Services": {
   "hosts": [
    "jobs.discover.com",
@@ -1443,6 +1494,16 @@
   ],
   "results": [],
   "unsupported": []
+ },
+ "Equitable": {
+  "hosts": [
+   "www.equitable.com",
+   "equitable.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "taleo"
+  ]
  },
  "Equitable Holdings": {
   "hosts": [
@@ -1631,6 +1692,17 @@
    "jobs.fidelity.com",
    "www.fidelity.com",
    "fidelity.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Fifth Third": {
+  "hosts": [
+   "www.fifththird.com",
+   "fifththird.com",
+   "careers.fifth.com",
+   "jobs.fifth.com",
+   "www.fifth.com"
   ],
   "results": [],
   "unsupported": []
@@ -1849,6 +1921,16 @@
   "results": [],
   "unsupported": []
  },
+ "Great-West Lifeco": {
+  "hosts": [
+   "www.greatwestlifeco.com",
+   "greatwestlifeco.com",
+   "www.great.com",
+   "great.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Green Dot": {
   "hosts": [
    "careers.greendot.com",
@@ -1954,6 +2036,14 @@
    "careers.hana-bank.com",
    "jobs.hana-bank.com",
    "www.hana-bank.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Handelsbanken": {
+  "hosts": [
+   "www.handelsbanken.com",
+   "handelsbanken.com"
   ],
   "results": [],
   "unsupported": []
@@ -2547,6 +2637,40 @@
   "results": [],
   "unsupported": []
  },
+ "Manulife": {
+  "hosts": [
+   "careers.manulife.com",
+   "jobs.manulife.com",
+   "www.manulife.com",
+   "manulife.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Manulife",
+     "host": "manulife.wd3.myworkdayjobs.com",
+     "tenant": "manulife",
+     "site": "MFCJH_Jobs"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.manulife.com"
+   },
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Manulife",
+     "host": "careers.manulife.com",
+     "lang": "en_global",
+     "page_id": "page14",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.manulife.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Manulife Financial": {
   "hosts": [
    "careers.manulifefinancial.com",
@@ -2555,7 +2679,31 @@
    "manulifefinancial.com",
    "careers.manulife.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Manulife Financial",
+     "host": "manulife.wd3.myworkdayjobs.com",
+     "tenant": "manulife",
+     "site": "MFCJH_Jobs"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.manulife.com"
+   },
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Manulife Financial",
+     "host": "careers.manulife.com",
+     "lang": "en_global",
+     "page_id": "page14",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.manulife.com"
+   }
+  ],
   "unsupported": []
  },
  "Mapfre": {
@@ -2758,6 +2906,15 @@
     "found_on": "www.moelis.com"
    }
   ],
+  "unsupported": []
+ },
+ "MoneyGram": {
+  "hosts": [
+   "careers.moneygram.com",
+   "www.moneygram.com",
+   "moneygram.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Monte dei Paschi": {
@@ -3055,6 +3212,35 @@
    "icims"
   ]
  },
+ "Nubank": {
+  "hosts": [
+   "www.nubank.com",
+   "nubank.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "ashby"
+  ]
+ },
+ "Nuveen": {
+  "hosts": [
+   "careers.nuveen.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Nuveen",
+     "host": "tiaa.wd1.myworkdayjobs.com",
+     "tenant": "tiaa",
+     "site": "Search"
+    },
+    "india_jobs": 27,
+    "found_on": "careers.nuveen.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Nuvei": {
   "hosts": [
    "www.nuvei.com",
@@ -3158,6 +3344,11 @@
    "www.pimco.com",
    "pimco.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "PNC": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -3505,6 +3696,14 @@
   "results": [],
   "unsupported": []
  },
+ "Ripple": {
+  "hosts": [
+   "www.ripple.com",
+   "ripple.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Robinhood": {
   "hosts": [
    "careers.robinhood.com",
@@ -3653,6 +3852,27 @@
    "sanpaolo.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Santander": {
+  "hosts": [
+   "careers.santander.com",
+   "www.santander.com",
+   "santander.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Santander",
+     "host": "santander.wd3.myworkdayjobs.com",
+     "tenant": "santander",
+     "site": "SantanderCareers"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.santander.com"
+   }
+  ],
   "unsupported": []
  },
  "Santander Consumer USA": {
@@ -4094,7 +4314,19 @@
    "www.thecarlylegroup.com",
    "thecarlylegroup.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "The Carlyle Group",
+     "host": "carlyle.wd1.myworkdayjobs.com",
+     "tenant": "carlyle",
+     "site": "Carlyle"
+    },
+    "india_jobs": 0,
+    "found_on": "www.carlyle.com"
+   }
+  ],
   "unsupported": []
  },
  "The Hartford": {
@@ -4285,6 +4517,27 @@
     },
     "india_jobs": 7,
     "found_on": "careers.united.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Unum": {
+  "hosts": [
+   "careers.unum.com",
+   "www.unum.com",
+   "unum.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Unum",
+     "host": "unum.wd1.myworkdayjobs.com",
+     "tenant": "unum",
+     "site": "External"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.unum.com"
    }
   ],
   "unsupported": []

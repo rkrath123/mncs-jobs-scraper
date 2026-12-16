@@ -98,6 +98,17 @@
    "site_total": 1
   }
  ],
+ "General Dynamics": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "general",
+    "name": "General Dynamics"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "Goodrich": [],
  "Gulfstream": [],
  "HEICO": [],
@@ -132,7 +143,7 @@
     "name": "Lockheed Martin"
    },
    "india_jobs": 0,
-   "site_total": 26,
+   "site_total": 25,
    "facet": false
   },
   {
@@ -259,7 +270,7 @@
     "name": "Northrop Grumman"
    },
    "india_jobs": 0,
-   "site_total": 3679,
+   "site_total": 3436,
    "facet": false
   }
  ],

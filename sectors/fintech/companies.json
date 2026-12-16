@@ -445,6 +445,12 @@
    "host": "flywire.wd108.myworkdayjobs.com",
    "tenant": "flywire",
    "site": "flywirecareers"
+  },
+  {
+   "host": "lplfinancial.wd1.myworkdayjobs.com",
+   "tenant": "lplfinancial",
+   "site": "India_Ext",
+   "name": "LPL Financial"
   }
  ],
  "oracle": [

@@ -136,9 +136,9 @@
   "hosts": [
    "www.delta.com",
    "delta.com",
-   "deltacareers.com",
    "www.deltaairlines.com",
-   "deltaairlines.com"
+   "deltaairlines.com",
+   "www.delta-air-lines.com"
   ],
   "results": [],
   "unsupported": [
@@ -148,9 +148,7 @@
  "Emirates": {
   "hosts": [
    "www.emirates.com",
-   "emirates.com",
-   "careers.emirates.net",
-   "emiratescareers.com"
+   "emirates.com"
   ],
   "results": [],
   "unsupported": [
@@ -338,8 +336,8 @@
    "careers.qatarairways.com",
    "www.qatarairways.com",
    "qatarairways.com",
-   "qatarairwayscareers.com",
-   "www.qatar-airways.com"
+   "www.qatar-airways.com",
+   "qatar-airways.com"
   ],
   "results": [],
   "unsupported": [

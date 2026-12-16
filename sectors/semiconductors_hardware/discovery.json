@@ -65,6 +65,7 @@
  "Apple Computer": [],
  "Applied Materials": [],
  "Arm": [],
+ "Arm Holdings": [],
  "Arrow Electronics": [
   {
    "platform": "workday",
@@ -111,6 +112,7 @@
  "Belkin": [],
  "Benchmark Electronics": [],
  "Benq": [],
+ "Bose": [],
  "Broadcom": [
   {
    "platform": "workday",
@@ -188,7 +190,7 @@
     "name": "Cirrus Logic"
    },
    "india_jobs": 0,
-   "site_total": 14
+   "site_total": 8
   }
  ],
  "Cisco Systems": [
@@ -282,6 +284,7 @@
  ],
  "Epson": [],
  "FARO Technologies": [],
+ "Fujitsu": [],
  "Future Electronics": [
   {
    "platform": "greenhouse",
@@ -501,7 +504,7 @@
     "name": "LG Electronics"
    },
    "india_jobs": 0,
-   "site_total": 125
+   "site_total": 110
   }
  ],
  "LM Ericsson": [],
@@ -514,7 +517,7 @@
     "name": "Lattice Semiconductor"
    },
    "india_jobs": 0,
-   "site_total": 2
+   "site_total": 7
   }
  ],
  "Lenovo": [],
@@ -543,7 +546,7 @@
     "name": "Lumentum"
    },
    "india_jobs": 0,
-   "site_total": 280,
+   "site_total": 270,
    "facet": false
   }
  ],
@@ -674,6 +677,32 @@
  "Natl Semiconductor": [],
  "Network Appliance": [],
  "Nikon": [],
+ "Nordic Semiconductor": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "nordic.wd1.myworkdayjobs.com",
+    "tenant": "nordic",
+    "site": "Nordic",
+    "name": "Nordic Semiconductor"
+   },
+   "india_jobs": 0,
+   "site_total": 173,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "nordic.wd1.myworkdayjobs.com",
+    "tenant": "nordic",
+    "site": "Healthtech",
+    "name": "Nordic Semiconductor"
+   },
+   "india_jobs": 0,
+   "site_total": 4,
+   "facet": false
+  }
+ ],
  "Nortel Networks": [],
  "ON Semiconductor": [],
  "Omnicell": [],
@@ -783,9 +812,35 @@
  "Sensata Technologies": [],
  "Sharp": [],
  "Silicon Labs": [],
+ "Skyworks": [],
  "Skyworks Solutions": [],
  "Solectron": [],
- "Sonos": [],
+ "Sonos": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "sonos.wd1.myworkdayjobs.com",
+    "tenant": "sonos",
+    "site": "Sonos",
+    "name": "Sonos"
+   },
+   "india_jobs": 0,
+   "site_total": 54,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "sonos.wd1.myworkdayjobs.com",
+    "tenant": "sonos",
+    "site": "Student_Opportunities",
+    "name": "Sonos"
+   },
+   "india_jobs": 0,
+   "site_total": 1,
+   "facet": false
+  }
+ ],
  "Sonova": [],
  "Sony": [],
  "Storage Technology": [],
@@ -949,7 +1004,7 @@
     "name": "Ubiquiti"
    },
    "india_jobs": 0,
-   "site_total": 172
+   "site_total": 159
   }
  ],
  "United Microelectronics": [],

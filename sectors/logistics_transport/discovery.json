@@ -62,6 +62,7 @@
   }
  ],
  "BAA": [],
+ "BNSF": [],
  "BNSF Railway": [],
  "Brisa": [],
  "Burlington Santa Fe": [
@@ -154,8 +155,8 @@
     "site": "cgm",
     "name": "CMA CGM"
    },
-   "india_jobs": 10,
-   "site_total": 243,
+   "india_jobs": 12,
+   "site_total": 261,
    "facet": true
   }
  ],
@@ -254,6 +255,7 @@
  "DHL Supply Chain": [],
  "DP World": [],
  "DSV": [],
+ "Descartes": [],
  "Deutsche Bahn": [],
  "Deutsche Lufthansa": [],
  "East Japan Railway": [
@@ -346,6 +348,17 @@
  ],
  "GEODIS": [],
  "GXO Logistics": [],
+ "Geotab": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "geotab",
+    "name": "Geotab"
+   },
+   "india_jobs": 0,
+   "site_total": 55
+  }
+ ],
  "Hanjin Shipping": [],
  "Hankyu": [],
  "Hapag-Lloyd": [],
@@ -392,7 +405,7 @@
     "name": "J.B. Hunt"
    },
    "india_jobs": 0,
-   "site_total": 407,
+   "site_total": 378,
    "facet": false
   }
  ],
@@ -436,6 +449,7 @@
  "Kawasaki Kisen Kaisha": [],
  "Keihin Electric Express": [],
  "Keio Electric Railway": [],
+ "Kinaxis": [],
  "Kinki Nippon Railway": [],
  "Kintetsu World Express": [
   {
@@ -519,10 +533,25 @@
  "Ocean Network Express": [],
  "Odakyu Electric Railway": [],
  "Peninsular & Oriental": [],
+ "Penske": [],
  "Poste Italiane": [],
  "Rhenus Logistics": [],
  "Royal Mail": [],
  "Ryanair Holdings": [],
+ "Ryder": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "ryder.wd5.myworkdayjobs.com",
+    "tenant": "ryder",
+    "site": "RyderCareers",
+    "name": "Ryder"
+   },
+   "india_jobs": 0,
+   "site_total": 437,
+   "facet": false
+  }
+ ],
  "Ryder System": [
   {
    "platform": "workday",
@@ -533,7 +562,7 @@
     "name": "Ryder System"
    },
    "india_jobs": 0,
-   "site_total": 416,
+   "site_total": 437,
    "facet": false
   },
   {
@@ -543,7 +572,7 @@
     "name": "Ryder System"
    },
    "india_jobs": 0,
-   "site_total": 5
+   "site_total": 3
   }
  ],
  "SNCF": [],
@@ -564,16 +593,7 @@
     "name": "Uber Freight"
    },
    "india_jobs": 0,
-   "site_total": 82
-  },
-  {
-   "platform": "smartrecruiters",
-   "config": {
-    "company_id": "uber",
-    "name": "Uber Freight"
-   },
-   "india_jobs": 0,
-   "site_total": 1
+   "site_total": 97
   }
  ],
  "Union Pacific": [],
@@ -604,5 +624,16 @@
  "Yamato Transport": [],
  "Yang Ming": [],
  "Yusen Logistics": [],
- "ZIM": []
+ "ZIM": [],
+ "project44": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "project44",
+    "name": "project44"
+   },
+   "india_jobs": 4,
+   "site_total": 10
+  }
+ ]
 }
