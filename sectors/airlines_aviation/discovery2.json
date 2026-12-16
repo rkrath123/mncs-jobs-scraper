@@ -121,6 +121,17 @@
   "results": [],
   "unsupported": []
  },
+ "Continental Airlines": {
+  "hosts": [
+   "careers.continentalairlines.com",
+   "jobs.continentalairlines.com",
+   "www.continentalairlines.com",
+   "continentalairlines.com",
+   "jobs.continental.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Delta Air Lines": {
   "hosts": [
    "www.delta.com",
@@ -226,6 +237,16 @@
   "results": [],
   "unsupported": []
  },
+ "Japan Airlines Systems": {
+  "hosts": [
+   "www.japanairlines.com",
+   "japanairlines.com",
+   "www.japan.com",
+   "japan.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "KLM": {
   "hosts": [],
   "results": [],
@@ -261,6 +282,26 @@
   "results": [],
   "unsupported": []
  },
+ "Northwest Airlines": {
+  "hosts": [
+   "www.northwest.com",
+   "northwest.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Northwest Airlines",
+     "host": "northwest.wd1.myworkdayjobs.com",
+     "tenant": "northwest",
+     "site": "Northwest_Careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.northwest.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Oman Air": {
   "hosts": [
    "careers.omanair.com",
@@ -277,6 +318,17 @@
    "careers.qantas.com",
    "www.qantas.com",
    "qantas.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Qantas Airways": {
+  "hosts": [
+   "www.qantasairways.com",
+   "qantasairways.com",
+   "careers.qantas-airways.com",
+   "jobs.qantas-airways.com",
+   "www.qantas-airways.com"
   ],
   "results": [],
   "unsupported": []
@@ -360,6 +412,17 @@
   "results": [],
   "unsupported": []
  },
+ "Thai Airways International": {
+  "hosts": [
+   "www.thaiairways.com",
+   "thaiairways.com",
+   "careers.thai-airways.com",
+   "jobs.thai-airways.com",
+   "www.thai-airways.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Turkish Airlines": {
   "hosts": [
    "careers.turkishairlines.com",
@@ -367,6 +430,17 @@
    "www.turkishairlines.com",
    "turkishairlines.com",
    "turkish-airlines.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "US Airways Group": {
+  "hosts": [
+   "careers.usairways.com",
+   "www.usairways.com",
+   "usairways.com",
+   "www.us-airways.com",
+   "us-airways.com"
   ],
   "results": [],
   "unsupported": []

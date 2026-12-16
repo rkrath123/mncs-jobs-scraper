@@ -25,7 +25,11 @@
    "facet": true
   }
  ],
+ "AT&T Wireless": [],
+ "Advanced Info Service": [],
+ "Alltel": [],
  "Amdocs": [],
+ "America Telecom": [],
  "América Móvil": [],
  "Arista Networks": [
   {
@@ -38,8 +42,18 @@
    "site_total": 222
   }
  ],
+ "BCE": [],
  "BT Group": [],
+ "BellSouth": [],
+ "Brasil Telecom": [],
+ "Cable & Wireless": [],
+ "Carso Global Telecom": [],
+ "CenturyTel": [],
+ "Cesky Telecom": [],
  "Charter Communications": [],
+ "China Mobile (HK) Hong": [],
+ "China Unicom": [],
+ "Chunghwa Telecom": [],
  "Ciena": [
   {
    "platform": "workday",
@@ -68,6 +82,7 @@
    "facet": false
   }
  ],
+ "Citizens Communications": [],
  "Citrix": [],
  "CommScope": [],
  "Deutsche Telekom": [],
@@ -84,9 +99,15 @@
    "site_total": 76
   }
  ],
+ "Far EasTone Telecom": [],
+ "France Telecom": [],
+ "Hellenic Telecom": [],
  "Juniper Networks": [],
  "KDDI": [],
+ "KT": [],
+ "Level 3 Communications": [],
  "Lumen Technologies": [],
+ "MTN Group": [],
  "Mavenir": [
   {
    "platform": "workday",
@@ -113,6 +134,8 @@
    "facet": true
   }
  ],
+ "Maxis Communications": [],
+ "Mobilcom": [],
  "Motorola Solutions": [
   {
    "platform": "workday",
@@ -128,6 +151,7 @@
   }
  ],
  "NEC": [],
+ "NTL": [],
  "NTT": [],
  "Netcracker": [
   {
@@ -140,6 +164,8 @@
    "site_total": 14
   }
  ],
+ "Nextel Communications": [],
+ "Nippon Tel & Tel": [],
  "Nokia": [],
  "Ooredoo": [],
  "Orange": [
@@ -156,7 +182,12 @@
    "facet": false
   }
  ],
+ "PCCW": [],
+ "Pacific Century Regional": [],
+ "Pakistan Telecom": [],
+ "Portugal Telecom": [],
  "Qualcomm": [],
+ "Qwest Communications": [],
  "Ribbon Communications": [
   {
    "platform": "lever",
@@ -168,9 +199,16 @@
    "site_total": 3
   }
  ],
+ "Rogers Communications": [],
+ "Royal KPN": [],
+ "SBC Communications": [],
+ "Singapore Telecom": [],
  "Singtel": [],
  "SoftBank": [],
+ "SpectraSite": [],
  "Spirent Communications": [],
+ "Sprint FON": [],
+ "Sprint PCS": [],
  "Swisscom": [
   {
    "platform": "workday",
@@ -210,7 +248,21 @@
   }
  ],
  "T-Mobile": [],
+ "TDC Group": [],
+ "Taiwan Cellular": [],
+ "Tele & Data Systems": [],
+ "Tele Norte Leste": [],
+ "Tele2": [],
+ "Telecom Italia": [],
+ "Telecom of New Zealand": [],
+ "Telefsnica": [],
  "Telefónica": [],
+ "Telekom Austria": [],
+ "Telekom Indonesia": [],
+ "Telekom Malaysia": [],
+ "Telenor": [],
+ "TeliaSonera Group": [],
+ "Telkom": [],
  "Telstra": [
   {
    "platform": "workday",
@@ -237,7 +289,36 @@
    "facet": true
   }
  ],
+ "Telus": [],
+ "Turkcell": [],
  "Verizon": [],
+ "Verizon Communications": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "verizon.wd12.myworkdayjobs.com",
+    "tenant": "verizon",
+    "site": "verizon-careers",
+    "name": "Verizon Communications"
+   },
+   "india_jobs": 8,
+   "site_total": 1100,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "verizon.wd12.myworkdayjobs.com",
+    "tenant": "verizon",
+    "site": "contractor_external_careers",
+    "name": "Verizon Communications"
+   },
+   "india_jobs": 0,
+   "site_total": 2,
+   "facet": false
+  }
+ ],
+ "Vimpel Communications": [],
  "Vodafone Group": [],
  "ZTE": [],
  "Zayo": [
@@ -266,5 +347,6 @@
    "facet": false
   }
  ],
+ "mmO2": [],
  "stc Group": []
 }

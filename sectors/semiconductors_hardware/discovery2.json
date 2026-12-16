@@ -31,6 +31,16 @@
   "results": [],
   "unsupported": []
  },
+ "AU Optronics": {
+  "hosts": [
+   "careers.auoptronics.com",
+   "jobs.auoptronics.com",
+   "www.auoptronics.com",
+   "auoptronics.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Acer": {
   "hosts": [
    "careers.acer.com",
@@ -50,11 +60,35 @@
   ],
   "unsupported": []
  },
+ "Advanced Micro": {
+  "hosts": [
+   "www.advancedmicro.com",
+   "www.advanced.com",
+   "advanced.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Advantest": {
   "hosts": [
    "www.advantest.com",
    "advantest.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "Agere Systems": {
+  "hosts": [
+   "careers.ageresystems.com",
+   "jobs.ageresystems.com",
+   "www.ageresystems.com",
+   "ageresystems.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Alcatel": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -87,6 +121,14 @@
   ],
   "unsupported": []
  },
+ "Amer Power Conversion": {
+  "hosts": [
+   "www.amer.com",
+   "amer.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Amkor Technology": {
   "hosts": [
    "www.amkor.com",
@@ -103,6 +145,17 @@
    "careers.ansys.com",
    "www.ansys.com",
    "ansys.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Apple Computer": {
+  "hosts": [
+   "www.applecomputer.com",
+   "applecomputer.com",
+   "www.apple-computer.com",
+   "apple-computer.com",
+   "careers.apple.com"
   ],
   "results": [],
   "unsupported": []
@@ -145,6 +198,16 @@
     "found_on": "careers.arrow.com"
    }
   ],
+  "unsupported": []
+ },
+ "Asustek Computer": {
+  "hosts": [
+   "careers.asustek.com",
+   "jobs.asustek.com",
+   "www.asustek.com",
+   "asustek.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Avnet": {
@@ -213,6 +276,14 @@
   "results": [],
   "unsupported": []
  },
+ "Benq": {
+  "hosts": [
+   "www.benq.com",
+   "benq.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Brother Industries": {
   "hosts": [
    "careers.brotherindustries.com",
@@ -274,6 +345,11 @@
   "results": [],
   "unsupported": []
  },
+ "Chi Mei Optoelectronics": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Cirrus Logic": {
   "hosts": [
    "careers.cirruslogic.com",
@@ -283,6 +359,26 @@
    "careers.cirrus-logic.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Cisco Systems": {
+  "hosts": [
+   "careers.cisco.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Cisco Systems",
+     "host": "careers.cisco.com",
+     "lang": "en_global",
+     "page_id": "page12",
+     "region": "global/en"
+    },
+    "india_jobs": 99,
+    "found_on": "careers.cisco.com"
+   }
+  ],
   "unsupported": []
  },
  "Cochlear": {
@@ -362,6 +458,15 @@
   "results": [],
   "unsupported": []
  },
+ "Dell": {
+  "hosts": [
+   "jobs.dell.com",
+   "www.dell.com",
+   "dell.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Delta Electronics": {
   "hosts": [
    "www.deltaelectronics.com",
@@ -406,6 +511,11 @@
    "www.ecitelecom.com",
    "ecitelecom.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "EMC": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -551,6 +661,78 @@
   "results": [],
   "unsupported": []
  },
+ "Harman International": {
+  "hosts": [
+   "jobs.harman.com",
+   "www.harman.com",
+   "harman.com",
+   "www.harmaninternational.com",
+   "harmaninternational.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Hewlett-Packard": {
+  "hosts": [
+   "www.hewlettpackard.com",
+   "hewlettpackard.com",
+   "www.hewlett-packard.com",
+   "hewlett-packard.com",
+   "www.hewlett.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Hirose Electric": {
+  "hosts": [
+   "careers.hirose.com",
+   "jobs.hirose.com",
+   "www.hirose.com",
+   "hirose.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Hon Hai Precision Ind": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Hoya": {
+  "hosts": [
+   "www.hoya.com",
+   "hoya.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Hynix Semiconductor": {
+  "hosts": [
+   "www.hynix.com",
+   "hynix.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Infineon Technologies": {
+  "hosts": [
+   "jobs.infineon.com"
+  ],
+  "results": [
+   {
+    "platform": "eightfold",
+    "config": {
+     "name": "Infineon Technologies",
+     "host": "infineon.eightfold.ai",
+     "domain": "infineon.com",
+     "api": "pcsx"
+    },
+    "india_jobs": 100,
+    "found_on": "jobs.infineon.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Infinera": {
   "hosts": [
    "www.infinera.com",
@@ -577,6 +759,39 @@
   ],
   "unsupported": []
  },
+ "JDS Uniphase": {
+  "hosts": [
+   "www.jdsuniphase.com",
+   "jdsuniphase.com",
+   "www.jds-uniphase.com",
+   "jds-uniphase.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Jabil Circuit": {
+  "hosts": [
+   "careers.jabil-circuit.com",
+   "jobs.jabil-circuit.com",
+   "www.jabil-circuit.com",
+   "jabil-circuit.com",
+   "careers.jabil.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Jabil Circuit",
+     "host": "jabil.wd5.myworkdayjobs.com",
+     "tenant": "jabil",
+     "site": "Jabil_Careers"
+    },
+    "india_jobs": 100,
+    "found_on": "careers.jabil.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Johnson Electric": {
   "hosts": [
    "www.johnsonelectric.com",
@@ -584,6 +799,17 @@
    "www.johnson-electric.com",
    "johnson-electric.com",
    "www.johnson.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "KLA-Tencor": {
+  "hosts": [
+   "www.klatencor.com",
+   "klatencor.com",
+   "careers.kla-tencor.com",
+   "www.kla-tencor.com",
+   "kla-tencor.com"
   ],
   "results": [],
   "unsupported": []
@@ -632,6 +858,11 @@
   "results": [],
   "unsupported": []
  },
+ "LM Ericsson": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Lattice Semiconductor": {
   "hosts": [
    "www.latticesemiconductor.com",
@@ -673,10 +904,50 @@
   ],
   "unsupported": []
  },
+ "Linear Technology": {
+  "hosts": [
+   "www.linear.com",
+   "linear.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Lite-On Technology": {
+  "hosts": [
+   "careers.liteon.com",
+   "www.liteon.com",
+   "liteon.com",
+   "www.lite-on.com",
+   "lite-on.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Lite-On Technology",
+     "host": "careers.liteon.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.liteon.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Littelfuse": {
   "hosts": [
    "www.littelfuse.com",
    "littelfuse.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Lucent Technologies": {
+  "hosts": [
+   "lucent.com",
+   "careers.lucenttechnologies.com",
+   "jobs.lucenttechnologies.com",
+   "www.lucenttechnologies.com",
+   "lucenttechnologies.com"
   ],
   "results": [],
   "unsupported": []
@@ -699,6 +970,14 @@
  },
  "MKS Instruments": {
   "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Marconi": {
+  "hosts": [
+   "www.marconi.com",
+   "marconi.com"
+  ],
   "results": [],
   "unsupported": []
  },
@@ -727,6 +1006,24 @@
   "unsupported": [
    "icims"
   ]
+ },
+ "Maxim Integrated Products": {
+  "hosts": [
+   "www.maximintegratedproducts.com",
+   "maximintegratedproducts.com",
+   "www.maxim.com",
+   "maxim.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Maxtor": {
+  "hosts": [
+   "www.maxtor.com",
+   "maxtor.com"
+  ],
+  "results": [],
+  "unsupported": []
  },
  "MediaTek": {
   "hosts": [
@@ -780,6 +1077,14 @@
   "results": [],
   "unsupported": []
  },
+ "Motorola": {
+  "hosts": [
+   "www.motorola.com",
+   "motorola.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Murata": {
   "hosts": [
    "jobs.murata.com"
@@ -813,10 +1118,60 @@
   "results": [],
   "unsupported": []
  },
+ "Natl Semiconductor": {
+  "hosts": [
+   "careers.natl.com",
+   "www.natl.com",
+   "natl.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Natl Semiconductor",
+     "host": "gaig.wd1.myworkdayjobs.com",
+     "tenant": "gaig",
+     "site": "National_Interstate_External"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.natl.com"
+   },
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Natl Semiconductor",
+     "host": "gaig.wd1.myworkdayjobs.com",
+     "tenant": "gaig",
+     "site": "Vanliner_External"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.natl.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Network Appliance": {
+  "hosts": [
+   "www.networkappliance.com",
+   "networkappliance.com",
+   "www.network.com",
+   "network.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Nikon": {
   "hosts": [
    "www.nikon.com",
    "nikon.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Nortel Networks": {
+  "hosts": [
+   "www.nortelnetworks.com",
+   "nortelnetworks.com"
   ],
   "results": [],
   "unsupported": []
@@ -909,6 +1264,14 @@
   "results": [],
   "unsupported": []
  },
+ "QLogic": {
+  "hosts": [
+   "www.qlogic.com",
+   "qlogic.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Qiagen": {
   "hosts": [
    "www.qiagen.com",
@@ -976,10 +1339,59 @@
   "results": [],
   "unsupported": []
  },
+ "Research In Motion": {
+  "hosts": [
+   "www.researchinmotion.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Research In Motion",
+     "host": "bb.wd3.myworkdayjobs.com",
+     "tenant": "bb",
+     "site": "BlackBerry"
+    },
+    "india_jobs": 1,
+    "found_on": "www.researchinmotion.com"
+   },
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Research In Motion",
+     "host": "bb.wd3.myworkdayjobs.com",
+     "tenant": "bb",
+     "site": "QNX"
+    },
+    "india_jobs": 2,
+    "found_on": "www.researchinmotion.com"
+   },
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Research In Motion",
+     "host": "bb.wd3.myworkdayjobs.com",
+     "tenant": "bb",
+     "site": "Student"
+    },
+    "india_jobs": 0,
+    "found_on": "www.researchinmotion.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Ricoh": {
   "hosts": [
    "www.ricoh.com",
    "ricoh.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Rohm": {
+  "hosts": [
+   "www.rohm.com",
+   "rohm.com"
   ],
   "results": [],
   "unsupported": []
@@ -1012,6 +1424,11 @@
   "results": [],
   "unsupported": []
  },
+ "SEM-Samsung Electro": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "SK Hynix": {
   "hosts": [
    "www.skhynix.com",
@@ -1024,6 +1441,14 @@
   "hosts": [
    "www.stmicroelectronics.com",
    "stmicroelectronics.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Sagem": {
+  "hosts": [
+   "www.sagem.com",
+   "sagem.com"
   ],
   "results": [],
   "unsupported": []
@@ -1047,11 +1472,33 @@
   ],
   "unsupported": []
  },
+ "Samsung Electronics": {
+  "hosts": [
+   "www.samsungelectronics.com",
+   "samsungelectronics.com",
+   "careers.samsung-electronics.com",
+   "jobs.samsung-electronics.com",
+   "www.samsung-electronics.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "SanDisk": {
   "hosts": [
    "careers.sandisk.com",
    "www.sandisk.com",
    "sandisk.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Sanmina-SCI": {
+  "hosts": [
+   "sanminasci.com",
+   "www.sanmina-sci.com",
+   "sanmina-sci.com",
+   "jobs.sanmina.com",
+   "www.sanmina.com"
   ],
   "results": [],
   "unsupported": []
@@ -1064,6 +1511,14 @@
   "results": [],
   "unsupported": []
  },
+ "Scientific-Atlanta": {
+  "hosts": [
+   "www.scientific.com",
+   "scientific.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Seagate": {
   "hosts": [
    "careers.seagate.com",
@@ -1071,6 +1526,21 @@
    "www.seagate.com",
    "seagate.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "Seagate Technology Cayman": {
+  "hosts": [
+   "careers.seagate.com",
+   "jobs.seagate.com",
+   "www.seagate.com",
+   "seagate.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Seiko Epson": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -1146,6 +1616,11 @@
   "results": [],
   "unsupported": []
  },
+ "Solectron": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Sonos": {
   "hosts": [
    "careers.sonos.com",
@@ -1216,6 +1691,28 @@
    "careers.sony.com",
    "www.sony.com",
    "sony.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Storage Technology": {
+  "hosts": [
+   "www.storage.com",
+   "storage.com",
+   "careers.storagetechnology.com",
+   "jobs.storagetechnology.com",
+   "www.storagetechnology.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Sun Microsystems": {
+  "hosts": [
+   "www.sunmicrosystems.com",
+   "sunmicrosystems.com",
+   "careers.sun-microsystems.com",
+   "jobs.sun-microsystems.com",
+   "www.sun-microsystems.com"
   ],
   "results": [],
   "unsupported": []
@@ -1304,12 +1801,34 @@
   "results": [],
   "unsupported": []
  },
+ "Taiwan Semiconductor": {
+  "hosts": [
+   "www.taiwansemiconductor.com",
+   "taiwansemiconductor.com",
+   "careers.taiwan.com",
+   "jobs.taiwan.com",
+   "www.taiwan.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Taiwan Semiconductor Manufacturing": {
   "hosts": [
    "careers.taiwan.com",
    "jobs.taiwan.com",
    "www.taiwan.com",
    "taiwan.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Technologies Data": {
+  "hosts": [
+   "careers.data.com",
+   "jobs.data.com",
+   "www.data.com",
+   "data.com",
+   "careers.technologiesdata.com"
   ],
   "results": [],
   "unsupported": []
@@ -1340,6 +1859,16 @@
   "results": [],
   "unsupported": []
  },
+ "UTStarcom": {
+  "hosts": [
+   "careers.utstarcom.com",
+   "jobs.utstarcom.com",
+   "www.utstarcom.com",
+   "utstarcom.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Ubiquiti": {
   "hosts": [
    "careers.ubiquiti.com",
@@ -1348,6 +1877,28 @@
    "ubiquiti.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "United Microelectronics": {
+  "hosts": [
+   "careers.united.com",
+   "www.united.com",
+   "united.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "United Microelectronics",
+     "host": "careers.united.com",
+     "lang": "en_us",
+     "page_id": "page13",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.united.com"
+   }
+  ],
   "unsupported": []
  },
  "Universal Electronics": {
@@ -1407,6 +1958,15 @@
   "results": [],
   "unsupported": []
  },
+ "Vishay Intertech": {
+  "hosts": [
+   "jobs.vishay.com",
+   "www.vishay.com",
+   "vishay.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Wistron": {
   "hosts": [
    "jobs.wistron.com",
@@ -1439,6 +1999,14 @@
   "hosts": [
    "www.xiaomi.com",
    "xiaomi.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Xilinx": {
+  "hosts": [
+   "careers.xilinx.com",
+   "www.xilinx.com"
   ],
   "results": [],
   "unsupported": []

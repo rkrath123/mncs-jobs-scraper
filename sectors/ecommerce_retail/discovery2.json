@@ -8,6 +8,11 @@
   "results": [],
   "unsupported": []
  },
+ "AVA": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Abercrombie & Fitch": {
   "hosts": [
    "careers.abercrombiefitch.com",
@@ -27,6 +32,22 @@
   "results": [],
   "unsupported": []
  },
+ "Aeon": {
+  "hosts": [
+   "www.aeon.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Ahold": {
+  "hosts": [
+   "jobs.ahold.com",
+   "www.ahold.com",
+   "ahold.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Ahold Delhaize": {
   "hosts": [
    "careers.aholddelhaize.com",
@@ -34,6 +55,16 @@
    "www.aholddelhaize.com",
    "aholddelhaize.com",
    "www.ahold-delhaize.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Amazon.com": {
+  "hosts": [
+   "www.amazon-com.com",
+   "amazon-com.com",
+   "www.amazon.com",
+   "amazon.com"
   ],
   "results": [],
   "unsupported": []
@@ -49,12 +80,51 @@
   "results": [],
   "unsupported": []
  },
+ "AutoNation": {
+  "hosts": [
+   "careers.autonation.com",
+   "jobs.autonation.com",
+   "www.autonation.com",
+   "autonation.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "AutoNation",
+     "host": "careers.autonation.com",
+     "lang": "en_us",
+     "page_id": "page17",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.autonation.com"
+   }
+  ],
+  "unsupported": []
+ },
  "AutoZone": {
   "hosts": [
    "careers.autozone.com",
    "jobs.autozone.com",
    "www.autozone.com",
    "autozone.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "BJ`s Wholesale Club": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Barnes & Noble": {
+  "hosts": [
+   "www.barnesnoble.com",
+   "barnesnoble.com",
+   "www.barnes-noble.com",
+   "barnes-noble.com",
+   "www.barnes.com"
   ],
   "results": [],
   "unsupported": []
@@ -69,6 +139,16 @@
   "results": [],
   "unsupported": []
  },
+ "Bed Bath & Beyond": {
+  "hosts": [
+   "careers.bedbathbeyond.com",
+   "jobs.bedbathbeyond.com",
+   "www.bedbathbeyond.com",
+   "bedbathbeyond.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Best Buy": {
   "hosts": [
    "careers.bestbuy.com",
@@ -78,6 +158,76 @@
    "careers.best-buy.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Big Food Group": {
+  "hosts": [
+   "careers.bigfood.com",
+   "jobs.bigfood.com",
+   "www.bigfood.com",
+   "bigfood.com",
+   "careers.big-food.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Boots": {
+  "hosts": [
+   "www.boots.com",
+   "boots.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Borders": {
+  "hosts": [
+   "www.borders.com",
+   "borders.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "CDW": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "CVS": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Canadian Tire": {
+  "hosts": [
+   "www.canadiantire.com",
+   "www.canadian-tire.com",
+   "canadian-tire.com",
+   "www.canadian.com",
+   "canadian.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "CarMax": {
+  "hosts": [
+   "careers.carmax.com",
+   "jobs.carmax.com",
+   "www.carmax.com",
+   "carmax.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "CarMax",
+     "host": "carmax.wd1.myworkdayjobs.com",
+     "tenant": "carmax",
+     "site": "External"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.carmax.com"
+   }
+  ],
   "unsupported": []
  },
  "Carrefour": {
@@ -117,6 +267,27 @@
     "found_on": "careers.chewy.com"
    }
   ],
+  "unsupported": []
+ },
+ "Circuit City Stores": {
+  "hosts": [
+   "www.circuitcitystores.com",
+   "circuitcitystores.com",
+   "www.circuit.com",
+   "circuit.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Coles Myer": {
+  "hosts": [
+   "careers.colesmyer.com",
+   "jobs.colesmyer.com",
+   "www.colesmyer.com",
+   "colesmyer.com",
+   "www.coles.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Costco": {
@@ -175,10 +346,40 @@
   "results": [],
   "unsupported": []
  },
+ "Daiei": {
+  "hosts": [
+   "careers.daiei.com",
+   "jobs.daiei.com",
+   "www.daiei.com",
+   "daiei.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Daimaru": {
+  "hosts": [
+   "careers.daimaru.com",
+   "jobs.daimaru.com",
+   "www.daimaru.com",
+   "daimaru.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Decathlon": {
   "hosts": [
    "www.decathlon.com",
    "decathlon.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Delhaize Group": {
+  "hosts": [
+   "www.delhaize.com",
+   "delhaize.com",
+   "www.delhaizegroup.com",
+   "delhaizegroup.com"
   ],
   "results": [],
   "unsupported": []
@@ -190,6 +391,28 @@
    "careers.dick.com",
    "jobs.dick.com",
    "www.dick.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Dillard`s": {
+  "hosts": [
+   "careers.dillards.com",
+   "www.dillards.com",
+   "dillards.com",
+   "www.dillard.com",
+   "dillard.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Dixons Group": {
+  "hosts": [
+   "www.dixons.com",
+   "dixons.com",
+   "careers.dixonsgroup.com",
+   "jobs.dixonsgroup.com",
+   "www.dixonsgroup.com"
   ],
   "results": [],
   "unsupported": []
@@ -246,6 +469,43 @@
   ],
   "unsupported": []
  },
+ "Dollar Tree Stores": {
+  "hosts": [
+   "careers.dollartreestores.com",
+   "jobs.dollartreestores.com",
+   "www.dollartreestores.com",
+   "dollartreestores.com",
+   "careers.dollar.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "EON-Edaran Otomobil": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Empire": {
+  "hosts": [
+   "careers.empire.com",
+   "jobs.empire.com",
+   "www.empire.com",
+   "empire.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Esprit Holdings": {
+  "hosts": [
+   "www.esprit.com",
+   "esprit.com",
+   "careers.espritholdings.com",
+   "jobs.espritholdings.com",
+   "www.espritholdings.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Etsy": {
   "hosts": [
    "careers.etsy.com",
@@ -256,12 +516,120 @@
   "results": [],
   "unsupported": []
  },
+ "Falabella": {
+  "hosts": [
+   "jobs.falabella.com",
+   "www.falabella.com",
+   "falabella.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Family Dollar Stores": {
+  "hosts": [
+   "careers.familydollarstores.com",
+   "jobs.familydollarstores.com",
+   "www.familydollarstores.com",
+   "familydollarstores.com",
+   "www.family.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Fast Retailing": {
   "hosts": [
    "www.fastretailing.com",
    "www.fast.com",
    "fast.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "Federated Dept Strs": {
+  "hosts": [
+   "www.federated.com",
+   "federated.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Foot Locker": {
+  "hosts": [
+   "careers.footlocker.com",
+   "jobs.footlocker.com",
+   "www.footlocker.com",
+   "footlocker.com",
+   "www.foot.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "Foot Locker",
+     "host": "careers.footlocker.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.footlocker.com"
+   },
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "Foot Locker",
+     "host": "jobs.footlocker.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.footlocker.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
+ },
+ "Franz Colruyt": {
+  "hosts": [
+   "www.franz.com",
+   "franz.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "GUS": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Galeries Lafayette": {
+  "hosts": [
+   "www.galerieslafayette.com",
+   "galerieslafayette.com",
+   "www.galeries-lafayette.com",
+   "galeries-lafayette.com",
+   "www.galeries.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "George Weston": {
+  "hosts": [
+   "careers.georgeweston.com",
+   "jobs.georgeweston.com",
+   "www.georgeweston.com",
+   "georgeweston.com",
+   "www.george-weston.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Great A&P Tea": {
+  "hosts": [
+   "www.great.com",
+   "great.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "H & M Hennes & Mauritz": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -301,12 +669,94 @@
   "results": [],
   "unsupported": []
  },
+ "InterActiveCorp": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Isetan": {
+  "hosts": [
+   "www.isetan.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Ito-Yokado": {
+  "hosts": [
+   "careers.itoyokado.com",
+   "jobs.itoyokado.com",
+   "www.itoyokado.com",
+   "itoyokado.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Iwataya Department Store": {
+  "hosts": [
+   "careers.iwataya.com",
+   "jobs.iwataya.com",
+   "www.iwataya.com",
+   "iwataya.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "J Sainsbury": {
+  "hosts": [
+   "www.jsainsbury.com",
+   "jsainsbury.com",
+   "j-sainsbury.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "JC Penney": {
+  "hosts": [
+   "jobs.jcpenney.com",
+   "www.jcpenney.com",
+   "jcpenney.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "icims"
+  ]
+ },
  "JD.com": {
   "hosts": [
    "careers.jdcom.com",
    "jobs.jdcom.com",
    "www.jdcom.com",
    "jdcom.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Jardine Matheson": {
+  "hosts": [
+   "careers.jardinematheson.com",
+   "jobs.jardinematheson.com",
+   "www.jardinematheson.com",
+   "jardinematheson.com",
+   "careers.jardine-matheson.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Jean Coutu Group": {
+  "hosts": [
+   "jobs.jeancoutu.com",
+   "www.jeancoutu.com",
+   "jeancoutu.com",
+   "jean-coutu.com",
+   "careers.jean.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "KarstadtQuelle": {
+  "hosts": [
+   "www.karstadtquelle.com",
+   "karstadtquelle.com"
   ],
   "results": [],
   "unsupported": []
@@ -320,11 +770,40 @@
   "results": [],
   "unsupported": []
  },
+ "Kesa Electricals": {
+  "hosts": [
+   "careers.kesaelectricals.com",
+   "jobs.kesaelectricals.com",
+   "www.kesaelectricals.com",
+   "kesaelectricals.com",
+   "www.kesa-electricals.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Kesko Group": {
+  "hosts": [
+   "www.kesko.com",
+   "kesko.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Kingfisher": {
   "hosts": [
    "careers.kingfisher.com",
    "www.kingfisher.com",
    "kingfisher.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Kmart Holding": {
+  "hosts": [
+   "careers.kmart.com",
+   "jobs.kmart.com",
+   "www.kmart.com",
+   "kmart.com"
   ],
   "results": [],
   "unsupported": []
@@ -369,6 +848,14 @@
   "results": [],
   "unsupported": []
  },
+ "Laurus": {
+  "hosts": [
+   "www.laurus.com",
+   "laurus.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Lidl": {
   "hosts": [
    "careers.lidl.com",
@@ -380,6 +867,28 @@
   "unsupported": [
    "successfactors-page"
   ]
+ },
+ "Limited Brands": {
+  "hosts": [
+   "careers.brands.com",
+   "jobs.brands.com",
+   "www.brands.com",
+   "brands.com",
+   "careers.limitedbrands.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Lowe`s Companies": {
+  "hosts": [
+   "careers.lowescompanies.com",
+   "jobs.lowescompanies.com",
+   "www.lowescompanies.com",
+   "lowescompanies.com",
+   "www.lowe.com"
+  ],
+  "results": [],
+  "unsupported": []
  },
  "Lululemon": {
   "hosts": [
@@ -420,12 +929,75 @@
   "results": [],
   "unsupported": []
  },
+ "Marui": {
+  "hosts": [
+   "careers.marui.com",
+   "jobs.marui.com",
+   "www.marui.com",
+   "marui.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "May Dept Stores": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Metro AG": {
   "hosts": [
    "www.metro.com",
    "metro.com",
    "www.metroag.com",
    "metroag.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Metro Cash and Carry South": {
+  "hosts": [
+   "www.metro.com",
+   "metro.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Michaels Stores": {
+  "hosts": [
+   "www.michaelsstores.com",
+   "michaelsstores.com",
+   "careers.michaels.com",
+   "www.michaels.com",
+   "michaels.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Michaels Stores",
+     "host": "careers.michaels.com",
+     "lang": "en_us",
+     "page_id": "page18",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.michaels.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Mitsukoshi": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Neiman Marcus Group": {
+  "hosts": [
+   "www.neimanmarcus.com",
+   "neimanmarcus.com",
+   "www.neiman-marcus.com",
+   "neiman-marcus.com",
+   "www.neiman.com"
   ],
   "results": [],
   "unsupported": []
@@ -491,10 +1063,100 @@
   "results": [],
   "unsupported": []
  },
+ "Performance Food": {
+  "hosts": [
+   "careers.performancefood.com",
+   "jobs.performancefood.com",
+   "www.performancefood.com",
+   "performancefood.com",
+   "www.performance-food.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Petsmart": {
+  "hosts": [
+   "careers.petsmart.com",
+   "jobs.petsmart.com",
+   "www.petsmart.com",
+   "petsmart.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "Petsmart",
+     "host": "careers.petsmart.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.petsmart.com"
+   },
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "Petsmart",
+     "host": "jobs.petsmart.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.petsmart.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
+ },
+ "Pinault-Printemps-Redoute": {
+  "hosts": [
+   "www.pinault.com",
+   "pinault.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "RadioShack": {
+  "hosts": [
+   "www.radioshack.com",
+   "radioshack.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Rakuten": {
   "hosts": [
    "www.rakuten.com",
    "rakuten.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Rallye": {
+  "hosts": [
+   "www.rallye.com",
+   "rallye.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "workable"
+  ]
+ },
+ "Rent-A-Center": {
+  "hosts": [
+   "www.rentacenter.com",
+   "rentacenter.com",
+   "careers.rent.com",
+   "jobs.rent.com",
+   "www.rent.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Rite Aid": {
+  "hosts": [
+   "careers.riteaid.com",
+   "www.riteaid.com",
+   "riteaid.com",
+   "careers.rite-aid.com",
+   "jobs.rite-aid.com"
   ],
   "results": [],
   "unsupported": []
@@ -521,10 +1183,140 @@
   "results": [],
   "unsupported": []
  },
+ "SPAR Handels": {
+  "hosts": [
+   "www.spar.com",
+   "spar.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Safeway": {
+  "hosts": [
+   "jobs.safeway.com",
+   "www.safeway.com",
+   "safeway.com"
+  ],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Safeway",
+     "host": "eofd.fa.us6.oraclecloud.com",
+     "site": "CX_1001"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.safeway.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Safeway Plc": {
+  "hosts": [
+   "jobs.safeway.com",
+   "www.safeway.com",
+   "safeway.com"
+  ],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Safeway Plc",
+     "host": "eofd.fa.us6.oraclecloud.com",
+     "site": "CX_1001"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.safeway.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Sainsbury's": {
   "hosts": [
    "www.sainsburys.com",
    "sainsburys.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Saks": {
+  "hosts": [
+   "www.saks.com",
+   "saks.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Sears Roebuck": {
+  "hosts": [
+   "careers.sears.com",
+   "jobs.sears.com",
+   "www.sears.com",
+   "sears.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Seiyu": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Shinsegae": {
+  "hosts": [
+   "careers.shinsegae.com",
+   "www.shinsegae.com",
+   "shinsegae.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Shoppers Drug Mart": {
+  "hosts": [
+   "www.shoppersdrugmart.com",
+   "shoppersdrugmart.com",
+   "careers.shoppers.com",
+   "jobs.shoppers.com",
+   "www.shoppers.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Signet Group": {
+  "hosts": [
+   "www.signet.com",
+   "signet.com",
+   "www.signetgroup.com",
+   "signetgroup.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Somerfield": {
+  "hosts": [
+   "careers.somerfield.com",
+   "jobs.somerfield.com",
+   "www.somerfield.com",
+   "somerfield.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Sonic Automotive": {
+  "hosts": [
+   "jobs.sonicautomotive.com",
+   "www.sonicautomotive.com",
+   "sonicautomotive.com",
+   "www.sonic-automotive.com",
+   "sonic-automotive.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Soriana": {
+  "hosts": [
+   "www.soriana.com",
+   "soriana.com"
   ],
   "results": [],
   "unsupported": []
@@ -549,6 +1341,35 @@
   ],
   "unsupported": []
  },
+ "Supervalu": {
+  "hosts": [
+   "www.supervalu.com",
+   "supervalu.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "TJX Companies": {
+  "hosts": [
+   "careers.tjxcompanies.com",
+   "jobs.tjxcompanies.com",
+   "www.tjxcompanies.com",
+   "tjxcompanies.com",
+   "www.tjx-companies.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Takashimaya": {
+  "hosts": [
+   "careers.takashimaya.com",
+   "jobs.takashimaya.com",
+   "www.takashimaya.com",
+   "takashimaya.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Temu": {
   "hosts": [
    "careers.temu.com",
@@ -568,6 +1389,36 @@
   "results": [],
   "unsupported": []
  },
+ "Tiffany": {
+  "hosts": [
+   "www.tiffany.com",
+   "tiffany.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Tokyo Leasing": {
+  "hosts": [
+   "careers.tokyoleasing.com",
+   "jobs.tokyoleasing.com",
+   "www.tokyoleasing.com",
+   "tokyoleasing.com",
+   "www.tokyo.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Toys R` Us": {
+  "hosts": [
+   "careers.toysrus.com",
+   "www.toysrus.com",
+   "toysrus.com",
+   "careers.toys.com",
+   "jobs.toys.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Tractor Supply": {
   "hosts": [
    "www.tractorsupply.com",
@@ -576,6 +1427,22 @@
    "jobs.tractor-supply.com",
    "www.tractor-supply.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "Travis Perkins": {
+  "hosts": [
+   "www.travisperkins.com",
+   "travisperkins.com",
+   "careers.travis-perkins.com",
+   "jobs.travis-perkins.com",
+   "www.travis-perkins.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "UNY": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -666,6 +1533,30 @@
   ],
   "unsupported": []
  },
+ "United Auto Group": {
+  "hosts": [
+   "careers.united-auto.com",
+   "jobs.united-auto.com",
+   "www.united-auto.com",
+   "united-auto.com",
+   "careers.united.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "United Auto Group",
+     "host": "careers.united.com",
+     "lang": "en_us",
+     "page_id": "page13",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.united.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Urban Outfitters": {
   "hosts": [
    "www.urbanoutfitters.com",
@@ -673,6 +1564,17 @@
    "www.urban-outfitters.com",
    "urban-outfitters.com",
    "careers.urban.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Vendex KBB": {
+  "hosts": [
+   "careers.vendexkbb.com",
+   "jobs.vendexkbb.com",
+   "www.vendexkbb.com",
+   "vendexkbb.com",
+   "www.vendex.com"
   ],
   "results": [],
   "unsupported": []
@@ -698,6 +1600,24 @@
   "results": [],
   "unsupported": []
  },
+ "Wal-Mart Stores": {
+  "hosts": [
+   "jobs.walmartstores.com",
+   "wal-mart-stores.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Walgreen": {
+  "hosts": [
+   "careers.walgreen.com",
+   "jobs.walgreen.com",
+   "www.walgreen.com",
+   "walgreen.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Walmart": {
   "hosts": [
    "careers.walmart.com",
@@ -715,6 +1635,17 @@
   "results": [],
   "unsupported": []
  },
+ "Whole Foods Market": {
+  "hosts": [
+   "careers.wholefoodsmarket.com",
+   "www.wholefoodsmarket.com",
+   "wholefoodsmarket.com",
+   "www.whole.com",
+   "whole.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Williams-Sonoma": {
   "hosts": [
    "williamssonoma.com",
@@ -722,6 +1653,33 @@
    "williams-sonoma.com",
    "www.williams.com",
    "williams.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Winn-Dixie Stores": {
+  "hosts": [
+   "www.winn.com",
+   "winn.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Wm Morrison Supermarkets": {
+  "hosts": [
+   "www.wmmorrisonsupermarkets.com",
+   "wmmorrisonsupermarkets.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Yamada Denki": {
+  "hosts": [
+   "yamadadenki.com",
+   "www.yamada-denki.com",
+   "yamada-denki.com",
+   "www.yamada.com",
+   "yamada.com"
   ],
   "results": [],
   "unsupported": []

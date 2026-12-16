@@ -1,5 +1,8 @@
 {
+ "Axel Springer": [],
  "BBC Studios": [],
+ "Belo": [],
+ "British Sky Broadcasting": [],
  "ByteDance": [
   {
    "platform": "smartrecruiters",
@@ -11,8 +14,90 @@
    "site_total": 2
   }
  ],
+ "Cablevision NY Group": [],
+ "Central European Media": [],
+ "Clear Channel Communications": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "clear",
+    "name": "Clear Channel Communications"
+   },
+   "india_jobs": 0,
+   "site_total": 60
+  }
+ ],
  "Comcast": [],
+ "Cox Communications": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "cox.wd1.myworkdayjobs.com",
+    "tenant": "cox",
+    "site": "Cox_External_Career_Site_1",
+    "name": "Cox Communications"
+   },
+   "india_jobs": 0,
+   "site_total": 761,
+   "facet": false
+  }
+ ],
+ "Dai Nippon Printing": [],
+ "Daily Mail & General": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "general",
+    "name": "Daily Mail & General"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "Deezer": [],
+ "Dentsu": [],
+ "Dow Jones": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "dowjones.wd1.myworkdayjobs.com",
+    "tenant": "dowjones",
+    "site": "Dow_Jones_Career",
+    "name": "Dow Jones"
+   },
+   "india_jobs": 1,
+   "site_total": 200,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "dowjones.wd1.myworkdayjobs.com",
+    "tenant": "dowjones",
+    "site": "News_Corp_Careers",
+    "name": "Dow Jones"
+   },
+   "india_jobs": 3,
+   "site_total": 23,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "dowjones.wd1.myworkdayjobs.com",
+    "tenant": "dowjones",
+    "site": "Storyful_Careers",
+    "name": "Dow Jones"
+   },
+   "india_jobs": 0,
+   "site_total": 1,
+   "facet": false
+  }
+ ],
+ "EMAP": [],
+ "EMI Group": [],
+ "EW Scripps": [],
+ "EchoStar Communications": [],
  "Electronic Arts": [],
  "Fox Corporation": [
   {
@@ -73,6 +158,8 @@
    "site_total": 9
   }
  ],
+ "Fuji Television Network": [],
+ "Gannett": [],
  "Getty Images": [
   {
    "platform": "lever",
@@ -84,11 +171,106 @@
    "site_total": 6
   }
  ],
+ "Grupo Televisa": [],
+ "Hughes Electronics": [],
+ "ITV": [],
+ "Interpublic Group": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "interpublic.wd5.myworkdayjobs.com",
+    "tenant": "interpublic",
+    "site": "OMC",
+    "name": "Interpublic Group"
+   },
+   "india_jobs": 0,
+   "site_total": 2000,
+   "facet": false
+  }
+ ],
  "Kakao": [],
+ "Knight Ridder": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "knight",
+    "name": "Knight Ridder"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Lagardere SCA": [],
+ "Liberty Media": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "liberty.wd5.myworkdayjobs.com",
+    "tenant": "liberty",
+    "site": "lu_job_board_staff",
+    "name": "Liberty Media"
+   },
+   "india_jobs": 0,
+   "site_total": 57,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "liberty.wd5.myworkdayjobs.com",
+    "tenant": "liberty",
+    "site": "lu_job_board_faculty",
+    "name": "Liberty Media"
+   },
+   "india_jobs": 0,
+   "site_total": 56,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "liberty.wd5.myworkdayjobs.com",
+    "tenant": "liberty",
+    "site": "lu_job_board_student",
+    "name": "Liberty Media"
+   },
+   "india_jobs": 0,
+   "site_total": 69,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "liberty.wd5.myworkdayjobs.com",
+    "tenant": "liberty",
+    "site": "lu_job_board_confidential",
+    "name": "Liberty Media"
+   },
+   "india_jobs": 0,
+   "site_total": 34,
+   "facet": false
+  }
+ ],
  "Live Nation": [],
+ "M6-Metropole Television": [],
+ "McClatchy": [],
+ "McGraw-Hill Companies": [],
+ "Mediaset": [],
  "Meta": [],
+ "Metro-Goldwyn-Mayer": [],
  "NBCUniversal": [],
  "Netflix": [],
+ "New York Times": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "new",
+    "name": "New York Times"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "News Corp": [
   {
    "platform": "smartrecruiters",
@@ -100,7 +282,109 @@
    "site_total": 1
   }
  ],
+ "Nippon TV Network": [],
+ "Omnicom Group": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "omnicomgroup",
+    "name": "Omnicom Group"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Oriental Land": [],
  "Paramount": [],
+ "Pixar": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "pixar.wd501.myworkdayjobs.com",
+    "tenant": "pixar",
+    "site": "Pixar_External_Career_Site",
+    "name": "Pixar"
+   },
+   "india_jobs": 0,
+   "site_total": 5,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "pixar.wd501.myworkdayjobs.com",
+    "tenant": "pixar",
+    "site": "Pixar_External_Tech_Jobs",
+    "name": "Pixar"
+   },
+   "india_jobs": 0,
+   "site_total": 1,
+   "facet": false
+  }
+ ],
+ "Publicis Groupe": [],
+ "Publishing & Broadcasting": [],
+ "Quebecor": [],
+ "RR Donnelley & Sons": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "rrdonnelley",
+    "name": "RR Donnelley & Sons"
+   },
+   "india_jobs": 0,
+   "site_total": 611
+  }
+ ],
+ "Reed Elsevier": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "reed.wd3.myworkdayjobs.com",
+    "tenant": "reed",
+    "site": "reed_specialist_recruitment_careers",
+    "name": "Reed Elsevier"
+   },
+   "india_jobs": 0,
+   "site_total": 59,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "reed.wd3.myworkdayjobs.com",
+    "tenant": "reed",
+    "site": "reed_in_partnership_careers",
+    "name": "Reed Elsevier"
+   },
+   "india_jobs": 0,
+   "site_total": 91,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "reed.wd3.myworkdayjobs.com",
+    "tenant": "reed",
+    "site": "Reed_Online_Careers",
+    "name": "Reed Elsevier"
+   },
+   "india_jobs": 0,
+   "site_total": 3,
+   "facet": false
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "elsevier",
+    "name": "Reed Elsevier"
+   },
+   "india_jobs": 0,
+   "site_total": 5
+  }
+ ],
+ "Regal Entertainment Group": [],
+ "Reuters Group": [],
  "Roku": [
   {
    "platform": "greenhouse",
@@ -112,6 +396,7 @@
    "site_total": 94
   }
  ],
+ "Shaw Communications": [],
  "Shutterstock": [
   {
    "platform": "workday",
@@ -126,8 +411,10 @@
    "facet": false
   }
  ],
+ "Singapore Press": [],
  "Sky": [],
  "Snap": [],
+ "Sogecable": [],
  "Spotify": [
   {
    "platform": "lever",
@@ -174,6 +461,21 @@
    "site_total": 2
   }
  ],
+ "Thomson Corporation": [],
+ "Time Warner": [],
+ "Tokyo Broadcasting System": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "system",
+    "name": "Tokyo Broadcasting System"
+   },
+   "india_jobs": 0,
+   "site_total": 3
+  }
+ ],
+ "Toppan Printing": [],
+ "Tribune": [],
  "Universal Music Group": [
   {
    "platform": "workday",
@@ -230,6 +532,44 @@
    "site_total": 5
   }
  ],
+ "Univision Communications": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "univision.wd1.myworkdayjobs.com",
+    "tenant": "univision",
+    "site": "External",
+    "name": "Univision Communications"
+   },
+   "india_jobs": 0,
+   "site_total": 87,
+   "facet": false
+  }
+ ],
+ "VNU": [],
+ "Viacom": [],
+ "Vivendi Universal": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "universal",
+    "name": "Vivendi Universal"
+   },
+   "india_jobs": 0,
+   "site_total": 2
+  }
+ ],
+ "WPP": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "wpp",
+    "name": "WPP"
+   },
+   "india_jobs": 65,
+   "site_total": 186
+  }
+ ],
  "Warner Bros. Discovery": [
   {
    "platform": "workday",
@@ -268,5 +608,6 @@
    "facet": false
   }
  ],
- "Warner Music Group": []
+ "Warner Music Group": [],
+ "Washington Post": []
 }

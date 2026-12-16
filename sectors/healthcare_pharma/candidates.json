@@ -313,6 +313,406 @@
    "name": "CommonSpirit Health",
    "section": null,
    "subgroup": "gcc_parents"
+  },
+  {
+   "name": "GlaxoSmithKline",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Aventis",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Abbott Laboratories",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Wyeth",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Eli Lilly and Co",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "HCA",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Aetna",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Takeda Chemical Industries",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "WellPoint Health",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Sanofi-Synthelabo",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Anthem",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Baxter International",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Schering-Plough",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Medco Health Solutions",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "AmerisourceBergen",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Schering Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Yamanouchi Pharmaceuticals",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Merck",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Sankyo (pharma)",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Celesio",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Guidant",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Caremark Rx",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "AdvancePCS",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Teva Pharmaceutical Industries",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Forest Laboratories",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Express Scripts",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Alliance UniChem",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Serono",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "PacifiCare Health",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Fujisawa Pharmaceutical",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Oxford Health Plans",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Altana",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Amersham",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Taisho Pharmaceutical",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Health Net",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Zimmer Holdings",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Laboratory Corporation Amer",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "St Jude Medical",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Coventry Health Care",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Suzuken",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Health Management",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Chiron",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "IMS Health",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Biomet",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Synthes-Stratec",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Omnicare",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "WellChoice",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Mylan Laboratories",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Biogen Idec",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Essilor International",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Universal Health",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Daiichi Pharmaceutical",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Triad Hospitals",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Hillenbrand Industries",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Thermo Electron",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Kuraya Sanseido",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "MedImmune",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Watson Pharma",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Ono Pharmaceutical",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Applera-Applied Biosys",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Genzyme-General",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "H Lundbeck",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Barr Pharmaceuticals",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "CR Bard",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Varian Medical Systems",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Manor Care",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Lincare Holdings",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "IVAX",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Fisher Scientific",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Allergan",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Dentsply International",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Patterson Dental",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Cephalon",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Shire Pharmaceuticals",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Shionogi & Co",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Community Health Systems",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "DaVita",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Pall",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Gambro",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Bausch & Lomb",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
   }
  ],
  "configured_elsewhere": [

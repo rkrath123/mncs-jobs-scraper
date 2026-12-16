@@ -29,6 +29,12 @@
    "host": "livenation.wd503.myworkdayjobs.com",
    "tenant": "livenation",
    "site": "LNExternalSite"
+  },
+  {
+   "host": "dowjones.wd1.myworkdayjobs.com",
+   "tenant": "dowjones",
+   "site": "News_Corp_Careers",
+   "name": "Dow Jones"
   }
  ],
  "lever": [

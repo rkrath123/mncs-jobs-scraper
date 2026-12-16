@@ -67,6 +67,11 @@
   ],
   "unsupported": []
  },
+ "BMW-Bayerische Motor": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "BYD": {
   "hosts": [],
   "results": [],
@@ -76,6 +81,15 @@
   "hosts": [
    "www.bridgestone.com",
    "bridgestone.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "China Motor": {
+  "hosts": [
+   "careers.china.com",
+   "jobs.china.com",
+   "www.china.com"
   ],
   "results": [],
   "unsupported": []
@@ -111,6 +125,14 @@
   "results": [],
   "unsupported": []
  },
+ "Denway Motors": {
+  "hosts": [
+   "www.denway.com",
+   "denway.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Ferrari": {
   "hosts": [
    "jobs.ferrari.com",
@@ -129,6 +151,17 @@
     "found_on": "jobs.ferrari.com"
    }
   ],
+  "unsupported": []
+ },
+ "Fiat Group": {
+  "hosts": [
+   "www.fiat.com",
+   "fiat.com",
+   "careers.fiatgroup.com",
+   "www.fiatgroup.com",
+   "fiatgroup.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Ford": {
@@ -266,6 +299,30 @@
   ],
   "unsupported": []
  },
+ "Honda Motor": {
+  "hosts": [
+   "careers.hondamotor.com",
+   "jobs.hondamotor.com",
+   "www.hondamotor.com",
+   "hondamotor.com",
+   "careers.honda.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Honda Motor",
+     "host": "careers.honda.com",
+     "lang": "en_us",
+     "page_id": "page13",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.honda.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Hyundai": {
   "hosts": [
    "www.hyundai.com",
@@ -285,11 +342,32 @@
   "results": [],
   "unsupported": []
  },
+ "Hyundai Motor": {
+  "hosts": [
+   "careers.hyundaimotor.com",
+   "jobs.hyundaimotor.com",
+   "www.hyundaimotor.com",
+   "hyundaimotor.com",
+   "www.hyundai.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Isuzu": {
   "hosts": [
    "www.isuzu.com",
    "isuzu.com",
    "careers.isuzu.net"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Isuzu Motors": {
+  "hosts": [
+   "www.isuzumotors.com",
+   "isuzumotors.com",
+   "www.isuzu.com",
+   "isuzu.com"
   ],
   "results": [],
   "unsupported": []
@@ -393,6 +471,17 @@
   "results": [],
   "unsupported": []
  },
+ "Mazda Motor": {
+  "hosts": [
+   "careers.mazdamotor.com",
+   "jobs.mazdamotor.com",
+   "www.mazdamotor.com",
+   "www.mazda-motor.com",
+   "mazda-motor.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Mercedes-Benz": {
   "hosts": [
    "careers.mercedes-benz.com",
@@ -451,6 +540,17 @@
   "results": [],
   "unsupported": []
  },
+ "Nissan Motor": {
+  "hosts": [
+   "careers.nissan-motor.com",
+   "jobs.nissan-motor.com",
+   "www.nissan-motor.com",
+   "nissan-motor.com",
+   "www.nissan.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Panasonic Automotive": {
   "hosts": [
    "careers.panasonicautomotive.com",
@@ -473,6 +573,17 @@
   "unsupported": [
    "icims"
   ]
+ },
+ "Peugeot Groupe": {
+  "hosts": [
+   "www.peugeotgroupe.com",
+   "peugeotgroupe.com",
+   "www.peugeot-groupe.com",
+   "peugeot-groupe.com",
+   "www.peugeot.com"
+  ],
+  "results": [],
+  "unsupported": []
  },
  "Porsche": {
   "hosts": [
@@ -511,6 +622,17 @@
   ],
   "unsupported": []
  },
+ "Ssangyong Motor": {
+  "hosts": [
+   "careers.ssangyongmotor.com",
+   "jobs.ssangyongmotor.com",
+   "www.ssangyongmotor.com",
+   "ssangyongmotor.com",
+   "www.ssangyong.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Subaru": {
   "hosts": [
    "careers.subaru.com",
@@ -543,6 +665,27 @@
    "www.suzuki.com",
    "suzuki.com",
    "careers.suzuki.net"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Suzuki Motor": {
+  "hosts": [
+   "careers.suzukimotor.com",
+   "suzukimotor.com",
+   "www.suzuki.com",
+   "suzuki.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "TRW Automotive Holdings": {
+  "hosts": [
+   "www.trwautomotive.com",
+   "www.trw-automotive.com",
+   "careers.trwautomotiveholdings.com",
+   "jobs.trwautomotiveholdings.com",
+   "www.trwautomotiveholdings.com"
   ],
   "results": [],
   "unsupported": []
@@ -601,6 +744,17 @@
     "found_on": "careers.toyota.com"
    }
   ],
+  "unsupported": []
+ },
+ "Toyota Motor": {
+  "hosts": [
+   "careers.toyotamotor.com",
+   "jobs.toyotamotor.com",
+   "www.toyotamotor.com",
+   "toyotamotor.com",
+   "careers.toyota-motor.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Visteon": {

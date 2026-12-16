@@ -1,4 +1,43 @@
 {
+ "Air Products & Chems": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Aire Liquide Group": {
+  "hosts": [
+   "careers.aire.com",
+   "jobs.aire.com",
+   "www.aire.com",
+   "aire.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Akzo Nobel Group": {
+  "hosts": [
+   "careers.akzonobel.com",
+   "www.akzonobel.com",
+   "akzonobel.com",
+   "www.akzo-nobel.com",
+   "akzo-nobel.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Akzo Nobel Group",
+     "host": "careers.akzonobel.com",
+     "lang": "en_gb",
+     "page_id": "page19",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.akzonobel.com"
+   }
+  ],
+  "unsupported": []
+ },
  "AkzoNobel": {
   "hosts": [
    "careers.akzonobel.com",
@@ -64,6 +103,13 @@
    "www.basf.com",
    "basf.com",
    "jobs.basf.io"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "BOC Group": {
+  "hosts": [
+   "bocgroup.com"
   ],
   "results": [],
   "unsupported": []
@@ -155,6 +201,11 @@
    "successfactors-page"
   ]
  },
+ "Ciba Specialty Chemicals": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Clariant": {
   "hosts": [
    "careers.clariant.com"
@@ -216,6 +267,38 @@
   ],
   "unsupported": []
  },
+ "DSM": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Dainippon Ink & Chems": {
+  "hosts": [
+   "www.dainippon.com",
+   "dainippon.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Degussa": {
+  "hosts": [
+   "www.degussa.com",
+   "degussa.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Dow Chemical": {
+  "hosts": [
+   "careers.dowchemical.com",
+   "jobs.dowchemical.com",
+   "www.dowchemical.com",
+   "dowchemical.com",
+   "careers.dow-chemical.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "DuPont": {
   "hosts": [
    "careers.dupont.com"
@@ -236,6 +319,11 @@
   ],
   "unsupported": []
  },
+ "EI du Pont de Nemours": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Eastman Chemical": {
   "hosts": [
    "careers.eastman.com",
@@ -247,11 +335,49 @@
   "results": [],
   "unsupported": []
  },
+ "Engelhard": {
+  "hosts": [
+   "engelhard.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Formosa Chems & Fibre": {
+  "hosts": [
+   "careers.formosa.com",
+   "jobs.formosa.com",
+   "www.formosa.com",
+   "formosa.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Formosa Plastics": {
+  "hosts": [
+   "www.formosaplastics.com",
+   "formosaplastics.com",
+   "www.formosa-plastics.com",
+   "formosa-plastics.com",
+   "careers.formosa.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "H.B. Fuller": {
   "hosts": [
    "jobs.hbfuller.com",
    "www.hbfuller.com",
    "hbfuller.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Hanwha Chemical": {
+  "hosts": [
+   "www.hanwhachemical.com",
+   "hanwhachemical.com",
+   "www.hanwha.com",
+   "hanwha.com"
   ],
   "results": [],
   "unsupported": []
@@ -285,6 +411,24 @@
   "results": [],
   "unsupported": []
  },
+ "Imperial Chemical Industries": {
+  "hosts": [
+   "www.imperialchemicalindustries.com",
+   "imperialchemicalindustries.com",
+   "www.imperial.com",
+   "imperial.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "International Flavors & Frags": {
+  "hosts": [
+   "www.flavors.com",
+   "flavors.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "International Paper": {
   "hosts": [
    "jobs.ipaper.io",
@@ -292,6 +436,27 @@
    "jobs.internationalpaper.com",
    "www.internationalpaper.com",
    "internationalpaper.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "JSR": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "KKPC-Korea Kumho": {
+  "hosts": [
+   "www.kkpc.com",
+   "kkpc.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Kaneka": {
+  "hosts": [
+   "www.kaneka.com",
+   "kaneka.com"
   ],
   "results": [],
   "unsupported": []
@@ -314,11 +479,33 @@
   "results": [],
   "unsupported": []
  },
+ "LG Corporation": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Lubrizol": {
   "hosts": [
    "jobs.lubrizol.com",
    "www.lubrizol.com",
    "lubrizol.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Lyondell Chemical": {
+  "hosts": [
+   "www.lyondell.com",
+   "lyondell.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Mitsui Chemicals": {
+  "hosts": [
+   "www.mitsuichemicals.com",
+   "mitsuichemicals.com",
+   "www.mitsui.com"
   ],
   "results": [],
   "unsupported": []
@@ -342,6 +529,25 @@
   ],
   "unsupported": []
  },
+ "Monsanto": {
+  "hosts": [
+   "jobs.monsanto.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Monsanto",
+     "host": "bayer.wd103.myworkdayjobs.com",
+     "tenant": "bayer",
+     "site": "Bayer_External_Career_Site"
+    },
+    "india_jobs": 28,
+    "found_on": "jobs.monsanto.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Mosaic": {
   "hosts": [
    "www.mosaic.com",
@@ -349,6 +555,48 @@
    "careers.mosaic.net",
    "mosaiccareers.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "NOVA Chemicals": {
+  "hosts": [
+   "careers.novachemicals.com",
+   "jobs.novachemicals.com",
+   "www.novachemicals.com",
+   "novachemicals.com",
+   "www.nova.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Nan Ya Plastic": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Nitto Denko": {
+  "hosts": [
+   "www.nittodenko.com",
+   "nittodenko.com",
+   "nitto-denko.com",
+   "careers.nitto.com",
+   "www.nitto.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Nitto Denko",
+     "host": "careers.nitto.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.nitto.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Nok": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -428,12 +676,50 @@
   "results": [],
   "unsupported": []
  },
+ "Potash of Saskatchewan": {
+  "hosts": [
+   "www.potash.com",
+   "potash.com",
+   "careers.potashofsaskatchewan.com",
+   "jobs.potashofsaskatchewan.com",
+   "www.potashofsaskatchewan.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Praxair": {
+  "hosts": [
+   "www.praxair.com",
+   "praxair.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "RPM International": {
   "hosts": [
    "careers.rpminternational.com",
    "jobs.rpminternational.com",
    "www.rpminternational.com",
    "rpminternational.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Rhodia": {
+  "hosts": [
+   "www.rhodia.com",
+   "rhodia.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Rohm and Haas": {
+  "hosts": [
+   "www.rohmhaas.com",
+   "rohmhaas.com",
+   "www.rohm.com",
+   "rohm.com",
+   "www.rohmandhaas.com"
   ],
   "results": [],
   "unsupported": []
@@ -538,6 +824,35 @@
   "results": [],
   "unsupported": []
  },
+ "Shin-Etsu Chemical": {
+  "hosts": [
+   "careers.shin.com",
+   "jobs.shin.com",
+   "www.shin.com",
+   "shin.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Showa Denko": {
+  "hosts": [
+   "www.showa.com",
+   "showa.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Sigma-Aldrich": {
+  "hosts": [
+   "www.sigmaaldrich.com",
+   "sigmaaldrich.com",
+   "www.sigma-aldrich.com",
+   "sigma-aldrich.com",
+   "www.sigma.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Sika": {
   "hosts": [
    "www.sika.com",
@@ -608,7 +923,20 @@
   "results": [],
   "unsupported": []
  },
+ "Tosoh": {
+  "hosts": [
+   "www.tosoh.com",
+   "tosoh.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "UBE": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "UBE Industries": {
   "hosts": [],
   "results": [],
   "unsupported": []
@@ -620,6 +948,16 @@
    "www.wacker-chemie.com",
    "wacker-chemie.com",
    "careers.wacker.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "mg technologies": {
+  "hosts": [
+   "careers.mgtechnologies.com",
+   "jobs.mgtechnologies.com",
+   "www.mgtechnologies.com",
+   "mgtechnologies.com"
   ],
   "results": [],
   "unsupported": []

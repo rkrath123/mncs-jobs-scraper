@@ -27,8 +27,12 @@
   }
  ],
  "ASUS": [],
+ "AU Optronics": [],
  "Acer": [],
+ "Advanced Micro": [],
  "Advantest": [],
+ "Agere Systems": [],
+ "Alcatel": [],
  "Allegro MicroSystems": [
   {
    "platform": "smartrecruiters",
@@ -41,6 +45,7 @@
   }
  ],
  "Ambarella": [],
+ "Amer Power Conversion": [],
  "Amkor Technology": [],
  "Analog Devices": [
   {
@@ -57,6 +62,7 @@
   }
  ],
  "Ansys": [],
+ "Apple Computer": [],
  "Applied Materials": [],
  "Arm": [],
  "Arrow Electronics": [
@@ -85,6 +91,7 @@
    "facet": true
   }
  ],
+ "Asustek Computer": [],
  "Avnet": [
   {
    "platform": "workday",
@@ -103,6 +110,7 @@
  "Bel Fuse": [],
  "Belkin": [],
  "Benchmark Electronics": [],
+ "Benq": [],
  "Broadcom": [
   {
    "platform": "workday",
@@ -171,6 +179,7 @@
  "Canon": [],
  "Casio": [],
  "Cerebras Systems": [],
+ "Chi Mei Optoelectronics": [],
  "Cirrus Logic": [
   {
    "platform": "greenhouse",
@@ -180,6 +189,20 @@
    },
    "india_jobs": 0,
    "site_total": 14
+  }
+ ],
+ "Cisco Systems": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "cisco.wd5.myworkdayjobs.com",
+    "tenant": "cisco",
+    "site": "Cisco_Careers",
+    "name": "Cisco Systems"
+   },
+   "india_jobs": 16,
+   "site_total": 1458,
+   "facet": false
   }
  ],
  "Cochlear": [
@@ -213,6 +236,7 @@
  "Compal Electronics": [],
  "Corning": [],
  "Crestron Electronics": [],
+ "Dell": [],
  "Delta Electronics": [
   {
    "platform": "smartrecruiters",
@@ -227,6 +251,7 @@
  "Diodes Incorporated": [],
  "Dolby": [],
  "ECI Telecom": [],
+ "EMC": [],
  "Elekta": [
   {
    "platform": "workday",
@@ -310,7 +335,14 @@
  "GoPro": [],
  "HUBER+SUHNER": [],
  "Hamamatsu": [],
+ "Harman International": [],
+ "Hewlett-Packard": [],
+ "Hirose Electric": [],
+ "Hon Hai Precision Ind": [],
+ "Hoya": [],
+ "Hynix Semiconductor": [],
  "Infineon": [],
+ "Infineon Technologies": [],
  "Infinera": [],
  "Ingram Micro Holding": [
   {
@@ -338,6 +370,21 @@
    "india_jobs": 20,
    "site_total": 881,
    "facet": false
+  }
+ ],
+ "JDS Uniphase": [],
+ "Jabil Circuit": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "jabil.wd5.myworkdayjobs.com",
+    "tenant": "jabil",
+    "site": "Jabil_Careers",
+    "name": "Jabil Circuit"
+   },
+   "india_jobs": 117,
+   "site_total": 2000,
+   "facet": true
   }
  ],
  "Johnson Electric": [],
@@ -391,6 +438,56 @@
    "facet": false
   }
  ],
+ "KLA-Tencor": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "kla.wd1.myworkdayjobs.com",
+    "tenant": "kla",
+    "site": "Search",
+    "name": "KLA-Tencor"
+   },
+   "india_jobs": 57,
+   "site_total": 1229,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "kla.wd1.myworkdayjobs.com",
+    "tenant": "kla",
+    "site": "AnnArbor",
+    "name": "KLA-Tencor"
+   },
+   "india_jobs": 0,
+   "site_total": 62,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "kla.wd1.myworkdayjobs.com",
+    "tenant": "kla",
+    "site": "Israel",
+    "name": "KLA-Tencor"
+   },
+   "india_jobs": 0,
+   "site_total": 79,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "kla.wd1.myworkdayjobs.com",
+    "tenant": "kla",
+    "site": "Taiwan",
+    "name": "KLA-Tencor"
+   },
+   "india_jobs": 0,
+   "site_total": 3,
+   "facet": false
+  }
+ ],
  "Keysight Technologies": [],
  "Kingston Technology": [],
  "Konica Minolta": [],
@@ -407,6 +504,7 @@
    "site_total": 125
   }
  ],
+ "LM Ericsson": [],
  "Lam Research": [],
  "Lattice Semiconductor": [
   {
@@ -421,7 +519,20 @@
  ],
  "Lenovo": [],
  "Lexmark": [],
+ "Linear Technology": [],
+ "Lite-On Technology": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "liteon",
+    "name": "Lite-On Technology"
+   },
+   "india_jobs": 0,
+   "site_total": 7
+  }
+ ],
  "Littelfuse": [],
+ "Lucent Technologies": [],
  "Lumentum": [
   {
    "platform": "workday",
@@ -438,6 +549,7 @@
  ],
  "Lumileds": [],
  "MKS Instruments": [],
+ "Marconi": [],
  "Marquardt": [],
  "Marvell": [
   {
@@ -465,6 +577,18 @@
   }
  ],
  "MaxLinear": [],
+ "Maxim Integrated Products": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "maximintegrated",
+    "name": "Maxim Integrated Products"
+   },
+   "india_jobs": 0,
+   "site_total": 3
+  }
+ ],
+ "Maxtor": [],
  "MediaTek": [],
  "Mersen": [],
  "Mettler-Toledo": [],
@@ -519,6 +643,7 @@
    "facet": false
   }
  ],
+ "Motorola": [],
  "Murata": [],
  "NVIDIA": [
   {
@@ -546,7 +671,10 @@
    "site_total": 2
   }
  ],
+ "Natl Semiconductor": [],
+ "Network Appliance": [],
  "Nikon": [],
+ "Nortel Networks": [],
  "ON Semiconductor": [],
  "Omnicell": [],
  "Onto Innovation": [
@@ -577,6 +705,7 @@
   }
  ],
  "Power Integrations": [],
+ "QLogic": [],
  "Qiagen": [
   {
    "platform": "workday",
@@ -596,24 +725,71 @@
  "Rambus": [],
  "Realtek": [],
  "Renesas": [],
+ "Research In Motion": [],
  "Ricoh": [],
+ "Rohm": [],
  "Rosenberger": [],
  "SCIEX": [],
  "SCREEN Semiconductor Solutions": [],
+ "SEM-Samsung Electro": [],
  "SK Hynix": [],
  "STMicroelectronics": [],
+ "Sagem": [],
  "Samsung": [],
+ "Samsung Electronics": [],
  "SanDisk": [],
+ "Sanmina-SCI": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "sci.wd5.myworkdayjobs.com",
+    "tenant": "sci",
+    "site": "SCI",
+    "name": "Sanmina-SCI"
+   },
+   "india_jobs": 0,
+   "site_total": 1229,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "sci.wd5.myworkdayjobs.com",
+    "tenant": "sci",
+    "site": "Scholarship",
+    "name": "Sanmina-SCI"
+   },
+   "india_jobs": 0,
+   "site_total": 1,
+   "facet": false
+  }
+ ],
  "ScanSource": [],
+ "Scientific-Atlanta": [],
  "Seagate": [],
+ "Seagate Technology Cayman": [],
+ "Seiko Epson": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "seikoepson",
+    "name": "Seiko Epson"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  }
+ ],
  "Semtech": [],
  "Sensata Technologies": [],
  "Sharp": [],
  "Silicon Labs": [],
  "Skyworks Solutions": [],
+ "Solectron": [],
  "Sonos": [],
  "Sonova": [],
  "Sony": [],
+ "Storage Technology": [],
+ "Sun Microsystems": [],
  "Super Micro Computer": [
   {
    "platform": "workday",
@@ -712,6 +888,17 @@
   }
  ],
  "TTM Technologies": [],
+ "Taiwan Semiconductor": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "taiwan",
+    "name": "Taiwan Semiconductor"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "Taiwan Semiconductor Manufacturing": [
   {
    "platform": "greenhouse",
@@ -723,6 +910,7 @@
    "site_total": 1
   }
  ],
+ "Technologies Data": [],
  "Teradyne": [],
  "Texas Instruments": [],
  "Tokyo Electron": [],
@@ -752,6 +940,7 @@
    "facet": false
   }
  ],
+ "UTStarcom": [],
  "Ubiquiti": [
   {
    "platform": "greenhouse",
@@ -763,6 +952,7 @@
    "site_total": 172
   }
  ],
+ "United Microelectronics": [],
  "Universal Electronics": [
   {
    "platform": "greenhouse",
@@ -778,6 +968,32 @@
  "Veeco Instruments": [],
  "Viavi Solutions": [],
  "Vicor": [],
+ "Vishay Intertech": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "vishay.wd3.myworkdayjobs.com",
+    "tenant": "vishay",
+    "site": "VishayCareers",
+    "name": "Vishay Intertech"
+   },
+   "india_jobs": 39,
+   "site_total": 534,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "vishay.wd3.myworkdayjobs.com",
+    "tenant": "vishay",
+    "site": "broadbean_external",
+    "name": "Vishay Intertech"
+   },
+   "india_jobs": 19,
+   "site_total": 128,
+   "facet": true
+  }
+ ],
  "Western Digital": [
   {
    "platform": "smartrecruiters",
@@ -802,6 +1018,7 @@
    "site_total": 1
   }
  ],
+ "Xilinx": [],
  "Xperi": [],
  "ams OSRAM": [],
  "onsemi": []

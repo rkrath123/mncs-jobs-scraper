@@ -143,6 +143,12 @@
    "host": "altera.wd1.myworkdayjobs.com",
    "tenant": "altera",
    "site": "altera"
+  },
+  {
+   "name": "BlackBerry QNX",
+   "host": "bb.wd3.myworkdayjobs.com",
+   "tenant": "bb",
+   "site": "QNX"
   }
  ],
  "smartrecruiters": [

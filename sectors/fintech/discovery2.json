@@ -16,6 +16,21 @@
   "results": [],
   "unsupported": []
  },
+ "ABSA Group": {
+  "hosts": [
+   "www.absa.com",
+   "absa.com",
+   "www.absagroup.com",
+   "absagroup.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "ACE": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "AIA Group": {
   "hosts": [
    "careers.aiagroup.com",
@@ -28,6 +43,22 @@
  },
  "AIG": {
   "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "AMP": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "ANZ Banking": {
+  "hosts": [
+   "careers.anzbanking.com",
+   "jobs.anzbanking.com",
+   "www.anzbanking.com",
+   "anzbanking.com",
+   "www.anz-banking.com"
+  ],
   "results": [],
   "unsupported": []
  },
@@ -54,10 +85,23 @@
   ],
   "unsupported": []
  },
+ "Abbey National": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Aberdeen Group": {
   "hosts": [
    "www.aberdeen.com",
    "aberdeen.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Acom": {
+  "hosts": [
+   "www.acom.com",
+   "acom.com"
   ],
   "results": [],
   "unsupported": []
@@ -83,6 +127,17 @@
  },
  "Aegon": {
   "hosts": [
+   "careers.aegon.com",
+   "www.aegon.com",
+   "aegon.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Aegon Insurance Group": {
+  "hosts": [
+   "www.aegoninsurance.com",
+   "aegoninsurance.com",
    "careers.aegon.com",
    "www.aegon.com",
    "aegon.com"
@@ -117,6 +172,16 @@
   ],
   "unsupported": []
  },
+ "Aiful": {
+  "hosts": [
+   "careers.aiful.com",
+   "jobs.aiful.com",
+   "www.aiful.com",
+   "aiful.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Alkami": {
   "hosts": [
    "www.alkami.com",
@@ -137,6 +202,17 @@
   ],
   "unsupported": []
  },
+ "Alliance & Leicester": {
+  "hosts": [
+   "careers.allianceleicester.com",
+   "jobs.allianceleicester.com",
+   "www.allianceleicester.com",
+   "allianceleicester.com",
+   "www.alliance.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "AllianceBernstein": {
   "hosts": [
    "www.alliancebernstein.com"
@@ -154,6 +230,66 @@
     "found_on": "www.alliancebernstein.com"
    }
   ],
+  "unsupported": []
+ },
+ "Allianz Worldwide": {
+  "hosts": [
+   "careers.allianz.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Allianz Worldwide",
+     "host": "careers.allianz.com",
+     "lang": "en_global",
+     "page_id": "page13",
+     "region": "global/en"
+    },
+    "india_jobs": 2,
+    "found_on": "careers.allianz.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Allied Irish Banks": {
+  "hosts": [
+   "www.alliedirishbanks.com",
+   "alliedirishbanks.com",
+   "www.allied-irish-banks.com",
+   "allied-irish-banks.com",
+   "www.allied.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Almanij": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "AmSouth Bancorp": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Ambac Financial Group": {
+  "hosts": [
+   "careers.ambacfinancial.com",
+   "jobs.ambacfinancial.com",
+   "www.ambacfinancial.com",
+   "ambacfinancial.com",
+   "www.ambac.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "American International Group": {
+  "hosts": [
+   "www.american.com",
+   "american.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Amundi": {
@@ -282,6 +418,26 @@
   "results": [],
   "unsupported": []
  },
+ "BB&T": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "BBVA-Banco Bilbao Vizcaya": {
+  "hosts": [
+   "careers.bbva.com",
+   "jobs.bbva.com",
+   "www.bbva.com",
+   "bbva.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "BCP-Bco Com Portugujs": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "BGC Partners": {
   "hosts": [
    "www.bgcpartners.com",
@@ -298,7 +454,75 @@
   "results": [],
   "unsupported": []
  },
+ "BOC Hong Kong": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "BPVN Group": {
+  "hosts": [
+   "www.bpvn.com",
+   "bpvn.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Banca Antonveneta": {
+  "hosts": [
+   "www.banca.com",
+   "banca.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Banca Intesa": {
+  "hosts": [
+   "www.bancaintesa.com",
+   "www.banca-intesa.com",
+   "www.banca.com",
+   "banca.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Banca Naz del Lavoro": {
+  "hosts": [
+   "www.banca.com",
+   "banca.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Banche Popolari Unite": {
+  "hosts": [
+   "careers.banche.com",
+   "jobs.banche.com",
+   "www.banche.com",
+   "banche.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Banco Bilbao Vizcaya Argentaria": {
+  "hosts": [
+   "www.banco.com",
+   "banco.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Banco Bradesco Group": {
+  "hosts": [
+   "www.bancobradesco.com",
+   "bancobradesco.com",
+   "www.banco-bradesco.com",
+   "banco-bradesco.com",
+   "www.banco.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Banco Popular Espaqol": {
   "hosts": [
    "www.banco.com",
    "banco.com"
@@ -315,6 +539,55 @@
   "results": [],
   "unsupported": []
  },
+ "Banco Santander Central": {
+  "hosts": [
+   "www.banco.com",
+   "banco.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Banco de Sabadell": {
+  "hosts": [
+   "www.banco.com",
+   "banco.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Banco do Brasil": {
+  "hosts": [
+   "www.bancodobrasil.com",
+   "bancodobrasil.com",
+   "www.banco-do-brasil.com",
+   "banco-do-brasil.com",
+   "www.banco.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Bank Mandiri": {
+  "hosts": [
+   "careers.bankmandiri.com",
+   "jobs.bankmandiri.com",
+   "www.bankmandiri.com",
+   "bankmandiri.com",
+   "careers.bank-mandiri.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Bank One": {
+  "hosts": [
+   "www.bankone.com",
+   "bankone.com",
+   "careers.bank-one.com",
+   "jobs.bank-one.com",
+   "www.bank-one.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Bank of China": {
   "hosts": [
    "careers.bankchina.com",
@@ -322,6 +595,61 @@
    "www.bankchina.com",
    "bankchina.com",
    "careers.bank-china.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Bank of Ireland": {
+  "hosts": [
+   "careers.bankireland.com",
+   "jobs.bankireland.com",
+   "www.bankireland.com",
+   "bankireland.com",
+   "www.bank.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Bank of Montreal": {
+  "hosts": [
+   "careers.bankmontreal.com",
+   "jobs.bankmontreal.com",
+   "www.bankmontreal.com",
+   "bankmontreal.com",
+   "www.bank.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Bank of New York": {
+  "hosts": [
+   "careers.banknewyork.com",
+   "jobs.banknewyork.com",
+   "www.banknewyork.com",
+   "banknewyork.com",
+   "www.bank.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Bank of Nova Scotia": {
+  "hosts": [
+   "www.bank.com",
+   "bank.com",
+   "careers.bankofnovascotia.com",
+   "jobs.bankofnovascotia.com",
+   "www.bankofnovascotia.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Bear Stearns Companies": {
+  "hosts": [
+   "careers.bearstearnscompanies.com",
+   "jobs.bearstearnscompanies.com",
+   "www.bearstearnscompanies.com",
+   "bearstearnscompanies.com",
+   "www.bear.com"
   ],
   "results": [],
   "unsupported": []
@@ -420,6 +748,27 @@
     "found_on": "www.blueowl.com"
    }
   ],
+  "unsupported": []
+ },
+ "Bradford & Bingley": {
+  "hosts": [
+   "careers.bradfordbingley.com",
+   "jobs.bradfordbingley.com",
+   "www.bradfordbingley.com",
+   "bradfordbingley.com",
+   "careers.bradford.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Brascan": {
+  "hosts": [
+   "careers.brascan.com",
+   "jobs.brascan.com",
+   "www.brascan.com",
+   "brascan.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Bread Financial": {
@@ -553,6 +902,19 @@
   ],
   "unsupported": []
  },
+ "CIC Group": {
+  "hosts": [
+   "www.cicgroup.com",
+   "cicgroup.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "CIT Group": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "CITIC Group": {
   "hosts": [
    "www.citic.com",
@@ -571,6 +933,17 @@
   "results": [],
   "unsupported": []
  },
+ "CNP Assurances": {
+  "hosts": [
+   "careers.cnpassurances.com",
+   "jobs.cnpassurances.com",
+   "www.cnpassurances.com",
+   "cnpassurances.com",
+   "www.cnp-assurances.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "CVC Capital Partners": {
   "hosts": [
    "careers.cvc-capital-partners.com",
@@ -585,6 +958,17 @@
   "hosts": [
    "www.caixabank.com",
    "caixabank.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Canadian Imperial Bank": {
+  "hosts": [
+   "careers.canadianimperialbank.com",
+   "jobs.canadianimperialbank.com",
+   "www.canadianimperialbank.com",
+   "canadianimperialbank.com",
+   "www.canadian.com"
   ],
   "results": [],
   "unsupported": []
@@ -612,6 +996,23 @@
   ],
   "unsupported": []
  },
+ "Capital One Financial": {
+  "hosts": [
+   "careers.capital.com",
+   "www.capital.com",
+   "capital.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Capitalia": {
+  "hosts": [
+   "www.capitalia.com",
+   "capitalia.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Carta": {
   "hosts": [
    "www.carta.com",
@@ -630,6 +1031,17 @@
   ],
   "unsupported": []
  },
+ "Cathay Financial": {
+  "hosts": [
+   "careers.cathayfinancial.com",
+   "jobs.cathayfinancial.com",
+   "www.cathayfinancial.com",
+   "cathayfinancial.com",
+   "www.cathay.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Charles Schwab": {
   "hosts": [
    "www.charlesschwab.com",
@@ -637,6 +1049,15 @@
    "www.charles-schwab.com",
    "charles-schwab.com",
    "www.charles.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Charter One Financial": {
+  "hosts": [
+   "jobs.charter.com",
+   "www.charter.com",
+   "charter.com"
   ],
   "results": [],
   "unsupported": []
@@ -651,11 +1072,41 @@
    "ashby"
   ]
  },
+ "Cheung Kong": {
+  "hosts": [
+   "www.cheung.com",
+   "cheung.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Chime": {
   "hosts": [
    "careers.chime.com",
    "www.chime.com",
    "chime.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Chinatrust Financial": {
+  "hosts": [
+   "careers.chinatrustfinancial.com",
+   "jobs.chinatrustfinancial.com",
+   "www.chinatrustfinancial.com",
+   "chinatrustfinancial.com",
+   "www.chinatrust.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Cincinnati Financial": {
+  "hosts": [
+   "careers.cincinnatifinancial.com",
+   "jobs.cincinnatifinancial.com",
+   "www.cincinnatifinancial.com",
+   "cincinnatifinancial.com",
+   "careers.cincinnati-financial.com"
   ],
   "results": [],
   "unsupported": []
@@ -695,6 +1146,16 @@
   ],
   "unsupported": []
  },
+ "Comerica": {
+  "hosts": [
+   "careers.comerica.com",
+   "jobs.comerica.com",
+   "www.comerica.com",
+   "comerica.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Commerzbank": {
   "hosts": [
    "jobs.commerzbank.com",
@@ -709,6 +1170,14 @@
    "careers.computershare.com",
    "www.computershare.com",
    "computershare.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Conseco": {
+  "hosts": [
+   "www.conseco.com",
+   "conseco.com"
   ],
   "results": [],
   "unsupported": []
@@ -744,6 +1213,14 @@
     "found_on": "www.corebridgefinancial.com"
    }
   ],
+  "unsupported": []
+ },
+ "Countrywide Financial": {
+  "hosts": [
+   "www.countrywide.com",
+   "countrywide.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Crédit Agricole": {
@@ -789,6 +1266,16 @@
   "results": [],
   "unsupported": []
  },
+ "Daido Life Insurance": {
+  "hosts": [
+   "careers.daido.com",
+   "jobs.daido.com",
+   "www.daido.com",
+   "daido.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Danske Bank": {
   "hosts": [
    "www.danskebank.com",
@@ -800,6 +1287,22 @@
   "results": [],
   "unsupported": []
  },
+ "Den Danske Bank": {
+  "hosts": [
+   "www.dendanskebank.com",
+   "dendanskebank.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Depfa Bank": {
+  "hosts": [
+   "www.depfabank.com",
+   "depfabank.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Deutsche Börse": {
   "hosts": [
    "www.deutscheborse.com",
@@ -807,6 +1310,14 @@
    "www.deutsche-borse.com",
    "deutsche-borse.com",
    "www.deutsche.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Dexia": {
+  "hosts": [
+   "careers.dexia.com",
+   "www.dexia.com"
   ],
   "results": [],
   "unsupported": []
@@ -945,6 +1456,39 @@
    "taleo"
   ]
  },
+ "Equity Office Properties": {
+  "hosts": [
+   "careers.equityofficeproperties.com",
+   "jobs.equityofficeproperties.com",
+   "www.equityofficeproperties.com",
+   "equityofficeproperties.com",
+   "www.equity.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Equity Residential": {
+  "hosts": [
+   "www.equityresidential.com",
+   "equityresidential.com",
+   "www.equity-residential.com",
+   "equity-residential.com",
+   "www.equity.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Erste Bank": {
+  "hosts": [
+   "www.erstebank.com",
+   "erstebank.com",
+   "careers.erste-bank.com",
+   "jobs.erste-bank.com",
+   "www.erste-bank.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Euler Hermes": {
   "hosts": [
    "www.eulerhermes.com",
@@ -962,6 +1506,14 @@
    "jobs.euroclear.com",
    "www.euroclear.com",
    "euroclear.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Eurohypo": {
+  "hosts": [
+   "www.eurohypo.com",
+   "eurohypo.com"
   ],
   "results": [],
   "unsupported": []
@@ -988,6 +1540,17 @@
    "everest.com",
    "www.everestgroup.com",
    "everestgroup.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Everest Re Group": {
+  "hosts": [
+   "www.everestre.com",
+   "everestre.com",
+   "careers.everest-re.com",
+   "jobs.everest-re.com",
+   "www.everest-re.com"
   ],
   "results": [],
   "unsupported": []
@@ -1083,6 +1646,28 @@
   "results": [],
   "unsupported": []
  },
+ "First Tennessee Natl": {
+  "hosts": [
+   "www.first.com",
+   "first.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Firstrand": {
+  "hosts": [
+   "firstrand.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "FleetBoston Financial": {
+  "hosts": [
+   "fleetboston.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Fleetcor": {
   "hosts": [
    "careers.fleetcor.com"
@@ -1132,6 +1717,34 @@
   ],
   "unsupported": []
  },
+ "Forenings Sparbanken": {
+  "hosts": [
+   "careers.foreningssparbanken.com",
+   "jobs.foreningssparbanken.com",
+   "www.foreningssparbanken.com",
+   "foreningssparbanken.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Fortis": {
+  "hosts": [
+   "www.fortis.com",
+   "fortis.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Franklin Resources": {
+  "hosts": [
+   "www.franklinresources.com",
+   "franklinresources.com",
+   "www.franklin.com",
+   "franklin.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Franklin Templeton": {
   "hosts": [
    "careers.franklintempleton.com"
@@ -1176,6 +1789,16 @@
   ],
   "unsupported": []
  },
+ "Fubon Financial": {
+  "hosts": [
+   "www.fubonfinancial.com",
+   "careers.fubon.com",
+   "www.fubon.com",
+   "fubon.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "GCM Grosvenor": {
   "hosts": [
    "www.gcmgrosvenor.com",
@@ -1216,6 +1839,16 @@
   ],
   "unsupported": []
  },
+ "Golden West Financial": {
+  "hosts": [
+   "www.goldenwestfinancial.com",
+   "goldenwestfinancial.com",
+   "www.golden.com",
+   "golden.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Green Dot": {
   "hosts": [
    "careers.greendot.com",
@@ -1223,6 +1856,17 @@
    "greendot.com",
    "www.green-dot.com",
    "green-dot.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "GreenPoint Financial": {
+  "hosts": [
+   "careers.greenpointfinancial.com",
+   "jobs.greenpointfinancial.com",
+   "www.greenpointfinancial.com",
+   "greenpointfinancial.com",
+   "www.greenpoint-financial.com"
   ],
   "results": [],
   "unsupported": []
@@ -1268,6 +1912,16 @@
    "icims"
   ]
  },
+ "HBOS": {
+  "hosts": [
+   "careers.hbos.com",
+   "jobs.hbos.com",
+   "www.hbos.com",
+   "hbos.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "HKEX": {
   "hosts": [
    "careers.hkex.com",
@@ -1278,12 +1932,28 @@
   "results": [],
   "unsupported": []
  },
+ "HVB-HypoVereinsbank": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Hamilton Lane": {
   "hosts": [
    "www.hamiltonlane.com",
    "hamiltonlane.com",
    "www.hamilton.com",
    "hamilton.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Hana Bank": {
+  "hosts": [
+   "www.hanabank.com",
+   "hanabank.com",
+   "careers.hana-bank.com",
+   "jobs.hana-bank.com",
+   "www.hana-bank.com"
   ],
   "results": [],
   "unsupported": []
@@ -1313,6 +1983,14 @@
   "hosts": [
    "www.hanwha.com",
    "hanwha.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Hartford Financial Service": {
+  "hosts": [
+   "www.hartford.com",
+   "hartford.com"
   ],
   "results": [],
   "unsupported": []
@@ -1356,7 +2034,19 @@
    "www.huntington.com",
    "huntington.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Huntington Bancshares",
+     "host": "huntington.wd12.myworkdayjobs.com",
+     "tenant": "huntington",
+     "site": "HNBcareers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.huntington.com"
+   }
+  ],
   "unsupported": []
  },
  "ING": {
@@ -1373,6 +2063,14 @@
   "unsupported": []
  },
  "Industrial & Commercial Bank of China": {
+  "hosts": [
+   "www.industrial.com",
+   "industrial.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Industrial Bank of Korea": {
   "hosts": [
    "www.industrial.com",
    "industrial.com"
@@ -1468,6 +2166,11 @@
   "results": [],
   "unsupported": []
  },
+ "Itazsa": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Itaú Unibanco": {
   "hosts": [
    "www.itau-unibanco.com",
@@ -1476,6 +2179,24 @@
    "itau.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "JP Morgan Chase": {
+  "hosts": [
+   "careers.jpmorganchase.com"
+  ],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "JP Morgan Chase",
+     "host": "jpmc.fa.oraclecloud.com",
+     "site": "CX_1001"
+    },
+    "india_jobs": 32,
+    "found_on": "careers.jpmorganchase.com"
+   }
+  ],
   "unsupported": []
  },
  "Jack Henry": {
@@ -1498,6 +2219,22 @@
    "jobs.jackson-financial.com",
    "www.jackson-financial.com",
    "jackson-financial.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Jefferson-Pilot": {
+  "hosts": [
+   "www.jefferson.com",
+   "jefferson.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "John Hancock Financial": {
+  "hosts": [
+   "www.john.com",
+   "john.com"
   ],
   "results": [],
   "unsupported": []
@@ -1576,10 +2313,32 @@
   "results": [],
   "unsupported": []
  },
+ "Kookmin Bank": {
+  "hosts": [
+   "www.kookminbank.com",
+   "kookminbank.com",
+   "careers.kookmin-bank.com",
+   "jobs.kookmin-bank.com",
+   "www.kookmin-bank.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "LPL Financial": {
   "hosts": [
    "www.lplfinancial.com",
    "lplfinancial.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Land Securities Group": {
+  "hosts": [
+   "careers.landsecurities.com",
+   "jobs.landsecurities.com",
+   "www.landsecurities.com",
+   "landsecurities.com",
+   "careers.land-securities.com"
   ],
   "results": [],
   "unsupported": []
@@ -1620,6 +2379,15 @@
    "www.legalgeneral.com",
    "legalgeneral.com",
    "www.legal.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Lehman Bros Holdings": {
+  "hosts": [
+   "www.lehman-bros.com",
+   "lehman-bros.com",
+   "lehman.com"
   ],
   "results": [],
   "unsupported": []
@@ -1673,6 +2441,47 @@
   ],
   "unsupported": []
  },
+ "Lincoln National": {
+  "hosts": [
+   "www.lincolnnational.com",
+   "lincolnnational.com",
+   "www.lincoln.com",
+   "lincoln.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Lloyds TSB Group": {
+  "hosts": [
+   "www.lloydstsb.com",
+   "lloydstsb.com",
+   "careers.lloyds-tsb.com",
+   "jobs.lloyds-tsb.com",
+   "www.lloyds-tsb.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Loews": {
+  "hosts": [
+   "www.loews.com",
+   "loews.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Loews",
+     "host": "loewscorp.wd1.myworkdayjobs.com",
+     "tenant": "loewscorp",
+     "site": "loewscorp"
+    },
+    "india_jobs": 0,
+    "found_on": "www.loews.com"
+   }
+  ],
+  "unsupported": []
+ },
  "M&G plc": {
   "hosts": [
    "careers.mgplc.com",
@@ -1693,6 +2502,22 @@
   "results": [],
   "unsupported": []
  },
+ "MBIA": {
+  "hosts": [
+   "www.mbia.com",
+   "mbia.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "MBNA": {
+  "hosts": [
+   "www.mbna.com",
+   "mbna.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "MS&AD Insurance Group Holdings": {
   "hosts": [
    "careers.msadinsurance.com",
@@ -1707,6 +2532,17 @@
   "hosts": [
    "www.majesco.com",
    "majesco.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Malayan Banking": {
+  "hosts": [
+   "careers.malayanbanking.com",
+   "jobs.malayanbanking.com",
+   "www.malayanbanking.com",
+   "malayanbanking.com",
+   "www.malayan.com"
   ],
   "results": [],
   "unsupported": []
@@ -1757,6 +2593,38 @@
   "results": [],
   "unsupported": []
  },
+ "Marsh & McLennan": {
+  "hosts": [
+   "careers.marshmclennan.com",
+   "www.marshmclennan.com",
+   "marshmclennan.com",
+   "careers.marsh.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Marsh & McLennan",
+     "host": "careers.marsh.com",
+     "lang": "en_global",
+     "page_id": "page21",
+     "region": "global/en"
+    },
+    "india_jobs": 8,
+    "found_on": "careers.marsh.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Marshall & Ilsley": {
+  "hosts": [
+   "careers.marshall.com",
+   "www.marshall.com",
+   "marshall.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Massachusetts Mutual Life Insurance": {
   "hosts": [
    "www.massachusetts.com",
@@ -1765,9 +2633,38 @@
   "results": [],
   "unsupported": []
  },
+ "Mega Financial Holding": {
+  "hosts": [
+   "careers.megafinancialholding.com",
+   "jobs.megafinancialholding.com",
+   "www.megafinancialholding.com",
+   "megafinancialholding.com",
+   "www.mega.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Meiji Yasuda Life Insurance": {
   "hosts": [
    "www.meiji.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Mellon Financial": {
+  "hosts": [
+   "www.mellon.com",
+   "mellon.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Merrill Lynch": {
+  "hosts": [
+   "www.merrilllynch.com",
+   "merrilllynch.com",
+   "www.merrill.com",
+   "merrill.com"
   ],
   "results": [],
   "unsupported": []
@@ -1783,8 +2680,61 @@
    "avature"
   ]
  },
+ "Millea Holdings": {
+  "hosts": [
+   "careers.milleaholdings.com",
+   "jobs.milleaholdings.com",
+   "www.milleaholdings.com",
+   "milleaholdings.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Mitsubishi Estate": {
+  "hosts": [
+   "careers.mitsubishiestate.com",
+   "jobs.mitsubishiestate.com",
+   "www.mitsubishiestate.com",
+   "mitsubishiestate.com",
+   "www.mitsubishi.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Mitsubishi Tokyo Financial": {
+  "hosts": [
+   "www.mitsubishi.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Mitsui Fudosan": {
+  "hosts": [
+   "www.mitsui.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Mitsui Sumitomo Insurance": {
+  "hosts": [
+   "www.mitsui.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Mizuho": {
   "hosts": [
+   "www.mizuho.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Mizuho Financial": {
+  "hosts": [
+   "careers.mizuhofinancial.com",
+   "jobs.mizuhofinancial.com",
+   "www.mizuhofinancial.com",
+   "mizuhofinancial.com",
    "www.mizuho.com"
   ],
   "results": [],
@@ -1808,6 +2758,16 @@
     "found_on": "www.moelis.com"
    }
   ],
+  "unsupported": []
+ },
+ "Monte dei Paschi": {
+  "hosts": [
+   "www.montedeipaschi.com",
+   "montedeipaschi.com",
+   "www.monte.com",
+   "monte.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Munich Re": {
@@ -1880,6 +2840,93 @@
   "results": [],
   "unsupported": []
  },
+ "Natexis Banques Populaire": {
+  "hosts": [
+   "www.natexis.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "National Bank of Canada": {
+  "hosts": [
+   "national.com",
+   "www.nationalbankofcanada.com",
+   "nationalbankofcanada.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "National Bank of Greece": {
+  "hosts": [
+   "national.com",
+   "www.nationalbankofgreece.com",
+   "nationalbankofgreece.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "National City": {
+  "hosts": [
+   "national.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Nationwide Financial": {
+  "hosts": [
+   "careers.nationwidefinancial.com",
+   "jobs.nationwidefinancial.com",
+   "www.nationwidefinancial.com",
+   "nationwidefinancial.com",
+   "careers.nationwide.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Nationwide Financial",
+     "host": "nationwide.wd1.myworkdayjobs.com",
+     "tenant": "nationwide",
+     "site": "Nationwide_Career"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.nationwide.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Natl Australia Bank": {
+  "hosts": [
+   "careers.natl.com",
+   "www.natl.com",
+   "natl.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Natl Australia Bank",
+     "host": "gaig.wd1.myworkdayjobs.com",
+     "tenant": "gaig",
+     "site": "National_Interstate_External"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.natl.com"
+   },
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Natl Australia Bank",
+     "host": "gaig.wd1.myworkdayjobs.com",
+     "tenant": "gaig",
+     "site": "Vanliner_External"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.natl.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Navient": {
   "hosts": [
    "www.navient.com",
@@ -1909,6 +2956,14 @@
   "results": [],
   "unsupported": []
  },
+ "New York Community": {
+  "hosts": [
+   "www.newyorkcommunity.com",
+   "newyorkcommunity.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "New York Life Insurance": {
   "hosts": [
    "www.newyorklifeinsurance.com",
@@ -1927,6 +2982,16 @@
    "www.nipponlifeinsurance.com",
    "nipponlifeinsurance.com",
    "www.nippon.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Nipponkoa Insurance": {
+  "hosts": [
+   "careers.nipponkoa.com",
+   "jobs.nipponkoa.com",
+   "www.nipponkoa.com",
+   "nipponkoa.com"
   ],
   "results": [],
   "unsupported": []
@@ -1959,6 +3024,25 @@
   ],
   "unsupported": []
  },
+ "North Fork Bancorp": {
+  "hosts": [
+   "www.north.com",
+   "north.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Northern Rock": {
+  "hosts": [
+   "www.northernrock.com",
+   "northernrock.com",
+   "careers.northern-rock.com",
+   "jobs.northern-rock.com",
+   "www.northern-rock.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Northwestern Mutual": {
   "hosts": [
    "careers.northwesternmutual.com",
@@ -1989,6 +3073,37 @@
    "taleo"
   ]
  },
+ "Old Mutual": {
+  "hosts": [
+   "www.oldmutual.com",
+   "oldmutual.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Old Mutual",
+     "host": "oldmutual.wd3.myworkdayjobs.com",
+     "tenant": "oldmutual",
+     "site": "Old_Mutual_Careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.oldmutual.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Old Republic International": {
+  "hosts": [
+   "www.oldrepublic.com",
+   "oldrepublic.com",
+   "www.old-republic.com",
+   "old-republic.com",
+   "careers.oldrepublicinternational.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "OneMain Financial": {
   "hosts": [
    "careers.onemainfinancial.com",
@@ -2010,6 +3125,31 @@
     "found_on": "jobs.onemainfinancial.com"
    }
   ],
+  "unsupported": []
+ },
+ "Orix": {
+  "hosts": [
+   "www.orix.com",
+   "orix.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Orix",
+     "host": "orix.wd5.myworkdayjobs.com",
+     "tenant": "orix",
+     "site": "External_ORIX"
+    },
+    "india_jobs": 0,
+    "found_on": "www.orix.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Oversea-Chinese Banking": {
+  "hosts": [],
+  "results": [],
   "unsupported": []
  },
  "PIMCO": {
@@ -2066,6 +3206,25 @@
     },
     "india_jobs": 0,
     "found_on": "careers.pacificlife.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "PartnerRe": {
+  "hosts": [
+   "careers.partnerre.com",
+   "www.partnerre.com",
+   "partnerre.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "PartnerRe",
+     "host": "careers.partnerre.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.partnerre.com"
    }
   ],
   "unsupported": []
@@ -2138,6 +3297,37 @@
   "results": [],
   "unsupported": []
  },
+ "Popular": {
+  "hosts": [
+   "careers.popular.com",
+   "jobs.popular.com",
+   "www.popular.com",
+   "popular.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Popular",
+     "host": "jobs.popular.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.popular.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Power Corporation of Canada": {
+  "hosts": [
+   "www.powercanada.com",
+   "powercanada.com",
+   "careers.power-canada.com",
+   "jobs.power-canada.com",
+   "www.power-canada.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Primerica": {
   "hosts": [
    "www.primerica.com",
@@ -2152,6 +3342,14 @@
    "jobs.progressive.com",
    "www.progressive.com",
    "progressive.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Promise": {
+  "hosts": [
+   "www.promise.com",
+   "promise.com"
   ],
   "results": [],
   "unsupported": []
@@ -2296,6 +3494,17 @@
   "results": [],
   "unsupported": []
  },
+ "Resona Holdings": {
+  "hosts": [
+   "www.resona.com",
+   "resona.com",
+   "careers.resonaholdings.com",
+   "jobs.resonaholdings.com",
+   "www.resonaholdings.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Robinhood": {
   "hosts": [
    "careers.robinhood.com",
@@ -2313,6 +3522,24 @@
    "careers.rocket.com",
    "www.rocket.com",
    "rocket.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Royal & Sun Alliance": {
+  "hosts": [
+   "www.royalsunalliance.com",
+   "royalsunalliance.com",
+   "www.royal.com",
+   "royal.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Royal Bank of Scotland": {
+  "hosts": [
+   "www.royal.com",
+   "royal.com"
   ],
   "results": [],
   "unsupported": []
@@ -2363,6 +3590,11 @@
   "results": [],
   "unsupported": []
  },
+ "SEB-Skand Enskilda": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "SEI Investments": {
   "hosts": [],
   "results": [],
@@ -2376,10 +3608,49 @@
   "results": [],
   "unsupported": []
  },
+ "SLM": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "SMBC": {
   "hosts": [
    "www.smbc.com",
    "smbc.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Sabanci Group": {
+  "hosts": [
+   "www.sabanci.com",
+   "sabanci.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Safeco": {
+  "hosts": [
+   "www.safeco.com",
+   "safeco.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Sampo": {
+  "hosts": [
+   "www.sampo.com",
+   "sampo.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Sanpaolo IMI": {
+  "hosts": [
+   "www.sanpaoloimi.com",
+   "sanpaoloimi.com",
+   "www.sanpaolo.com",
+   "sanpaolo.com"
   ],
   "results": [],
   "unsupported": []
@@ -2412,6 +3683,14 @@
    "careers.sapiens.com",
    "www.sapiens.com",
    "sapiens.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Sberbank of Russia": {
+  "hosts": [
+   "www.sberbank.com",
+   "sberbank.com"
   ],
   "results": [],
   "unsupported": []
@@ -2497,6 +3776,37 @@
   ],
   "unsupported": []
  },
+ "Shinhan Financial": {
+  "hosts": [
+   "www.shinhan.com",
+   "shinhan.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Simon Property Group": {
+  "hosts": [
+   "www.simonproperty.com",
+   "simonproperty.com",
+   "careers.simon.com",
+   "www.simon.com",
+   "simon.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Simon Property Group",
+     "host": "simon.wd1.myworkdayjobs.com",
+     "tenant": "simon",
+     "site": "Simon"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.simon.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Singapore Exchange": {
   "hosts": [
    "careers.singaporeexchange.com",
@@ -2504,6 +3814,14 @@
    "www.singaporeexchange.com",
    "singaporeexchange.com",
    "www.singapore.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Skandia Insurance": {
+  "hosts": [
+   "www.skandia.com",
+   "skandia.com"
   ],
   "results": [],
   "unsupported": []
@@ -2536,9 +3854,81 @@
   ],
   "unsupported": []
  },
+ "Sompo Japan Insurance": {
+  "hosts": [
+   "www.sompo.com",
+   "sompo.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Sompo Japan Insurance",
+     "host": "endurance.wd103.myworkdayjobs.com",
+     "tenant": "endurance",
+     "site": "SompoInternational"
+    },
+    "india_jobs": 0,
+    "found_on": "www.sompo.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "SouthTrust": {
+  "hosts": [
+   "www.southtrust.com",
+   "southtrust.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Sovereign Bancorp": {
+  "hosts": [
+   "www.sovereign.com",
+   "sovereign.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "St George Bank": {
+  "hosts": [
+   "www.stgeorgebank.com",
+   "stgeorgebank.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "St Paul Companies": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "St. James's Place": {
   "hosts": [],
   "results": [],
+  "unsupported": []
+ },
+ "Standard Bank Group": {
+  "hosts": [
+   "careers.standardbank.com",
+   "www.standardbank.com",
+   "standardbank.com",
+   "www.standard.com",
+   "standard.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Standard Bank Group",
+     "host": "standard.wd1.myworkdayjobs.com",
+     "tenant": "standard",
+     "site": "Search"
+    },
+    "india_jobs": 0,
+    "found_on": "www.standard.com"
+   }
+  ],
   "unsupported": []
  },
  "State Farm Insurance": {
@@ -2571,9 +3961,27 @@
    "icims"
   ]
  },
+ "Sumitomo Trust & Banking": {
+  "hosts": [
+   "www.sumitomo.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Sun Life Financial": {
   "hosts": [
    "www.sunlifefinancial.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "SunTrust Banks": {
+  "hosts": [
+   "careers.suntrustbanks.com",
+   "jobs.suntrustbanks.com",
+   "www.suntrustbanks.com",
+   "suntrustbanks.com",
+   "www.suntrust-banks.com"
   ],
   "results": [],
   "unsupported": []
@@ -2582,6 +3990,25 @@
   "hosts": [
    "www.suncorp.com",
    "suncorp.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Suncorp-Metway": {
+  "hosts": [
+   "www.suncorpmetway.com",
+   "suncorpmetway.com",
+   "www.suncorp.com",
+   "suncorp.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Svenska Handelsbanken": {
+  "hosts": [
+   "www.svenskahandelsbanken.com",
+   "svenskahandelsbanken.com",
+   "www.svenska.com"
   ],
   "results": [],
   "unsupported": []
@@ -2595,6 +4022,40 @@
   "results": [],
   "unsupported": []
  },
+ "Swiss Life Holding": {
+  "hosts": [
+   "www.swisslifeholding.com",
+   "swisslifeholding.com",
+   "www.swiss.com",
+   "swiss.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Synovus Financial": {
+  "hosts": [
+   "careers.synovusfinancial.com",
+   "jobs.synovusfinancial.com",
+   "www.synovusfinancial.com",
+   "synovusfinancial.com",
+   "careers.synovus.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Synovus Financial",
+     "host": "careers.synovus.com",
+     "lang": "en_us",
+     "page_id": "page7",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.synovus.com"
+   }
+  ],
+  "unsupported": []
+ },
  "TP ICAP": {
   "hosts": [
    "www.tpicap.com",
@@ -2605,6 +4066,16 @@
  },
  "TPG": {
   "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Takefuji": {
+  "hosts": [
+   "careers.takefuji.com",
+   "jobs.takefuji.com",
+   "www.takefuji.com",
+   "takefuji.com"
+  ],
   "results": [],
   "unsupported": []
  },
@@ -2660,6 +4131,14 @@
   "results": [],
   "unsupported": []
  },
+ "Torchmark": {
+  "hosts": [
+   "www.torchmark.com",
+   "torchmark.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Tradeweb": {
   "hosts": [
    "www.tradeweb.com",
@@ -2669,6 +4148,15 @@
   "unsupported": []
  },
  "Travelers": {
+  "hosts": [
+   "careers.travelers.com",
+   "www.travelers.com",
+   "travelers.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Travelers Property Cas": {
   "hosts": [
    "careers.travelers.com",
    "www.travelers.com",
@@ -2699,14 +4187,86 @@
   ],
   "unsupported": []
  },
+ "Turkiye Is Bankasi": {
+  "hosts": [
+   "www.turkiyeisbankasi.com",
+   "turkiyeisbankasi.com",
+   "www.turkiye.com",
+   "turkiye.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "UFJ Holdings": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "UOB": {
   "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "US Bancorp": {
+  "hosts": [
+   "www.usbancorp.com",
+   "usbancorp.com"
+  ],
   "results": [],
   "unsupported": []
  },
  "UniCredit": {
   "hosts": [],
   "results": [],
+  "unsupported": []
+ },
+ "UniCredito Italiano": {
+  "hosts": [
+   "careers.unicreditoitaliano.com",
+   "jobs.unicreditoitaliano.com",
+   "www.unicreditoitaliano.com",
+   "unicreditoitaliano.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Unibanco Group": {
+  "hosts": [
+   "careers.unibanco.com",
+   "jobs.unibanco.com",
+   "www.unibanco.com",
+   "unibanco.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Union Planters": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "United Overseas Bank": {
+  "hosts": [
+   "www.unitedoverseasbank.com",
+   "unitedoverseasbank.com",
+   "careers.united.com",
+   "www.united.com",
+   "united.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "United Overseas Bank",
+     "host": "careers.united.com",
+     "lang": "en_us",
+     "page_id": "page13",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.united.com"
+   }
+  ],
   "unsupported": []
  },
  "United Services Automobile Assn.": {
@@ -2750,6 +4310,14 @@
     "found_on": "careers.unum.com"
    }
   ],
+  "unsupported": []
+ },
+ "UnumProvident": {
+  "hosts": [
+   "www.unumprovident.com",
+   "unumprovident.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Upstart": {
@@ -2797,6 +4365,25 @@
   "results": [],
   "unsupported": []
  },
+ "Wachovia": {
+  "hosts": [
+   "www.wachovia.com",
+   "wachovia.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Washington Mutual": {
+  "hosts": [
+   "www.washingtonmutual.com",
+   "washingtonmutual.com",
+   "www.washington-mutual.com",
+   "washington-mutual.com",
+   "careers.washington.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Wealthfront": {
   "hosts": [
    "jobs.wealthfront.com",
@@ -2820,6 +4407,77 @@
   "hosts": [
    "www.westpac.com",
    "westpac.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Westpac Banking Group": {
+  "hosts": [
+   "www.westpac.com",
+   "westpac.com",
+   "careers.westpacbankinggroup.com",
+   "jobs.westpacbankinggroup.com",
+   "www.westpacbankinggroup.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "White Mountains Insurance": {
+  "hosts": [
+   "careers.whitemountainsinsurance.com",
+   "jobs.whitemountainsinsurance.com",
+   "www.whitemountainsinsurance.com",
+   "whitemountainsinsurance.com",
+   "www.white.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Woori Finance Holdings": {
+  "hosts": [
+   "careers.woorifinance.com",
+   "jobs.woorifinance.com",
+   "www.woorifinance.com",
+   "woorifinance.com",
+   "www.woori.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "XL Capital": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Yapi ve Kredi": {
+  "hosts": [
+   "careers.yapi.com",
+   "jobs.yapi.com",
+   "www.yapi.com",
+   "yapi.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Zions Bancorp": {
+  "hosts": [
+   "careers.zionsbancorp.com",
+   "www.zionsbancorp.com",
+   "zionsbancorp.com",
+   "zions-bancorp.com",
+   "zions.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "taleo"
+  ]
+ },
+ "Zurich Financial Services": {
+  "hosts": [
+   "www.zurichfinancialservices.com",
+   "careers.zurich.com",
+   "www.zurich.com",
+   "zurich.com"
   ],
   "results": [],
   "unsupported": []

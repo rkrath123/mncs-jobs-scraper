@@ -69,6 +69,7 @@
  "Audi": [],
  "Autoliv": [],
  "BMW": [],
+ "BMW-Bayerische Motor": [],
  "BYD": [
   {
    "platform": "greenhouse",
@@ -144,6 +145,7 @@
    "facet": false
   }
  ],
+ "China Motor": [],
  "Continental": [
   {
    "platform": "smartrecruiters",
@@ -158,7 +160,9 @@
  "Daimler Truck": [],
  "Dana": [],
  "Denso": [],
+ "Denway Motors": [],
  "Ferrari": [],
+ "Fiat Group": [],
  "Ford": [],
  "Ford Motor Company": [],
  "Forvia": [],
@@ -206,9 +210,12 @@
  "Harley-Davidson": [],
  "Harman": [],
  "Honda": [],
+ "Honda Motor": [],
  "Hyundai": [],
  "Hyundai Mobis": [],
+ "Hyundai Motor": [],
  "Isuzu": [],
+ "Isuzu Motors": [],
  "Jaguar Land Rover": [
   {
    "platform": "lever",
@@ -242,6 +249,7 @@
  ],
  "Marelli": [],
  "Mazda": [],
+ "Mazda Motor": [],
  "Mercedes-Benz": [],
  "Michelin": [],
  "Mitsubishi Motors": [
@@ -257,7 +265,9 @@
  ],
  "Modine": [],
  "Nissan": [],
+ "Nissan Motor": [],
  "Panasonic Automotive": [],
+ "Peugeot Groupe": [],
  "Polaris": [
   {
    "platform": "workday",
@@ -287,6 +297,7 @@
  "Porsche": [],
  "Renault": [],
  "Scania": [],
+ "Ssangyong Motor": [],
  "Stellantis": [
   {
    "platform": "workday",
@@ -304,9 +315,12 @@
  "Subaru": [],
  "Sumitomo Electric Industries": [],
  "Suzuki": [],
+ "Suzuki Motor": [],
+ "TRW Automotive Holdings": [],
  "Tenneco": [],
  "Tesla": [],
  "Toyota": [],
+ "Toyota Motor": [],
  "Valeo": [
   {
    "platform": "workday",

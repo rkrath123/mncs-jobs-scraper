@@ -7,6 +7,29 @@
   "results": [],
   "unsupported": []
  },
+ "AMR": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "ASFA-Autoroutes": {
+  "hosts": [
+   "careers.asfa.com",
+   "jobs.asfa.com",
+   "www.asfa.com",
+   "asfa.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Abertis Infraestructuras": {
+  "hosts": [
+   "www.abertis.com",
+   "abertis.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Agility Logistics": {
   "hosts": [
    "www.agilitylogistics.com",
@@ -14,6 +37,14 @@
    "www.agility-logistics.com",
    "agility-logistics.com",
    "www.agility.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Alitalia Group": {
+  "hosts": [
+   "www.alitalia.com",
+   "alitalia.com"
   ],
   "results": [],
   "unsupported": []
@@ -35,6 +66,34 @@
   ],
   "unsupported": []
  },
+ "Arriva": {
+  "hosts": [
+   "www.arriva.com",
+   "arriva.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Associated British Ports": {
+  "hosts": [
+   "careers.associated.com",
+   "jobs.associated.com",
+   "www.associated.com",
+   "associated.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Autostrade": {
+  "hosts": [
+   "careers.autostrade.com",
+   "jobs.autostrade.com",
+   "www.autostrade.com",
+   "autostrade.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Avis Budget": {
   "hosts": [
    "www.avisbudget.com",
@@ -43,6 +102,11 @@
    "jobs.avis-budget.com",
    "www.avis-budget.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "BAA": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -66,6 +130,22 @@
     "found_on": "jobs.bnsf.com"
    }
   ],
+  "unsupported": []
+ },
+ "Brisa": {
+  "hosts": [
+   "www.brisa.com",
+   "brisa.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Burlington Santa Fe": {
+  "hosts": [
+   "www.burlington.com",
+   "burlington.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "CAF": {
@@ -94,6 +174,11 @@
   "results": [],
   "unsupported": []
  },
+ "CH Robinson Worldwide": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "CMA CGM": {
   "hosts": [
    "www.cmacgm.com",
@@ -102,6 +187,11 @@
    "www.cma-cgm.com",
    "cma-cgm.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "CNF": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -120,6 +210,46 @@
    "careers.csx.com",
    "www.csx.com",
    "csx.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Canadian National": {
+  "hosts": [
+   "careers.canadiannational.com",
+   "jobs.canadiannational.com",
+   "www.canadiannational.com",
+   "canadiannational.com",
+   "www.canadian.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Canadian Pacific Railway": {
+  "hosts": [
+   "careers.canadianpacificrailway.com",
+   "jobs.canadianpacificrailway.com",
+   "www.canadianpacificrailway.com",
+   "canadianpacificrailway.com",
+   "www.canadian.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Central Japan Railway": {
+  "hosts": [
+   "careers.centraljapanrailway.com",
+   "jobs.centraljapanrailway.com",
+   "www.centraljapanrailway.com",
+   "centraljapanrailway.com",
+   "careers.central.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Cosco Pacific": {
+  "hosts": [
+   "www.cosco.com"
   ],
   "results": [],
   "unsupported": []
@@ -208,6 +338,17 @@
   "results": [],
   "unsupported": []
  },
+ "Deutsche Lufthansa": {
+  "hosts": [
+   "www.deutschelufthansa.com",
+   "deutschelufthansa.com",
+   "www.deutsche-lufthansa.com",
+   "deutsche-lufthansa.com",
+   "www.deutsche.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Deutsche Post": {
   "hosts": [
    "www.deutschepost.com",
@@ -215,6 +356,25 @@
    "www.deutsche-post.com",
    "deutsche-post.com",
    "www.deutsche.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "East Japan Railway": {
+  "hosts": [
+   "careers.eastjapanrailway.com",
+   "jobs.eastjapanrailway.com",
+   "www.eastjapanrailway.com",
+   "eastjapanrailway.com",
+   "careers.east.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Eurotunnel": {
+  "hosts": [
+   "www.eurotunnel.com",
+   "eurotunnel.com"
   ],
   "results": [],
   "unsupported": []
@@ -230,11 +390,49 @@
   "results": [],
   "unsupported": []
  },
+ "Exel": {
+  "hosts": [
+   "careers.exel.com",
+   "www.exel.com",
+   "exel.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Expeditors International": {
+  "hosts": [
+   "www.expeditors.com",
+   "expeditors.com",
+   "www.expeditorsinternational.com",
+   "expeditorsinternational.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "FedEx": {
   "hosts": [
    "careers.fedex.com",
    "www.fedex.com",
    "fedex.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Financiere de l`Odet": {
+  "hosts": [
+   "careers.financieredelodet.com",
+   "jobs.financieredelodet.com",
+   "www.financieredelodet.com",
+   "financieredelodet.com",
+   "www.financiere.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "FirstGroup": {
+  "hosts": [
+   "www.firstgroup.com",
+   "firstgroup.com"
   ],
   "results": [],
   "unsupported": []
@@ -252,6 +450,26 @@
    "jobs.gxo.com",
    "www.gxo.com",
    "gxo.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Hanjin Shipping": {
+  "hosts": [
+   "www.hanjinshipping.com",
+   "hanjinshipping.com",
+   "www.hanjin.com",
+   "hanjin.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Hankyu": {
+  "hosts": [
+   "careers.hankyu.com",
+   "jobs.hankyu.com",
+   "www.hankyu.com",
+   "hankyu.com"
   ],
   "results": [],
   "unsupported": []
@@ -292,6 +510,32 @@
    "www.hitachi-rail.com",
    "careers.hitachi.com",
    "www.hitachi.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Hyundai Merchant Marine": {
+  "hosts": [
+   "www.hyundai.com",
+   "hyundai.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Iberia": {
+  "hosts": [
+   "www.iberia.com",
+   "iberia.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Imperial Holdings": {
+  "hosts": [
+   "www.imperial.com",
+   "imperial.com",
+   "www.imperialholdings.com",
+   "imperialholdings.com"
   ],
   "results": [],
   "unsupported": []
@@ -337,6 +581,42 @@
   "results": [],
   "unsupported": []
  },
+ "Kawasaki Kisen Kaisha": {
+  "hosts": [
+   "careers.kawasakikisenkaisha.com",
+   "jobs.kawasakikisenkaisha.com",
+   "www.kawasakikisenkaisha.com",
+   "kawasakikisenkaisha.com",
+   "www.kawasaki.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Keihin Electric Express": {
+  "hosts": [
+   "careers.keihin.com",
+   "jobs.keihin.com",
+   "www.keihin.com",
+   "keihin.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Keio Electric Railway": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Kinki Nippon Railway": {
+  "hosts": [
+   "careers.kinki.com",
+   "jobs.kinki.com",
+   "www.kinki.com",
+   "kinki.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Kintetsu World Express": {
   "hosts": [
    "www.kintetsu.com",
@@ -373,11 +653,32 @@
   ],
   "unsupported": []
  },
+ "Kuhne & Nagel International": {
+  "hosts": [
+   "www.kuhnenagel.com",
+   "kuhnenagel.com",
+   "www.kuhne-nagel.com",
+   "kuhne-nagel.com",
+   "www.kuhne.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "La Poste": {
   "hosts": [
    "www.laposte.com",
    "laposte.com",
    "www.la-poste.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Laidlaw International": {
+  "hosts": [
+   "careers.laidlaw.com",
+   "jobs.laidlaw.com",
+   "www.laidlaw.com",
+   "laidlaw.com"
   ],
   "results": [],
   "unsupported": []
@@ -403,11 +704,68 @@
   "results": [],
   "unsupported": []
  },
+ "MTR": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Malaysia International Shipping": {
+  "hosts": [
+   "careers.malaysiashipping.com",
+   "jobs.malaysiashipping.com",
+   "www.malaysiashipping.com",
+   "malaysiashipping.com",
+   "www.malaysia.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Mitsui OSK Lines": {
+  "hosts": [
+   "www.mitsui.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Moller-Maersk": {
+  "hosts": [
+   "www.mollermaersk.com",
+   "mollermaersk.com",
+   "www.moller.com",
+   "moller.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Nagoya Railroad": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Neptune Orient Lines": {
+  "hosts": [
+   "www.neptune.com",
+   "neptune.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Nippon Express": {
   "hosts": [
    "www.nipponexpress.com",
    "www.nippon.com",
    "nippon.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Nippon Yusen": {
+  "hosts": [
+   "careers.nipponyusen.com",
+   "jobs.nipponyusen.com",
+   "www.nipponyusen.com",
+   "nipponyusen.com",
+   "www.nippon.com"
   ],
   "results": [],
   "unsupported": []
@@ -430,6 +788,25 @@
    "careers.ocean-network-express.com",
    "jobs.ocean-network-express.com",
    "www.ocean-network-express.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Odakyu Electric Railway": {
+  "hosts": [
+   "careers.odakyuelectricrailway.com",
+   "jobs.odakyuelectricrailway.com",
+   "www.odakyuelectricrailway.com",
+   "odakyuelectricrailway.com",
+   "www.odakyu.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Peninsular & Oriental": {
+  "hosts": [
+   "www.peninsular.com",
+   "peninsular.com"
   ],
   "results": [],
   "unsupported": []
@@ -478,6 +855,27 @@
   "results": [],
   "unsupported": []
  },
+ "Ryanair Holdings": {
+  "hosts": [
+   "careers.ryanair.com",
+   "jobs.ryanair.com",
+   "www.ryanair.com",
+   "ryanair.com",
+   "careers.ryanairholdings.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Ryanair Holdings",
+     "host": "jobs.ryanair.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.ryanair.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Ryder System": {
   "hosts": [
    "careers.ryder.com",
@@ -499,6 +897,30 @@
   "results": [],
   "unsupported": []
  },
+ "SNCF Participations": {
+  "hosts": [
+   "www.sncf-participations.com",
+   "www.sncf.com",
+   "sncf.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Seibu Railway": {
+  "hosts": [
+   "careers.seibu.com",
+   "jobs.seibu.com",
+   "www.seibu.com",
+   "seibu.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Seino Transportation": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Stadler Rail": {
   "hosts": [
    "careers.stadlerrail.com",
@@ -507,6 +929,41 @@
    "careers.stadler.com",
    "jobs.stadler.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "Teekay Shipping": {
+  "hosts": [
+   "careers.teekayshipping.com",
+   "jobs.teekayshipping.com",
+   "www.teekayshipping.com",
+   "teekayshipping.com",
+   "careers.teekay.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Tobu Railway": {
+  "hosts": [
+   "careers.toburailway.com",
+   "jobs.toburailway.com",
+   "www.toburailway.com",
+   "toburailway.com",
+   "careers.tobu.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Tokyu": {
+  "hosts": [
+   "www.tokyu.com",
+   "tokyu.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "UAL": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -558,8 +1015,52 @@
   "results": [],
   "unsupported": []
  },
+ "United Parcel Service": {
+  "hosts": [
+   "www.unitedparcelservice.com",
+   "unitedparcelservice.com",
+   "careers.united.com",
+   "www.united.com",
+   "united.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "United Parcel Service",
+     "host": "careers.united.com",
+     "lang": "en_us",
+     "page_id": "page13",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.united.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "West Japan Railway": {
+  "hosts": [
+   "jobs.west.com",
+   "www.west.com",
+   "west.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "XPO": {
   "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Yamato Transport": {
+  "hosts": [
+   "careers.yamatotransport.com",
+   "jobs.yamatotransport.com",
+   "www.yamatotransport.com",
+   "yamatotransport.com",
+   "careers.yamato-transport.com"
+  ],
   "results": [],
   "unsupported": []
  },

@@ -1,6 +1,7 @@
 {
  "ATR": [],
  "Airbus": [],
+ "Alliant Techsystems": [],
  "Astroscale": [],
  "BAE Systems": [],
  "Blue Origin": [
@@ -55,9 +56,11 @@
  "Bombardier": [],
  "CAE": [],
  "Dassault Aviation": [],
+ "EADS": [],
  "Elbit Systems": [],
  "Embraer": [],
  "Eutelsat": [],
+ "Finmeccanica": [],
  "GE Aerospace": [
   {
    "platform": "workday",
@@ -95,6 +98,7 @@
    "site_total": 1
   }
  ],
+ "Goodrich": [],
  "Gulfstream": [],
  "HEICO": [],
  "Hexcel": [],
@@ -115,6 +119,7 @@
  "ICEYE": [],
  "Intelsat": [],
  "Kongsberg Gruppen": [],
+ "L-3 Communications": [],
  "L3Harris": [],
  "Leonardo": [],
  "Lockheed Martin": [
@@ -308,6 +313,7 @@
   }
  ],
  "Rheinmetall": [],
+ "Rockwell Collins": [],
  "SES": [
   {
    "platform": "greenhouse",
@@ -321,6 +327,7 @@
  ],
  "Saab": [],
  "Safran": [],
+ "Singapore Technologies": [],
  "SpaceX": [
   {
    "platform": "greenhouse",

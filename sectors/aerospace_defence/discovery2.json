@@ -4,6 +4,16 @@
   "results": [],
   "unsupported": []
  },
+ "Alliant Techsystems": {
+  "hosts": [
+   "www.allianttechsystems.com",
+   "allianttechsystems.com",
+   "www.alliant.com",
+   "alliant.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Astroscale": {
   "hosts": [
    "www.astroscale.com",
@@ -79,6 +89,15 @@
   "results": [],
   "unsupported": []
  },
+ "EADS": {
+  "hosts": [
+   "jobs.eads.com",
+   "www.eads.com",
+   "eads.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Elbit Systems": {
   "hosts": [
    "www.elbit.com",
@@ -119,6 +138,13 @@
   ],
   "unsupported": []
  },
+ "Finmeccanica": {
+  "hosts": [
+   "www.finmeccanica.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "General Atomics": {
   "hosts": [
    "www.generalatomics.com",
@@ -139,6 +165,13 @@
    "gdcareers.com",
    "jobs.gd.io",
    "careers.gd.io"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Goodrich": {
+  "hosts": [
+   "careers.goodrich.com"
   ],
   "results": [],
   "unsupported": []
@@ -231,6 +264,11 @@
    "kongsberg-gruppen.com",
    "www.kongsberg.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "L-3 Communications": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -365,6 +403,17 @@
   "results": [],
   "unsupported": []
  },
+ "Rockwell Collins": {
+  "hosts": [
+   "jobs.rockwellcollins.com",
+   "www.rockwellcollins.com",
+   "rockwellcollins.com",
+   "www.rockwell.com",
+   "rockwell.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "SES": {
   "hosts": [],
   "results": [],
@@ -388,6 +437,17 @@
    "safran-group.com",
    "www.safran.com",
    "safran.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Singapore Technologies": {
+  "hosts": [
+   "www.singapore.com",
+   "singapore.com",
+   "careers.singaporetechnologies.com",
+   "jobs.singaporetechnologies.com",
+   "www.singaporetechnologies.com"
   ],
   "results": [],
   "unsupported": []

@@ -25,7 +25,22 @@
    "facet": true
   }
  ],
+ "ALFA": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "alfa.wd3.myworkdayjobs.com",
+    "tenant": "alfa",
+    "site": "Alfa",
+    "name": "ALFA"
+   },
+   "india_jobs": 0,
+   "site_total": 8,
+   "facet": false
+  }
+ ],
  "Acuity Brands": [],
+ "Aisin Seiki": [],
  "Alfa Laval": [
   {
    "platform": "workday",
@@ -52,17 +67,113 @@
    "facet": false
   }
  ],
+ "Allete": [],
  "Alpla": [],
- "Amcor": [],
+ "Amcor": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "amcor.wd5.myworkdayjobs.com",
+    "tenant": "amcor",
+    "site": "Amcor_External_Career_Site",
+    "name": "Amcor"
+   },
+   "india_jobs": 0,
+   "site_total": 772,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "amcor.wd5.myworkdayjobs.com",
+    "tenant": "amcor",
+    "site": "Scout",
+    "name": "Amcor"
+   },
+   "india_jobs": 0,
+   "site_total": 16,
+   "facet": false
+  }
+ ],
+ "American Axle & Manufacturing": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "american.wd1.myworkdayjobs.com",
+    "tenant": "american",
+    "site": "AU",
+    "name": "American Axle & Manufacturing"
+   },
+   "india_jobs": 0,
+   "site_total": 100,
+   "facet": false
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "axle",
+    "name": "American Axle & Manufacturing"
+   },
+   "india_jobs": 0,
+   "site_total": 61
+  }
+ ],
+ "American Standard": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "american.wd1.myworkdayjobs.com",
+    "tenant": "american",
+    "site": "AU",
+    "name": "American Standard"
+   },
+   "india_jobs": 0,
+   "site_total": 100,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "standard.wd1.myworkdayjobs.com",
+    "tenant": "standard",
+    "site": "Search",
+    "name": "American Standard"
+   },
+   "india_jobs": 0,
+   "site_total": 23,
+   "facet": false
+  }
+ ],
  "Ametek": [],
  "Amphenol": [],
  "Andritz": [],
+ "Arcelik": [],
+ "ArvinMeritor": [],
+ "Astra International": [],
  "Atlas Copco": [],
+ "Avtovaz": [],
  "BSH Hausgeraete": [],
+ "Barloworld": [],
  "Bekaert": [],
  "Belden": [],
  "Benteler": [],
+ "Bidvest Group": [],
+ "Black & Decker": [],
  "Bosch": [],
+ "Brunswick": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "brunswick.wd1.myworkdayjobs.com",
+    "tenant": "brunswick",
+    "site": "search",
+    "name": "Brunswick"
+   },
+   "india_jobs": 0,
+   "site_total": 338,
+   "facet": false
+  }
+ ],
  "CRRC Group": [],
  "Carl Zeiss": [],
  "Carrier Global": [
@@ -104,7 +215,10 @@
   }
  ],
  "Celestica": [],
+ "China Resources Entertainment": [],
+ "Cooper Industries": [],
  "Crane": [],
+ "Daewoo Ship & Marine": [],
  "Daikin Industries": [
   {
    "platform": "workday",
@@ -119,10 +233,14 @@
    "facet": false
   }
  ],
+ "DaimlerChrysler": [],
  "Dayco": [],
  "Deere": [],
+ "Deere & Co": [],
+ "Delphi": [],
  "Demag Cranes": [],
  "Deutz": [],
+ "Dogan Holding": [],
  "Donaldson": [],
  "Dover": [
   {
@@ -138,6 +256,7 @@
    "facet": false
   }
  ],
+ "Ebara": [],
  "Ecolab": [
   {
    "platform": "workday",
@@ -153,9 +272,48 @@
   }
  ],
  "Electrolux": [],
+ "Emerson Electric": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "emerson.wd5.myworkdayjobs.com",
+    "tenant": "emerson",
+    "site": "Emerson_College_Staff",
+    "name": "Emerson Electric"
+   },
+   "india_jobs": 0,
+   "site_total": 36,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "emerson.wd5.myworkdayjobs.com",
+    "tenant": "emerson",
+    "site": "Emerson_College_Affiliated_Faculty",
+    "name": "Emerson Electric"
+   },
+   "india_jobs": 0,
+   "site_total": 11,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "emerson.wd5.myworkdayjobs.com",
+    "tenant": "emerson",
+    "site": "Emerson_College_FT_Faculty",
+    "name": "Emerson Electric"
+   },
+   "india_jobs": 0,
+   "site_total": 5,
+   "facet": false
+  }
+ ],
  "Endress+Hauser": [],
  "EnerSys": [],
  "FANUC": [],
+ "Federal-Mogul": [],
  "Festo": [],
  "Flex": [
   {
@@ -169,7 +327,22 @@
   }
  ],
  "Fortive": [],
+ "Fortune Brands": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "fortunebrands",
+    "name": "Fortune Brands"
+   },
+   "india_jobs": 0,
+   "site_total": 154
+  }
+ ],
  "Foxconn": [],
+ "Fuji Electric": [],
+ "Fuji Heavy Industries": [],
+ "Funai Electric": [],
+ "Furukawa Electric": [],
  "GEA Group": [
   {
    "platform": "workday",
@@ -197,8 +370,21 @@
   }
  ],
  "GKN": [],
+ "Gamesa": [],
  "Geberit": [],
  "Generac Holdings": [],
+ "General Electric": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "general",
+    "name": "General Electric"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Genuine Parts": [],
  "Gestamp": [],
  "Glatt": [],
  "Graphic Packaging Holding": [],
@@ -206,9 +392,23 @@
  "Greif": [],
  "Grohe": [],
  "Grundfos": [],
+ "Grupo Carso": [],
+ "Grupo Imsa": [],
  "Guala Closures": [],
  "Hager Group": [],
  "Haier Smart Home": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "haier.wd3.myworkdayjobs.com",
+    "tenant": "haier",
+    "site": "Affiliate_Roper",
+    "name": "Haier Smart Home"
+   },
+   "india_jobs": 0,
+   "site_total": 1,
+   "facet": false
+  },
   {
    "platform": "smartrecruiters",
    "config": {
@@ -249,7 +449,32 @@
  ],
  "Hoerbiger": [],
  "Hubbell": [],
- "Huhtamaki": [],
+ "Huhtamaki": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "huhtamaki.wd103.myworkdayjobs.com",
+    "tenant": "huhtamaki",
+    "site": "External",
+    "name": "Huhtamaki"
+   },
+   "india_jobs": 0,
+   "site_total": 31,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "huhtamaki.wd103.myworkdayjobs.com",
+    "tenant": "huhtamaki",
+    "site": "DirectsExternal",
+    "name": "Huhtamaki"
+   },
+   "india_jobs": 0,
+   "site_total": 69,
+   "facet": false
+  }
+ ],
  "Husqvarna": [
   {
    "platform": "smartrecruiters",
@@ -261,6 +486,7 @@
    "site_total": 1
   }
  ],
+ "Hutchison Whampoa": [],
  "Hyster-Yale Materials Handling": [
   {
    "platform": "workday",
@@ -275,6 +501,7 @@
    "facet": false
   }
  ],
+ "Hyundai Heavy Industries": [],
  "IHI": [],
  "ITT Inc.": [
   {
@@ -287,6 +514,7 @@
    "site_total": 6
   }
  ],
+ "ITT Industries": [],
  "ITW": [],
  "Illinois Tool Works": [
   {
@@ -316,6 +544,8 @@
    "facet": false
   }
  ],
+ "Invensys": [],
+ "Ishikawajima-Harima": [],
  "JTEKT": [],
  "Jabil": [
   {
@@ -363,6 +593,7 @@
  "KUKA": [],
  "Kardex": [],
  "Kawasaki": [],
+ "Kawasaki Heavy Industries": [],
  "Kennametal": [],
  "Keyence": [],
  "Kohler": [],
@@ -376,6 +607,17 @@
    },
    "india_jobs": 65,
    "site_total": 420
+  }
+ ],
+ "Kumho Industrial": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "industrial",
+    "name": "Kumho Industrial"
+   },
+   "india_jobs": 0,
+   "site_total": 1
   }
  ],
  "Lanxess": [],
@@ -394,6 +636,19 @@
    "site_total": 14
   }
  ],
+ "M": [],
+ "MAN Group": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "mangroup",
+    "name": "MAN Group"
+   },
+   "india_jobs": 0,
+   "site_total": 52
+  }
+ ],
+ "Mabuchi Motor": [],
  "Mahle": [],
  "Makino": [],
  "Markem-Imaje": [],
@@ -435,7 +690,11 @@
    "facet": false
   }
  ],
+ "Matsushita Electric Indl": [],
+ "Matsushita Electric Works": [],
  "Mattel": [],
+ "Maytag": [],
+ "Merloni Elettrodomestici": [],
  "Middleby": [],
  "Midea Group": [],
  "Miele": [
@@ -452,10 +711,13 @@
    "facet": false
   }
  ],
+ "Mohawk Industries": [],
  "Molex": [],
  "NSK": [],
  "NTN": [],
+ "Navistar International": [],
  "Newell Brands": [],
+ "Nexans": [],
  "Nidec": [],
  "Nippon Paint": [],
  "Nordson": [],
@@ -463,6 +725,7 @@
  "Otis": [],
  "Paccar": [],
  "Pegatron": [],
+ "Perodua": [],
  "Phoenix Contact": [
   {
    "platform": "greenhouse",
@@ -474,10 +737,12 @@
    "site_total": 50
   }
  ],
+ "Pioneer": [],
  "Plastic Omnium": [],
  "Poclain Hydraulics": [],
  "Regal Rexnord": [],
  "Rehau": [],
+ "Remgro": [],
  "Rieter": [],
  "Rivulis": [],
  "Rotork": [
@@ -494,6 +759,7 @@
  "SICK": [],
  "SKF": [],
  "SMC Corporation": [],
+ "SPX": [],
  "SPX Technologies": [],
  "Samsara": [
   {
@@ -506,6 +772,7 @@
    "site_total": 313
   }
  ],
+ "Samsung Heavy Industries": [],
  "Sandvik": [
   {
    "platform": "workday",
@@ -556,13 +823,43 @@
    "facet": true
   }
  ],
+ "Sankyo (machinery)": [],
  "Sanmina": [],
+ "Sanyo Electric": [],
  "Schaeffler": [],
  "Seco Tools": [],
+ "SembCorp Industries": [],
  "Sidel": [],
  "Siegwerk": [],
  "Signify": [],
  "Silgan Holdings": [],
+ "Sime Darby": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "simedarby.wd3.myworkdayjobs.com",
+    "tenant": "simedarby",
+    "site": "SimeCareerSite",
+    "name": "Sime Darby"
+   },
+   "india_jobs": 0,
+   "site_total": 408,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "simedarby.wd3.myworkdayjobs.com",
+    "tenant": "simedarby",
+    "site": "SimeMotorsAustraliaCareerSite",
+    "name": "Sime Darby"
+   },
+   "india_jobs": 0,
+   "site_total": 26,
+   "facet": false
+  }
+ ],
+ "Sonae SGPS": [],
  "Sonoco Products": [],
  "Stanley Black & Decker": [
   {
@@ -578,10 +875,28 @@
    "facet": true
   }
  ],
+ "Stanley Electric": [],
+ "Stanley Works": [],
  "Steelcase": [],
+ "Sumitomo Electric": [],
+ "Sumitomo Heavy Industries": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "sumitomoheavyindustries.wd103.myworkdayjobs.com",
+    "tenant": "sumitomoheavyindustries",
+    "site": "External",
+    "name": "Sumitomo Heavy Industries"
+   },
+   "india_jobs": 0,
+   "site_total": 14,
+   "facet": false
+  }
+ ],
  "Swagelok": [],
  "TE Connectivity": [],
  "TI Automotive": [],
+ "Tatung": [],
  "Terex": [
   {
    "platform": "workday",
@@ -607,9 +922,13 @@
    "site_total": 1
   }
  ],
+ "Thomson": [],
  "Timken": [],
  "Tokai Rika": [],
+ "Tomkins": [],
  "Toro": [],
+ "Toyoda Gosei": [],
+ "Toyota Industries": [],
  "Trane Technologies": [
   {
    "platform": "workday",
@@ -652,10 +971,71 @@
   }
  ],
  "Truetzschler": [],
+ "Tyco International": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "tyco",
+    "name": "Tyco International"
+   },
+   "india_jobs": 0,
+   "site_total": 12
+  }
+ ],
  "Tyrolit": [],
- "Vermeer": [],
+ "United Technologies": [],
+ "Vermeer": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "vermeer.wd5.myworkdayjobs.com",
+    "tenant": "vermeer",
+    "site": "externalcareersite",
+    "name": "Vermeer"
+   },
+   "india_jobs": 0,
+   "site_total": 60,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "vermeer.wd5.myworkdayjobs.com",
+    "tenant": "vermeer",
+    "site": "VEMEACareerSite",
+    "name": "Vermeer"
+   },
+   "india_jobs": 0,
+   "site_total": 1,
+   "facet": false
+  }
+ ],
  "Videojet": [],
  "Voith": [],
+ "WW Grainger": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "ww.wd1.myworkdayjobs.com",
+    "tenant": "ww",
+    "site": "careers",
+    "name": "WW Grainger"
+   },
+   "india_jobs": 0,
+   "site_total": 16,
+   "facet": false
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "ww",
+    "name": "WW Grainger"
+   },
+   "india_jobs": 0,
+   "site_total": 97
+  }
+ ],
+ "Wesfarmers": [],
  "WestRock": [],
  "Whirlpool": [],
  "Wilo": [],

@@ -1,4 +1,35 @@
 {
+ "AK Steel Holding": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Abitibi Consolidated": {
+  "hosts": [
+   "careers.abitibiconsolidated.com",
+   "jobs.abitibiconsolidated.com",
+   "www.abitibiconsolidated.com",
+   "abitibiconsolidated.com",
+   "careers.abitibi.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Acerinox": {
+  "hosts": [
+   "www.acerinox.com",
+   "acerinox.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Alcan": {
+  "hosts": [
+   "www.alcan.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Alcoa": {
   "hosts": [
    "jobs.alcoa.com",
@@ -29,10 +60,47 @@
   "results": [],
   "unsupported": []
  },
+ "Antofagasta": {
+  "hosts": [
+   "www.antofagasta.com",
+   "antofagasta.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Aracruz Celulose": {
+  "hosts": [
+   "careers.aracruz.com",
+   "jobs.aracruz.com",
+   "www.aracruz.com",
+   "aracruz.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Arcelor": {
+  "hosts": [
+   "www.arcelor.com",
+   "arcelor.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "ArcelorMittal": {
   "hosts": [
    "www.arcelormittal.com",
    "arcelormittal.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Areva Group": {
+  "hosts": [
+   "careers.areva.com",
+   "jobs.areva.com",
+   "www.areva.com",
+   "areva.com",
+   "careers.arevagroup.com"
   ],
   "results": [],
   "unsupported": []
@@ -56,12 +124,105 @@
   "results": [],
   "unsupported": []
  },
+ "BHP Billiton": {
+  "hosts": [
+   "www.bhpbilliton.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Barrick Gold": {
+  "hosts": [
+   "careers.barrick.com",
+   "jobs.barrick.com",
+   "www.barrick.com",
+   "barrick.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Barrick Mining": {
   "hosts": [
    "careers.barrick.com",
    "jobs.barrick.com",
    "www.barrick.com",
    "barrick.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Bemis": {
+  "hosts": [
+   "www.bemis.com",
+   "bemis.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Bluescope Steel": {
+  "hosts": [
+   "www.bluescopesteel.com",
+   "bluescopesteel.com",
+   "www.bluescope.com",
+   "bluescope.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Boise Cascade": {
+  "hosts": [
+   "www.boisecascade.com",
+   "careers.boise.com",
+   "jobs.boise.com",
+   "www.boise.com",
+   "boise.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Bowater": {
+  "hosts": [
+   "careers.bowater.com",
+   "jobs.bowater.com",
+   "www.bowater.com",
+   "bowater.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Buenaventura": {
+  "hosts": [
+   "www.buenaventura.com",
+   "buenaventura.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Bunzl": {
+  "hosts": [
+   "www.bunzl.com",
+   "bunzl.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "CMPC": {
+  "hosts": [
+   "www.cmpc.com",
+   "cmpc.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "CSN-Cia Siderurgica": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Cameco": {
+  "hosts": [
+   "www.cameco.com",
+   "cameco.com"
   ],
   "results": [],
   "unsupported": []
@@ -77,10 +238,54 @@
   "results": [],
   "unsupported": []
  },
+ "China Steel": {
+  "hosts": [
+   "careers.chinasteel.com",
+   "jobs.chinasteel.com",
+   "www.chinasteel.com",
+   "chinasteel.com",
+   "www.china-steel.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Corus Group": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Daio Paper": {
+  "hosts": [
+   "careers.daiopaper.com",
+   "jobs.daiopaper.com",
+   "www.daiopaper.com",
+   "daiopaper.com",
+   "www.daio.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Domtar": {
+  "hosts": [
+   "jobs.domtar.com",
+   "www.domtar.com",
+   "domtar.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Epiroc": {
   "hosts": [
    "www.epiroc.com",
    "epiroc.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Freeport Copper": {
+  "hosts": [
+   "www.freeport.com",
+   "freeport.com"
   ],
   "results": [],
   "unsupported": []
@@ -96,10 +301,52 @@
   "results": [],
   "unsupported": []
  },
+ "Georgia-Pacific": {
+  "hosts": [
+   "www.georgiapacific.com",
+   "georgiapacific.com",
+   "www.georgia-pacific.com",
+   "georgia-pacific.com",
+   "www.georgia.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Glencore": {
   "hosts": [
    "www.glencore.com",
    "glencore.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Gold Fields": {
+  "hosts": [
+   "careers.goldfields.com",
+   "www.goldfields.com",
+   "goldfields.com",
+   "www.gold-fields.com",
+   "gold-fields.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Gold Fields",
+     "host": "careers.goldfields.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.goldfields.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Grupo Mexico": {
+  "hosts": [
+   "www.grupomexico.com",
+   "grupomexico.com",
+   "www.grupo.com",
+   "grupo.com"
   ],
   "results": [],
   "unsupported": []
@@ -114,12 +361,130 @@
   "results": [],
   "unsupported": []
  },
+ "Holmen": {
+  "hosts": [
+   "www.holmen.com",
+   "holmen.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "INI Steel": {
+  "hosts": [
+   "careers.inisteel.com",
+   "jobs.inisteel.com",
+   "www.inisteel.com",
+   "inisteel.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Impala Platinum Holdings": {
+  "hosts": [
+   "www.impalaplatinum.com",
+   "impalaplatinum.com",
+   "www.impala.com",
+   "impala.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Inco": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "International Steel Group": {
+  "hosts": [
+   "www.steel.com",
+   "steel.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Iscor": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Ispat International": {
+  "hosts": [
+   "www.ispat.com",
+   "ispat.com",
+   "www.ispatinternational.com",
+   "ispatinternational.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "JFE Holdings": {
+  "hosts": [
+   "careers.jfeholdings.com",
+   "jobs.jfeholdings.com",
+   "www.jfeholdings.com",
+   "jfeholdings.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "JFE Steel": {
   "hosts": [
    "careers.jfesteel.com",
    "jobs.jfesteel.com",
    "www.jfesteel.com",
    "jfesteel.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Kobe Steel": {
+  "hosts": [
+   "careers.kobesteel.com",
+   "jobs.kobesteel.com",
+   "www.kobesteel.com",
+   "kobesteel.com",
+   "www.kobe.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Louisiana-Pacific": {
+  "hosts": [
+   "careers.louisianapacific.com",
+   "jobs.louisianapacific.com",
+   "www.louisianapacific.com",
+   "louisianapacific.com",
+   "careers.louisiana-pacific.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "M-real": {
+  "hosts": [
+   "careers.mreal.com",
+   "jobs.mreal.com",
+   "www.mreal.com",
+   "mreal.com",
+   "www.m-real.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "MeadWestvaco": {
+  "hosts": [
+   "www.meadwestvaco.com",
+   "meadwestvaco.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Metalurgica Gerdau": {
+  "hosts": [
+   "careers.metalurgicagerdau.com",
+   "jobs.metalurgicagerdau.com",
+   "www.metalurgicagerdau.com",
+   "metalurgicagerdau.com",
+   "www.metalurgica.com"
   ],
   "results": [],
   "unsupported": []
@@ -139,6 +504,25 @@
     "found_on": "careers.metso.com"
    }
   ],
+  "unsupported": []
+ },
+ "Minara Resources": {
+  "hosts": [
+   "careers.minara.com",
+   "jobs.minara.com",
+   "www.minara.com",
+   "minara.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Mitsubishi Materials": {
+  "hosts": [
+   "www.mitsubishimaterials.com",
+   "mitsubishimaterials.com",
+   "www.mitsubishi.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Newmont": {
@@ -163,11 +547,81 @@
   ],
   "unsupported": []
  },
+ "Newmont Mining": {
+  "hosts": [
+   "careers.newmontmining.com",
+   "jobs.newmontmining.com",
+   "www.newmontmining.com",
+   "newmontmining.com",
+   "jobs.newmont.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Newmont Mining",
+     "host": "jobs.newmont.com",
+     "lang": "en_us",
+     "page_id": "page15",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.newmont.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Nippon Light Metal": {
+  "hosts": [
+   "www.nippon.com",
+   "nippon.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Nippon Steel": {
   "hosts": [
    "www.nipponsteel.com",
    "www.nippon.com",
    "nippon.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Nippon Unipac": {
+  "hosts": [
+   "careers.nipponunipac.com",
+   "jobs.nipponunipac.com",
+   "www.nipponunipac.com",
+   "nipponunipac.com",
+   "www.nippon.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Nisshin Steel": {
+  "hosts": [
+   "www.nisshin.com",
+   "nisshin.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Noranda": {
+  "hosts": [
+   "careers.noranda.com",
+   "jobs.noranda.com",
+   "www.noranda.com",
+   "noranda.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Norilsk Nickel": {
+  "hosts": [
+   "www.norilsknickel.com",
+   "norilsknickel.com",
+   "www.norilsk.com"
   ],
   "results": [],
   "unsupported": []
@@ -183,12 +637,32 @@
   "results": [],
   "unsupported": []
  },
+ "Norske Skogindustrier": {
+  "hosts": [
+   "careers.norske.com",
+   "jobs.norske.com",
+   "www.norske.com",
+   "norske.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Nucor": {
   "hosts": [
    "careers.nucor.com",
    "jobs.nucor.com",
    "www.nucor.com",
    "nucor.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Oji Paper": {
+  "hosts": [
+   "careers.ojipaper.com",
+   "jobs.ojipaper.com",
+   "www.ojipaper.com",
+   "ojipaper.com"
   ],
   "results": [],
   "unsupported": []
@@ -202,11 +676,92 @@
   "results": [],
   "unsupported": []
  },
+ "Owens-Illinois": {
+  "hosts": [
+   "careers.owensillinois.com",
+   "jobs.owensillinois.com",
+   "www.owensillinois.com",
+   "owensillinois.com",
+   "www.owens-illinois.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "POSCO": {
   "hosts": [
    "www.posco.com",
    "posco.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "Pactiv": {
+  "hosts": [
+   "www.pactiv.com",
+   "pactiv.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "icims"
+  ]
+ },
+ "Peabody Energy": {
+  "hosts": [
+   "jobs.peabodyenergy.com",
+   "www.peabodyenergy.com",
+   "peabodyenergy.com",
+   "careers.peabody.com",
+   "jobs.peabody.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Peabody Energy",
+     "host": "jobs.peabodyenergy.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.peabodyenergy.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Phelps Dodge": {
+  "hosts": [
+   "www.phelps.com",
+   "phelps.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Placer Dome": {
+  "hosts": [
+   "careers.placerdome.com",
+   "jobs.placerdome.com",
+   "www.placerdome.com",
+   "placerdome.com",
+   "placer.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Plum Creek Timber": {
+  "hosts": [
+   "www.plum.com",
+   "plum.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Rexam": {
+  "hosts": [
+   "rexam.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "SCA-Svenska Cellulosa": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -217,6 +772,167 @@
   ],
   "results": [],
   "unsupported": []
+ },
+ "Salzgitter": {
+  "hosts": [
+   "www.salzgitter.com",
+   "salzgitter.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Sappi": {
+  "hosts": [
+   "careers.sappi.com",
+   "www.sappi.com",
+   "sappi.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Sappi",
+     "host": "careers.sappi.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.sappi.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Severstal": {
+  "hosts": [
+   "www.severstal.com",
+   "severstal.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Smurfit-Stone": {
+  "hosts": [
+   "www.smurfitstone.com",
+   "www.smurfit-stone.com",
+   "smurfit-stone.com",
+   "www.smurfit.com",
+   "smurfit.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Stora Enso": {
+  "hosts": [
+   "jobs.storaenso.com",
+   "www.storaenso.com",
+   "storaenso.com",
+   "www.stora-enso.com",
+   "stora-enso.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Stora Enso",
+     "host": "storaenso.wd502.myworkdayjobs.com",
+     "tenant": "storaenso",
+     "site": "Stora_Enso_site_opportunities"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.storaenso.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Sumitomo Metal Industries": {
+  "hosts": [
+   "www.sumitomo.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Sumitomo Metal Mining": {
+  "hosts": [
+   "careers.sumitomometalmining.com",
+   "jobs.sumitomometalmining.com",
+   "www.sumitomometalmining.com",
+   "sumitomometalmining.com",
+   "www.sumitomo.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Teck Cominco": {
+  "hosts": [
+   "www.teckcominco.com",
+   "teckcominco.com",
+   "jobs.teck.com",
+   "www.teck.com",
+   "teck.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Teck Cominco",
+     "host": "jobs.teck.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.teck.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Temple-Inland": {
+  "hosts": [
+   "www.templeinland.com",
+   "templeinland.com",
+   "www.temple.com",
+   "temple.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Toyo Seikan Kaisha": {
+  "hosts": [
+   "www.toyo.com",
+   "toyo.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "UPM-Kymmene": {
+  "hosts": [
+   "careers.upmkymmene.com",
+   "jobs.upmkymmene.com",
+   "www.upmkymmene.com",
+   "upmkymmene.com",
+   "www.upm-kymmene.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "UPM-Kymmene",
+     "host": "upm.wd103.myworkdayjobs.com",
+     "tenant": "upm",
+     "site": "Careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.upm-kymmene.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "US Steel": {
+  "hosts": [
+   "www.ussteel.com",
+   "ussteel.com",
+   "www.us-steel.com",
+   "us-steel.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "brassring"
+  ]
  },
  "Umicore": {
   "hosts": [
@@ -252,6 +968,47 @@
     "found_on": "www.vale.com"
    }
   ],
+  "unsupported": []
+ },
+ "Vale do Rio Doce": {
+  "hosts": [
+   "www.vale.com",
+   "vale.com"
+  ],
+  "results": [
+   {
+    "platform": "eightfold",
+    "config": {
+     "name": "Vale do Rio Doce",
+     "host": "vale.eightfold.ai",
+     "domain": "vale.com"
+    },
+    "india_jobs": 0,
+    "found_on": "www.vale.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "WMC Resources": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Weyerhaeuser": {
+  "hosts": [
+   "careers.weyerhaeuser.com",
+   "jobs.weyerhaeuser.com",
+   "www.weyerhaeuser.com",
+   "weyerhaeuser.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "taleo"
+  ]
+ },
+ "Xstrata": {
+  "hosts": [],
+  "results": [],
   "unsupported": []
  },
  "thyssenkrupp": {

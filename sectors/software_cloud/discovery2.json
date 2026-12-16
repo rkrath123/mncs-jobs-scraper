@@ -87,6 +87,37 @@
   "results": [],
   "unsupported": []
  },
+ "Adobe Systems": {
+  "hosts": [
+   "careers.adobe.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Adobe Systems",
+     "host": "careers.adobe.com",
+     "lang": "en_us",
+     "page_id": "page12",
+     "region": "global/en"
+    },
+    "india_jobs": 13,
+    "found_on": "careers.adobe.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Affiliated Computer": {
+  "hosts": [
+   "careers.affiliatedcomputer.com",
+   "jobs.affiliatedcomputer.com",
+   "www.affiliatedcomputer.com",
+   "affiliatedcomputer.com",
+   "www.affiliated.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Agilysys": {
   "hosts": [
    "careers.agilysys.com",
@@ -326,6 +357,16 @@
   ],
   "unsupported": []
  },
+ "BEA Systems": {
+  "hosts": [
+   "careers.beasystems.com",
+   "jobs.beasystems.com",
+   "www.beasystems.com",
+   "beasystems.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "BMC Software": {
   "hosts": [
    "www.bmcsoftware.com",
@@ -434,6 +475,11 @@
   "results": [],
   "unsupported": []
  },
+ "CSK": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Canonical": {
   "hosts": [
    "careers.canonical.com",
@@ -458,6 +504,11 @@
    "www.canva.com",
    "canva.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "Cap Gemini Ernst & Young": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -540,6 +591,28 @@
    "careers.cohesity.com",
    "www.cohesity.com",
    "cohesity.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Computer Associates": {
+  "hosts": [
+   "www.computer-associates.com",
+   "computer-associates.com",
+   "careers.computer.com",
+   "jobs.computer.com",
+   "www.computer.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Computer Sciences": {
+  "hosts": [
+   "careers.computersciences.com",
+   "jobs.computersciences.com",
+   "www.computersciences.com",
+   "computersciences.com",
+   "www.computer-sciences.com"
   ],
   "results": [],
   "unsupported": []
@@ -653,6 +726,16 @@
   "results": [],
   "unsupported": []
  },
+ "DST Systems": {
+  "hosts": [
+   "careers.dstsystems.com",
+   "jobs.dstsystems.com",
+   "www.dstsystems.com",
+   "dstsystems.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Dassault Systèmes": {
   "hosts": [
    "www.dassaultsystemes.com",
@@ -747,6 +830,17 @@
    "jobs.dynatrace.com",
    "www.dynatrace.com",
    "dynatrace.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Electronic Data Systems": {
+  "hosts": [
+   "www.electronicdata.com",
+   "electronicdata.com",
+   "careers.electronic-data.com",
+   "jobs.electronic-data.com",
+   "www.electronic-data.com"
   ],
   "results": [],
   "unsupported": []
@@ -858,6 +952,14 @@
    "jobs.fastenal.com",
    "www.fastenal.com",
    "fastenal.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "First Data": {
+  "hosts": [
+   "www.firstdata.com",
+   "firstdata.com"
   ],
   "results": [],
   "unsupported": []
@@ -1527,6 +1629,13 @@
   "results": [],
   "unsupported": []
  },
+ "PeopleSoft": {
+  "hosts": [
+   "peoplesoft.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Perplexity AI": {
   "hosts": [
    "perplexityai.com",
@@ -1759,6 +1868,17 @@
   "results": [],
   "unsupported": []
  },
+ "Siebel Systems": {
+  "hosts": [
+   "www.siebel.com",
+   "siebel.com",
+   "careers.siebelsystems.com",
+   "jobs.siebelsystems.com",
+   "www.siebelsystems.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Sinch": {
   "hosts": [
    "www.sinch.com",
@@ -1862,6 +1982,24 @@
   "results": [],
   "unsupported": []
  },
+ "SunGard Data Systems": {
+  "hosts": [
+   "jobs.sungard.com",
+   "www.sungard.com",
+   "sungard.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Symantec": {
+  "hosts": [
+   "jobs.symantec.com",
+   "www.symantec.com",
+   "symantec.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "SymphonyAI": {
   "hosts": [
    "jobs.symphonyai.com"
@@ -1958,6 +2096,25 @@
   "results": [],
   "unsupported": []
  },
+ "Unisys": {
+  "hosts": [
+   "jobs.unisys.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Unisys",
+     "host": "unisys.wd5.myworkdayjobs.com",
+     "tenant": "unisys",
+     "site": "External"
+    },
+    "india_jobs": 52,
+    "found_on": "jobs.unisys.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Unit4": {
   "hosts": [
    "careers.unit4.com",
@@ -2009,6 +2166,14 @@
   ]
  },
  "Veritas": {
+  "hosts": [
+   "www.veritas.com",
+   "veritas.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Veritas Software": {
   "hosts": [
    "www.veritas.com",
    "veritas.com"

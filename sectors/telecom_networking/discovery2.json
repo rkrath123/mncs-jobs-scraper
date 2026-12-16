@@ -1,4 +1,24 @@
 {
+ "AT&T Wireless": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Advanced Info Service": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Alltel": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "America Telecom": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "América Móvil": {
   "hosts": [
    "www.americamovil.com",
@@ -6,6 +26,41 @@
    "www.america.com",
    "america.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "BCE": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "BellSouth": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Brasil Telecom": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Cable & Wireless": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Carso Global Telecom": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "CenturyTel": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Cesky Telecom": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -17,6 +72,26 @@
    "spectrum.com",
    "jobs.charter.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "China Mobile (HK) Hong": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "China Unicom": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Chunghwa Telecom": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Citizens Communications": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -50,6 +125,21 @@
   "results": [],
   "unsupported": []
  },
+ "Far EasTone Telecom": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "France Telecom": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Hellenic Telecom": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Juniper Networks": {
   "hosts": [
    "www.junipernetworks.com",
@@ -69,6 +159,16 @@
   "results": [],
   "unsupported": []
  },
+ "KT": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Level 3 Communications": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Lumen Technologies": {
   "hosts": [
    "careers.lumen.com",
@@ -80,7 +180,27 @@
   "results": [],
   "unsupported": []
  },
+ "MTN Group": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Maxis Communications": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Mobilcom": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "NEC": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "NTL": {
   "hosts": [],
   "results": [],
   "unsupported": []
@@ -95,6 +215,16 @@
    "www.netcracker.com",
    "netcracker.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "Nextel Communications": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Nippon Tel & Tel": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -136,6 +266,31 @@
   "results": [],
   "unsupported": []
  },
+ "PCCW": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Pacific Century Regional": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Pakistan Telecom": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Portugal Telecom": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Qwest Communications": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Ribbon Communications": {
   "hosts": [
    "www.ribboncommunications.com",
@@ -144,6 +299,26 @@
    "ribbon-communications.com",
    "careers.ribbon.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "Rogers Communications": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Royal KPN": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "SBC Communications": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Singapore Telecom": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -165,12 +340,27 @@
   "results": [],
   "unsupported": []
  },
+ "SpectraSite": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Spirent Communications": {
   "hosts": [
    "www.spirentcommunications.com",
    "www.spirent.com",
    "spirent.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "Sprint FON": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Sprint PCS": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -193,6 +383,46 @@
   "results": [],
   "unsupported": []
  },
+ "TDC Group": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Taiwan Cellular": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Tele & Data Systems": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Tele Norte Leste": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Tele2": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Telecom Italia": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Telecom of New Zealand": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Telefsnica": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Telefónica": {
   "hosts": [
    "jobs.telefonica.com",
@@ -212,6 +442,46 @@
   ],
   "unsupported": []
  },
+ "Telekom Austria": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Telekom Indonesia": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Telekom Malaysia": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Telenor": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "TeliaSonera Group": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Telkom": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Telus": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Turkcell": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Verizon": {
   "hosts": [
    "careers.verizon.com",
@@ -219,6 +489,16 @@
    "www.verizon.com",
    "verizon.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "Verizon Communications": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Vimpel Communications": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -232,6 +512,11 @@
    "www.zayo.com",
    "zayo.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "mmO2": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },

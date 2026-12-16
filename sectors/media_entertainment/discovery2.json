@@ -1,9 +1,38 @@
 {
+ "Axel Springer": {
+  "hosts": [
+   "www.axelspringer.com",
+   "axelspringer.com",
+   "www.axel-springer.com",
+   "axel-springer.com",
+   "www.axel.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "BBC Studios": {
   "hosts": [
    "careers.bbcstudios.com",
    "www.bbcstudios.com",
    "bbcstudios.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Belo": {
+  "hosts": [
+   "www.belo.com",
+   "belo.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "British Sky Broadcasting": {
+  "hosts": [
+   "careers.british.com",
+   "jobs.british.com",
+   "www.british.com",
+   "british.com"
   ],
   "results": [],
   "unsupported": []
@@ -14,6 +43,34 @@
    "jobs.bytedance.com",
    "www.bytedance.com",
    "bytedance.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Cablevision NY Group": {
+  "hosts": [
+   "www.cablevision.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Central European Media": {
+  "hosts": [
+   "www.centraleuropeanmedia.com",
+   "careers.central.com",
+   "www.central.com",
+   "central.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Clear Channel Communications": {
+  "hosts": [
+   "careers.clear-channel-communications.com",
+   "jobs.clear-channel-communications.com",
+   "www.clear-channel-communications.com",
+   "clear-channel-communications.com",
+   "www.clear.com"
   ],
   "results": [],
   "unsupported": []
@@ -38,6 +95,34 @@
   ],
   "unsupported": []
  },
+ "Cox Communications": {
+  "hosts": [
+   "www.coxcommunications.com",
+   "coxcommunications.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Dai Nippon Printing": {
+  "hosts": [
+   "careers.dainipponprinting.com",
+   "jobs.dainipponprinting.com",
+   "www.dainipponprinting.com",
+   "dainipponprinting.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Daily Mail & General": {
+  "hosts": [
+   "careers.daily.com",
+   "jobs.daily.com",
+   "www.daily.com",
+   "daily.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Deezer": {
   "hosts": [
    "jobs.deezer.com",
@@ -47,6 +132,98 @@
   "results": [],
   "unsupported": []
  },
+ "Dentsu": {
+  "hosts": [
+   "www.dentsu.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Dentsu",
+     "host": "dentsuaegis.wd3.myworkdayjobs.com",
+     "tenant": "dentsuaegis",
+     "site": "DAN_GLOBAL"
+    },
+    "india_jobs": 35,
+    "found_on": "www.dentsu.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Dow Jones": {
+  "hosts": [
+   "jobs.dowjones.com",
+   "www.dowjones.com",
+   "dowjones.com",
+   "www.dow-jones.com",
+   "dow-jones.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "EMAP": {
+  "hosts": [
+   "www.emap.com",
+   "emap.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "EMI Group": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "EW Scripps": {
+  "hosts": [
+   "careers.ewscripps.com",
+   "jobs.ewscripps.com",
+   "www.ewscripps.com",
+   "ewscripps.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "EchoStar Communications": {
+  "hosts": [
+   "jobs.echostar.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "EchoStar Communications",
+     "host": "jobs.echostar.com"
+    },
+    "india_jobs": 10,
+    "found_on": "jobs.echostar.com"
+   },
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "EchoStar Communications",
+     "host": "efgz-dev2.fa.us6.oraclecloud.com",
+     "site": "CX_1"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.echostar.com"
+   },
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "EchoStar Communications",
+     "host": "efgz.fa.us6.oraclecloud.com",
+     "site": "CX_3"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.echostar.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
+ },
  "Electronic Arts": {
   "hosts": [
    "careers.ea.com",
@@ -54,6 +231,24 @@
    "www.ea.com",
    "ea.com",
    "www.electronicarts.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Fuji Television Network": {
+  "hosts": [
+   "www.fuji.com",
+   "fuji.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Gannett": {
+  "hosts": [
+   "careers.gannett.com",
+   "jobs.gannett.com",
+   "www.gannett.com",
+   "gannett.com"
   ],
   "results": [],
   "unsupported": []
@@ -69,11 +264,72 @@
   "results": [],
   "unsupported": []
  },
+ "Grupo Televisa": {
+  "hosts": [
+   "www.grupotelevisa.com",
+   "grupotelevisa.com",
+   "www.grupo.com",
+   "grupo.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Hughes Electronics": {
+  "hosts": [
+   "careers.hugheselectronics.com",
+   "jobs.hugheselectronics.com",
+   "www.hugheselectronics.com",
+   "hugheselectronics.com",
+   "careers.hughes.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "ITV": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Interpublic Group": {
+  "hosts": [
+   "www.interpublic.com",
+   "interpublic.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Kakao": {
   "hosts": [
    "careers.kakao.com",
    "www.kakao.com",
    "kakao.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Knight Ridder": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Lagardere SCA": {
+  "hosts": [
+   "www.lagarderesca.com",
+   "lagarderesca.com",
+   "www.lagardere-sca.com",
+   "lagardere-sca.com",
+   "careers.lagardere.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Liberty Media": {
+  "hosts": [
+   "www.libertymedia.com",
+   "libertymedia.com",
+   "careers.liberty-media.com",
+   "jobs.liberty-media.com",
+   "www.liberty-media.com"
   ],
   "results": [],
   "unsupported": []
@@ -97,10 +353,50 @@
   ],
   "unsupported": []
  },
+ "M6-Metropole Television": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "McClatchy": {
+  "hosts": [
+   "www.mcclatchy.com",
+   "mcclatchy.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "McGraw-Hill Companies": {
+  "hosts": [
+   "www.mcgraw.com",
+   "mcgraw.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Mediaset": {
+  "hosts": [
+   "www.mediaset.com",
+   "mediaset.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Meta": {
   "hosts": [
    "www.meta.com",
    "meta.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Metro-Goldwyn-Mayer": {
+  "hosts": [
+   "careers.metrogoldwynmayer.com",
+   "jobs.metrogoldwynmayer.com",
+   "www.metrogoldwynmayer.com",
+   "www.metro.com",
+   "metro.com"
   ],
   "results": [],
   "unsupported": []
@@ -136,6 +432,16 @@
   "results": [],
   "unsupported": []
  },
+ "New York Times": {
+  "hosts": [
+   "www.newyorktimes.com",
+   "newyorktimes.com",
+   "www.new-york-times.com",
+   "new-york-times.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "News Corp": {
   "hosts": [
    "careers.newscorp.com",
@@ -147,11 +453,137 @@
   "results": [],
   "unsupported": []
  },
+ "Nippon TV Network": {
+  "hosts": [
+   "www.nippon.com",
+   "nippon.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Omnicom Group": {
+  "hosts": [
+   "www.omnicom.com",
+   "omnicom.com",
+   "www.omnicomgroup.com",
+   "omnicomgroup.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Oriental Land": {
+  "hosts": [
+   "www.oriental.com",
+   "oriental.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Paramount": {
   "hosts": [
    "careers.paramount.com",
    "www.paramount.com",
    "paramount.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Pixar": {
+  "hosts": [
+   "www.pixar.com",
+   "pixar.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Pixar",
+     "host": "pixar.wd501.myworkdayjobs.com",
+     "tenant": "pixar",
+     "site": "Pixar_External_Career_Site"
+    },
+    "india_jobs": 0,
+    "found_on": "www.pixar.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Publicis Groupe": {
+  "hosts": [
+   "careers.publicisgroupe.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "Publicis Groupe",
+     "host": "careers.publicisgroupe.com"
+    },
+    "india_jobs": 59,
+    "found_on": "careers.publicisgroupe.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
+ },
+ "Publishing & Broadcasting": {
+  "hosts": [
+   "www.publishing.com",
+   "publishing.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Quebecor": {
+  "hosts": [
+   "www.quebecor.com",
+   "quebecor.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "RR Donnelley & Sons": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Reed Elsevier": {
+  "hosts": [
+   "www.reedelsevier.com",
+   "reedelsevier.com",
+   "reed-elsevier.com",
+   "careers.reed.com",
+   "www.reed.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Regal Entertainment Group": {
+  "hosts": [
+   "careers.regalentertainment.com",
+   "jobs.regalentertainment.com",
+   "www.regalentertainment.com",
+   "regalentertainment.com",
+   "www.regal-entertainment.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Reuters Group": {
+  "hosts": [
+   "www.reuters.com",
+   "reuters.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Shaw Communications": {
+  "hosts": [
+   "www.shawcommunications.com",
+   "shawcommunications.com",
+   "www.shaw.com",
+   "shaw.com"
   ],
   "results": [],
   "unsupported": []
@@ -179,6 +611,17 @@
   ],
   "unsupported": []
  },
+ "Singapore Press": {
+  "hosts": [
+   "careers.singaporepress.com",
+   "jobs.singaporepress.com",
+   "www.singaporepress.com",
+   "singaporepress.com",
+   "www.singapore.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Sky": {
   "hosts": [],
   "results": [],
@@ -193,6 +636,53 @@
   "results": [],
   "unsupported": []
  },
+ "Sogecable": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Thomson Corporation": {
+  "hosts": [
+   "www.thomson.com",
+   "thomson.com",
+   "www.thomsoncorporation.com",
+   "thomsoncorporation.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Time Warner": {
+  "hosts": [
+   "careers.timewarner.com",
+   "jobs.timewarner.com",
+   "www.timewarner.com",
+   "timewarner.com",
+   "www.time-warner.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Tokyo Broadcasting System": {
+  "hosts": [
+   "www.tokyo.com",
+   "tokyo.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Toppan Printing": {
+  "hosts": [
+   "www.toppan.com",
+   "toppan.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Tribune": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Universal Music Group": {
   "hosts": [
    "www.umusic.com",
@@ -202,6 +692,67 @@
    "www.universal-music.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Univision Communications": {
+  "hosts": [
+   "www.univision.com",
+   "univision.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "VNU": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Viacom": {
+  "hosts": [
+   "jobs.viacom.com",
+   "www.viacom.com",
+   "viacom.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Vivendi Universal": {
+  "hosts": [
+   "www.vivendiuniversal.com",
+   "www.vivendi-universal.com",
+   "vivendi-universal.com",
+   "www.vivendi.com",
+   "vivendi.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "WPP": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Washington Post": {
+  "hosts": [
+   "careers.washingtonpost.com",
+   "jobs.washingtonpost.com",
+   "www.washingtonpost.com",
+   "washingtonpost.com",
+   "www.washington-post.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Washington Post",
+     "host": "washpost.wd5.myworkdayjobs.com",
+     "tenant": "washpost",
+     "site": "washingtonpostcareers"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.washingtonpost.com"
+   }
+  ],
   "unsupported": []
  }
 }

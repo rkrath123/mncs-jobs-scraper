@@ -13,8 +13,28 @@
    "facet": false
   }
  ],
+ "AMR": [],
+ "ASFA-Autoroutes": [],
+ "Abertis Infraestructuras": [],
  "Agility Logistics": [],
+ "Alitalia Group": [],
  "Aramex": [],
+ "Arriva": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "arriva.wd3.myworkdayjobs.com",
+    "tenant": "arriva",
+    "site": "Careers",
+    "name": "Arriva"
+   },
+   "india_jobs": 0,
+   "site_total": 167,
+   "facet": false
+  }
+ ],
+ "Associated British Ports": [],
+ "Autostrade": [],
  "Avis Budget": [
   {
    "platform": "workday",
@@ -41,7 +61,23 @@
    "facet": false
   }
  ],
+ "BAA": [],
  "BNSF Railway": [],
+ "Brisa": [],
+ "Burlington Santa Fe": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "burlington.wd5.myworkdayjobs.com",
+    "tenant": "burlington",
+    "site": "BurlingtonCareers",
+    "name": "Burlington Santa Fe"
+   },
+   "india_jobs": 0,
+   "site_total": 336,
+   "facet": false
+  }
+ ],
  "C.H. Robinson": [
   {
    "platform": "workday",
@@ -83,6 +119,32 @@
  "CAF": [],
  "CEVA Logistics": [],
  "CH Robinson": [],
+ "CH Robinson Worldwide": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "ch.wd3.myworkdayjobs.com",
+    "tenant": "ch",
+    "site": "Honda_Canada",
+    "name": "CH Robinson Worldwide"
+   },
+   "india_jobs": 0,
+   "site_total": 7,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "worldwide.wd1.myworkdayjobs.com",
+    "tenant": "worldwide",
+    "site": "External",
+    "name": "CH Robinson Worldwide"
+   },
+   "india_jobs": 46,
+   "site_total": 245,
+   "facet": true
+  }
+ ],
  "CMA CGM": [
   {
    "platform": "workday",
@@ -97,8 +159,33 @@
    "facet": true
   }
  ],
+ "CNF": [],
  "COSCO Shipping": [],
  "CSX": [],
+ "Canadian National": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "national",
+    "name": "Canadian National"
+   },
+   "india_jobs": 0,
+   "site_total": 5
+  }
+ ],
+ "Canadian Pacific Railway": [],
+ "Central Japan Railway": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "japan",
+    "name": "Central Japan Railway"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Cosco Pacific": [],
  "Cubic Corporation": [
   {
    "platform": "workday",
@@ -168,6 +255,19 @@
  "DP World": [],
  "DSV": [],
  "Deutsche Bahn": [],
+ "Deutsche Lufthansa": [],
+ "East Japan Railway": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "japan",
+    "name": "East Japan Railway"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Eurotunnel": [],
  "Evergreen Marine": [
   {
    "platform": "workday",
@@ -182,6 +282,7 @@
    "facet": false
   }
  ],
+ "Exel": [],
  "Expeditors": [
   {
    "platform": "smartrecruiters",
@@ -191,6 +292,17 @@
    },
    "india_jobs": 5,
    "site_total": 549
+  }
+ ],
+ "Expeditors International": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "expeditors",
+    "name": "Expeditors International"
+   },
+   "india_jobs": 3,
+   "site_total": 584
   }
  ],
  "FedEx": [
@@ -219,6 +331,8 @@
    "facet": false
   }
  ],
+ "Financiere de l`Odet": [],
+ "FirstGroup": [],
  "Flexport": [
   {
    "platform": "greenhouse",
@@ -232,6 +346,8 @@
  ],
  "GEODIS": [],
  "GXO Logistics": [],
+ "Hanjin Shipping": [],
+ "Hankyu": [],
  "Hapag-Lloyd": [],
  "Hellmann Worldwide Logistics": [
   {
@@ -263,6 +379,9 @@
    "facet": true
   }
  ],
+ "Hyundai Merchant Marine": [],
+ "Iberia": [],
+ "Imperial Holdings": [],
  "J.B. Hunt": [
   {
    "platform": "workday",
@@ -314,6 +433,10 @@
    "facet": false
   }
  ],
+ "Kawasaki Kisen Kaisha": [],
+ "Keihin Electric Express": [],
+ "Keio Electric Railway": [],
+ "Kinki Nippon Railway": [],
  "Kintetsu World Express": [
   {
    "platform": "smartrecruiters",
@@ -327,10 +450,13 @@
  ],
  "Knorr-Bremse": [],
  "Kuehne+Nagel": [],
+ "Kuhne & Nagel International": [],
  "La Poste": [],
+ "Laidlaw International": [],
  "Landstar": [],
  "Lineage": [],
  "MSC": [],
+ "MTR": [],
  "Maersk": [
   {
    "platform": "workday",
@@ -357,12 +483,46 @@
    "facet": false
   }
  ],
+ "Malaysia International Shipping": [],
+ "Mitsui OSK Lines": [],
+ "Moller-Maersk": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "maersk.wd3.myworkdayjobs.com",
+    "tenant": "maersk",
+    "site": "APMT_Careers",
+    "name": "Moller-Maersk"
+   },
+   "india_jobs": 8,
+   "site_total": 136,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "maersk.wd3.myworkdayjobs.com",
+    "tenant": "maersk",
+    "site": "Maersk_Careers",
+    "name": "Moller-Maersk"
+   },
+   "india_jobs": 20,
+   "site_total": 1161,
+   "facet": false
+  }
+ ],
+ "Nagoya Railroad": [],
+ "Neptune Orient Lines": [],
  "Nippon Express": [],
+ "Nippon Yusen": [],
  "Norfolk Southern": [],
  "Ocean Network Express": [],
+ "Odakyu Electric Railway": [],
+ "Peninsular & Oriental": [],
  "Poste Italiane": [],
  "Rhenus Logistics": [],
  "Royal Mail": [],
+ "Ryanair Holdings": [],
  "Ryder System": [
   {
    "platform": "workday",
@@ -387,7 +547,14 @@
   }
  ],
  "SNCF": [],
+ "SNCF Participations": [],
+ "Seibu Railway": [],
+ "Seino Transportation": [],
  "Stadler Rail": [],
+ "Teekay Shipping": [],
+ "Tobu Railway": [],
+ "Tokyu": [],
+ "UAL": [],
  "UPS": [],
  "Uber Freight": [
   {
@@ -410,6 +577,7 @@
   }
  ],
  "Union Pacific": [],
+ "United Parcel Service": [],
  "Wabtec": [
   {
    "platform": "smartrecruiters",
@@ -421,7 +589,19 @@
    "site_total": 724
   }
  ],
+ "West Japan Railway": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "japan",
+    "name": "West Japan Railway"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "XPO": [],
+ "Yamato Transport": [],
  "Yang Ming": [],
  "Yusen Logistics": [],
  "ZIM": []

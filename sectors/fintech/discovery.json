@@ -1,7 +1,49 @@
 {
  "3i Group": [],
  "ABN AMRO": [],
+ "ABSA Group": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "absa.wd3.myworkdayjobs.com",
+    "tenant": "absa",
+    "site": "NBC_Careers",
+    "name": "ABSA Group"
+   },
+   "india_jobs": 0,
+   "site_total": 5,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "absa.wd3.myworkdayjobs.com",
+    "tenant": "absa",
+    "site": "ABSAcareersite",
+    "name": "ABSA Group"
+   },
+   "india_jobs": 0,
+   "site_total": 75,
+   "facet": false
+  }
+ ],
+ "ACE": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "ace.wd5.myworkdayjobs.com",
+    "tenant": "ace",
+    "site": "careers",
+    "name": "ACE"
+   },
+   "india_jobs": 0,
+   "site_total": 483,
+   "facet": false
+  }
+ ],
  "AIA Group": [],
+ "AMP": [],
+ "ANZ Banking": [],
  "AXIS Capital": [
   {
    "platform": "workday",
@@ -37,10 +79,33 @@
    "site_total": 32
   }
  ],
+ "Abbey National": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "national",
+    "name": "Abbey National"
+   },
+   "india_jobs": 0,
+   "site_total": 5
+  }
+ ],
  "Aberdeen Group": [],
+ "Acom": [],
  "Addepar": [],
  "Admiral Group": [],
  "Aegon": [],
+ "Aegon Insurance Group": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "insurance",
+    "name": "Aegon Insurance Group"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  }
+ ],
  "Affirm": [
   {
    "platform": "greenhouse",
@@ -53,8 +118,86 @@
   }
  ],
  "Aflac": [],
+ "Aiful": [],
  "Alkami": [],
+ "Alliance & Leicester": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "alliance.wd3.myworkdayjobs.com",
+    "tenant": "alliance",
+    "site": "nissanjobs",
+    "name": "Alliance & Leicester"
+   },
+   "india_jobs": 12,
+   "site_total": 318,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "alliance.wd3.myworkdayjobs.com",
+    "tenant": "alliance",
+    "site": "NissanPrivateExternal",
+    "name": "Alliance & Leicester"
+   },
+   "india_jobs": 8,
+   "site_total": 37,
+   "facet": true
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "alliance",
+    "name": "Alliance & Leicester"
+   },
+   "india_jobs": 0,
+   "site_total": 2
+  }
+ ],
  "AllianceBernstein": [],
+ "Allianz Worldwide": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "worldwide.wd1.myworkdayjobs.com",
+    "tenant": "worldwide",
+    "site": "External",
+    "name": "Allianz Worldwide"
+   },
+   "india_jobs": 46,
+   "site_total": 246,
+   "facet": true
+  }
+ ],
+ "Allied Irish Banks": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "allied",
+    "name": "Allied Irish Banks"
+   },
+   "india_jobs": 0,
+   "site_total": 2
+  }
+ ],
+ "Almanij": [],
+ "AmSouth Bancorp": [],
+ "Ambac Financial Group": [],
+ "American International Group": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "american.wd1.myworkdayjobs.com",
+    "tenant": "american",
+    "site": "AU",
+    "name": "American International Group"
+   },
+   "india_jobs": 0,
+   "site_total": 101,
+   "facet": false
+  }
+ ],
  "Apollo Global Management": [],
  "Applied Systems": [
   {
@@ -85,11 +228,148 @@
   }
  ],
  "Aviva": [],
+ "BB&T": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "bbt",
+    "name": "BB&T"
+   },
+   "india_jobs": 0,
+   "site_total": 2
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "bb.wd3.myworkdayjobs.com",
+    "tenant": "bb",
+    "site": "BlackBerry",
+    "name": "BB&T"
+   },
+   "india_jobs": 1,
+   "site_total": 25,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "bb.wd3.myworkdayjobs.com",
+    "tenant": "bb",
+    "site": "QNX",
+    "name": "BB&T"
+   },
+   "india_jobs": 2,
+   "site_total": 19,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "bb.wd3.myworkdayjobs.com",
+    "tenant": "bb",
+    "site": "Secusmart",
+    "name": "BB&T"
+   },
+   "india_jobs": 0,
+   "site_total": 1,
+   "facet": false
+  }
+ ],
+ "BBVA-Banco Bilbao Vizcaya": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "bbva.wd3.myworkdayjobs.com",
+    "tenant": "bbva",
+    "site": "BBVA",
+    "name": "BBVA-Banco Bilbao Vizcaya"
+   },
+   "india_jobs": 0,
+   "site_total": 539,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "bbva.wd3.myworkdayjobs.com",
+    "tenant": "bbva",
+    "site": "BBVA_Turkey",
+    "name": "BBVA-Banco Bilbao Vizcaya"
+   },
+   "india_jobs": 0,
+   "site_total": 5,
+   "facet": false
+  }
+ ],
+ "BCP-Bco Com Portugujs": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "bcp",
+    "name": "BCP-Bco Com Portugujs"
+   },
+   "india_jobs": 0,
+   "site_total": 2
+  }
+ ],
  "BGC Partners": [],
  "BMO Financial Group": [],
+ "BOC Hong Kong": [],
+ "BPVN Group": [],
+ "Banca Antonveneta": [],
+ "Banca Intesa": [],
+ "Banca Naz del Lavoro": [],
+ "Banche Popolari Unite": [],
  "Banco Bilbao Vizcaya Argentaria": [],
+ "Banco Bradesco Group": [],
+ "Banco Popular Espaqol": [],
  "Banco Santander": [],
+ "Banco Santander Central": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "santander.wd3.myworkdayjobs.com",
+    "tenant": "santander",
+    "site": "SantanderCareers",
+    "name": "Banco Santander Central"
+   },
+   "india_jobs": 0,
+   "site_total": 1086,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "santander.wd3.myworkdayjobs.com",
+    "tenant": "santander",
+    "site": "UKSantanderCareers",
+    "name": "Banco Santander Central"
+   },
+   "india_jobs": 0,
+   "site_total": 91,
+   "facet": false
+  }
+ ],
+ "Banco de Sabadell": [],
+ "Banco do Brasil": [],
+ "Bank Mandiri": [],
+ "Bank One": [],
  "Bank of China": [],
+ "Bank of Ireland": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "ireland",
+    "name": "Bank of Ireland"
+   },
+   "india_jobs": 0,
+   "site_total": 13
+  }
+ ],
+ "Bank of Montreal": [],
+ "Bank of New York": [],
+ "Bank of Nova Scotia": [],
+ "Bear Stearns Companies": [],
  "Beazley": [],
  "Betterment": [
   {
@@ -124,6 +404,8 @@
    "site_total": 12
   }
  ],
+ "Bradford & Bingley": [],
+ "Brascan": [],
  "Bread Financial": [],
  "Brex": [
   {
@@ -188,9 +470,31 @@
   }
  ],
  "CIBC": [],
+ "CIC Group": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "cic",
+    "name": "CIC Group"
+   },
+   "india_jobs": 0,
+   "site_total": 2
+  },
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "cic",
+    "name": "CIC Group"
+   },
+   "india_jobs": 0,
+   "site_total": 13
+  }
+ ],
+ "CIT Group": [],
  "CITIC Group": [],
  "CNA Financial": [],
  "CNO Financial": [],
+ "CNP Assurances": [],
  "CVC Capital Partners": [
   {
    "platform": "lever",
@@ -203,6 +507,7 @@
   }
  ],
  "CaixaBank": [],
+ "Canadian Imperial Bank": [],
  "Capital Group": [
   {
    "platform": "lever",
@@ -214,6 +519,30 @@
    "site_total": 32
   }
  ],
+ "Capital One Financial": [
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "capital",
+    "name": "Capital One Financial"
+   },
+   "india_jobs": 0,
+   "site_total": 33
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "capitalone.wd12.myworkdayjobs.com",
+    "tenant": "capitalone",
+    "site": "Capital_One",
+    "name": "Capital One Financial"
+   },
+   "india_jobs": 15,
+   "site_total": 2068,
+   "facet": false
+  }
+ ],
+ "Capitalia": [],
  "Carta": [
   {
    "platform": "greenhouse",
@@ -225,6 +554,7 @@
    "site_total": 82
   }
  ],
+ "Cathay Financial": [],
  "Charles Schwab": [
   {
    "platform": "greenhouse",
@@ -236,6 +566,8 @@
    "site_total": 3
   }
  ],
+ "Charter One Financial": [],
+ "Cheung Kong": [],
  "Chime": [
   {
    "platform": "greenhouse",
@@ -247,6 +579,8 @@
    "site_total": 78
   }
  ],
+ "Chinatrust Financial": [],
+ "Cincinnati Financial": [],
  "Clearwater": [
   {
    "platform": "greenhouse",
@@ -269,8 +603,10 @@
    "site_total": 223
   }
  ],
+ "Comerica": [],
  "Commerzbank": [],
  "Computershare": [],
+ "Conseco": [],
  "Corebridge Financial": [
   {
    "platform": "workday",
@@ -335,6 +671,7 @@
    "facet": true
   }
  ],
+ "Countrywide Financial": [],
  "DNB": [
   {
    "platform": "lever",
@@ -359,7 +696,21 @@
    "site_total": 43
   }
  ],
+ "Daido Life Insurance": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "insurance",
+    "name": "Daido Life Insurance"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  }
+ ],
  "Danske Bank": [],
+ "Den Danske Bank": [],
+ "Depfa Bank": [],
+ "Dexia": [],
  "Discover Financial Services": [],
  "Donnelley Financial Solutions": [],
  "EIS": [],
@@ -398,13 +749,54 @@
   }
  ],
  "Equitable Holdings": [],
+ "Equity Office Properties": [],
+ "Equity Residential": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "residential",
+    "name": "Equity Residential"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Erste Bank": [],
  "Euler Hermes": [],
+ "Eurohypo": [],
  "Euronet": [],
  "Evercore": [],
+ "Everest Re Group": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "everestre.wd5.myworkdayjobs.com",
+    "tenant": "everestre",
+    "site": "careers",
+    "name": "Everest Re Group"
+   },
+   "india_jobs": 0,
+   "site_total": 68,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "everestre.wd5.myworkdayjobs.com",
+    "tenant": "everestre",
+    "site": "External",
+    "name": "Everest Re Group"
+   },
+   "india_jobs": 0,
+   "site_total": 31,
+   "facet": false
+  }
+ ],
  "FM Global": [],
  "FNZ": [],
  "Fairfax Financial": [],
  "Fannie Mae": [],
+ "Featurespace": [],
  "Federated Hermes": [],
  "Fidelity National Financial": [
   {
@@ -414,7 +806,7 @@
     "name": "Fidelity National Financial"
    },
    "india_jobs": 0,
-   "site_total": 2
+   "site_total": 5
   }
  ],
  "Fifth Third Bancorp": [
@@ -443,6 +835,34 @@
    "facet": false
   }
  ],
+ "First Tennessee Natl": [],
+ "Firstrand": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "firstrand.wd3.myworkdayjobs.com",
+    "tenant": "firstrand",
+    "site": "FRB",
+    "name": "Firstrand"
+   },
+   "india_jobs": 0,
+   "site_total": 103,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "firstrand.wd3.myworkdayjobs.com",
+    "tenant": "firstrand",
+    "site": "UnbrandedExtCareers",
+    "name": "Firstrand"
+   },
+   "india_jobs": 0,
+   "site_total": 1,
+   "facet": false
+  }
+ ],
+ "FleetBoston Financial": [],
  "Fleetcor": [
   {
    "platform": "smartrecruiters",
@@ -466,6 +886,9 @@
   }
  ],
  "Flywire": [],
+ "Forenings Sparbanken": [],
+ "Fortis": [],
+ "Franklin Resources": [],
  "Freddie Mac": [
   {
    "platform": "workday",
@@ -480,6 +903,7 @@
    "facet": false
   }
  ],
+ "Fubon Financial": [],
  "GCM Grosvenor": [
   {
    "platform": "greenhouse",
@@ -492,7 +916,9 @@
   }
  ],
  "Genworth": [],
+ "Golden West Financial": [],
  "Green Dot": [],
+ "GreenPoint Financial": [],
  "Groupe BPCE": [],
  "Guardian Life Insurance": [
   {
@@ -525,8 +951,11 @@
    "site_total": 183
   }
  ],
+ "HBOS": [],
  "HKEX": [],
+ "HVB-HypoVereinsbank": [],
  "Hamilton Lane": [],
+ "Hana Bank": [],
  "Hanwha Life Insurance": [
   {
    "platform": "greenhouse",
@@ -547,6 +976,7 @@
    "site_total": 43
   }
  ],
+ "Hartford Financial Service": [],
  "Hiscox": [
   {
    "platform": "workday",
@@ -572,11 +1002,31 @@
     "name": "Huntington Bancshares"
    },
    "india_jobs": 0,
-   "site_total": 749,
+   "site_total": 730,
    "facet": false
   }
  ],
  "Industrial & Commercial Bank of China": [],
+ "Industrial Bank of Korea": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "industrial",
+    "name": "Industrial Bank of Korea"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "korea",
+    "name": "Industrial Bank of Korea"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "Insurance Australia Group": [
   {
    "platform": "greenhouse",
@@ -614,6 +1064,7 @@
  "Intertrust": [],
  "Intesa Sanpaolo": [],
  "Investec": [],
+ "Itazsa": [],
  "Itaú Unibanco": [
   {
    "platform": "smartrecruiters",
@@ -625,8 +1076,24 @@
    "site_total": 136
   }
  ],
+ "JP Morgan Chase": [],
  "Jack Henry": [],
  "Jackson Financial": [],
+ "Jefferson-Pilot": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "jefferson.wd5.myworkdayjobs.com",
+    "tenant": "jefferson",
+    "site": "External",
+    "name": "Jefferson-Pilot"
+   },
+   "india_jobs": 0,
+   "site_total": 24,
+   "facet": false
+  }
+ ],
+ "John Hancock Financial": [],
  "Julius Baer": [],
  "KB Financial Group": [],
  "KKR": [],
@@ -634,6 +1101,7 @@
  "KeyBank": [],
  "KeyCorp": [],
  "Klarna": [],
+ "Kookmin Bank": [],
  "LPL Financial": [
   {
    "platform": "greenhouse",
@@ -643,6 +1111,32 @@
    },
    "india_jobs": 0,
    "site_total": 1
+  }
+ ],
+ "Land Securities Group": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "landsecurities.wd3.myworkdayjobs.com",
+    "tenant": "landsecurities",
+    "site": "Landseccareers",
+    "name": "Land Securities Group"
+   },
+   "india_jobs": 0,
+   "site_total": 9,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "landsecurities.wd3.myworkdayjobs.com",
+    "tenant": "landsecurities",
+    "site": "LandsecJobs",
+    "name": "Land Securities Group"
+   },
+   "india_jobs": 0,
+   "site_total": 2,
+   "facet": false
   }
  ],
  "Lazard": [],
@@ -657,6 +1151,7 @@
    "site_total": 1
   }
  ],
+ "Lehman Bros Holdings": [],
  "Lemonade": [],
  "LendingTree": [
   {
@@ -689,8 +1184,57 @@
    "site_total": 16
   }
  ],
+ "Lincoln National": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "lincoln",
+    "name": "Lincoln National"
+   },
+   "india_jobs": 0,
+   "site_total": 16
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "national",
+    "name": "Lincoln National"
+   },
+   "india_jobs": 0,
+   "site_total": 5
+  }
+ ],
+ "Lloyds TSB Group": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "lloyds.wd3.myworkdayjobs.com",
+    "tenant": "lloyds",
+    "site": "Lloyds-of-London",
+    "name": "Lloyds TSB Group"
+   },
+   "india_jobs": 0,
+   "site_total": 16,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "lloyds.wd3.myworkdayjobs.com",
+    "tenant": "lloyds",
+    "site": "early-careers",
+    "name": "Lloyds TSB Group"
+   },
+   "india_jobs": 0,
+   "site_total": 1,
+   "facet": false
+  }
+ ],
+ "Loews": [],
  "M&G plc": [],
  "M&T Bank": [],
+ "MBIA": [],
+ "MBNA": [],
  "MS&AD Insurance Group Holdings": [
   {
    "platform": "greenhouse",
@@ -703,8 +1247,24 @@
   }
  ],
  "Majesco": [],
+ "Malayan Banking": [],
  "Manulife Financial": [],
  "MarketAxess": [],
+ "Marsh & McLennan": [],
+ "Marshall & Ilsley": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "marshall.wd103.myworkdayjobs.com",
+    "tenant": "marshall",
+    "site": "Marshall_Group",
+    "name": "Marshall & Ilsley"
+   },
+   "india_jobs": 0,
+   "site_total": 2,
+   "facet": false
+  }
+ ],
  "Massachusetts Mutual Life Insurance": [
   {
    "platform": "greenhouse",
@@ -725,6 +1285,7 @@
    "site_total": 43
   }
  ],
+ "Mega Financial Holding": [],
  "Meiji Yasuda Life Insurance": [
   {
    "platform": "greenhouse",
@@ -745,7 +1306,51 @@
    "site_total": 43
   }
  ],
+ "Mellon Financial": [],
+ "Merrill Lynch": [],
+ "Millea Holdings": [],
+ "Mitsubishi Estate": [],
+ "Mitsubishi Tokyo Financial": [],
+ "Mitsui Fudosan": [],
+ "Mitsui Sumitomo Insurance": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "insurance",
+    "name": "Mitsui Sumitomo Insurance"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  }
+ ],
+ "Mizuho Financial": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "mizuho.wd1.myworkdayjobs.com",
+    "tenant": "mizuho",
+    "site": "mizuhoamericas",
+    "name": "Mizuho Financial"
+   },
+   "india_jobs": 0,
+   "site_total": 110,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "mizuho.wd1.myworkdayjobs.com",
+    "tenant": "mizuho",
+    "site": "Mizuho_Confidential",
+    "name": "Mizuho Financial"
+   },
+   "india_jobs": 0,
+   "site_total": 64,
+   "facet": false
+  }
+ ],
  "Moelis": [],
+ "Monte dei Paschi": [],
  "Mutual of Omaha Insurance": [
   {
    "platform": "greenhouse",
@@ -758,7 +1363,125 @@
   }
  ],
  "NN Group": [],
+ "Natexis Banques Populaire": [],
+ "National Bank of Canada": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "national",
+    "name": "National Bank of Canada"
+   },
+   "india_jobs": 0,
+   "site_total": 5
+  }
+ ],
+ "National Bank of Greece": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "national",
+    "name": "National Bank of Greece"
+   },
+   "india_jobs": 0,
+   "site_total": 5
+  }
+ ],
+ "National City": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "national",
+    "name": "National City"
+   },
+   "india_jobs": 0,
+   "site_total": 5
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "city.wd1.myworkdayjobs.com",
+    "tenant": "city",
+    "site": "CityUS",
+    "name": "National City"
+   },
+   "india_jobs": 0,
+   "site_total": 30,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "city.wd1.myworkdayjobs.com",
+    "tenant": "city",
+    "site": "CBES",
+    "name": "National City"
+   },
+   "india_jobs": 0,
+   "site_total": 14,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "city.wd1.myworkdayjobs.com",
+    "tenant": "city",
+    "site": "CFM",
+    "name": "National City"
+   },
+   "india_jobs": 0,
+   "site_total": 12,
+   "facet": false
+  }
+ ],
+ "Nationwide Financial": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "nationwide.wd1.myworkdayjobs.com",
+    "tenant": "nationwide",
+    "site": "Nationwide_Career",
+    "name": "Nationwide Financial"
+   },
+   "india_jobs": 0,
+   "site_total": 129,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "nationwide.wd1.myworkdayjobs.com",
+    "tenant": "nationwide",
+    "site": "Nationwide_Career_India",
+    "name": "Nationwide Financial"
+   },
+   "india_jobs": 42,
+   "site_total": 42,
+   "facet": true
+  }
+ ],
+ "Natl Australia Bank": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "australia",
+    "name": "Natl Australia Bank"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "Navient": [],
+ "New York Community": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "new",
+    "name": "New York Community"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "New York Life Insurance": [
   {
    "platform": "greenhouse",
@@ -808,7 +1531,20 @@
    "site_total": 43
   }
  ],
+ "Nipponkoa Insurance": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "insurance",
+    "name": "Nipponkoa Insurance"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  }
+ ],
  "Nordea": [],
+ "North Fork Bancorp": [],
+ "Northern Rock": [],
  "Northwestern Mutual": [
   {
    "platform": "smartrecruiters",
@@ -820,7 +1556,74 @@
    "site_total": 69
   }
  ],
+ "Old Mutual": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "oldmutual.wd3.myworkdayjobs.com",
+    "tenant": "oldmutual",
+    "site": "Old_Mutual_Careers",
+    "name": "Old Mutual"
+   },
+   "india_jobs": 0,
+   "site_total": 450,
+   "facet": false
+  }
+ ],
+ "Old Republic International": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "oldrepublic.wd1.myworkdayjobs.com",
+    "tenant": "oldrepublic",
+    "site": "oldrepublictitle",
+    "name": "Old Republic International"
+   },
+   "india_jobs": 0,
+   "site_total": 19,
+   "facet": false
+  }
+ ],
  "OneMain Financial": [],
+ "Orix": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "orix.wd5.myworkdayjobs.com",
+    "tenant": "orix",
+    "site": "External_ORIX",
+    "name": "Orix"
+   },
+   "india_jobs": 0,
+   "site_total": 21,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "orix.wd5.myworkdayjobs.com",
+    "tenant": "orix",
+    "site": "externalconfidential",
+    "name": "Orix"
+   },
+   "india_jobs": 0,
+   "site_total": 4,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "orix.wd5.myworkdayjobs.com",
+    "tenant": "orix",
+    "site": "lument",
+    "name": "Orix"
+   },
+   "india_jobs": 0,
+   "site_total": 9,
+   "facet": false
+  }
+ ],
+ "Oversea-Chinese Banking": [],
  "PIMCO": [
   {
    "platform": "workday",
@@ -873,12 +1676,16 @@
    "site_total": 42
   }
  ],
+ "PartnerRe": [],
  "Partners Group": [],
  "Paychex": [],
  "Paysafe": [],
  "Plaid": [],
+ "Popular": [],
+ "Power Corporation of Canada": [],
  "Primerica": [],
  "Progressive": [],
+ "Promise": [],
  "Q2": [],
  "QBE Insurance": [
   {
@@ -932,6 +1739,7 @@
  "Reinsurance Group of America": [],
  "Remitly": [],
  "RenaissanceRe": [],
+ "Resona Holdings": [],
  "Robinhood": [
   {
    "platform": "greenhouse",
@@ -944,9 +1752,46 @@
   }
  ],
  "Rocket Companies": [],
+ "Royal & Sun Alliance": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "alliance.wd3.myworkdayjobs.com",
+    "tenant": "alliance",
+    "site": "nissanjobs",
+    "name": "Royal & Sun Alliance"
+   },
+   "india_jobs": 12,
+   "site_total": 318,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "alliance.wd3.myworkdayjobs.com",
+    "tenant": "alliance",
+    "site": "NissanPrivateExternal",
+    "name": "Royal & Sun Alliance"
+   },
+   "india_jobs": 8,
+   "site_total": 37,
+   "facet": true
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "alliance",
+    "name": "Royal & Sun Alliance"
+   },
+   "india_jobs": 0,
+   "site_total": 2
+  }
+ ],
+ "Royal Bank of Scotland": [],
  "Ryan Specialty": [],
  "SCOR": [],
  "SEB": [],
+ "SEB-Skand Enskilda": [],
  "SEI Investments": [
   {
    "platform": "greenhouse",
@@ -958,8 +1803,24 @@
    "site_total": 1
   }
  ],
+ "SLM": [],
+ "Sabanci Group": [],
+ "Safeco": [],
+ "Sampo": [],
+ "Sanpaolo IMI": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "imi",
+    "name": "Sanpaolo IMI"
+   },
+   "india_jobs": 0,
+   "site_total": 6
+  }
+ ],
  "Santander Consumer USA": [],
  "Sapiens": [],
+ "Sberbank of Russia": [],
  "Securian Financial Group": [],
  "Self Financial": [
   {
@@ -973,7 +1834,45 @@
   }
  ],
  "Shift4": [],
+ "Shinhan Financial": [],
+ "Simon Property Group": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "simon.wd1.myworkdayjobs.com",
+    "tenant": "simon",
+    "site": "Simon",
+    "name": "Simon Property Group"
+   },
+   "india_jobs": 0,
+   "site_total": 165,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "simon.wd1.myworkdayjobs.com",
+    "tenant": "simon",
+    "site": "TMLO",
+    "name": "Simon Property Group"
+   },
+   "india_jobs": 0,
+   "site_total": 1,
+   "facet": false
+  }
+ ],
  "Singapore Exchange": [],
+ "Skandia Insurance": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "insurance",
+    "name": "Skandia Insurance"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  }
+ ],
  "SoFi": [
   {
    "platform": "greenhouse",
@@ -985,6 +1884,30 @@
    "site_total": 61
   }
  ],
+ "Sompo Japan Insurance": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "insurance",
+    "name": "Sompo Japan Insurance"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "japan",
+    "name": "Sompo Japan Insurance"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "SouthTrust": [],
+ "Sovereign Bancorp": [],
+ "St George Bank": [],
+ "St Paul Companies": [],
  "St. James's Place": [
   {
    "platform": "greenhouse",
@@ -993,7 +1916,30 @@
     "name": "St. James's Place"
    },
    "india_jobs": 0,
-   "site_total": 16
+   "site_total": 13
+  }
+ ],
+ "Standard Bank Group": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "standardbankgroup",
+    "name": "Standard Bank Group"
+   },
+   "india_jobs": 0,
+   "site_total": 115
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "standard.wd1.myworkdayjobs.com",
+    "tenant": "standard",
+    "site": "Search",
+    "name": "Standard Bank Group"
+   },
+   "india_jobs": 0,
+   "site_total": 23,
+   "facet": false
   }
  ],
  "State Farm Insurance": [
@@ -1038,6 +1984,7 @@
    "site_total": 1
   }
  ],
+ "Sumitomo Trust & Banking": [],
  "Sun Life Financial": [
   {
    "platform": "lever",
@@ -1049,8 +1996,59 @@
    "site_total": 42
   }
  ],
+ "SunTrust Banks": [],
  "Suncorp": [],
+ "Suncorp-Metway": [],
+ "Svenska Handelsbanken": [],
  "Swedbank": [],
+ "Swiss Life Holding": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "swisslife.wd3.myworkdayjobs.com",
+    "tenant": "swisslife",
+    "site": "livit-ag-career-stellenboerse",
+    "name": "Swiss Life Holding"
+   },
+   "india_jobs": 0,
+   "site_total": 32,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "swisslife.wd3.myworkdayjobs.com",
+    "tenant": "swisslife",
+    "site": "Swiss_Life_International_Division_Career_Site",
+    "name": "Swiss Life Holding"
+   },
+   "india_jobs": 0,
+   "site_total": 28,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "swisslife.wd3.myworkdayjobs.com",
+    "tenant": "swisslife",
+    "site": "Swiss_Life_Division_France_Career_Site",
+    "name": "Swiss Life Holding"
+   },
+   "india_jobs": 0,
+   "site_total": 167,
+   "facet": false
+  },
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "life",
+    "name": "Swiss Life Holding"
+   },
+   "india_jobs": 0,
+   "site_total": 38
+  }
+ ],
+ "Synovus Financial": [],
  "TP ICAP": [
   {
    "platform": "smartrecruiters",
@@ -1063,6 +2061,7 @@
   }
  ],
  "TPG": [],
+ "Takefuji": [],
  "Talanx": [],
  "The Carlyle Group": [
   {
@@ -1104,12 +2103,69 @@
    "facet": true
   }
  ],
+ "Torchmark": [],
  "Tradeweb": [],
  "Travelers": [],
+ "Travelers Property Cas": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "travelers.wd5.myworkdayjobs.com",
+    "tenant": "travelers",
+    "site": "External",
+    "name": "Travelers Property Cas"
+   },
+   "india_jobs": 0,
+   "site_total": 375,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "travelers.wd5.myworkdayjobs.com",
+    "tenant": "travelers",
+    "site": "SimplyBusinesssExternal",
+    "name": "Travelers Property Cas"
+   },
+   "india_jobs": 0,
+   "site_total": 8,
+   "facet": false
+  }
+ ],
  "Truist": [],
+ "Turkiye Is Bankasi": [],
+ "UFJ Holdings": [],
+ "US Bancorp": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "us.wd103.myworkdayjobs.com",
+    "tenant": "us",
+    "site": "Tobii_Dynavox",
+    "name": "US Bancorp"
+   },
+   "india_jobs": 0,
+   "site_total": 28,
+   "facet": false
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "us",
+    "name": "US Bancorp"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "UniCredit": [],
+ "UniCredito Italiano": [],
+ "Unibanco Group": [],
+ "Union Planters": [],
+ "United Overseas Bank": [],
  "United Services Automobile Assn.": [],
  "Unum Group": [],
+ "UnumProvident": [],
  "Upstart": [
   {
    "platform": "greenhouse",
@@ -1124,6 +2180,8 @@
  "Vertafore": [],
  "Voya Financial": [],
  "WEX": [],
+ "Wachovia": [],
+ "Washington Mutual": [],
  "Wealthfront": [
   {
    "platform": "lever",
@@ -1136,6 +2194,33 @@
   }
  ],
  "Westpac": [],
+ "Westpac Banking Group": [],
+ "White Mountains Insurance": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "insurance",
+    "name": "White Mountains Insurance"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  }
+ ],
+ "Woori Finance Holdings": [],
+ "XL Capital": [
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "capital",
+    "name": "XL Capital"
+   },
+   "india_jobs": 0,
+   "site_total": 33
+  }
+ ],
+ "Yapi ve Kredi": [],
+ "Zions Bancorp": [],
+ "Zurich Financial Services": [],
  "Zywave": [],
  "eToro": [],
  "nCino": []

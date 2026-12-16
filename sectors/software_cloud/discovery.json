@@ -50,6 +50,21 @@
    "facet": true
   }
  ],
+ "Adobe Systems": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "adobe.wd5.myworkdayjobs.com",
+    "tenant": "adobe",
+    "site": "external_experienced",
+    "name": "Adobe Systems"
+   },
+   "india_jobs": 60,
+   "site_total": 282,
+   "facet": true
+  }
+ ],
+ "Affiliated Computer": [],
  "Agilysys": [
   {
    "platform": "greenhouse",
@@ -162,6 +177,7 @@
  "Automatic Data Processing": [],
  "Avalara": [],
  "Avaya": [],
+ "BEA Systems": [],
  "BMC Software": [],
  "Backbase": [],
  "Barracuda Networks": [],
@@ -192,6 +208,7 @@
   }
  ],
  "CSG Systems": [],
+ "CSK": [],
  "Canonical": [
   {
    "platform": "greenhouse",
@@ -214,6 +231,7 @@
    "site_total": 33
   }
  ],
+ "Cap Gemini Ernst & Young": [],
  "ChargePoint": [
   {
    "platform": "greenhouse",
@@ -255,6 +273,8 @@
    "site_total": 55
   }
  ],
+ "Computer Associates": [],
+ "Computer Sciences": [],
  "Confluent": [],
  "ConnectWise": [
   {
@@ -308,6 +328,7 @@
  ],
  "Cvent": [],
  "DAZN": [],
+ "DST Systems": [],
  "Dassault Systèmes": [],
  "Deepwatch": [],
  "Deliveroo": [
@@ -338,6 +359,7 @@
  ],
  "Duck Creek Technologies": [],
  "Dynatrace": [],
+ "Electronic Data Systems": [],
  "Ellucian": [],
  "Endurance International": [],
  "Entain": [
@@ -358,6 +380,7 @@
  "Fair Isaac": [],
  "Fareportal": [],
  "Fastenal": [],
+ "First Data": [],
  "Five9": [
   {
    "platform": "greenhouse",
@@ -787,6 +810,7 @@
   }
  ],
  "Pegasystems": [],
+ "PeopleSoft": [],
  "Perplexity AI": [],
  "Pitney Bowes": [
   {
@@ -971,6 +995,7 @@
   }
  ],
  "Shopify": [],
+ "Siebel Systems": [],
  "Sinch": [],
  "Skillsoft": [
   {
@@ -1045,6 +1070,8 @@
    "site_total": 26
   }
  ],
+ "SunGard Data Systems": [],
+ "Symantec": [],
  "SymphonyAI": [
   {
    "platform": "smartrecruiters",
@@ -1132,11 +1159,26 @@
    "site_total": 1
   }
  ],
+ "Unisys": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "unisys.wd5.myworkdayjobs.com",
+    "tenant": "unisys",
+    "site": "External",
+    "name": "Unisys"
+   },
+   "india_jobs": 76,
+   "site_total": 362,
+   "facet": true
+  }
+ ],
  "Unit4": [],
  "Veeam": [],
  "Veradigm": [],
  "Verint": [],
  "Veritas": [],
+ "Veritas Software": [],
  "WiseTech Global": [
   {
    "platform": "smartrecruiters",

@@ -1,4 +1,41 @@
 {
+ "Air Products & Chems": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "air",
+    "name": "Air Products & Chems"
+   },
+   "india_jobs": 0,
+   "site_total": 43
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "airproducts.wd5.myworkdayjobs.com",
+    "tenant": "airproducts",
+    "site": "AP0001",
+    "name": "Air Products & Chems"
+   },
+   "india_jobs": 2,
+   "site_total": 433,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "airproducts.wd5.myworkdayjobs.com",
+    "tenant": "airproducts",
+    "site": "AP0003",
+    "name": "Air Products & Chems"
+   },
+   "india_jobs": 0,
+   "site_total": 5,
+   "facet": false
+  }
+ ],
+ "Aire Liquide Group": [],
+ "Akzo Nobel Group": [],
  "AkzoNobel": [],
  "Albemarle": [
   {
@@ -55,6 +92,7 @@
   }
  ],
  "BASF": [],
+ "BOC Group": [],
  "Ball Corporation": [],
  "Berry Global": [
   {
@@ -109,6 +147,7 @@
    "facet": false
   }
  ],
+ "Ciba Specialty Chemicals": [],
  "Clariant": [],
  "Covestro": [
   {
@@ -150,6 +189,9 @@
    "facet": false
   }
  ],
+ "DSM": [],
+ "Dainippon Ink & Chems": [],
+ "Degussa": [],
  "Dow": [
   {
    "platform": "workday",
@@ -173,6 +215,32 @@
    },
    "india_jobs": 0,
    "site_total": 4,
+   "facet": false
+  }
+ ],
+ "Dow Chemical": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "dow.wd1.myworkdayjobs.com",
+    "tenant": "dow",
+    "site": "ExternalCareers",
+    "name": "Dow Chemical"
+   },
+   "india_jobs": 20,
+   "site_total": 205,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "dow.wd1.myworkdayjobs.com",
+    "tenant": "dow",
+    "site": "DiamondExternalCareers",
+    "name": "Dow Chemical"
+   },
+   "india_jobs": 0,
+   "site_total": 8,
    "facet": false
   }
  ],
@@ -214,7 +282,9 @@
    "facet": false
   }
  ],
+ "EI du Pont de Nemours": [],
  "Eastman Chemical": [],
+ "Engelhard": [],
  "Evonik": [
   {
    "platform": "workday",
@@ -241,6 +311,8 @@
    "facet": false
   }
  ],
+ "Formosa Chems & Fibre": [],
+ "Formosa Plastics": [],
  "H.B. Fuller": [
   {
    "platform": "workday",
@@ -255,6 +327,7 @@
    "facet": false
   }
  ],
+ "Hanwha Chemical": [],
  "Heidelberg Materials": [
   {
    "platform": "workday",
@@ -297,6 +370,7 @@
   }
  ],
  "INEOS": [],
+ "Imperial Chemical Industries": [],
  "International Flavors & Fragrances": [
   {
    "platform": "workday",
@@ -311,6 +385,7 @@
    "facet": true
   }
  ],
+ "International Flavors & Frags": [],
  "International Paper": [
   {
    "platform": "workday",
@@ -325,9 +400,24 @@
    "facet": false
   }
  ],
+ "JSR": [],
+ "KKPC-Korea Kumho": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "korea",
+    "name": "KKPC-Korea Kumho"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Kaneka": [],
  "Kuraray": [],
  "LG Chem": [],
+ "LG Corporation": [],
  "Lubrizol": [],
+ "Lyondell Chemical": [],
  "LyondellBasell": [],
  "Mitsubishi Chemical Group": [
   {
@@ -343,6 +433,7 @@
    "facet": true
   }
  ],
+ "Mitsui Chemicals": [],
  "Momentive": [
   {
    "platform": "workday",
@@ -357,6 +448,7 @@
    "facet": false
   }
  ],
+ "Monsanto": [],
  "Mosaic": [
   {
    "platform": "workday",
@@ -392,6 +484,10 @@
    "site_total": 3
   }
  ],
+ "NOVA Chemicals": [],
+ "Nan Ya Plastic": [],
+ "Nitto Denko": [],
+ "Nok": [],
  "Nouryon": [],
  "Novelis": [],
  "O-I Glass": [],
@@ -436,7 +532,11 @@
   }
  ],
  "PPG Industries": [],
+ "Potash of Saskatchewan": [],
+ "Praxair": [],
  "RPM International": [],
+ "Rhodia": [],
+ "Rohm and Haas": [],
  "SABIC": [],
  "SI Group": [
   {
@@ -499,12 +599,18 @@
   }
  ],
  "Shin-Etsu": [],
+ "Shin-Etsu Chemical": [],
+ "Showa Denko": [],
+ "Sigma-Aldrich": [],
  "Sika": [],
  "Solvay": [],
  "Sumitomo Chemical": [],
  "Syensqo": [],
  "Teijin": [],
  "Toray": [],
+ "Tosoh": [],
  "UBE": [],
- "Wacker Chemie": []
+ "UBE Industries": [],
+ "Wacker Chemie": [],
+ "mg technologies": []
 }

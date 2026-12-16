@@ -10,6 +10,7 @@
    "site_total": 67
   }
  ],
+ "AVA": [],
  "Abercrombie & Fitch": [],
  "Adidas": [],
  "Advance Auto Parts": [
@@ -26,11 +27,97 @@
    "facet": true
   }
  ],
+ "Aeon": [
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "aeon",
+    "name": "Aeon"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  }
+ ],
+ "Ahold": [],
  "Ahold Delhaize": [],
+ "Amazon.com": [],
  "American Eagle Outfitters": [],
+ "AutoNation": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "autonation.wd5.myworkdayjobs.com",
+    "tenant": "autonation",
+    "site": "Careers",
+    "name": "AutoNation"
+   },
+   "india_jobs": 0,
+   "site_total": 699,
+   "facet": false
+  }
+ ],
  "AutoZone": [],
+ "BJ`s Wholesale Club": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "bjswholesaleclub.wd1.myworkdayjobs.com",
+    "tenant": "bjswholesaleclub",
+    "site": "BJsCareers",
+    "name": "BJ`s Wholesale Club"
+   },
+   "india_jobs": 0,
+   "site_total": 897,
+   "facet": false
+  }
+ ],
+ "Barnes & Noble": [],
  "Bath & Body Works": [],
+ "Bed Bath & Beyond": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "beyond",
+    "name": "Bed Bath & Beyond"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "Best Buy": [],
+ "Big Food Group": [],
+ "Boots": [],
+ "Borders": [],
+ "CDW": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "cdw.wd5.myworkdayjobs.com",
+    "tenant": "cdw",
+    "site": "Careers",
+    "name": "CDW"
+   },
+   "india_jobs": 2,
+   "site_total": 194,
+   "facet": true
+  }
+ ],
+ "CVS": [],
+ "Canadian Tire": [],
+ "CarMax": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "carmax.wd1.myworkdayjobs.com",
+    "tenant": "carmax",
+    "site": "External",
+    "name": "CarMax"
+   },
+   "india_jobs": 0,
+   "site_total": 1179,
+   "facet": false
+  }
+ ],
  "Carrefour": [],
  "Carvana": [
   {
@@ -69,6 +156,45 @@
    "facet": false
   }
  ],
+ "Circuit City Stores": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "city.wd1.myworkdayjobs.com",
+    "tenant": "city",
+    "site": "CityUS",
+    "name": "Circuit City Stores"
+   },
+   "india_jobs": 0,
+   "site_total": 30,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "city.wd1.myworkdayjobs.com",
+    "tenant": "city",
+    "site": "CBES",
+    "name": "Circuit City Stores"
+   },
+   "india_jobs": 0,
+   "site_total": 14,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "city.wd1.myworkdayjobs.com",
+    "tenant": "city",
+    "site": "CFM",
+    "name": "Circuit City Stores"
+   },
+   "india_jobs": 0,
+   "site_total": 12,
+   "facet": false
+  }
+ ],
+ "Coles Myer": [],
  "Costco": [],
  "Costco Wholesale": [],
  "Coupang": [
@@ -83,7 +209,10 @@
   }
  ],
  "Currys": [],
+ "Daiei": [],
+ "Daimaru": [],
  "Decathlon": [],
+ "Delhaize Group": [],
  "Dick's Sporting Goods": [
   {
    "platform": "workday",
@@ -98,6 +227,18 @@
    "facet": false
   }
  ],
+ "Dillard`s": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "dillards",
+    "name": "Dillard`s"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Dixons Group": [],
  "Dollar General": [
   {
    "platform": "greenhouse",
@@ -110,6 +251,35 @@
   }
  ],
  "Dollar Tree": [],
+ "Dollar Tree Stores": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "dollartree.wd5.myworkdayjobs.com",
+    "tenant": "dollartree",
+    "site": "dollartreeus",
+    "name": "Dollar Tree Stores"
+   },
+   "india_jobs": 0,
+   "site_total": 18210,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "dollartree.wd5.myworkdayjobs.com",
+    "tenant": "dollartree",
+    "site": "dollartreeca",
+    "name": "Dollar Tree Stores"
+   },
+   "india_jobs": 0,
+   "site_total": 422,
+   "facet": false
+  }
+ ],
+ "EON-Edaran Otomobil": [],
+ "Empire": [],
+ "Esprit Holdings": [],
  "Etsy": [
   {
    "platform": "workday",
@@ -148,6 +318,8 @@
    "facet": false
   }
  ],
+ "Falabella": [],
+ "Family Dollar Stores": [],
  "Fast Retailing": [
   {
    "platform": "workday",
@@ -186,6 +358,40 @@
    "facet": false
   }
  ],
+ "Federated Dept Strs": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "dept",
+    "name": "Federated Dept Strs"
+   },
+   "india_jobs": 2,
+   "site_total": 191
+  }
+ ],
+ "Foot Locker": [],
+ "Franz Colruyt": [],
+ "GUS": [],
+ "Galeries Lafayette": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "galerieslafayette",
+    "name": "Galeries Lafayette"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "lafayette",
+    "name": "Galeries Lafayette"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "Gap": [
   {
    "platform": "workday",
@@ -221,6 +427,9 @@
    "site_total": 11
   }
  ],
+ "George Weston": [],
+ "Great A&P Tea": [],
+ "H & M Hennes & Mauritz": [],
  "H&M": [],
  "Home Depot": [
   {
@@ -250,6 +459,12 @@
  ],
  "IKEA": [],
  "Inditex": [],
+ "InterActiveCorp": [],
+ "Isetan": [],
+ "Ito-Yokado": [],
+ "Iwataya Department Store": [],
+ "J Sainsbury": [],
+ "JC Penney": [],
  "JD.com": [
   {
    "platform": "workday",
@@ -276,8 +491,14 @@
    "facet": false
   }
  ],
+ "Jardine Matheson": [],
+ "Jean Coutu Group": [],
+ "KarstadtQuelle": [],
  "Kering": [],
+ "Kesa Electricals": [],
+ "Kesko Group": [],
  "Kingfisher": [],
+ "Kmart Holding": [],
  "Kohl's": [],
  "Kroger": [],
  "LEGO": [
@@ -317,7 +538,23 @@
    "site_total": 4
   }
  ],
+ "Laurus": [],
  "Lidl": [],
+ "Limited Brands": [],
+ "Lowe`s Companies": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "lowes.wd5.myworkdayjobs.com",
+    "tenant": "lowes",
+    "site": "LWS_External_CS",
+    "name": "Lowe`s Companies"
+   },
+   "india_jobs": 14,
+   "site_total": 12509,
+   "facet": false
+  }
+ ],
  "Lowe’s": [
   {
    "platform": "workday",
@@ -344,6 +581,18 @@
    },
    "india_jobs": 0,
    "site_total": 3
+  }
+ ],
+ "Marui": [],
+ "May Dept Stores": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "dept",
+    "name": "May Dept Stores"
+   },
+   "india_jobs": 2,
+   "site_total": 191
   }
  ],
  "Metro AG": [
@@ -378,6 +627,33 @@
    "site_total": 4
   }
  ],
+ "Metro Cash and Carry South": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "metro",
+    "name": "Metro Cash and Carry South"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Michaels Stores": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "michaels.wd5.myworkdayjobs.com",
+    "tenant": "michaels",
+    "site": "External",
+    "name": "Michaels Stores"
+   },
+   "india_jobs": 0,
+   "site_total": 2000,
+   "facet": false
+  }
+ ],
+ "Mitsukoshi": [],
+ "Neiman Marcus Group": [],
  "Next plc": [],
  "Nike": [
   {
@@ -444,6 +720,10 @@
  ],
  "Otto Group": [],
  "Pandora": [],
+ "Performance Food": [],
+ "Petsmart": [],
+ "Pinault-Printemps-Redoute": [],
+ "RadioShack": [],
  "Rakuten": [
   {
    "platform": "workday",
@@ -482,6 +762,8 @@
    "facet": false
   }
  ],
+ "Rallye": [],
+ "Rent-A-Center": [],
  "Richemont": [
   {
    "platform": "workday",
@@ -508,6 +790,20 @@
    "facet": true
   }
  ],
+ "Rite Aid": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "riteaid.wd1.myworkdayjobs.com",
+    "tenant": "riteaid",
+    "site": "External",
+    "name": "Rite Aid"
+   },
+   "india_jobs": 0,
+   "site_total": 17,
+   "facet": false
+  }
+ ],
  "Ross Stores": [],
  "SHEIN": [
   {
@@ -520,8 +816,78 @@
    "site_total": 17
   }
  ],
+ "SPAR Handels": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "spar.wd103.myworkdayjobs.com",
+    "tenant": "spar",
+    "site": "SPAR_CareerNo_PNet",
+    "name": "SPAR Handels"
+   },
+   "india_jobs": 0,
+   "site_total": 8,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "spar.wd103.myworkdayjobs.com",
+    "tenant": "spar",
+    "site": "SPAR_Careers",
+    "name": "SPAR Handels"
+   },
+   "india_jobs": 0,
+   "site_total": 6,
+   "facet": false
+  }
+ ],
+ "Safeway": [],
+ "Safeway Plc": [],
  "Sainsbury's": [],
+ "Saks": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "saks.wd1.myworkdayjobs.com",
+    "tenant": "saks",
+    "site": "careers_at_saks",
+    "name": "Saks"
+   },
+   "india_jobs": 7,
+   "site_total": 642,
+   "facet": false
+  }
+ ],
+ "Sears Roebuck": [],
+ "Seiyu": [],
+ "Shinsegae": [],
+ "Shoppers Drug Mart": [],
+ "Signet Group": [],
+ "Somerfield": [],
+ "Sonic Automotive": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "sonicautomotive",
+    "name": "Sonic Automotive"
+   },
+   "india_jobs": 0,
+   "site_total": 312
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "sonic",
+    "name": "Sonic Automotive"
+   },
+   "india_jobs": 0,
+   "site_total": 12
+  }
+ ],
+ "Soriana": [],
  "Staples": [],
+ "Supervalu": [],
  "TJX": [
   {
    "platform": "workday",
@@ -548,6 +914,33 @@
    "facet": false
   }
  ],
+ "TJX Companies": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "tjx.wd1.myworkdayjobs.com",
+    "tenant": "tjx",
+    "site": "TJX_EXTERNAL",
+    "name": "TJX Companies"
+   },
+   "india_jobs": 4,
+   "site_total": 8502,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "tjx.wd1.myworkdayjobs.com",
+    "tenant": "tjx",
+    "site": "TJX_PRIVATE_POSTINGS",
+    "name": "TJX Companies"
+   },
+   "india_jobs": 0,
+   "site_total": 1538,
+   "facet": false
+  }
+ ],
+ "Takashimaya": [],
  "Target": [
   {
    "platform": "workday",
@@ -564,12 +957,43 @@
  ],
  "Temu": [],
  "Tesco": [],
+ "Tiffany": [],
+ "Tokyo Leasing": [],
+ "Toys R` Us": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "us.wd103.myworkdayjobs.com",
+    "tenant": "us",
+    "site": "Tobii_Dynavox",
+    "name": "Toys R` Us"
+   },
+   "india_jobs": 0,
+   "site_total": 28,
+   "facet": false
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "us",
+    "name": "Toys R` Us"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "Tractor Supply": [],
+ "Travis Perkins": [],
+ "UNY": [],
  "Ulta Beauty": [],
  "Uniqlo": [],
+ "United Auto Group": [],
  "Urban Outfitters": [],
+ "Vendex KBB": [],
  "Victoria's Secret": [],
  "Vistaprint": [],
+ "Wal-Mart Stores": [],
+ "Walgreen": [],
  "Walmart": [],
  "Wayfair": [
   {
@@ -582,6 +1006,7 @@
    "site_total": 1
   }
  ],
+ "Whole Foods Market": [],
  "Williams-Sonoma": [
   {
    "platform": "workday",
@@ -608,6 +1033,9 @@
    "facet": false
   }
  ],
+ "Winn-Dixie Stores": [],
+ "Wm Morrison Supermarkets": [],
+ "Yamada Denki": [],
  "Zalando": [
   {
    "platform": "workday",
