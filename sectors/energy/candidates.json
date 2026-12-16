@@ -1238,6 +1238,41 @@
    "name": "Origin Energy",
    "section": null,
    "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "American Electric Power",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Sempra",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "SSE",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Enphase",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Cheniere",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Valero",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Hess",
+   "section": null,
+   "subgroup": "sector_gap_check"
   }
  ],
  "configured_elsewhere": [

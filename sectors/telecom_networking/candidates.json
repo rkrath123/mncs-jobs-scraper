@@ -393,6 +393,36 @@
    "name": "Mobilcom",
    "section": null,
    "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Telia",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Iridium",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Synchronoss",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Rakuten Mobile",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Calix",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Adtran",
+   "section": null,
+   "subgroup": "sector_gap_check"
   }
  ],
  "configured_elsewhere": [

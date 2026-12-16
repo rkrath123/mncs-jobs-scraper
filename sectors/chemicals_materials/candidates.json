@@ -378,6 +378,26 @@
    "name": "Tosoh",
    "section": null,
    "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Axalta",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Wacker",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Ardagh",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Mohawk",
+   "section": null,
+   "subgroup": "sector_gap_check"
   }
  ],
  "configured_elsewhere": [

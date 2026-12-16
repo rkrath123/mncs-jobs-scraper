@@ -768,6 +768,31 @@
    "name": "Hirose Electric",
    "section": null,
    "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Skyworks",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Arm Holdings",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Nordic Semiconductor",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Bose",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Fujitsu",
+   "section": null,
+   "subgroup": "sector_gap_check"
   }
  ],
  "configured_elsewhere": [

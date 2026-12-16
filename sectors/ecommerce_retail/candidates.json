@@ -450,11 +450,6 @@
    "subgroup": "forbes2000_hsaur"
   },
   {
-   "name": "CDW",
-   "section": null,
-   "subgroup": "forbes2000_hsaur"
-  },
-  {
    "name": "Shinsegae",
    "section": null,
    "subgroup": "forbes2000_hsaur"
@@ -571,11 +566,6 @@
   },
   {
    "name": "Michaels Stores",
-   "section": null,
-   "subgroup": "forbes2000_hsaur"
-  },
-  {
-   "name": "Saks",
    "section": null,
    "subgroup": "forbes2000_hsaur"
   },
@@ -723,6 +713,36 @@
    "name": "Performance Food",
    "section": null,
    "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Instacart",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Mercado Libre",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Sea Limited",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "RH",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Sephora",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Petco",
+   "section": null,
+   "subgroup": "sector_gap_check"
   }
  ],
  "configured_elsewhere": [
@@ -820,6 +840,18 @@
    "name": "Advance Auto Parts",
    "section": null,
    "subgroup": "fortune1000",
+   "configured_in": "ecommerce_retail"
+  },
+  {
+   "name": "CDW",
+   "section": null,
+   "subgroup": "forbes2000_hsaur",
+   "configured_in": "ecommerce_retail"
+  },
+  {
+   "name": "Saks",
+   "section": null,
+   "subgroup": "forbes2000_hsaur",
    "configured_in": "ecommerce_retail"
   }
  ]

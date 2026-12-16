@@ -478,6 +478,11 @@
    "name": "Peabody Energy",
    "section": null,
    "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Vulcan Materials",
+   "section": null,
+   "subgroup": "sector_gap_check"
   }
  ],
  "configured_elsewhere": [

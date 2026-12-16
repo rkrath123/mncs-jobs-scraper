@@ -285,11 +285,6 @@
    "subgroup": "forbes2000_hsaur"
   },
   {
-   "name": "Dow Jones",
-   "section": null,
-   "subgroup": "forbes2000_hsaur"
-  },
-  {
    "name": "Shaw Communications",
    "section": null,
    "subgroup": "forbes2000_hsaur"
@@ -333,6 +328,46 @@
    "name": "Sogecable",
    "section": null,
    "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Sony Pictures",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Pinterest",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Reddit",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Comscore",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Universal Music",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "iHeartMedia",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "SiriusXM",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Fubo",
+   "section": null,
+   "subgroup": "sector_gap_check"
   }
  ],
  "configured_elsewhere": [
@@ -406,6 +441,12 @@
    "name": "Live Nation",
    "section": null,
    "subgroup": "fortune1000",
+   "configured_in": "media_entertainment"
+  },
+  {
+   "name": "Dow Jones",
+   "section": null,
+   "subgroup": "forbes2000_hsaur",
    "configured_in": "media_entertainment"
   }
  ]

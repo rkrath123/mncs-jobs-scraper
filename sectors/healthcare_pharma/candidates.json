@@ -713,6 +713,41 @@
    "name": "Bausch & Lomb",
    "section": null,
    "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Idexx",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Charles River",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Convatec",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Natera",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Sartorius",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "bioMerieux",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Samsung Biologics",
+   "section": null,
+   "subgroup": "sector_gap_check"
   }
  ],
  "configured_elsewhere": [

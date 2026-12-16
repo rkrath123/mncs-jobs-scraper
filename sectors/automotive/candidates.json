@@ -288,6 +288,31 @@
    "name": "China Motor",
    "section": null,
    "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Volkswagen",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Lear",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Hella",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Nexteer",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Gentex",
+   "section": null,
+   "subgroup": "sector_gap_check"
   }
  ],
  "configured_elsewhere": [

@@ -493,6 +493,41 @@
    "name": "Associated British Ports",
    "section": null,
    "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Ryder",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Penske",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "project44",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Descartes",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Kinaxis",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "BNSF",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Geotab",
+   "section": null,
+   "subgroup": "sector_gap_check"
   }
  ],
  "configured_elsewhere": [

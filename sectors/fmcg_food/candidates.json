@@ -585,11 +585,6 @@
    "subgroup": "forbes2000_hsaur"
   },
   {
-   "name": "Agfa-Gevaert",
-   "section": null,
-   "subgroup": "forbes2000_hsaur"
-  },
-  {
    "name": "RJ Reynolds Tobacco",
    "section": null,
    "subgroup": "forbes2000_hsaur"
@@ -813,6 +808,31 @@
    "name": "Universal",
    "section": null,
    "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Mondelez",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Imperial Brands",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Conagra",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Smucker",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Energizer",
+   "section": null,
+   "subgroup": "sector_gap_check"
   }
  ],
  "configured_elsewhere": [
@@ -976,6 +996,12 @@
    "name": "Bacardi",
    "section": null,
    "subgroup": "indian_companies_dataset",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "Agfa-Gevaert",
+   "section": null,
+   "subgroup": "forbes2000_hsaur",
    "configured_in": "fmcg_food"
   }
  ]

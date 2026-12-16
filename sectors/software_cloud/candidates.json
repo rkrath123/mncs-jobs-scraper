@@ -145,11 +145,6 @@
    "subgroup": "fortune1000"
   },
   {
-   "name": "GoDaddy",
-   "section": null,
-   "subgroup": "fortune1000"
-  },
-  {
    "name": "Lyft",
    "section": null,
    "subgroup": "fortune1000"
@@ -693,6 +688,171 @@
    "name": "Siebel Systems",
    "section": null,
    "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "SAS Institute",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Medallia",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Qualtrics",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "SurveyMonkey",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Coupa",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Blackline",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Vertex Inc",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Paycom",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Paylocity",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Dayforce",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Docker",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Boomi",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "TIBCO",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Appian",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "UiPath",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Automation Anywhere",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Celonis",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "OutSystems",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Palantir",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Airtable",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Notion",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Asana",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Monday.com",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Smartsheet",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Miro",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Figma",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Grammarly",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Verisign",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Squarespace",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Wix",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "BigCommerce",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Zuora",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Epic Systems",
+   "section": null,
+   "subgroup": "sector_gap_check"
   }
  ],
  "configured_elsewhere": [
@@ -896,6 +1056,12 @@
   },
   {
    "name": "HP",
+   "section": null,
+   "subgroup": "fortune1000",
+   "configured_in": "software_cloud"
+  },
+  {
+   "name": "GoDaddy",
    "section": null,
    "subgroup": "fortune1000",
    "configured_in": "software_cloud"

@@ -1923,6 +1923,91 @@
    "name": "Nipponkoa Insurance",
    "section": null,
    "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Discover Financial",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Ripple",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Nubank",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "MoneyGram",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "PNC",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Fifth Third",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Equitable",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Unum",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Manulife",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Great-West Lifeco",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Santander",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "BBVA",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Handelsbanken",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "BMO",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "DWS",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Nuveen",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Carlyle",
+   "section": null,
+   "subgroup": "sector_gap_check"
   }
  ],
  "configured_elsewhere": [
