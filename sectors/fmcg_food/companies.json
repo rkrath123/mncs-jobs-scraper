@@ -96,6 +96,12 @@
    "tenant": "churchdwight",
    "site": "chdcareers",
    "name": "Church & Dwight"
+  },
+  {
+   "name": "AB InBev",
+   "host": "abinbev.wd1.myworkdayjobs.com",
+   "tenant": "abinbev",
+   "site": "IND"
   }
  ],
  "smartrecruiters": [
