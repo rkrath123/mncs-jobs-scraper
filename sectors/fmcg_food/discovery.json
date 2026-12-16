@@ -55,6 +55,7 @@
  "Altria": [],
  "AmBev": [],
  "Amway": [],
+ "Andersons": [],
  "Anheuser-Busch Companies": [],
  "Anheuser-Busch InBev": [
   {
@@ -210,9 +211,36 @@
   }
  ],
  "Bunge": [],
+ "CHS": [],
  "CJ Corp": [],
  "CSM": [],
  "Cadbury Schweppes": [],
+ "Cal-Maine Foods": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "maine.wd5.myworkdayjobs.com",
+    "tenant": "maine",
+    "site": "Judicial",
+    "name": "Cal-Maine Foods"
+   },
+   "india_jobs": 0,
+   "site_total": 17,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "maine.wd5.myworkdayjobs.com",
+    "tenant": "maine",
+    "site": "Executive",
+    "name": "Cal-Maine Foods"
+   },
+   "india_jobs": 0,
+   "site_total": 255,
+   "facet": false
+  }
+ ],
  "Campbell": [
   {
    "platform": "workday",
@@ -243,6 +271,7 @@
  ],
  "Cargill": [],
  "Carlsberg": [],
+ "Central Garden & Pet": [],
  "Christian Dior": [],
  "Church & Dwight": [
   {
@@ -311,6 +340,7 @@
  "Coach": [],
  "Coca-Cola": [],
  "Coca-Cola Amatil": [],
+ "Coca-Cola Consolidated": [],
  "Coca-Cola Enterprises": [],
  "Coca-Cola Femsa": [
   {
@@ -366,10 +396,37 @@
   }
  ],
  "Constellation Brands": [],
+ "Corteva": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "corteva.wd5.myworkdayjobs.com",
+    "tenant": "corteva",
+    "site": "CTP",
+    "name": "Corteva"
+   },
+   "india_jobs": 0,
+   "site_total": 12,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "corteva.wd5.myworkdayjobs.com",
+    "tenant": "corteva",
+    "site": "Corteva",
+    "name": "Corteva"
+   },
+   "india_jobs": 2,
+   "site_total": 43,
+   "facet": true
+  }
+ ],
  "Costa Coffee": [],
  "Coty": [],
  "Danisco": [],
  "Danone": [],
+ "Darling Ingredients": [],
  "Dean Foods": [],
  "Del Monte Foods": [],
  "Diageo": [
@@ -427,6 +484,7 @@
  ],
  "Ferrero": [],
  "Firmenich": [],
+ "Flowers Foods": [],
  "Fonterra": [],
  "Forever Living": [],
  "Foster`s Group": [],
@@ -803,6 +861,41 @@
    "site_total": 1
   }
  ],
+ "Land O'Lakes": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "landolakes.wd1.myworkdayjobs.com",
+    "tenant": "landolakes",
+    "site": "LandOLakes",
+    "name": "Land O'Lakes"
+   },
+   "india_jobs": 0,
+   "site_total": 149,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "landolakes.wd1.myworkdayjobs.com",
+    "tenant": "landolakes",
+    "site": "Stealth",
+    "name": "Land O'Lakes"
+   },
+   "india_jobs": 0,
+   "site_total": 4,
+   "facet": false
+  },
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "landolakes",
+    "name": "Land O'Lakes"
+   },
+   "india_jobs": 0,
+   "site_total": 3
+  }
+ ],
  "Liz Claiborne": [],
  "Louis Dreyfus Company": [
   {
@@ -861,8 +954,23 @@
  "McCormick & Co": [],
  "McDonald’s": [],
  "Meiji Dairies": [],
+ "MillerKnoll": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "millerknoll.wd1.myworkdayjobs.com",
+    "tenant": "millerknoll",
+    "site": "MillerKnoll",
+    "name": "MillerKnoll"
+   },
+   "india_jobs": 24,
+   "site_total": 184,
+   "facet": true
+  }
+ ],
  "Molson": [],
  "Molson Coors": [],
+ "Molson Coors Beverage": [],
  "Mondelez": [],
  "Mondelez International": [],
  "Monster Beverage": [],
@@ -923,6 +1031,17 @@
  "Philip Morris International": [],
  "Pizza Hut": [],
  "Polo Ralph Lauren": [],
+ "Post Holdings": [
+  {
+   "platform": "ashby",
+   "config": {
+    "board": "post",
+    "name": "Post Holdings"
+   },
+   "india_jobs": 0,
+   "site_total": 4
+  }
+ ],
  "Procter & Gamble": [],
  "RJ Reynolds Tobacco": [],
  "Reckitt": [],
@@ -973,6 +1092,7 @@
    "facet": false
   }
  ],
+ "Seaboard": [],
  "Shake Shack": [
   {
    "platform": "workday",
@@ -1038,6 +1158,7 @@
   }
  ],
  "Snow Brand Milk": [],
+ "Spectrum Brands Holdings": [],
  "Starbucks": [],
  "Subway": [],
  "Sudzucker": [],
@@ -1072,6 +1193,17 @@
   }
  ],
  "Tate & Lyle": [],
+ "Tempur Sealy International": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "tempur-sealy",
+    "name": "Tempur Sealy International"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "Tiger Brands": [
   {
    "platform": "workday",
@@ -1087,6 +1219,20 @@
   }
  ],
  "Toray Industries": [],
+ "TreeHouse Foods": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "treehouse.wd1.myworkdayjobs.com",
+    "tenant": "treehouse",
+    "site": "TreeHouseCareers",
+    "name": "TreeHouse Foods"
+   },
+   "india_jobs": 0,
+   "site_total": 206,
+   "facet": false
+  }
+ ],
  "Tyson Foods": [
   {
    "platform": "workday",

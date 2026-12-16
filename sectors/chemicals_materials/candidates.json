@@ -380,11 +380,6 @@
    "subgroup": "forbes2000_hsaur"
   },
   {
-   "name": "Axalta",
-   "section": null,
-   "subgroup": "sector_gap_check"
-  },
-  {
    "name": "Wacker",
    "section": null,
    "subgroup": "sector_gap_check"
@@ -398,6 +393,46 @@
    "name": "Mohawk",
    "section": null,
    "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Air Products & Chemicals",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Olin",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "CF Industries Holdings",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Scotts Miracle-Gro",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Avient",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "NewMarket",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Valvoline",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Mativ Holdings",
+   "section": null,
+   "subgroup": "fortune1000_2024"
   }
  ],
  "configured_elsewhere": [
@@ -531,6 +566,12 @@
    "name": "Momentive",
    "section": null,
    "subgroup": "indian_companies_dataset",
+   "configured_in": "chemicals_materials"
+  },
+  {
+   "name": "Axalta",
+   "section": null,
+   "subgroup": "sector_gap_check",
    "configured_in": "chemicals_materials"
   }
  ]

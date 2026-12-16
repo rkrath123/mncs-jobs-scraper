@@ -12,12 +12,74 @@
  ],
  "Autogrill": [],
  "Best Western": [],
+ "Bloomin' Brands": [],
+ "Boyd Gaming": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "boydgaming",
+    "name": "Boyd Gaming"
+   },
+   "india_jobs": 0,
+   "site_total": 801
+  }
+ ],
  "Brinker International": [],
  "Caesars Entertainment": [],
  "Carnival Corporation": [],
  "Cendant": [],
+ "Cheesecake Factory": [
+  {
+   "platform": "ashby",
+   "config": {
+    "board": "factory",
+    "name": "Cheesecake Factory"
+   },
+   "india_jobs": 0,
+   "site_total": 80
+  }
+ ],
  "Choice Hotels": [],
+ "Cracker Barrel Old Country Store": [],
  "Darden Restaurants": [],
+ "DraftKings": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "draftkings.wd1.myworkdayjobs.com",
+    "tenant": "draftkings",
+    "site": "DraftKings",
+    "name": "DraftKings"
+   },
+   "india_jobs": 0,
+   "site_total": 56,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "draftkings.wd1.myworkdayjobs.com",
+    "tenant": "draftkings",
+    "site": "Campus_Career_Portal",
+    "name": "DraftKings"
+   },
+   "india_jobs": 0,
+   "site_total": 9,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "draftkings.wd1.myworkdayjobs.com",
+    "tenant": "draftkings",
+    "site": "Employee_Referral_Portal",
+    "name": "DraftKings"
+   },
+   "india_jobs": 0,
+   "site_total": 60,
+   "facet": false
+  }
+ ],
  "Enterprise Inns": [],
  "Four Seasons": [
   {
@@ -58,7 +120,32 @@
  "Genting": [],
  "Harrah`s Entertain": [],
  "Hilton": [],
+ "Hilton Grand Vacations": [
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "grand",
+    "name": "Hilton Grand Vacations"
+   },
+   "india_jobs": 0,
+   "site_total": 7
+  }
+ ],
  "Hilton Hotels": [],
+ "Hilton Worldwide Holdings": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "worldwide.wd1.myworkdayjobs.com",
+    "tenant": "worldwide",
+    "site": "External",
+    "name": "Hilton Worldwide Holdings"
+   },
+   "india_jobs": 46,
+   "site_total": 244,
+   "facet": true
+  }
+ ],
  "Hyatt": [],
  "Hyatt Hotels": [
   {
@@ -75,7 +162,68 @@
  "InterContinental Hotels": [],
  "International Game Technology": [],
  "Kangwon Land": [],
+ "Las Vegas Sands": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "sands.wd1.myworkdayjobs.com",
+    "tenant": "sands",
+    "site": "sands_careers",
+    "name": "Las Vegas Sands"
+   },
+   "india_jobs": 0,
+   "site_total": 28,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "sands.wd1.myworkdayjobs.com",
+    "tenant": "sands",
+    "site": "referral_sands_careers",
+    "name": "Las Vegas Sands"
+   },
+   "india_jobs": 0,
+   "site_total": 1,
+   "facet": false
+  }
+ ],
  "MGM Mirage": [],
+ "MGM Resorts International": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "mgmresorts.wd5.myworkdayjobs.com",
+    "tenant": "mgmresorts",
+    "site": "MGMCareers",
+    "name": "MGM Resorts International"
+   },
+   "india_jobs": 0,
+   "site_total": 501,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "mgmresorts.wd5.myworkdayjobs.com",
+    "tenant": "mgmresorts",
+    "site": "PrivateTeamsters",
+    "name": "MGM Resorts International"
+   },
+   "india_jobs": 0,
+   "site_total": 4,
+   "facet": false
+  },
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "mgmresortsinternational",
+    "name": "MGM Resorts International"
+   },
+   "india_jobs": 0,
+   "site_total": 5
+  }
+ ],
  "Mandalay Resort Group": [],
  "Mandarin Oriental": [
   {
@@ -116,6 +264,20 @@
   }
  ],
  "Marriott International": [],
+ "Marriott Vacations Worldwide": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "worldwide.wd1.myworkdayjobs.com",
+    "tenant": "worldwide",
+    "site": "External",
+    "name": "Marriott Vacations Worldwide"
+   },
+   "india_jobs": 46,
+   "site_total": 244,
+   "facet": true
+  }
+ ],
  "Meliá Hotels International": [],
  "Minor Hotels": [
   {
@@ -135,6 +297,18 @@
  "MyTravel Group": [],
  "OPAP": [],
  "Outback Steakhouse": [],
+ "PENN Entertainment": [],
+ "Peloton Interactive": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "peloton",
+    "name": "Peloton Interactive"
+   },
+   "india_jobs": 0,
+   "site_total": 50
+  }
+ ],
  "Punch Taverns": [],
  "Radisson Hotel Group": [],
  "Rank Group": [],
@@ -176,8 +350,50 @@
  ],
  "Starwood Hotels": [],
  "TabCorp Holdings": [],
+ "Texas Roadhouse": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "texasroadhouse.wd12.myworkdayjobs.com",
+    "tenant": "texasroadhouse",
+    "site": "externaljobboard",
+    "name": "Texas Roadhouse"
+   },
+   "india_jobs": 0,
+   "site_total": 6308,
+   "facet": false
+  }
+ ],
+ "Topgolf Callaway Brands": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "topgolf.wd501.myworkdayjobs.com",
+    "tenant": "topgolf",
+    "site": "TopgolfCareers",
+    "name": "Topgolf Callaway Brands"
+   },
+   "india_jobs": 0,
+   "site_total": 634,
+   "facet": false
+  }
+ ],
+ "Travel + Leisure": [],
+ "Vail Resorts": [],
  "Wendy`s International": [],
  "Whitbread Holdings": [],
  "William Hill Org": [],
- "Wyndham Hotels & Resorts": []
+ "Wyndham Hotels & Resorts": [],
+ "Wynn Resorts": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "wynnresorts",
+    "name": "Wynn Resorts"
+   },
+   "india_jobs": 0,
+   "site_total": 146
+  }
+ ],
+ "Yum China Holdings": []
 }

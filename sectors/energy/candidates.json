@@ -1273,6 +1273,286 @@
    "name": "Hess",
    "section": null,
    "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Exxon Mobil",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Enterprise Products Partners",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Plains GP Holdings",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "PBF Energy",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "HF Sinclair",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "NRG Energy",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Cheniere Energy",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Delek US Holdings",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Targa Resources",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Vistra",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Eversource Energy",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Public Service Enterprise Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Williams",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Ovintiv",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "UGI",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "WEC Energy Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Continental Resources",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "NGL Energy Partners",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Diamondback Energy",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Par Pacific Holdings",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "APA",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "EnLink Midstream",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Southwestern Energy",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Coterra Energy",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Evergy",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Southwest Gas Holdings",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Liberty Energy",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Pinnacle West Capital",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Antero Resources",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Atmos Energy",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "American Water Works",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Calumet",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Patterson-UTI Energy",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "CrossAmerica Partners",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Chord Energy",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Hawaiian Electric Industries",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Civitas Resources",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Alpha Metallurgical Resources",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "CNX Resources",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Range Resources",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Green Plains",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Vertex Energy",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Genesis Energy",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Arch Resources",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Permian Resources",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Western Midstream Partners",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Portland General Electric",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Helmerich & Payne",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Matador Resources",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "California Resources",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Adams Resources & Energy",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Spire",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "ProFrac Holding",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Consol Energy",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Alliance Resource Partners",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Talen Energy",
+   "section": null,
+   "subgroup": "fortune1000_2024"
   }
  ],
  "configured_elsewhere": [

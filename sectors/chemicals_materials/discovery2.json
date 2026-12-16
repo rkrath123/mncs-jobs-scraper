@@ -1,4 +1,12 @@
 {
+ "Air Products & Chemicals": {
+  "hosts": [
+   "www.airproductschemicals.com",
+   "airproductschemicals.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Air Products & Chems": {
   "hosts": [],
   "results": [],
@@ -104,6 +112,15 @@
   "results": [],
   "unsupported": []
  },
+ "Avient": {
+  "hosts": [
+   "jobs.avient.com",
+   "www.avient.com",
+   "avient.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Axalta": {
   "hosts": [
    "careers.axalta.com",
@@ -150,6 +167,29 @@
    "berry.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "CF Industries Holdings": {
+  "hosts": [
+   "careers.cfindustries.com",
+   "www.cfindustries.com",
+   "cfindustries.com",
+   "cf-industries.com",
+   "www.cfindustriesholdings.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "CF Industries Holdings",
+     "host": "cfindustries.wd1.myworkdayjobs.com",
+     "tenant": "cfindustries",
+     "site": "careers"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.cfindustries.com"
+   }
+  ],
   "unsupported": []
  },
  "CRH": {
@@ -542,6 +582,23 @@
   "results": [],
   "unsupported": []
  },
+ "Mativ Holdings": {
+  "hosts": [
+   "careers.mativ.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Mativ Holdings",
+     "host": "careers.mativ.com"
+    },
+    "india_jobs": 1,
+    "found_on": "careers.mativ.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Mitsui Chemicals": {
   "hosts": [
    "www.mitsuichemicals.com",
@@ -618,6 +675,14 @@
   "results": [],
   "unsupported": []
  },
+ "NewMarket": {
+  "hosts": [
+   "www.newmarket.com",
+   "newmarket.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Nitto Denko": {
   "hosts": [
    "www.nittodenko.com",
@@ -673,6 +738,16 @@
   ],
   "results": [],
   "unsupported": []
+ },
+ "Olin": {
+  "hosts": [
+   "www.olin.com",
+   "olin.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "taleo"
+  ]
  },
  "Owens Corning": {
   "hosts": [
@@ -833,6 +908,29 @@
     },
     "india_jobs": 0,
     "found_on": "jobs.sasol.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Scotts Miracle-Gro": {
+  "hosts": [
+   "www.scottsmiraclegro.com",
+   "scottsmiraclegro.com",
+   "careers.scotts.com",
+   "www.scotts.com",
+   "scotts.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Scotts Miracle-Gro",
+     "host": "scottsmiraclegro.wd5.myworkdayjobs.com",
+     "tenant": "scottsmiraclegro",
+     "site": "SMGExternal"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.scotts.com"
    }
   ],
   "unsupported": []
@@ -998,6 +1096,15 @@
  },
  "UBE Industries": {
   "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Valvoline": {
+  "hosts": [
+   "jobs.valvoline.com",
+   "www.valvoline.com",
+   "valvoline.com"
+  ],
   "results": [],
   "unsupported": []
  },

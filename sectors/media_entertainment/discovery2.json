@@ -1,4 +1,32 @@
 {
+ "AMC Entertainment Holdings": {
+  "hosts": [
+   "www.amcentertainment.com",
+   "amcentertainment.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "AMC Networks": {
+  "hosts": [
+   "www.amcnetworks.com",
+   "amcnetworks.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "AMC Networks",
+     "host": "amcn.wd5.myworkdayjobs.com",
+     "tenant": "amcn",
+     "site": "amcnetworks"
+    },
+    "india_jobs": 0,
+    "found_on": "www.amcnetworks.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Axel Springer": {
   "hosts": [
    "www.axelspringer.com",
@@ -62,6 +90,27 @@
    "central.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Cinemark Holdings": {
+  "hosts": [
+   "careers.cinemark.com",
+   "www.cinemark.com",
+   "cinemark.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Cinemark Holdings",
+     "host": "cinemark.wd1.myworkdayjobs.com",
+     "tenant": "cinemark",
+     "site": "cinemark"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.cinemark.com"
+   }
+  ],
   "unsupported": []
  },
  "Clear Channel Communications": {
@@ -243,6 +292,15 @@
   "results": [],
   "unsupported": []
  },
+ "Endeavor Group Holdings": {
+  "hosts": [
+   "www.endeavor.com",
+   "endeavor.com",
+   "endeavorgroupholdings.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Fubo": {
   "hosts": [
    "careers.fubo.com",
@@ -278,6 +336,17 @@
    "gettyimages.com",
    "www.getty-images.com",
    "getty-images.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Gray Television": {
+  "hosts": [
+   "www.graytelevision.com",
+   "graytelevision.com",
+   "careers.gray-television.com",
+   "jobs.gray-television.com",
+   "www.gray-television.com"
   ],
   "results": [],
   "unsupported": []
@@ -367,6 +436,26 @@
     },
     "india_jobs": 2,
     "found_on": "www.livenation.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Live Nation Entertainment": {
+  "hosts": [
+   "careers.livenationentertainment.com",
+   "www.livenationentertainment.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Live Nation Entertainment",
+     "host": "livenation.wd503.myworkdayjobs.com",
+     "tenant": "livenation",
+     "site": "LNExternalSite"
+    },
+    "india_jobs": 2,
+    "found_on": "www.livenationentertainment.com"
    }
   ],
   "unsupported": []
@@ -471,6 +560,17 @@
   "results": [],
   "unsupported": []
  },
+ "Nexstar Media Group": {
+  "hosts": [
+   "careers.nexstarmedia.com",
+   "jobs.nexstarmedia.com",
+   "www.nexstarmedia.com",
+   "nexstarmedia.com",
+   "nexstar-media.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Nippon TV Network": {
   "hosts": [
    "www.nippon.com",
@@ -516,6 +616,27 @@
   ],
   "unsupported": []
  },
+ "Paramount Global": {
+  "hosts": [
+   "www.paramountglobal.com",
+   "paramountglobal.com",
+   "www.paramount-global.com",
+   "paramount-global.com",
+   "careers.paramount.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Paramount Global",
+     "host": "careers.paramount.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.paramount.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Pinterest": {
   "hosts": [
    "careers.pinterest.com",
@@ -543,6 +664,17 @@
     "found_on": "www.pixar.com"
    }
   ],
+  "unsupported": []
+ },
+ "Playtika Holding": {
+  "hosts": [
+   "careers.playtikaholding.com",
+   "jobs.playtikaholding.com",
+   "www.playtikaholding.com",
+   "playtikaholding.com",
+   "www.playtika.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Publicis Groupe": {
@@ -668,6 +800,14 @@
   ],
   "unsupported": []
  },
+ "Sinclair": {
+  "hosts": [
+   "www.sinclair.com",
+   "sinclair.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Singapore Press": {
   "hosts": [
    "careers.singaporepress.com",
@@ -726,6 +866,33 @@
    "www.sony-pictures.com",
    "sony-pictures.com",
    "careers.sony.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "TEGNA": {
+  "hosts": [
+   "www.tegna.com",
+   "tegna.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Take-Two Interactive Software": {
+  "hosts": [
+   "careers.taketwointeractivesoftware.com",
+   "jobs.taketwointeractivesoftware.com",
+   "www.taketwointeractivesoftware.com",
+   "taketwointeractivesoftware.com",
+   "careers.take.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "TelevisaUnivision": {
+  "hosts": [
+   "www.televisaunivision.com",
+   "televisaunivision.com"
   ],
   "results": [],
   "unsupported": []

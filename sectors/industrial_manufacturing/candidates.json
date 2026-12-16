@@ -95,11 +95,6 @@
    "subgroup": "fortune1000"
   },
   {
-   "name": "Nordson",
-   "section": null,
-   "subgroup": "fortune1000"
-  },
-  {
    "name": "Belden",
    "section": null,
    "subgroup": "fortune1000"
@@ -461,11 +456,6 @@
   },
   {
    "name": "Husqvarna",
-   "section": null,
-   "subgroup": "indian_companies_dataset"
-  },
-  {
-   "name": "Electrolux",
    "section": null,
    "subgroup": "indian_companies_dataset"
   },
@@ -890,11 +880,6 @@
    "subgroup": "sector_gap_check"
   },
   {
-   "name": "Generac",
-   "section": null,
-   "subgroup": "sector_gap_check"
-  },
-  {
    "name": "IDEX",
    "section": null,
    "subgroup": "sector_gap_check"
@@ -925,9 +910,49 @@
    "subgroup": "sector_gap_check"
   },
   {
-   "name": "ESAB",
+   "name": "Honeywell International",
    "section": null,
-   "subgroup": "sector_gap_check"
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Otis Worldwide",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Westinghouse Air Brake Technologies",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Lennox International",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Hyster-Yale",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "A.O. Smith",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Atkore",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Mueller Industries",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Encore Wire",
+   "section": null,
+   "subgroup": "fortune1000_2024"
   }
  ],
  "configured_elsewhere": [
@@ -1124,6 +1149,12 @@
    "configured_in": "industrial_manufacturing"
   },
   {
+   "name": "Nordson",
+   "section": null,
+   "subgroup": "fortune1000",
+   "configured_in": "industrial_manufacturing"
+  },
+  {
    "name": "Terex",
    "section": null,
    "subgroup": "fortune1000",
@@ -1226,6 +1257,12 @@
    "configured_in": "industrial_manufacturing"
   },
   {
+   "name": "Electrolux",
+   "section": null,
+   "subgroup": "indian_companies_dataset",
+   "configured_in": "industrial_manufacturing"
+  },
+  {
    "name": "Signify",
    "section": null,
    "subgroup": "indian_companies_dataset",
@@ -1241,6 +1278,24 @@
    "name": "Smiths Group",
    "section": null,
    "subgroup": "forbes2000_hsaur",
+   "configured_in": "industrial_manufacturing"
+  },
+  {
+   "name": "Generac",
+   "section": null,
+   "subgroup": "sector_gap_check",
+   "configured_in": "industrial_manufacturing"
+  },
+  {
+   "name": "ESAB",
+   "section": null,
+   "subgroup": "sector_gap_check",
+   "configured_in": "industrial_manufacturing"
+  },
+  {
+   "name": "Chart Industries",
+   "section": null,
+   "subgroup": "fortune1000_2024",
    "configured_in": "industrial_manufacturing"
   }
  ]

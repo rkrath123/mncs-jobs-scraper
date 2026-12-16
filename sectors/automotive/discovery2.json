@@ -106,6 +106,17 @@
   "results": [],
   "unsupported": []
  },
+ "Cooper-Standard Holdings": {
+  "hosts": [
+   "careers.cooperstandard.com",
+   "www.cooperstandard.com",
+   "cooperstandard.com",
+   "www.cooper.com",
+   "cooper.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Daimler Truck": {
   "hosts": [
    "jobs.daimlertruck.com",
@@ -283,6 +294,25 @@
   ],
   "unsupported": []
  },
+ "Goodyear Tire & Rubber": {
+  "hosts": [
+   "careers.goodyear.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Goodyear Tire & Rubber",
+     "host": "goodyear.wd1.myworkdayjobs.com",
+     "tenant": "goodyear",
+     "site": "GoodyearCareers"
+    },
+    "india_jobs": 5,
+    "found_on": "careers.goodyear.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Harley-Davidson": {
   "hosts": [
    "jobs.harley-davidson.com",
@@ -433,6 +463,17 @@
  },
  "Kia": {
   "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "LCI Industries": {
+  "hosts": [
+   "careers.lciindustries.com",
+   "jobs.lciindustries.com",
+   "www.lciindustries.com",
+   "lciindustries.com",
+   "careers.lci-industries.com"
+  ],
   "results": [],
   "unsupported": []
  },
@@ -660,6 +701,17 @@
    "icims"
   ]
  },
+ "Patrick Industries": {
+  "hosts": [
+   "careers.patrickindustries.com",
+   "jobs.patrickindustries.com",
+   "www.patrickindustries.com",
+   "patrickindustries.com",
+   "patrick-industries.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Peugeot Groupe": {
   "hosts": [
    "www.peugeotgroupe.com",
@@ -680,6 +732,26 @@
   "results": [],
   "unsupported": []
  },
+ "REV Group": {
+  "hosts": [
+   "careers.revgroup.com",
+   "www.revgroup.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "REV Group",
+     "host": "terex.wd1.myworkdayjobs.com",
+     "tenant": "terex",
+     "site": "terexcareers"
+    },
+    "india_jobs": 2,
+    "found_on": "www.revgroup.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Renault": {
   "hosts": [
    "www.renault.com",
@@ -687,6 +759,29 @@
   ],
   "results": [],
   "unsupported": []
+ },
+ "Rivian Automotive": {
+  "hosts": [
+   "www.rivianautomotive.com",
+   "rivianautomotive.com",
+   "careers.rivian.com",
+   "www.rivian.com",
+   "rivian.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "Rivian Automotive",
+     "host": "careers.rivian.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.rivian.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
  },
  "Scania": {
   "hosts": [
@@ -794,6 +889,16 @@
   "results": [],
   "unsupported": []
  },
+ "Thor Industries": {
+  "hosts": [
+   "www.thorindustries.com",
+   "thorindustries.com",
+   "www.thor.com",
+   "thor.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Toyota": {
   "hosts": [
    "careers.toyota.com",
@@ -874,6 +979,27 @@
     "found_on": "jobs.volvocars.com"
    }
   ],
+  "unsupported": []
+ },
+ "Wabash National": {
+  "hosts": [
+   "www.wabashnational.com",
+   "wabashnational.com",
+   "www.wabash.com",
+   "wabash.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Winnebago Industries": {
+  "hosts": [
+   "careers.winnebagoindustries.com",
+   "jobs.winnebagoindustries.com",
+   "www.winnebagoindustries.com",
+   "winnebagoindustries.com",
+   "www.winnebago-industries.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Yamaha Motor": {

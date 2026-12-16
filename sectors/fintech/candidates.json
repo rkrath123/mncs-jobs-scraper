@@ -480,11 +480,6 @@
    "subgroup": "financial_services_value_today"
   },
   {
-   "name": "LPL Financial",
-   "section": null,
-   "subgroup": "financial_services_value_today"
-  },
-  {
    "name": "Regions Financial",
    "section": null,
    "subgroup": "financial_services_value_today"
@@ -2008,6 +2003,131 @@
    "name": "Carlyle",
    "section": null,
    "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Liberty Mutual Insurance Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "USAA",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Truist Financial",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Hartford Financial Services Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "American Family Insurance Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Guardian Life Ins. Co. of America",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Ameriprise Financial",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Markel Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Farmers Insurance Exchange",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Western & Southern Financial Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Mutual of Omaha",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Raymond James Financial",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Auto-Owners Insurance",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Citizens Financial Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "W.R. Berkley",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Erie Insurance Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Arthur J. Gallagher",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Thrivent Financial for Lutherans",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "American Financial Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Genworth Financial",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Jefferies Financial Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Crown Castle",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Welltower",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Hanover Insurance Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Anywhere Real Estate",
+   "section": null,
+   "subgroup": "fortune1000_2024"
   }
  ],
  "configured_elsewhere": [
@@ -2444,6 +2564,12 @@
    "configured_in": "fintech"
   },
   {
+   "name": "LPL Financial",
+   "section": null,
+   "subgroup": "financial_services_value_today",
+   "configured_in": "fintech"
+  },
+  {
    "name": "AllianceBernstein",
    "section": null,
    "subgroup": "financial_services_value_today",
@@ -2465,6 +2591,12 @@
    "name": "Flywire",
    "section": null,
    "subgroup": "financial_services_value_today",
+   "configured_in": "fintech"
+  },
+  {
+   "name": "First American Financial",
+   "section": null,
+   "subgroup": "fortune1000_2024",
    "configured_in": "fintech"
   }
  ]

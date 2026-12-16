@@ -69,6 +69,16 @@
   "results": [],
   "unsupported": []
  },
+ "Advanced Micro Devices": {
+  "hosts": [
+   "www.advancedmicrodevices.com",
+   "advancedmicrodevices.com",
+   "www.advanced.com",
+   "advanced.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Advantest": {
   "hosts": [
    "www.advantest.com",
@@ -1037,6 +1047,25 @@
    "marquardt.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Marvell Technology": {
+  "hosts": [
+   "www.marvell.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Marvell Technology",
+     "host": "marvell.wd1.myworkdayjobs.com",
+     "tenant": "marvell",
+     "site": "MarvellCareers"
+    },
+    "india_jobs": 48,
+    "found_on": "www.marvell.com"
+   }
+  ],
   "unsupported": []
  },
  "Masimo": {
@@ -2063,6 +2092,37 @@
    "vishay.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Vishay Intertechnology": {
+  "hosts": [
+   "jobs.vishay.com",
+   "www.vishay.com",
+   "vishay.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Vontier": {
+  "hosts": [
+   "careers.vontier.com",
+   "www.vontier.com",
+   "vontier.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Vontier",
+     "host": "careers.vontier.com",
+     "lang": "en_us",
+     "page_id": "page17",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.vontier.com"
+   }
+  ],
   "unsupported": []
  },
  "Wistron": {

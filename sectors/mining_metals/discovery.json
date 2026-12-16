@@ -13,8 +13,10 @@
    "facet": false
   }
  ],
+ "ATI": [],
  "Abitibi Consolidated": [],
  "Acerinox": [],
+ "Advanced Drainage Systems": [],
  "Alcan": [],
  "Alcoa": [
   {
@@ -86,8 +88,43 @@
  "CMPC": [],
  "CSN-Cia Siderurgica": [],
  "Cameco": [],
+ "Carpenter Technology": [],
  "China Minmetals": [],
  "China Steel": [],
+ "Cleveland-Cliffs": [],
+ "Commercial Metals": [],
+ "Cornerstone Building Brands": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "cornerstonebuildingbrands",
+    "name": "Cornerstone Building Brands"
+   },
+   "india_jobs": 0,
+   "site_total": 4
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "cornerstone.wd501.myworkdayjobs.com",
+    "tenant": "cornerstone",
+    "site": "CornerstoneResearch_Careers",
+    "name": "Cornerstone Building Brands"
+   },
+   "india_jobs": 0,
+   "site_total": 8,
+   "facet": false
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "cornerstone",
+    "name": "Cornerstone Building Brands"
+   },
+   "india_jobs": 0,
+   "site_total": 2
+  }
+ ],
  "Corus Group": [],
  "Daio Paper": [
   {
@@ -105,6 +142,17 @@
  ],
  "Domtar": [],
  "Epiroc": [],
+ "Fortune Brands Innovations": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "fortunebrands",
+    "name": "Fortune Brands Innovations"
+   },
+   "india_jobs": 0,
+   "site_total": 151
+  }
+ ],
  "Freeport Copper": [],
  "Freeport-McMoRan": [
   {
@@ -146,20 +194,47 @@
   }
  ],
  "Gold Fields": [],
+ "Griffon": [],
  "Grupo Mexico": [],
  "Heraeus Holding": [],
  "Holmen": [],
  "INI Steel": [],
  "Impala Platinum Holdings": [],
  "Inco": [],
- "International Steel Group": [],
+ "International Steel Group": [
+  {
+   "platform": "ashby",
+   "config": {
+    "board": "steel",
+    "name": "International Steel Group"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "Iscor": [],
  "Ispat International": [],
+ "JELD-WEN Holding": [],
  "JFE Holdings": [],
  "JFE Steel": [],
+ "Kaiser Aluminum": [],
  "Kobe Steel": [],
  "Louisiana-Pacific": [],
  "M-real": [],
+ "MasterBrand": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "masterbrand.wd12.myworkdayjobs.com",
+    "tenant": "masterbrand",
+    "site": "Careers",
+    "name": "MasterBrand"
+   },
+   "india_jobs": 0,
+   "site_total": 132,
+   "facet": false
+  }
+ ],
  "MeadWestvaco": [],
  "Metalurgica Gerdau": [],
  "Metso": [],
@@ -218,11 +293,14 @@
   }
  ],
  "POSCO": [],
+ "Packaging Corp. of America": [],
  "Pactiv": [],
  "Peabody Energy": [],
  "Phelps Dodge": [],
  "Placer Dome": [],
  "Plum Creek Timber": [],
+ "Reliance": [],
+ "Resideo Technologies": [],
  "Rexam": [],
  "Rio Tinto": [
   {
@@ -238,6 +316,7 @@
    "facet": false
   }
  ],
+ "Ryerson Holding": [],
  "SCA-Svenska Cellulosa": [],
  "SSAB": [],
  "Salzgitter": [],
@@ -252,6 +331,17 @@
    },
    "india_jobs": 0,
    "site_total": 200
+  }
+ ],
+ "Steel Dynamics": [
+  {
+   "platform": "ashby",
+   "config": {
+    "board": "steel",
+    "name": "Steel Dynamics"
+   },
+   "india_jobs": 0,
+   "site_total": 1
   }
  ],
  "Stora Enso": [
@@ -294,9 +384,11 @@
  ],
  "Sumitomo Metal Industries": [],
  "Sumitomo Metal Mining": [],
+ "Sylvamo": [],
  "Teck Cominco": [],
  "Temple-Inland": [],
  "Toyo Seikan Kaisha": [],
+ "UFP Industries": [],
  "UPM-Kymmene": [
   {
    "platform": "workday",
@@ -359,11 +451,32 @@
   }
  ],
  "Umicore": [],
+ "United States Steel": [
+  {
+   "platform": "ashby",
+   "config": {
+    "board": "steel",
+    "name": "United States Steel"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "unitedstates",
+    "name": "United States Steel"
+   },
+   "india_jobs": 0,
+   "site_total": 5
+  }
+ ],
  "Vale": [],
  "Vale do Rio Doce": [],
  "Vulcan Materials": [],
  "WMC Resources": [],
  "Weyerhaeuser": [],
+ "Worthington Enterprises": [],
  "Xstrata": [],
  "thyssenkrupp": [],
  "voestalpine": []

@@ -34,6 +34,14 @@
   "results": [],
   "unsupported": []
  },
+ "Altice USA": {
+  "hosts": [
+   "www.alticeusa.com",
+   "alticeusa.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "America Telecom": {
   "hosts": [],
   "results": [],
@@ -160,6 +168,17 @@
  },
  "France Telecom": {
   "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Frontier Communications": {
+  "hosts": [
+   "careers.frontiercommunications.com",
+   "jobs.frontiercommunications.com",
+   "www.frontiercommunications.com",
+   "frontiercommunications.com",
+   "careers.frontier.com"
+  ],
   "results": [],
   "unsupported": []
  },
@@ -561,6 +580,17 @@
    "careers.telenor.com",
    "www.telenor.com",
    "telenor.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Telephone & Data Systems": {
+  "hosts": [
+   "careers.telephonedata.com",
+   "jobs.telephonedata.com",
+   "www.telephonedata.com",
+   "telephonedata.com",
+   "www.telephone.com"
   ],
   "results": [],
   "unsupported": []

@@ -793,6 +793,26 @@
    "name": "Fujitsu",
    "section": null,
    "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Advanced Micro Devices",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Marvell Technology",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Vishay Intertechnology",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Vontier",
+   "section": null,
+   "subgroup": "fortune1000_2024"
   }
  ],
  "configured_elsewhere": [

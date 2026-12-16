@@ -11,9 +11,24 @@
   }
  ],
  "Burberry": [],
+ "Carter's": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "carters.wd1.myworkdayjobs.com",
+    "tenant": "carters",
+    "site": "CartersCareers",
+    "name": "Carter's"
+   },
+   "india_jobs": 0,
+   "site_total": 682,
+   "facet": false
+  }
+ ],
  "Cartier": [],
  "Chanel": [],
  "Columbia Sportswear": [],
+ "Crocs": [],
  "Deckers": [
   {
    "platform": "workday",
@@ -40,9 +55,46 @@
    "facet": false
   }
  ],
+ "Deckers Outdoor": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "deckers.wd5.myworkdayjobs.com",
+    "tenant": "deckers",
+    "site": "Deckers",
+    "name": "Deckers Outdoor"
+   },
+   "india_jobs": 0,
+   "site_total": 281,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "deckers.wd5.myworkdayjobs.com",
+    "tenant": "deckers",
+    "site": "Deckers-Brands",
+    "name": "Deckers Outdoor"
+   },
+   "india_jobs": 0,
+   "site_total": 2,
+   "facet": false
+  },
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "outdoor",
+    "name": "Deckers Outdoor"
+   },
+   "india_jobs": 0,
+   "site_total": 4
+  }
+ ],
  "Fossil Group": [],
+ "G-III Apparel Group": [],
  "Gucci": [],
  "Hanesbrands": [],
+ "Kontoor Brands": [],
  "Levi Strauss": [],
  "Levi Strauss & Co.": [],
  "New Balance": [
@@ -173,6 +225,20 @@
    },
    "india_jobs": 15,
    "site_total": 1752,
+   "facet": true
+  }
+ ],
+ "Skechers U.S.A.": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "skechers.wd5.myworkdayjobs.com",
+    "tenant": "skechers",
+    "site": "One-career-site",
+    "name": "Skechers U.S.A."
+   },
+   "india_jobs": 14,
+   "site_total": 1632,
    "facet": true
   }
  ],

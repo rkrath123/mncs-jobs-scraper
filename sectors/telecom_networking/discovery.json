@@ -54,6 +54,7 @@
  ],
  "Advanced Info Service": [],
  "Alltel": [],
+ "Altice USA": [],
  "Amdocs": [],
  "America Telecom": [],
  "América Móvil": [],
@@ -153,6 +154,17 @@
  ],
  "Far EasTone Telecom": [],
  "France Telecom": [],
+ "Frontier Communications": [
+  {
+   "platform": "ashby",
+   "config": {
+    "board": "frontier",
+    "name": "Frontier Communications"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  }
+ ],
  "Hellenic Telecom": [],
  "Iridium": [],
  "Juniper Networks": [],
@@ -390,6 +402,7 @@
  "Telekom Indonesia": [],
  "Telekom Malaysia": [],
  "Telenor": [],
+ "Telephone & Data Systems": [],
  "Telia": [],
  "TeliaSonera Group": [],
  "Telkom": [],

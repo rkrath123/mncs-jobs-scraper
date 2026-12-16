@@ -505,11 +505,6 @@
    "subgroup": "sector_gap_check"
   },
   {
-   "name": "project44",
-   "section": null,
-   "subgroup": "sector_gap_check"
-  },
-  {
    "name": "Descartes",
    "section": null,
    "subgroup": "sector_gap_check"
@@ -528,6 +523,91 @@
    "name": "Geotab",
    "section": null,
    "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "C.H. Robinson Worldwide",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "J.B. Hunt Transport Services",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Expeditors Intl. of Washington",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Knight-Swift Transportation Hldgs.",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Old Dominion Freight Line",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "U-Haul Holding",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Schneider National",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Landstar System",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "ArcBest",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Hub Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Greenbrier",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "RXO",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Werner Enterprises",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Matson",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Kirby",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Trinity Industries",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Saia",
+   "section": null,
+   "subgroup": "fortune1000_2024"
   }
  ],
  "configured_elsewhere": [
@@ -619,6 +699,12 @@
    "name": "Cubic Corporation",
    "section": 28,
    "subgroup": "",
+   "configured_in": "logistics_transport"
+  },
+  {
+   "name": "project44",
+   "section": null,
+   "subgroup": "sector_gap_check",
    "configured_in": "logistics_transport"
   }
  ]

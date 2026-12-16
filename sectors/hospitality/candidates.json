@@ -198,6 +198,96 @@
    "name": "Punch Taverns",
    "section": null,
    "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "MGM Resorts International",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Yum China Holdings",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Las Vegas Sands",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Hilton Worldwide Holdings",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Wynn Resorts",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "PENN Entertainment",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Marriott Vacations Worldwide",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Bloomin' Brands",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Texas Roadhouse",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Topgolf Callaway Brands",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Hilton Grand Vacations",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Travel + Leisure",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Boyd Gaming",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "DraftKings",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Cracker Barrel Old Country Store",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Cheesecake Factory",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Vail Resorts",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Peloton Interactive",
+   "section": null,
+   "subgroup": "fortune1000_2024"
   }
  ],
  "configured_elsewhere": [

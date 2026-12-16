@@ -415,14 +415,24 @@
    "subgroup": "sector_gap_check"
   },
   {
-   "name": "Calix",
+   "name": "Adtran",
    "section": null,
    "subgroup": "sector_gap_check"
   },
   {
-   "name": "Adtran",
+   "name": "Altice USA",
    "section": null,
-   "subgroup": "sector_gap_check"
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Frontier Communications",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Telephone & Data Systems",
+   "section": null,
+   "subgroup": "fortune1000_2024"
   }
  ],
  "configured_elsewhere": [
@@ -532,6 +542,12 @@
    "name": "Lumen Technologies",
    "section": null,
    "subgroup": "fortune1000",
+   "configured_in": "telecom_networking"
+  },
+  {
+   "name": "Calix",
+   "section": null,
+   "subgroup": "sector_gap_check",
    "configured_in": "telecom_networking"
   }
  ]

@@ -234,6 +234,43 @@
  "Almanij": [],
  "AmSouth Bancorp": [],
  "Ambac Financial Group": [],
+ "American Family Insurance Group": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "american.wd1.myworkdayjobs.com",
+    "tenant": "american",
+    "site": "AU",
+    "name": "American Family Insurance Group"
+   },
+   "india_jobs": 0,
+   "site_total": 99,
+   "facet": false
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "insurance",
+    "name": "American Family Insurance Group"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  }
+ ],
+ "American Financial Group": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "american.wd1.myworkdayjobs.com",
+    "tenant": "american",
+    "site": "AU",
+    "name": "American Financial Group"
+   },
+   "india_jobs": 0,
+   "site_total": 99,
+   "facet": false
+  }
+ ],
  "American International Group": [
   {
    "platform": "workday",
@@ -248,6 +285,33 @@
    "facet": false
   }
  ],
+ "Ameriprise Financial": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "ameriprise.wd5.myworkdayjobs.com",
+    "tenant": "ameriprise",
+    "site": "Ameriprise",
+    "name": "Ameriprise Financial"
+   },
+   "india_jobs": 43,
+   "site_total": 201,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "ameriprise.wd5.myworkdayjobs.com",
+    "tenant": "ameriprise",
+    "site": "Ameriprise2",
+    "name": "Ameriprise Financial"
+   },
+   "india_jobs": 0,
+   "site_total": 2,
+   "facet": false
+  }
+ ],
+ "Anywhere Real Estate": [],
  "Apollo Global Management": [],
  "Applied Systems": [
   {
@@ -264,6 +328,17 @@
   }
  ],
  "Ares Management": [],
+ "Arthur J. Gallagher": [
+  {
+   "platform": "ashby",
+   "config": {
+    "board": "arthur",
+    "name": "Arthur J. Gallagher"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "AssetMark": [],
  "Assicurazioni Generali": [],
  "Athene": [
@@ -275,6 +350,17 @@
    },
    "india_jobs": 0,
    "site_total": 1
+  }
+ ],
+ "Auto-Owners Insurance": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "insurance",
+    "name": "Auto-Owners Insurance"
+   },
+   "india_jobs": 0,
+   "site_total": 10
   }
  ],
  "Aviva": [],
@@ -810,6 +896,7 @@
  ],
  "Chinatrust Financial": [],
  "Cincinnati Financial": [],
+ "Citizens Financial Group": [],
  "Clearwater": [
   {
    "platform": "greenhouse",
@@ -901,6 +988,17 @@
   }
  ],
  "Countrywide Financial": [],
+ "Crown Castle": [
+  {
+   "platform": "ashby",
+   "config": {
+    "board": "castle",
+    "name": "Crown Castle"
+   },
+   "india_jobs": 0,
+   "site_total": 2
+  }
+ ],
  "DNB": [
   {
    "platform": "lever",
@@ -994,6 +1092,17 @@
    "site_total": 1
   }
  ],
+ "Erie Insurance Group": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "insurance",
+    "name": "Erie Insurance Group"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  }
+ ],
  "Erste Bank": [],
  "Euler Hermes": [],
  "Eurohypo": [],
@@ -1052,6 +1161,17 @@
    "india_jobs": 0,
    "site_total": 68,
    "facet": false
+  }
+ ],
+ "Farmers Insurance Exchange": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "insurance",
+    "name": "Farmers Insurance Exchange"
+   },
+   "india_jobs": 0,
+   "site_total": 10
   }
  ],
  "Featurespace": [],
@@ -1116,6 +1236,20 @@
    },
    "india_jobs": 0,
    "site_total": 2,
+   "facet": false
+  }
+ ],
+ "First American Financial": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "american.wd1.myworkdayjobs.com",
+    "tenant": "american",
+    "site": "AU",
+    "name": "First American Financial"
+   },
+   "india_jobs": 0,
+   "site_total": 99,
    "facet": false
   }
  ],
@@ -1200,11 +1334,35 @@
   }
  ],
  "Genworth": [],
+ "Genworth Financial": [],
  "Golden West Financial": [],
  "Great-West Lifeco": [],
  "Green Dot": [],
  "GreenPoint Financial": [],
  "Groupe BPCE": [],
+ "Guardian Life Ins. Co. of America": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "guardianlife.wd5.myworkdayjobs.com",
+    "tenant": "guardianlife",
+    "site": "Guardian-Life-Careers",
+    "name": "Guardian Life Ins. Co. of America"
+   },
+   "india_jobs": 0,
+   "site_total": 91,
+   "facet": false
+  },
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "life",
+    "name": "Guardian Life Ins. Co. of America"
+   },
+   "india_jobs": 0,
+   "site_total": 37
+  }
+ ],
  "Guardian Life Insurance": [
   {
    "platform": "greenhouse",
@@ -1242,6 +1400,26 @@
  "Hamilton Lane": [],
  "Hana Bank": [],
  "Handelsbanken": [],
+ "Hanover Insurance Group": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "hanover",
+    "name": "Hanover Insurance Group"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "insurance",
+    "name": "Hanover Insurance Group"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  }
+ ],
  "Hanwha Life Insurance": [
   {
    "platform": "greenhouse",
@@ -1263,6 +1441,7 @@
   }
  ],
  "Hartford Financial Service": [],
+ "Hartford Financial Services Group": [],
  "Hiscox": [
   {
    "platform": "workday",
@@ -1415,6 +1594,7 @@
  "JP Morgan Chase": [],
  "Jack Henry": [],
  "Jackson Financial": [],
+ "Jefferies Financial Group": [],
  "Jefferson-Pilot": [
   {
    "platform": "workday",
@@ -1598,6 +1778,65 @@
    "facet": false
   }
  ],
+ "Liberty Mutual Insurance Group": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "liberty.wd5.myworkdayjobs.com",
+    "tenant": "liberty",
+    "site": "lu_job_board_staff",
+    "name": "Liberty Mutual Insurance Group"
+   },
+   "india_jobs": 0,
+   "site_total": 56,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "liberty.wd5.myworkdayjobs.com",
+    "tenant": "liberty",
+    "site": "lu_job_board_faculty",
+    "name": "Liberty Mutual Insurance Group"
+   },
+   "india_jobs": 0,
+   "site_total": 56,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "liberty.wd5.myworkdayjobs.com",
+    "tenant": "liberty",
+    "site": "lu_job_board_student",
+    "name": "Liberty Mutual Insurance Group"
+   },
+   "india_jobs": 0,
+   "site_total": 69,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "liberty.wd5.myworkdayjobs.com",
+    "tenant": "liberty",
+    "site": "lu_job_board_confidential",
+    "name": "Liberty Mutual Insurance Group"
+   },
+   "india_jobs": 0,
+   "site_total": 35,
+   "facet": false
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "insurance",
+    "name": "Liberty Mutual Insurance Group"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  }
+ ],
  "Lincoln Financial": [
   {
    "platform": "greenhouse",
@@ -1740,6 +1979,7 @@
    "facet": false
   }
  ],
+ "Markel Group": [],
  "MarketAxess": [],
  "Marsh & McLennan": [],
  "Marshall & Ilsley": [
@@ -1854,6 +2094,7 @@
  "MoneyGram": [],
  "Monte dei Paschi": [],
  "Munich Re": [],
+ "Mutual of Omaha": [],
  "Mutual of Omaha Insurance": [
   {
    "platform": "greenhouse",
@@ -2291,6 +2532,32 @@
    },
    "india_jobs": 0,
    "site_total": 308,
+   "facet": false
+  }
+ ],
+ "Raymond James Financial": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "raymondjames.wd1.myworkdayjobs.com",
+    "tenant": "raymondjames",
+    "site": "RaymondJamesEarlyCareers",
+    "name": "Raymond James Financial"
+   },
+   "india_jobs": 0,
+   "site_total": 5,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "raymondjames.wd1.myworkdayjobs.com",
+    "tenant": "raymondjames",
+    "site": "RaymondJamesCareers",
+    "name": "Raymond James Financial"
+   },
+   "india_jobs": 0,
+   "site_total": 309,
    "facet": false
   }
  ],
@@ -2750,6 +3017,32 @@
    "facet": true
   }
  ],
+ "Thrivent Financial for Lutherans": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "thrivent.wd5.myworkdayjobs.com",
+    "tenant": "thrivent",
+    "site": "External",
+    "name": "Thrivent Financial for Lutherans"
+   },
+   "india_jobs": 0,
+   "site_total": 302,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "thrivent.wd5.myworkdayjobs.com",
+    "tenant": "thrivent",
+    "site": "PrivateExternal",
+    "name": "Thrivent Financial for Lutherans"
+   },
+   "india_jobs": 0,
+   "site_total": 67,
+   "facet": false
+  }
+ ],
  "Torchmark": [],
  "Tradeweb": [],
  "Travelers": [
@@ -2818,6 +3111,20 @@
    "facet": false
   }
  ],
+ "Truist Financial": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "truist.wd1.myworkdayjobs.com",
+    "tenant": "truist",
+    "site": "Careers",
+    "name": "Truist Financial"
+   },
+   "india_jobs": 0,
+   "site_total": 1137,
+   "facet": false
+  }
+ ],
  "Turkiye Is Bankasi": [],
  "UFJ Holdings": [],
  "UOB": [],
@@ -2842,6 +3149,32 @@
    },
    "india_jobs": 0,
    "site_total": 1
+  }
+ ],
+ "USAA": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "usaa.wd1.myworkdayjobs.com",
+    "tenant": "usaa",
+    "site": "USAAJOBSWD",
+    "name": "USAA"
+   },
+   "india_jobs": 0,
+   "site_total": 182,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "usaa.wd1.myworkdayjobs.com",
+    "tenant": "usaa",
+    "site": "CONFIDENTIAL",
+    "name": "USAA"
+   },
+   "india_jobs": 0,
+   "site_total": 8,
+   "facet": false
   }
  ],
  "UniCredit": [],
@@ -2940,6 +3273,17 @@
  ],
  "Vertafore": [],
  "Voya Financial": [],
+ "W.R. Berkley": [
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "wr",
+    "name": "W.R. Berkley"
+   },
+   "india_jobs": 0,
+   "site_total": 46
+  }
+ ],
  "WEX": [],
  "Wachovia": [],
  "Washington Mutual": [],
@@ -2952,6 +3296,21 @@
    },
    "india_jobs": 0,
    "site_total": 18
+  }
+ ],
+ "Welltower": [],
+ "Western & Southern Financial Group": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "western.wd1.myworkdayjobs.com",
+    "tenant": "western",
+    "site": "WESTERN",
+    "name": "Western & Southern Financial Group"
+   },
+   "india_jobs": 0,
+   "site_total": 7,
+   "facet": false
   }
  ],
  "Westpac": [],

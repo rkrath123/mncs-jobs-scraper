@@ -30,6 +30,7 @@
  "AU Optronics": [],
  "Acer": [],
  "Advanced Micro": [],
+ "Advanced Micro Devices": [],
  "Advantest": [],
  "Agere Systems": [],
  "Alcatel": [],
@@ -568,6 +569,32 @@
    "facet": true
   }
  ],
+ "Marvell Technology": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "marvell.wd1.myworkdayjobs.com",
+    "tenant": "marvell",
+    "site": "MarvellCareers",
+    "name": "Marvell Technology"
+   },
+   "india_jobs": 50,
+   "site_total": 424,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "marvell.wd1.myworkdayjobs.com",
+    "tenant": "marvell",
+    "site": "MarvellCareers2",
+    "name": "Marvell Technology"
+   },
+   "india_jobs": 4,
+   "site_total": 35,
+   "facet": true
+  }
+ ],
  "Masimo": [
   {
    "platform": "smartrecruiters",
@@ -1049,6 +1076,33 @@
    "facet": true
   }
  ],
+ "Vishay Intertechnology": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "vishay.wd3.myworkdayjobs.com",
+    "tenant": "vishay",
+    "site": "VishayCareers",
+    "name": "Vishay Intertechnology"
+   },
+   "india_jobs": 39,
+   "site_total": 533,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "vishay.wd3.myworkdayjobs.com",
+    "tenant": "vishay",
+    "site": "broadbean_external",
+    "name": "Vishay Intertechnology"
+   },
+   "india_jobs": 19,
+   "site_total": 127,
+   "facet": true
+  }
+ ],
+ "Vontier": [],
  "Western Digital": [
   {
    "platform": "smartrecruiters",

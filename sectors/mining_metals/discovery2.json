@@ -4,6 +4,11 @@
   "results": [],
   "unsupported": []
  },
+ "ATI": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Abitibi Consolidated": {
   "hosts": [
    "careers.abitibiconsolidated.com",
@@ -19,6 +24,17 @@
   "hosts": [
    "www.acerinox.com",
    "acerinox.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Advanced Drainage Systems": {
+  "hosts": [
+   "careers.advanceddrainage.com",
+   "jobs.advanceddrainage.com",
+   "www.advanceddrainage.com",
+   "advanceddrainage.com",
+   "careers.advanced-drainage.com"
   ],
   "results": [],
   "unsupported": []
@@ -260,6 +276,29 @@
   "results": [],
   "unsupported": []
  },
+ "Carpenter Technology": {
+  "hosts": [
+   "jobs.carpenter.com",
+   "www.carpenter.com",
+   "carpenter.com",
+   "www.carpentertechnology.com",
+   "carpentertechnology.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Carpenter Technology",
+     "host": "cartech.wd5.myworkdayjobs.com",
+     "tenant": "cartech",
+     "site": "CTCExternal"
+    },
+    "india_jobs": 0,
+    "found_on": "www.carpentertechnology.com"
+   }
+  ],
+  "unsupported": []
+ },
  "China Minmetals": {
   "hosts": [
    "careers.chinaminmetals.com",
@@ -281,6 +320,50 @@
   ],
   "results": [],
   "unsupported": []
+ },
+ "Cleveland-Cliffs": {
+  "hosts": [
+   "careers.clevelandcliffs.com",
+   "jobs.clevelandcliffs.com",
+   "www.clevelandcliffs.com",
+   "clevelandcliffs.com",
+   "www.cleveland-cliffs.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Commercial Metals": {
+  "hosts": [
+   "www.commercialmetals.com",
+   "commercialmetals.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Cornerstone Building Brands": {
+  "hosts": [
+   "careers.cornerstonebuildingbrands.com",
+   "jobs.cornerstonebuildingbrands.com",
+   "www.cornerstonebuildingbrands.com",
+   "cornerstonebuildingbrands.com",
+   "www.cornerstone.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Cornerstone Building Brands",
+     "host": "cornerstone.wd501.myworkdayjobs.com",
+     "tenant": "cornerstone",
+     "site": "CornerstoneResearch_Careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.cornerstone.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
  },
  "Corus Group": {
   "hosts": [],
@@ -313,6 +396,27 @@
    "epiroc.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Fortune Brands Innovations": {
+  "hosts": [
+   "jobs.fortune.com",
+   "www.fortune.com",
+   "fortune.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Fortune Brands Innovations",
+     "host": "fortune.wd108.myworkdayjobs.com",
+     "tenant": "fortune",
+     "site": "Fortune"
+    },
+    "india_jobs": 0,
+    "found_on": "www.fortune.com"
+   }
+  ],
   "unsupported": []
  },
  "Freeport Copper": {
@@ -382,6 +486,14 @@
     "found_on": "careers.goldfields.com"
    }
   ],
+  "unsupported": []
+ },
+ "Griffon": {
+  "hosts": [
+   "www.griffon.com",
+   "griffon.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Grupo Mexico": {
@@ -460,6 +572,14 @@
   "results": [],
   "unsupported": []
  },
+ "JELD-WEN Holding": {
+  "hosts": [
+   "www.jeld.com",
+   "jeld.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "JFE Holdings": {
   "hosts": [
    "careers.jfeholdings.com",
@@ -478,6 +598,29 @@
    "jfesteel.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Kaiser Aluminum": {
+  "hosts": [
+   "www.kaiseraluminum.com",
+   "kaiseraluminum.com",
+   "www.kaiser-aluminum.com",
+   "kaiser-aluminum.com",
+   "careers.kaiser.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Kaiser Aluminum",
+     "host": "kawarrick.wd5.myworkdayjobs.com",
+     "tenant": "kawarrick",
+     "site": "Kaiser_Aluminum_Warrick_careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.kaiseraluminum.com"
+   }
+  ],
   "unsupported": []
  },
  "Kobe Steel": {
@@ -511,6 +654,26 @@
    "www.m-real.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "MasterBrand": {
+  "hosts": [
+   "www.masterbrand.com",
+   "masterbrand.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "MasterBrand",
+     "host": "masterbrand.wd12.myworkdayjobs.com",
+     "tenant": "masterbrand",
+     "site": "Careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.masterbrand.com"
+   }
+  ],
   "unsupported": []
  },
  "MeadWestvaco": {
@@ -748,6 +911,17 @@
   "results": [],
   "unsupported": []
  },
+ "Packaging Corp. of America": {
+  "hosts": [
+   "careers.packagingamerica.com",
+   "jobs.packagingamerica.com",
+   "www.packagingamerica.com",
+   "packagingamerica.com",
+   "www.packaging.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Pactiv": {
   "hosts": [
    "www.pactiv.com",
@@ -806,9 +980,59 @@
   "results": [],
   "unsupported": []
  },
+ "Reliance": {
+  "hosts": [
+   "careers.reliance.com",
+   "www.reliance.com",
+   "reliance.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "Reliance",
+     "host": "careers.reliance.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.reliance.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
+ },
+ "Resideo Technologies": {
+  "hosts": [
+   "careers.resideo.com"
+  ],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Resideo Technologies",
+     "host": "ehtl.fa.us6.oraclecloud.com",
+     "site": "CX"
+    },
+    "india_jobs": 3,
+    "found_on": "careers.resideo.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Rexam": {
   "hosts": [
    "rexam.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Ryerson Holding": {
+  "hosts": [
+   "www.ryersonholding.com",
+   "ryersonholding.com",
+   "careers.ryerson.com",
+   "www.ryerson.com",
+   "ryerson.com"
   ],
   "results": [],
   "unsupported": []
@@ -872,6 +1096,19 @@
   "results": [],
   "unsupported": []
  },
+ "Steel Dynamics": {
+  "hosts": [
+   "careers.steeldynamics.com",
+   "www.steeldynamics.com",
+   "steeldynamics.com",
+   "www.steel-dynamics.com",
+   "steel-dynamics.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "icims"
+  ]
+ },
  "Stora Enso": {
   "hosts": [
    "jobs.storaenso.com",
@@ -913,6 +1150,14 @@
   "results": [],
   "unsupported": []
  },
+ "Sylvamo": {
+  "hosts": [
+   "www.sylvamo.com",
+   "sylvamo.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Teck Cominco": {
   "hosts": [
    "www.teckcominco.com",
@@ -950,6 +1195,26 @@
    "toyo.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "UFP Industries": {
+  "hosts": [
+   "www.ufpindustries.com",
+   "ufpindustries.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "UFP Industries",
+     "host": "ufpi.wd503.myworkdayjobs.com",
+     "tenant": "ufpi",
+     "site": "ufpi"
+    },
+    "india_jobs": 0,
+    "found_on": "www.ufpindustries.com"
+   }
+  ],
   "unsupported": []
  },
  "UPM-Kymmene": {
@@ -1000,6 +1265,28 @@
     },
     "india_jobs": 2,
     "found_on": "careers.umicore.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "United States Steel": {
+  "hosts": [
+   "careers.united.com",
+   "www.united.com",
+   "united.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "United States Steel",
+     "host": "careers.united.com",
+     "lang": "en_us",
+     "page_id": "page13",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.united.com"
    }
   ],
   "unsupported": []
@@ -1069,6 +1356,28 @@
   "unsupported": [
    "taleo"
   ]
+ },
+ "Worthington Enterprises": {
+  "hosts": [
+   "www.worthingtonenterprises.com",
+   "worthingtonenterprises.com",
+   "www.worthington-enterprises.com",
+   "worthington-enterprises.com",
+   "careers.worthington.com"
+  ],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Worthington Enterprises",
+     "host": "fa-eygo-saasfaprod1.fa.ocs.oraclecloud.com",
+     "site": "CX_2001"
+    },
+    "india_jobs": 0,
+    "found_on": "www.worthingtonenterprises.com"
+   }
+  ],
+  "unsupported": []
  },
  "Xstrata": {
   "hosts": [],

@@ -69,6 +69,7 @@
   }
  ],
  "All Nippon Airways": [],
+ "Allegiant Travel": [],
  "American Airlines": [
   {
    "platform": "workday",
@@ -139,6 +140,17 @@
    "facet": false
   }
  ],
+ "Frontier Group Holdings": [
+  {
+   "platform": "ashby",
+   "config": {
+    "board": "frontier",
+    "name": "Frontier Group Holdings"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  }
+ ],
  "Gulf Air": [
   {
    "platform": "greenhouse",
@@ -150,6 +162,7 @@
    "site_total": 31
   }
  ],
+ "Hawaiian Holdings": [],
  "Japan Airlines": [
   {
    "platform": "greenhouse",
@@ -172,6 +185,7 @@
    "site_total": 1
   }
  ],
+ "JetBlue Airways": [],
  "KLM": [],
  "Korean Air": [
   {
@@ -216,6 +230,7 @@
  "Qatar Airways": [],
  "Saudia": [],
  "Singapore Airlines": [],
+ "SkyWest": [],
  "Southwest Airlines": [
   {
    "platform": "smartrecruiters",
@@ -227,6 +242,7 @@
    "site_total": 1
   }
  ],
+ "Spirit Airlines": [],
  "Swiss International Air Lines": [],
  "Thai Airways": [],
  "Thai Airways International": [],

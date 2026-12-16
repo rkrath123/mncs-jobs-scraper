@@ -1,4 +1,25 @@
 {
+ "A.O. Smith": {
+  "hosts": [
+   "jobs.aosmith.com",
+   "www.aosmith.com",
+   "aosmith.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "A.O. Smith",
+     "host": "jobs.aosmith.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.aosmith.com"
+   }
+  ],
+  "unsupported": [
+   "successfactors-page"
+  ]
+ },
  "ALFA": {
   "hosts": [
    "www.alfa.com",
@@ -135,6 +156,14 @@
    "astra.com",
    "www.astrainternational.com",
    "astrainternational.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Atkore": {
+  "hosts": [
+   "www.atkore.com",
+   "atkore.com"
   ],
   "results": [],
   "unsupported": []
@@ -283,6 +312,24 @@
    "www.carl.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Chart Industries": {
+  "hosts": [
+   "careers.chartindustries.com",
+   "jobs.chartindustries.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Chart Industries",
+     "host": "jobs.chartindustries.com"
+    },
+    "india_jobs": 20,
+    "found_on": "jobs.chartindustries.com"
+   }
+  ],
   "unsupported": []
  },
  "China Resources Entertainment": {
@@ -485,6 +532,28 @@
     },
     "india_jobs": 20,
     "found_on": "www.emersonelectric.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Encore Wire": {
+  "hosts": [
+   "www.encorewire.com",
+   "encorewire.com",
+   "www.encore.com",
+   "encore.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Encore Wire",
+     "host": "prysmiangroup.wd3.myworkdayjobs.com",
+     "tenant": "prysmiangroup",
+     "site": "Careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.encorewire.com"
    }
   ],
   "unsupported": []
@@ -970,6 +1039,25 @@
   ],
   "unsupported": []
  },
+ "Honeywell International": {
+  "hosts": [
+   "careers.honeywell.com",
+   "www.honeywell.com"
+  ],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Honeywell International",
+     "host": "ibqbjb.fa.ocs.oraclecloud.com",
+     "site": "Honeywell"
+    },
+    "india_jobs": 44,
+    "found_on": "www.honeywell.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Hubbell": {
   "hosts": [
    "careers.hubbell.com",
@@ -1024,6 +1112,17 @@
    "www.hutchison-whampoa.com",
    "hutchison-whampoa.com",
    "hutchison.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Hyster-Yale": {
+  "hosts": [
+   "www.hysteryale.com",
+   "hysteryale.com",
+   "careers.hyster-yale.com",
+   "www.hyster-yale.com",
+   "hyster-yale.com"
   ],
   "results": [],
   "unsupported": []
@@ -1326,6 +1425,18 @@
    "icims"
   ]
  },
+ "Lennox International": {
+  "hosts": [
+   "www.lennox.com",
+   "lennox.com",
+   "www.lennoxinternational.com",
+   "lennoxinternational.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "icims"
+  ]
+ },
  "Liebherr": {
   "hosts": [
    "careers.liebherr.com"
@@ -1562,6 +1673,17 @@
    "avature"
   ]
  },
+ "Mueller Industries": {
+  "hosts": [
+   "www.muellerindustries.com",
+   "muellerindustries.com",
+   "careers.mueller-industries.com",
+   "jobs.mueller-industries.com",
+   "www.mueller-industries.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "NSK": {
   "hosts": [],
   "results": [],
@@ -1674,6 +1796,28 @@
      "site": "REC_Ext_Gateway"
     },
     "india_jobs": 42,
+    "found_on": "www.otis.com"
+   }
+  ],
+  "unsupported": [
+   "avature"
+  ]
+ },
+ "Otis Worldwide": {
+  "hosts": [
+   "otisworldwide.com",
+   "www.otis.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Otis Worldwide",
+     "host": "otis.wd504.myworkdayjobs.com",
+     "tenant": "otis",
+     "site": "REC_Ext_Gateway"
+    },
+    "india_jobs": 54,
     "found_on": "www.otis.com"
    }
   ],
@@ -2431,6 +2575,14 @@
   "hosts": [
    "www.westrock.com",
    "westrock.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Westinghouse Air Brake Technologies": {
+  "hosts": [
+   "www.westinghouse.com",
+   "westinghouse.com"
   ],
   "results": [],
   "unsupported": []

@@ -298,6 +298,12 @@
    "host": "bdx.wd1.myworkdayjobs.com",
    "tenant": "bdx",
    "site": "EXTERNAL_CAREER_SITE_INDIA"
+  },
+  {
+   "host": "owensminor.wd1.myworkdayjobs.com",
+   "tenant": "owensminor",
+   "site": "OMCareers",
+   "name": "Owens & Minor"
   }
  ],
  "smartrecruiters": [

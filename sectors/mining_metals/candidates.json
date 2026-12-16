@@ -483,6 +483,101 @@
    "name": "Vulcan Materials",
    "section": null,
    "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Cleveland-Cliffs",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Steel Dynamics",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "United States Steel",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Reliance",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Commercial Metals",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Packaging Corp. of America",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "UFP Industries",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Cornerstone Building Brands",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Ryerson Holding",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Worthington Enterprises",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Fortune Brands Innovations",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "JELD-WEN Holding",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "ATI",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Sylvamo",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Kaiser Aluminum",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Advanced Drainage Systems",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "MasterBrand",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Griffon",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Carpenter Technology",
+   "section": null,
+   "subgroup": "fortune1000_2024"
   }
  ],
  "configured_elsewhere": [
@@ -514,6 +609,12 @@
    "name": "Metso",
    "section": 24,
    "subgroup": "",
+   "configured_in": "mining_metals"
+  },
+  {
+   "name": "Resideo Technologies",
+   "section": null,
+   "subgroup": "fortune1000_2024",
    "configured_in": "mining_metals"
   }
  ]

@@ -157,6 +157,32 @@
    "site_total": 573
   }
  ],
+ "Cooper-Standard Holdings": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "cooperstandard.wd1.myworkdayjobs.com",
+    "tenant": "cooperstandard",
+    "site": "CooperStandard",
+    "name": "Cooper-Standard Holdings"
+   },
+   "india_jobs": 0,
+   "site_total": 58,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "standard.wd1.myworkdayjobs.com",
+    "tenant": "standard",
+    "site": "Search",
+    "name": "Cooper-Standard Holdings"
+   },
+   "india_jobs": 0,
+   "site_total": 23,
+   "facet": false
+  }
+ ],
  "Daimler Truck": [],
  "Dana": [],
  "Denso": [],
@@ -233,6 +259,20 @@
    "facet": true
   }
  ],
+ "Goodyear Tire & Rubber": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "goodyear.wd1.myworkdayjobs.com",
+    "tenant": "goodyear",
+    "site": "GoodyearCareers",
+    "name": "Goodyear Tire & Rubber"
+   },
+   "india_jobs": 15,
+   "site_total": 111,
+   "facet": true
+  }
+ ],
  "Harley-Davidson": [],
  "Harman": [],
  "Hella": [],
@@ -255,6 +295,7 @@
   }
  ],
  "Kia": [],
+ "LCI Industries": [],
  "LKQ": [],
  "Lamborghini": [],
  "Lear": [],
@@ -296,6 +337,7 @@
  "Nissan": [],
  "Nissan Motor": [],
  "Panasonic Automotive": [],
+ "Patrick Industries": [],
  "Peugeot Groupe": [],
  "Polaris": [
   {
@@ -324,7 +366,19 @@
   }
  ],
  "Porsche": [],
+ "REV Group": [
+  {
+   "platform": "ashby",
+   "config": {
+    "board": "rev",
+    "name": "REV Group"
+   },
+   "india_jobs": 0,
+   "site_total": 5
+  }
+ ],
  "Renault": [],
+ "Rivian Automotive": [],
  "Scania": [],
  "Ssangyong Motor": [],
  "Stellantis": [
@@ -348,6 +402,7 @@
  "TRW Automotive Holdings": [],
  "Tenneco": [],
  "Tesla": [],
+ "Thor Industries": [],
  "Toyota": [],
  "Toyota Motor": [],
  "Valeo": [
@@ -382,6 +437,18 @@
   }
  ],
  "Volvo Group": [],
+ "Wabash National": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "national",
+    "name": "Wabash National"
+   },
+   "india_jobs": 0,
+   "site_total": 6
+  }
+ ],
+ "Winnebago Industries": [],
  "Yamaha Motor": [
   {
    "platform": "smartrecruiters",

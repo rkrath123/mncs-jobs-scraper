@@ -78,6 +78,16 @@
   "results": [],
   "unsupported": []
  },
+ "Allegiant Travel": {
+  "hosts": [
+   "www.allegianttravel.com",
+   "allegianttravel.com",
+   "www.allegiant.com",
+   "allegiant.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "American Airlines": {
   "hosts": [
    "jobs.aa.com",
@@ -213,6 +223,15 @@
   "results": [],
   "unsupported": []
  },
+ "Frontier Group Holdings": {
+  "hosts": [
+   "careers.frontier.com",
+   "www.frontier.com",
+   "frontier.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Gulf Air": {
   "hosts": [
    "www.gulfair.com",
@@ -220,6 +239,16 @@
    "careers.gulfair.net",
    "gulfaircareers.com",
    "careers.gulf-air.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Hawaiian Holdings": {
+  "hosts": [
+   "careers.hawaiianholdings.com",
+   "jobs.hawaiianholdings.com",
+   "www.hawaiianholdings.com",
+   "hawaiianholdings.com"
   ],
   "results": [],
   "unsupported": []
@@ -243,6 +272,27 @@
    "japan.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "JetBlue Airways": {
+  "hosts": [
+   "www.jetblueairways.com",
+   "jetblueairways.com",
+   "careers.jetblue.com",
+   "www.jetblue.com",
+   "jetblue.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "JetBlue Airways",
+     "host": "careers.jetblue.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.jetblue.com"
+   }
+  ],
   "unsupported": []
  },
  "KLM": {
@@ -377,6 +427,28 @@
   "results": [],
   "unsupported": []
  },
+ "SkyWest": {
+  "hosts": [
+   "careers.skywest.com",
+   "jobs.skywest.com",
+   "www.skywest.com",
+   "skywest.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "SkyWest",
+     "host": "jobs.skywest.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.skywest.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
+ },
  "Southwest Airlines": {
   "hosts": [
    "careers.southwest.com",
@@ -387,6 +459,27 @@
   ],
   "results": [],
   "unsupported": []
+ },
+ "Spirit Airlines": {
+  "hosts": [
+   "spiritairlines.com",
+   "spirit-airlines.com",
+   "careers.spirit.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "Spirit Airlines",
+     "host": "careers.spirit.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.spirit.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
  },
  "Swiss International Air Lines": {
   "hosts": [

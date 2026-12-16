@@ -19,6 +19,7 @@
  "Agility Logistics": [],
  "Alitalia Group": [],
  "Aramex": [],
+ "ArcBest": [],
  "Arriva": [
   {
    "platform": "workday",
@@ -115,6 +116,20 @@
    "india_jobs": 0,
    "site_total": 2,
    "facet": false
+  }
+ ],
+ "C.H. Robinson Worldwide": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "worldwide.wd1.myworkdayjobs.com",
+    "tenant": "worldwide",
+    "site": "External",
+    "name": "C.H. Robinson Worldwide"
+   },
+   "india_jobs": 46,
+   "site_total": 244,
+   "facet": true
   }
  ],
  "CAF": [],
@@ -307,6 +322,17 @@
    "site_total": 584
   }
  ],
+ "Expeditors Intl. of Washington": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "expeditors",
+    "name": "Expeditors Intl. of Washington"
+   },
+   "india_jobs": 3,
+   "site_total": 575
+  }
+ ],
  "FedEx": [
   {
    "platform": "workday",
@@ -359,6 +385,7 @@
    "site_total": 55
   }
  ],
+ "Greenbrier": [],
  "Hanjin Shipping": [],
  "Hankyu": [],
  "Hapag-Lloyd": [],
@@ -392,6 +419,7 @@
    "facet": true
   }
  ],
+ "Hub Group": [],
  "Hyundai Merchant Marine": [],
  "Iberia": [],
  "Imperial Holdings": [],
@@ -409,6 +437,7 @@
    "facet": false
   }
  ],
+ "J.B. Hunt Transport Services": [],
  "Japan Post": [
   {
    "platform": "greenhouse",
@@ -462,12 +491,47 @@
    "site_total": 1
   }
  ],
+ "Kirby": [],
+ "Knight-Swift Transportation Hldgs.": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "knight",
+    "name": "Knight-Swift Transportation Hldgs."
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "swift.wd3.myworkdayjobs.com",
+    "tenant": "swift",
+    "site": "Join-Swift",
+    "name": "Knight-Swift Transportation Hldgs."
+   },
+   "india_jobs": 0,
+   "site_total": 35,
+   "facet": false
+  }
+ ],
  "Knorr-Bremse": [],
  "Kuehne+Nagel": [],
  "Kuhne & Nagel International": [],
  "La Poste": [],
  "Laidlaw International": [],
  "Landstar": [],
+ "Landstar System": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "system",
+    "name": "Landstar System"
+   },
+   "india_jobs": 0,
+   "site_total": 3
+  }
+ ],
  "Lineage": [],
  "MSC": [],
  "MTR": [],
@@ -498,6 +562,7 @@
   }
  ],
  "Malaysia International Shipping": [],
+ "Matson": [],
  "Mitsui OSK Lines": [],
  "Moller-Maersk": [
   {
@@ -532,9 +597,24 @@
  "Norfolk Southern": [],
  "Ocean Network Express": [],
  "Odakyu Electric Railway": [],
+ "Old Dominion Freight Line": [],
  "Peninsular & Oriental": [],
  "Penske": [],
  "Poste Italiane": [],
+ "RXO": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "rxo.wd501.myworkdayjobs.com",
+    "tenant": "rxo",
+    "site": "rxojobs",
+    "name": "RXO"
+   },
+   "india_jobs": 0,
+   "site_total": 322,
+   "facet": false
+  }
+ ],
  "Rhenus Logistics": [],
  "Royal Mail": [],
  "Ryanair Holdings": [],
@@ -577,12 +657,65 @@
  ],
  "SNCF": [],
  "SNCF Participations": [],
+ "Saia": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "saia.wd1.myworkdayjobs.com",
+    "tenant": "saia",
+    "site": "SaiaCareers",
+    "name": "Saia"
+   },
+   "india_jobs": 0,
+   "site_total": 189,
+   "facet": false
+  }
+ ],
+ "Schneider National": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "national",
+    "name": "Schneider National"
+   },
+   "india_jobs": 0,
+   "site_total": 6
+  }
+ ],
  "Seibu Railway": [],
  "Seino Transportation": [],
  "Stadler Rail": [],
  "Teekay Shipping": [],
  "Tobu Railway": [],
  "Tokyu": [],
+ "Trinity Industries": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "trinity.wd1.myworkdayjobs.com",
+    "tenant": "trinity",
+    "site": "Trinity_University",
+    "name": "Trinity Industries"
+   },
+   "india_jobs": 0,
+   "site_total": 34,
+   "facet": false
+  }
+ ],
+ "U-Haul Holding": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "uhaul.wd1.myworkdayjobs.com",
+    "tenant": "uhaul",
+    "site": "UhaulJobs",
+    "name": "U-Haul Holding"
+   },
+   "india_jobs": 0,
+   "site_total": 2000,
+   "facet": false
+  }
+ ],
  "UAL": [],
  "UPS": [],
  "Uber Freight": [
@@ -607,6 +740,32 @@
    },
    "india_jobs": 86,
    "site_total": 724
+  }
+ ],
+ "Werner Enterprises": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "werner.wd501.myworkdayjobs.com",
+    "tenant": "werner",
+    "site": "Roadmaster",
+    "name": "Werner Enterprises"
+   },
+   "india_jobs": 0,
+   "site_total": 22,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "werner.wd501.myworkdayjobs.com",
+    "tenant": "werner",
+    "site": "Werner",
+    "name": "Werner Enterprises"
+   },
+   "india_jobs": 0,
+   "site_total": 118,
+   "facet": false
   }
  ],
  "West Japan Railway": [

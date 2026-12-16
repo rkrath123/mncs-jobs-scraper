@@ -1,4 +1,6 @@
 {
+ "AMC Entertainment Holdings": [],
+ "AMC Networks": [],
  "Axel Springer": [],
  "BBC Studios": [],
  "Belo": [],
@@ -16,6 +18,20 @@
  ],
  "Cablevision NY Group": [],
  "Central European Media": [],
+ "Cinemark Holdings": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "cinemark.wd1.myworkdayjobs.com",
+    "tenant": "cinemark",
+    "site": "cinemark",
+    "name": "Cinemark Holdings"
+   },
+   "india_jobs": 0,
+   "site_total": 615,
+   "facet": false
+  }
+ ],
  "Clear Channel Communications": [
   {
    "platform": "greenhouse",
@@ -113,6 +129,7 @@
  "EW Scripps": [],
  "EchoStar Communications": [],
  "Electronic Arts": [],
+ "Endeavor Group Holdings": [],
  "Fox Corporation": [
   {
    "platform": "workday",
@@ -186,6 +203,7 @@
    "site_total": 6
   }
  ],
+ "Gray Television": [],
  "Grupo Televisa": [],
  "Hughes Electronics": [],
  "ITV": [],
@@ -267,6 +285,17 @@
   }
  ],
  "Live Nation": [],
+ "Live Nation Entertainment": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "livenationentertainment",
+    "name": "Live Nation Entertainment"
+   },
+   "india_jobs": 0,
+   "site_total": 6
+  }
+ ],
  "M6-Metropole Television": [],
  "McClatchy": [],
  "McGraw-Hill Companies": [],
@@ -297,6 +326,20 @@
    "site_total": 1
   }
  ],
+ "Nexstar Media Group": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "nexstar.wd5.myworkdayjobs.com",
+    "tenant": "nexstar",
+    "site": "nexstar",
+    "name": "Nexstar Media Group"
+   },
+   "india_jobs": 0,
+   "site_total": 685,
+   "facet": false
+  }
+ ],
  "Nippon TV Network": [],
  "Omnicom Group": [
   {
@@ -311,6 +354,20 @@
  ],
  "Oriental Land": [],
  "Paramount": [],
+ "Paramount Global": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "global.wd1.myworkdayjobs.com",
+    "tenant": "global",
+    "site": "globalpartnerscareers",
+    "name": "Paramount Global"
+   },
+   "india_jobs": 0,
+   "site_total": 1842,
+   "facet": false
+  }
+ ],
  "Pinterest": [
   {
    "platform": "greenhouse",
@@ -348,6 +405,7 @@
    "facet": false
   }
  ],
+ "Playtika Holding": [],
  "Publicis Groupe": [],
  "Publishing & Broadcasting": [],
  "Quebecor": [],
@@ -448,6 +506,7 @@
    "facet": false
   }
  ],
+ "Sinclair": [],
  "Singapore Press": [],
  "SiriusXM": [],
  "Sky": [],
@@ -465,6 +524,19 @@
    "site_total": 85
   }
  ],
+ "TEGNA": [],
+ "Take-Two Interactive Software": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "taketwo",
+    "name": "Take-Two Interactive Software"
+   },
+   "india_jobs": 4,
+   "site_total": 33
+  }
+ ],
+ "TelevisaUnivision": [],
  "The Walt Disney Company": [
   {
    "platform": "workday",

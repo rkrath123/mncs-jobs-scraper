@@ -345,11 +345,6 @@
    "subgroup": "sector_gap_check"
   },
   {
-   "name": "Comscore",
-   "section": null,
-   "subgroup": "sector_gap_check"
-  },
-  {
    "name": "Universal Music",
    "section": null,
    "subgroup": "sector_gap_check"
@@ -368,6 +363,71 @@
    "name": "Fubo",
    "section": null,
    "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Paramount Global",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Live Nation Entertainment",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Endeavor Group Holdings",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Take-Two Interactive Software",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Nexstar Media Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "TelevisaUnivision",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "AMC Entertainment Holdings",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Gray Television",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Sinclair",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Cinemark Holdings",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "TEGNA",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "AMC Networks",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Playtika Holding",
+   "section": null,
+   "subgroup": "fortune1000_2024"
   }
  ],
  "configured_elsewhere": [
@@ -447,6 +507,12 @@
    "name": "Dow Jones",
    "section": null,
    "subgroup": "forbes2000_hsaur",
+   "configured_in": "media_entertainment"
+  },
+  {
+   "name": "Comscore",
+   "section": null,
+   "subgroup": "sector_gap_check",
    "configured_in": "media_entertainment"
   }
  ]

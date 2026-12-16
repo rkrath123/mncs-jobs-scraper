@@ -5,11 +5,6 @@
  "rule": "product_based_only",
  "candidates": [
   {
-   "name": "Eli Lilly",
-   "section": 8,
-   "subgroup": "Pharmaceutical and life-sciences groups"
-  },
-  {
    "name": "Teva",
    "section": 8,
    "subgroup": "Pharmaceutical and life-sciences groups"
@@ -58,11 +53,6 @@
    "name": "Moderna",
    "section": 8,
    "subgroup": "Pharmaceutical and life-sciences groups"
-  },
-  {
-   "name": "Becton Dickinson",
-   "section": 8,
-   "subgroup": "Medical devices, diagnostics and healthcare equipment"
   },
   {
    "name": "Beckman Coulter",
@@ -725,17 +715,7 @@
    "subgroup": "sector_gap_check"
   },
   {
-   "name": "Convatec",
-   "section": null,
-   "subgroup": "sector_gap_check"
-  },
-  {
    "name": "Natera",
-   "section": null,
-   "subgroup": "sector_gap_check"
-  },
-  {
-   "name": "Sartorius",
    "section": null,
    "subgroup": "sector_gap_check"
   },
@@ -748,6 +728,66 @@
    "name": "Samsung Biologics",
    "section": null,
    "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "GE HealthCare Technologies",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Regeneron Pharmaceuticals",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Intuitive Surgical",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Patterson",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Oscar Health",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Elanco Animal Health",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Incyte",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Cooper Cos.",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "QuidelOrtho",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "ModivCare",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Surgery Partners",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Exact Sciences",
+   "section": null,
+   "subgroup": "fortune1000_2024"
   }
  ],
  "configured_elsewhere": [
@@ -789,6 +829,12 @@
   },
   {
    "name": "Johnson & Johnson",
+   "section": 8,
+   "subgroup": "Pharmaceutical and life-sciences groups",
+   "configured_in": "healthcare_pharma"
+  },
+  {
+   "name": "Eli Lilly",
    "section": 8,
    "subgroup": "Pharmaceutical and life-sciences groups",
    "configured_in": "healthcare_pharma"
@@ -903,6 +949,12 @@
   },
   {
    "name": "Boston Scientific",
+   "section": 8,
+   "subgroup": "Medical devices, diagnostics and healthcare equipment",
+   "configured_in": "healthcare_pharma"
+  },
+  {
+   "name": "Becton Dickinson",
    "section": 8,
    "subgroup": "Medical devices, diagnostics and healthcare equipment",
    "configured_in": "healthcare_pharma"
@@ -1073,6 +1125,24 @@
    "name": "Teladoc Health",
    "section": null,
    "subgroup": "gcc_parents",
+   "configured_in": "healthcare_pharma"
+  },
+  {
+   "name": "Convatec",
+   "section": null,
+   "subgroup": "sector_gap_check",
+   "configured_in": "healthcare_pharma"
+  },
+  {
+   "name": "Sartorius",
+   "section": null,
+   "subgroup": "sector_gap_check",
+   "configured_in": "healthcare_pharma"
+  },
+  {
+   "name": "Owens & Minor",
+   "section": null,
+   "subgroup": "fortune1000_2024",
    "configured_in": "healthcare_pharma"
   }
  ]

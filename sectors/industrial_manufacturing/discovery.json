@@ -25,6 +25,7 @@
    "facet": true
   }
  ],
+ "A.O. Smith": [],
  "ALFA": [
   {
    "platform": "workday",
@@ -150,6 +151,7 @@
  "Arcelik": [],
  "ArvinMeritor": [],
  "Astra International": [],
+ "Atkore": [],
  "Atlas Copco": [],
  "Avtovaz": [],
  "BSH Hausgeraete": [],
@@ -215,6 +217,7 @@
   }
  ],
  "Celestica": [],
+ "Chart Industries": [],
  "China Resources Entertainment": [],
  "Cooper Industries": [],
  "Crane": [],
@@ -373,6 +376,17 @@
    "india_jobs": 0,
    "site_total": 5,
    "facet": false
+  }
+ ],
+ "Encore Wire": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "encore",
+    "name": "Encore Wire"
+   },
+   "india_jobs": 0,
+   "site_total": 3
   }
  ],
  "Endress+Hauser": [],
@@ -592,6 +606,7 @@
   }
  ],
  "Hoerbiger": [],
+ "Honeywell International": [],
  "Hubbell": [],
  "Huhtamaki": [
   {
@@ -631,6 +646,32 @@
   }
  ],
  "Hutchison Whampoa": [],
+ "Hyster-Yale": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "hysteryale.wd1.myworkdayjobs.com",
+    "tenant": "hysteryale",
+    "site": "Hyster-YaleCareers",
+    "name": "Hyster-Yale"
+   },
+   "india_jobs": 2,
+   "site_total": 37,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "hysteryale.wd1.myworkdayjobs.com",
+    "tenant": "hysteryale",
+    "site": "BolzoniCareers",
+    "name": "Hyster-Yale"
+   },
+   "india_jobs": 0,
+   "site_total": 3,
+   "facet": false
+  }
+ ],
  "Hyster-Yale Materials Handling": [
   {
    "platform": "workday",
@@ -782,6 +823,7 @@
  "Leggett & Platt": [],
  "Legrand": [],
  "Lennox": [],
+ "Lennox International": [],
  "Liebherr": [],
  "Lincoln Electric": [
   {
@@ -873,6 +915,7 @@
  ],
  "Mohawk Industries": [],
  "Molex": [],
+ "Mueller Industries": [],
  "NSK": [],
  "NTN": [],
  "Navistar International": [],
@@ -896,6 +939,20 @@
  "Nordson": [],
  "Oshkosh": [],
  "Otis": [],
+ "Otis Worldwide": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "worldwide.wd1.myworkdayjobs.com",
+    "tenant": "worldwide",
+    "site": "External",
+    "name": "Otis Worldwide"
+   },
+   "india_jobs": 46,
+   "site_total": 244,
+   "facet": true
+  }
+ ],
  "Paccar": [],
  "Pegatron": [],
  "Perodua": [],
@@ -1237,6 +1294,7 @@
  ],
  "Wesfarmers": [],
  "WestRock": [],
+ "Westinghouse Air Brake Technologies": [],
  "Whirlpool": [],
  "Wilo": [],
  "YKK": [],

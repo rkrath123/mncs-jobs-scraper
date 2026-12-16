@@ -5,11 +5,6 @@
  "rule": "product_based_only",
  "candidates": [
   {
-   "name": "Mondelez International",
-   "section": 19,
-   "subgroup": "Consumer goods and personal care"
-  },
-  {
    "name": "L’Oréal",
    "section": 19,
    "subgroup": "Consumer goods and personal care"
@@ -21,11 +16,6 @@
   },
   {
    "name": "SC Johnson",
-   "section": 19,
-   "subgroup": "Consumer goods and personal care"
-  },
-  {
-   "name": "Church & Dwight",
    "section": 19,
    "subgroup": "Consumer goods and personal care"
   },
@@ -346,11 +336,6 @@
   },
   {
    "name": "Kellanova",
-   "section": null,
-   "subgroup": "gcc_parents"
-  },
-  {
-   "name": "AB InBev",
    "section": null,
    "subgroup": "gcc_parents"
   },
@@ -833,6 +818,86 @@
    "name": "Energizer",
    "section": null,
    "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "CHS",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Corteva",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Land O'Lakes",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Andersons",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Molson Coors Beverage",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Seaboard",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Post Holdings",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Darling Ingredients",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Coca-Cola Consolidated",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Flowers Foods",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Tempur Sealy International",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "MillerKnoll",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Spectrum Brands Holdings",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "TreeHouse Foods",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Central Garden & Pet",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Cal-Maine Foods",
+   "section": null,
+   "subgroup": "fortune1000_2024"
   }
  ],
  "configured_elsewhere": [
@@ -862,6 +927,12 @@
   },
   {
    "name": "PepsiCo",
+   "section": 19,
+   "subgroup": "Consumer goods and personal care",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "Mondelez International",
    "section": 19,
    "subgroup": "Consumer goods and personal care",
    "configured_in": "fmcg_food"
@@ -910,6 +981,12 @@
   },
   {
    "name": "Kenvue",
+   "section": 19,
+   "subgroup": "Consumer goods and personal care",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "Church & Dwight",
    "section": 19,
    "subgroup": "Consumer goods and personal care",
    "configured_in": "fmcg_food"
@@ -996,6 +1073,12 @@
    "name": "Bacardi",
    "section": null,
    "subgroup": "indian_companies_dataset",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "AB InBev",
+   "section": null,
+   "subgroup": "gcc_parents",
    "configured_in": "fmcg_food"
   },
   {

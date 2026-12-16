@@ -598,6 +598,7 @@
    "facet": false
   }
  ],
+ "Cooper Cos.": [],
  "CooperCompanies": [],
  "Coventry Health Care": [
   {
@@ -687,6 +688,20 @@
    "facet": true
   }
  ],
+ "Elanco Animal Health": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "elanco.wd5.myworkdayjobs.com",
+    "tenant": "elanco",
+    "site": "External_Career",
+    "name": "Elanco Animal Health"
+   },
+   "india_jobs": 28,
+   "site_total": 355,
+   "facet": true
+  }
+ ],
  "Elevance Health": [
   {
    "platform": "workday",
@@ -754,6 +769,7 @@
    "facet": false
   }
  ],
+ "Exact Sciences": [],
  "Express Scripts": [],
  "Fisher Scientific": [],
  "Forest Laboratories": [],
@@ -799,6 +815,50 @@
    "config": {
     "company_id": "healthcare",
     "name": "GE HealthCare"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "GE HealthCare Technologies": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "healthcare.wd1.myworkdayjobs.com",
+    "tenant": "healthcare",
+    "site": "Search",
+    "name": "GE HealthCare Technologies"
+   },
+   "india_jobs": 77,
+   "site_total": 401,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "healthcare.wd1.myworkdayjobs.com",
+    "tenant": "healthcare",
+    "site": "private",
+    "name": "GE HealthCare Technologies"
+   },
+   "india_jobs": 4,
+   "site_total": 13,
+   "facet": true
+  },
+  {
+   "platform": "lever",
+   "config": {
+    "company_id": "healthcare",
+    "name": "GE HealthCare Technologies"
+   },
+   "india_jobs": 0,
+   "site_total": 5
+  },
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "healthcare",
+    "name": "GE HealthCare Technologies"
    },
    "india_jobs": 0,
    "site_total": 1
@@ -1079,6 +1139,7 @@
    "facet": true
   }
  ],
+ "Incyte": [],
  "Insulet": [],
  "Integra LifeSciences": [
   {
@@ -1112,6 +1173,29 @@
    },
    "india_jobs": 56,
    "site_total": 889
+  }
+ ],
+ "Intuitive Surgical": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "intuitive.wd1.myworkdayjobs.com",
+    "tenant": "intuitive",
+    "site": "irtc_careers",
+    "name": "Intuitive Surgical"
+   },
+   "india_jobs": 0,
+   "site_total": 40,
+   "facet": false
+  },
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "intuitive",
+    "name": "Intuitive Surgical"
+   },
+   "india_jobs": 57,
+   "site_total": 836
   }
  ],
  "Ipsen": [],
@@ -1267,6 +1351,20 @@
    "facet": false
   }
  ],
+ "ModivCare": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "modivcare.wd1.myworkdayjobs.com",
+    "tenant": "modivcare",
+    "site": "careers",
+    "name": "ModivCare"
+   },
+   "india_jobs": 0,
+   "site_total": 46,
+   "facet": false
+  }
+ ],
  "Molina Healthcare": [
   {
    "platform": "workday",
@@ -1369,7 +1467,44 @@
  "Ono Pharmaceutical": [],
  "Optum": [],
  "Organon": [],
+ "Oscar Health": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "oscar",
+    "name": "Oscar Health"
+   },
+   "india_jobs": 0,
+   "site_total": 162
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "health.wd105.myworkdayjobs.com",
+    "tenant": "health",
+    "site": "External",
+    "name": "Oscar Health"
+   },
+   "india_jobs": 0,
+   "site_total": 1,
+   "facet": false
+  }
+ ],
  "Otsuka": [],
+ "Owens & Minor": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "owensminor.wd1.myworkdayjobs.com",
+    "tenant": "owensminor",
+    "site": "OMCareers",
+    "name": "Owens & Minor"
+   },
+   "india_jobs": 17,
+   "site_total": 143,
+   "facet": false
+  }
+ ],
  "Oxford Health Plans": [
   {
    "platform": "workday",
@@ -1447,6 +1582,7 @@
   }
  ],
  "Pall": [],
+ "Patterson": [],
  "Patterson Dental": [],
  "Perrigo": [],
  "Pfizer": [
@@ -1514,6 +1650,7 @@
   }
  ],
  "Quest Diagnostics": [],
+ "QuidelOrtho": [],
  "Regeneron": [
   {
    "platform": "workday",
@@ -1549,6 +1686,44 @@
    },
    "india_jobs": 0,
    "site_total": 54,
+   "facet": false
+  }
+ ],
+ "Regeneron Pharmaceuticals": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "regeneron.wd1.myworkdayjobs.com",
+    "tenant": "regeneron",
+    "site": "Careers",
+    "name": "Regeneron Pharmaceuticals"
+   },
+   "india_jobs": 16,
+   "site_total": 696,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "regeneron.wd1.myworkdayjobs.com",
+    "tenant": "regeneron",
+    "site": "IrelandPrivate",
+    "name": "Regeneron Pharmaceuticals"
+   },
+   "india_jobs": 0,
+   "site_total": 4,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "regeneron.wd1.myworkdayjobs.com",
+    "tenant": "regeneron",
+    "site": "US_Only_University_Relations_Career",
+    "name": "Regeneron Pharmaceuticals"
+   },
+   "india_jobs": 0,
+   "site_total": 66,
    "facet": false
   }
  ],
@@ -1769,6 +1944,17 @@
    "india_jobs": 85,
    "site_total": 1459,
    "facet": true
+  }
+ ],
+ "Surgery Partners": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "surgerypartners",
+    "name": "Surgery Partners"
+   },
+   "india_jobs": 0,
+   "site_total": 430
   }
  ],
  "Suzuken": [],

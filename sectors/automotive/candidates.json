@@ -313,6 +313,51 @@
    "name": "Gentex",
    "section": null,
    "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Goodyear Tire & Rubber",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Thor Industries",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Rivian Automotive",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "LCI Industries",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Winnebago Industries",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Patrick Industries",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Cooper-Standard Holdings",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "REV Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Wabash National",
+   "section": null,
+   "subgroup": "fortune1000_2024"
   }
  ],
  "configured_elsewhere": [
