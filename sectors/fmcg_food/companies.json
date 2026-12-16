@@ -102,6 +102,12 @@
    "host": "abinbev.wd1.myworkdayjobs.com",
    "tenant": "abinbev",
    "site": "IND"
+  },
+  {
+   "name": "Mondelez International",
+   "host": "mdlz.wd3.myworkdayjobs.com",
+   "tenant": "mdlz",
+   "site": "External"
   }
  ],
  "smartrecruiters": [
