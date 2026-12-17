@@ -227,6 +227,12 @@
    "host": "avalara.wd1.myworkdayjobs.com",
    "tenant": "avalara",
    "site": "avalara_careers"
+  },
+  {
+   "name": "HP",
+   "host": "hp.wd5.myworkdayjobs.com",
+   "tenant": "hp",
+   "site": "ExternalCareerSite"
   }
  ],
  "greenhouse": [
