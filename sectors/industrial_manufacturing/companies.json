@@ -186,6 +186,42 @@
    "tenant": "esab",
    "site": "esabcareers",
    "name": "ESAB"
+  },
+  {
+   "name": "Regal Rexnord",
+   "host": "regalrexnord.wd1.myworkdayjobs.com",
+   "tenant": "regalrexnord",
+   "site": "Careers"
+  },
+  {
+   "name": "Weir Group",
+   "host": "weir.wd3.myworkdayjobs.com",
+   "tenant": "weir",
+   "site": "Weir_External_Careers"
+  },
+  {
+   "name": "Husqvarna Group",
+   "host": "husqvarnagroup.wd3.myworkdayjobs.com",
+   "tenant": "husqvarnagroup",
+   "site": "External_Career_Site"
+  },
+  {
+   "name": "Spectris (HBK)",
+   "host": "spectris.wd3.myworkdayjobs.com",
+   "tenant": "spectris",
+   "site": "HBK_Careers"
+  },
+  {
+   "name": "Spectris (Malvern Panalytical)",
+   "host": "spectris.wd3.myworkdayjobs.com",
+   "tenant": "spectris",
+   "site": "Malvern_Panalytical_Careers"
+  },
+  {
+   "name": "Halma",
+   "host": "halma.wd3.myworkdayjobs.com",
+   "tenant": "halma",
+   "site": "Halma"
   }
  ],
  "greenhouse": [
