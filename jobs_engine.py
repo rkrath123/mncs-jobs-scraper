@@ -366,7 +366,9 @@ def fetch_oracle(c, a):
     jobs = {}
     for term in a.keywords:
         offset, total = 0, None
-        while offset < a.max_per_term:
+        # The keyword search is not limited to one country and runs newest first, so India's jobs can sit
+        # beyond the first max_per_term hits of the whole world: read on until the postings get too old.
+        while offset < max(a.max_per_term, 4000):
             finder = (f'findReqs;siteNumber={site},keyword="{term}",limit=25,'
                       f'offset={offset},sortBy=POSTING_DATES_DESC')
             url = (f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions"
@@ -391,7 +393,8 @@ def fetch_oracle(c, a):
                     f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{r['Id']}",
                     r["Id"], term, text=r.get("ShortDescriptionStr") or ""))
             offset += 25
-            if not reqs or offset >= total:
+            ages = [age_from_iso(r.get("PostedDate", "")) for r in reqs]
+            if not reqs or offset >= total or (all(x is not None and x > a.max_age_days for x in ages)):
                 break
     return list(jobs.values())
 

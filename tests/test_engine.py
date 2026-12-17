@@ -5,6 +5,7 @@
 import csv
 import io
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -263,6 +264,30 @@ class Workday(unittest.TestCase):
             jobs = je.fetch_radancy({"name": "Acme", "host": "jobs.acme.com", "path": "search-jobs"},
                                     args(keywords=["engineer"]))
         self.assertEqual(sorted(j["job_id"] for j in jobs), ["1", "2", "3"])
+
+    def test_fetch_oracle_reads_past_max_per_term_until_postings_are_too_old(self):
+        today = date.today().isoformat()
+        old = (date.today() - timedelta(days=60)).isoformat()
+        calls = []
+
+        def fake(url, *a, **k):
+            offset = int(re.search(r"offset%3D(\d+)", url).group(1))
+            calls.append(offset)
+            if offset < 100:  # recent jobs of other countries; India's job is the 90th hit of the world
+                reqs = [{"Id": str(offset + i), "Title": "SRE", "PostedDate": today, "PrimaryLocation": "Austin, US",
+                         "PrimaryLocationCountry": "US"} for i in range(25)]
+                if offset == 75:
+                    reqs[15].update(Id="in-1", PrimaryLocation="Pune, India", PrimaryLocationCountry="IN")
+            else:  # older than max_age_days: nothing after this can be wanted
+                reqs = [{"Id": str(offset + i), "Title": "SRE", "PostedDate": old, "PrimaryLocation": "Pune, India",
+                         "PrimaryLocationCountry": "IN"} for i in range(25)]
+            return {"items": [{"TotalJobsCount": 5000, "requisitionList": reqs}]}
+
+        c = {"name": "Acme", "host": "x.fa.oraclecloud.com", "site": "CX_1"}
+        with mock.patch.object(je, "http_json", fake):
+            jobs = je.fetch_oracle(c, args(max_per_term=40, max_age_days=14))
+        self.assertIn("in-1", [j["job_id"] for j in jobs])
+        self.assertEqual(calls, [0, 25, 50, 75, 100])
 
     def test_fetch_workday_text_fallback_filters_non_india(self):
         def fake(url, body=None, headers=None, **kw):
