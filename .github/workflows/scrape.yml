@@ -101,10 +101,19 @@ jobs:
           merge-multiple: true
           path: shards-in
 
+      # The rescue is best effort: when it fails, the report is still published with the sites of this
+      # rescue shard listed as failed (what the scrape shards found stays in the report).
       - name: Rescue shard ${{ matrix.shard }}/4
+        id: rescue
+        continue-on-error: true
         run: python3 scrape_all.py --keywords "$KEYWORDS" --rescue shards-in --expect-shards 16 --shard ${{ matrix.shard }}/4 --dump-jobs shards/rescue-${{ matrix.shard }}.json --workers 12 --retry-failed 2 --retry-wait 15
 
+      - name: Flag a failed rescue
+        if: ${{ steps.rescue.outcome == 'failure' }}
+        run: echo "::warning::Rescue shard ${{ matrix.shard }}/4 failed. The report is still published without its rescued sites."
+
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
         with:
           name: shard-rescue-${{ matrix.shard }}
           path: shards/rescue-${{ matrix.shard }}.json
