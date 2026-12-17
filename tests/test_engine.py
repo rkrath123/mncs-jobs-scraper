@@ -250,6 +250,20 @@ class Workday(unittest.TestCase):
         self.assertEqual(by_id["2"]["url"], "https://jobs.ashbyhq.com/acme/2")
         self.assertIn("Pune", by_id["3"]["location"])
 
+    def test_fetch_radancy_reads_job_location_whatever_the_other_classes_are(self):
+        def card(jid, loc_class, loc):
+            return (f'<li><a href="/job/x/title-{jid}/1/{jid}" data-job-id="{jid}"><h2>Engineer {jid}</h2>'
+                    f'<span class="{loc_class}">{loc}</span></a></li>')
+        frag = "".join([card("1", "job-info job-location loc", "Bengaluru, Karnataka, India"),
+                        card("2", "job-location 1", "Chennai, India"),
+                        card("3", "job-location", "Pune, Maharashtra"),
+                        card("4", "job-info job-location loc", "Johnston, Rhode Island")])
+        with mock.patch.object(je, "http_json", lambda *a, **k: {"results": frag}), \
+                mock.patch.object(je, "fill_posted", lambda jobs: jobs):
+            jobs = je.fetch_radancy({"name": "Acme", "host": "jobs.acme.com", "path": "search-jobs"},
+                                    args(keywords=["engineer"]))
+        self.assertEqual(sorted(j["job_id"] for j in jobs), ["1", "2", "3"])
+
     def test_fetch_workday_text_fallback_filters_non_india(self):
         def fake(url, body=None, headers=None, **kw):
             if body["limit"] == 1:

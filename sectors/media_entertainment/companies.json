@@ -45,10 +45,6 @@
  ],
  "lever": [
   {
-   "company_id": "spotify",
-   "name": "Spotify"
-  },
-  {
    "company_id": "wmg",
    "name": "Warner Music Group"
   }

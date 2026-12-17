@@ -195,12 +195,6 @@
    "site": "vanguard_external"
   },
   {
-   "name": "Mr. Cooper",
-   "host": "nationstar.wd5.myworkdayjobs.com",
-   "tenant": "nationstar",
-   "site": "MrCooper"
-  },
-  {
    "name": "Voya",
    "host": "godirect.wd5.myworkdayjobs.com",
    "tenant": "godirect",

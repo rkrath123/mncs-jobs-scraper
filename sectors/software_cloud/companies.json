@@ -221,6 +221,12 @@
    "tenant": "rocket",
    "site": "rocket_careers",
    "name": "Rocket Software"
+  },
+  {
+   "name": "Avalara",
+   "host": "avalara.wd1.myworkdayjobs.com",
+   "tenant": "avalara",
+   "site": "avalara_careers"
   }
  ],
  "greenhouse": [
@@ -435,10 +441,6 @@
   {
    "name": "Aptean",
    "host": "careers.aptean.com"
-  },
-  {
-   "name": "Avalara",
-   "host": "careers.avalara.com"
   },
   {
    "name": "Cvent",
