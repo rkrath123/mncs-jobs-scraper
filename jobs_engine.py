@@ -449,15 +449,25 @@ def fetch_jibe(c, a):
 
 
 # --------------------------------------------------------------------------- SuccessFactors RSS
+SF_RSS_PAGE = 20  # the RSS feed returns at most 20 items (newest first) and has no way to read further
+SF_RSS_CITIES = ["Bangalore", "Bengaluru", "Hyderabad", "Pune", "Chennai", "Mumbai", "Gurgaon", "Gurugram",
+                 "Noida", "Delhi", "Kolkata", "Ahmedabad", "Kochi", "Coimbatore", "Jaipur", "Indore"]
+
+
 def fetch_sf_rss(c, a):
-    """SuccessFactors career sites (ANZ, Standard Chartered, Swiss Re, Worldline): RSS search."""
+    """SuccessFactors career sites (ANZ, Standard Chartered, Swiss Re, Worldline): RSS search.
+    A keyword with a space is searched as a phrase: unquoted, SuccessFactors matches ANY of its words and the 20
+    newest hits are mostly unrelated jobs. A search that still fills the 20 items is repeated per city."""
     host, jobs = c["host"], {}
-    for term in a.keywords:
-        q = urllib.parse.quote(f"({term}) AND locationSearch:({a.country})", safe="():")
+
+    def read(term, place):
+        what = f'"{term}"' if " " in term else term
+        q = urllib.parse.quote(f"({what}) AND locationSearch:({place})", safe='():"')
         raw = http_get(f"https://{host}/services/rss/job/?locale=en_GB&keywords={q}").decode("utf-8", "replace")
         # some feeds contain a bare "&" (e.g. "Festo SE & Co. KG"), which is invalid XML
         root = ET.fromstring(re.sub(r"&(?!(?:[A-Za-z]+|#\d+|#x[0-9A-Fa-f]+);)", "&amp;", raw).encode("utf-8"))
-        for item in root.iter("item"):
+        items = list(root.iter("item"))
+        for item in items:
             pub = (item.findtext("pubDate") or "").strip()
             m = re.search(r"\d{1,2} \w{3} \d{4}", pub)
             if not m:  # placeholder item such as "No jobs currently available"
@@ -473,6 +483,12 @@ def fetch_sf_rss(c, a):
                                  loc, posted.isoformat(), (date.today() - posted).days, url,
                                  url.rstrip("/").rsplit("/", 1)[-1], term,
                                  text=strip_tags(item.findtext("description") or "")))
+        return len(items)
+
+    for term in a.keywords:
+        if read(term, a.country) >= SF_RSS_PAGE and a.country.lower() == "india":
+            for city in SF_RSS_CITIES:
+                read(term, city)
     return list(jobs.values())
 
 

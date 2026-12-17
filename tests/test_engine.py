@@ -351,6 +351,23 @@ class SuccessFactorsRss(unittest.TestCase):
         self.assertEqual(first["url"], "https://h/job/Pune-Platform/123/")
         self.assertEqual(first["posted"], "2025-11-10")
 
+    def test_phrase_keywords_are_quoted_and_a_full_page_is_repeated_per_city(self):
+        urls = []
+
+        def fake(url, *a, **k):
+            urls.append(urllib.parse.unquote(url))
+            n = 20 if "(devops) AND locationSearch:(India)" in urls[-1] else 0  # a full page: 20 items
+            items = "".join(f"<item><title>Dev {i} (Pune, IN)</title><link>https://h/job/{i}/</link>"
+                            f"<pubDate>Mon, 10 Nov 2025 00:00:00 GMT</pubDate></item>" for i in range(n))
+            return f"<rss><channel>{items}</channel></rss>".encode()
+
+        with mock.patch.object(je, "http_get", fake):
+            je.fetch_sf_rss({"name": "Acme", "host": "h"}, args(keywords=["site reliability", "devops"]))
+        queries = [u.split("keywords=")[1] for u in urls]
+        self.assertIn('("site reliability") AND locationSearch:(India)', queries)
+        self.assertEqual(sum("(site reliability)" in q for q in queries), 0)  # a short page is not repeated
+        self.assertIn("(devops) AND locationSearch:(Hyderabad)", queries)
+
 
 class NewPlatforms(unittest.TestCase):
     def test_avature_keeps_india_and_reads_location_from_posting_when_list_has_none(self):
