@@ -108,6 +108,331 @@
    "name": "Citrix",
    "section": null,
    "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Verizon Communications",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Nippon Tel & Tel",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "SBC Communications",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "BellSouth",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "China Mobile (HK) Hong",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "BCE",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "AT&T Wireless",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Nextel Communications",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Sprint FON",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Qwest Communications",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "KT",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Alltel",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Singapore Telecom",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Telenor",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Chunghwa Telecom",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "France Telecom",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "China Unicom",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Telefsnica",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Telecom Italia",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "TDC Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Portugal Telecom",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Carso Global Telecom",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Royal KPN",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Hellenic Telecom",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "TeliaSonera Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Sprint PCS",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "mmO2",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "America Telecom",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Telekom Indonesia",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Telkom",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Telekom Malaysia",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Cable & Wireless",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Telecom of New Zealand",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "CenturyTel",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Telus",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "NTL",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "MTN Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Telekom Austria",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Rogers Communications",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Turkcell",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Taiwan Cellular",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Tele2",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Tele Norte Leste",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Tele & Data Systems",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Advanced Info Service",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Level 3 Communications",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Citizens Communications",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Maxis Communications",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Pakistan Telecom",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Cesky Telecom",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "PCCW",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Vimpel Communications",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Pacific Century Regional",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Far EasTone Telecom",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "SpectraSite",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Brasil Telecom",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Mobilcom",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Telia",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Iridium",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Synchronoss",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Rakuten Mobile",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Adtran",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Altice USA",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Frontier Communications",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Telephone & Data Systems",
+   "section": null,
+   "subgroup": "fortune1000_2024"
   }
  ],
  "configured_elsewhere": [
@@ -217,6 +542,12 @@
    "name": "Lumen Technologies",
    "section": null,
    "subgroup": "fortune1000",
+   "configured_in": "telecom_networking"
+  },
+  {
+   "name": "Calix",
+   "section": null,
+   "subgroup": "sector_gap_check",
    "configured_in": "telecom_networking"
   }
  ]

@@ -1,4 +1,76 @@
 {
+ "Air Products & Chemicals": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "air",
+    "name": "Air Products & Chemicals"
+   },
+   "india_jobs": 0,
+   "site_total": 43
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "airproducts.wd5.myworkdayjobs.com",
+    "tenant": "airproducts",
+    "site": "AP0001",
+    "name": "Air Products & Chemicals"
+   },
+   "india_jobs": 2,
+   "site_total": 425,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "airproducts.wd5.myworkdayjobs.com",
+    "tenant": "airproducts",
+    "site": "AP0003",
+    "name": "Air Products & Chemicals"
+   },
+   "india_jobs": 0,
+   "site_total": 5,
+   "facet": false
+  }
+ ],
+ "Air Products & Chems": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "air",
+    "name": "Air Products & Chems"
+   },
+   "india_jobs": 0,
+   "site_total": 43
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "airproducts.wd5.myworkdayjobs.com",
+    "tenant": "airproducts",
+    "site": "AP0001",
+    "name": "Air Products & Chems"
+   },
+   "india_jobs": 2,
+   "site_total": 433,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "airproducts.wd5.myworkdayjobs.com",
+    "tenant": "airproducts",
+    "site": "AP0003",
+    "name": "Air Products & Chems"
+   },
+   "india_jobs": 0,
+   "site_total": 5,
+   "facet": false
+  }
+ ],
+ "Aire Liquide Group": [],
+ "Akzo Nobel Group": [],
  "AkzoNobel": [],
  "Albemarle": [
   {
@@ -27,6 +99,7 @@
   }
  ],
  "AptarGroup": [],
+ "Ardagh": [],
  "Arkema": [],
  "Asahi Kasei": [],
  "Ashland": [
@@ -54,7 +127,23 @@
    "site_total": 485
   }
  ],
+ "Avient": [],
+ "Axalta": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "axalta.wd1.myworkdayjobs.com",
+    "tenant": "axalta",
+    "site": "Axalta",
+    "name": "Axalta"
+   },
+   "india_jobs": 13,
+   "site_total": 161,
+   "facet": true
+  }
+ ],
  "BASF": [],
+ "BOC Group": [],
  "Ball Corporation": [],
  "Berry Global": [
   {
@@ -66,7 +155,21 @@
     "name": "Berry Global"
    },
    "india_jobs": 0,
-   "site_total": 1831,
+   "site_total": 1842,
+   "facet": false
+  }
+ ],
+ "CF Industries Holdings": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "cfindustries.wd1.myworkdayjobs.com",
+    "tenant": "cfindustries",
+    "site": "careers",
+    "name": "CF Industries Holdings"
+   },
+   "india_jobs": 0,
+   "site_total": 52,
    "facet": false
   }
  ],
@@ -109,6 +212,7 @@
    "facet": false
   }
  ],
+ "Ciba Specialty Chemicals": [],
  "Clariant": [],
  "Covestro": [
   {
@@ -146,10 +250,13 @@
     "name": "Crown Holdings"
    },
    "india_jobs": 0,
-   "site_total": 278,
+   "site_total": 269,
    "facet": false
   }
  ],
+ "DSM": [],
+ "Dainippon Ink & Chems": [],
+ "Degussa": [],
  "Dow": [
   {
    "platform": "workday",
@@ -173,6 +280,32 @@
    },
    "india_jobs": 0,
    "site_total": 4,
+   "facet": false
+  }
+ ],
+ "Dow Chemical": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "dow.wd1.myworkdayjobs.com",
+    "tenant": "dow",
+    "site": "ExternalCareers",
+    "name": "Dow Chemical"
+   },
+   "india_jobs": 20,
+   "site_total": 205,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "dow.wd1.myworkdayjobs.com",
+    "tenant": "dow",
+    "site": "DiamondExternalCareers",
+    "name": "Dow Chemical"
+   },
+   "india_jobs": 0,
+   "site_total": 8,
    "facet": false
   }
  ],
@@ -214,7 +347,9 @@
    "facet": false
   }
  ],
+ "EI du Pont de Nemours": [],
  "Eastman Chemical": [],
+ "Engelhard": [],
  "Evonik": [
   {
    "platform": "workday",
@@ -241,6 +376,8 @@
    "facet": false
   }
  ],
+ "Formosa Chems & Fibre": [],
+ "Formosa Plastics": [],
  "H.B. Fuller": [
   {
    "platform": "workday",
@@ -255,6 +392,7 @@
    "facet": false
   }
  ],
+ "Hanwha Chemical": [],
  "Heidelberg Materials": [
   {
    "platform": "workday",
@@ -265,7 +403,43 @@
     "name": "Heidelberg Materials"
    },
    "india_jobs": 0,
-   "site_total": 763,
+   "site_total": 720,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "heidelbergmaterials.wd3.myworkdayjobs.com",
+    "tenant": "heidelbergmaterials",
+    "site": "Alex_Fraser_Careers",
+    "name": "Heidelberg Materials"
+   },
+   "india_jobs": 0,
+   "site_total": 7,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "heidelbergmaterials.wd3.myworkdayjobs.com",
+    "tenant": "heidelbergmaterials",
+    "site": "Heidelberg_Materials_UK_career_site",
+    "name": "Heidelberg Materials"
+   },
+   "india_jobs": 0,
+   "site_total": 62,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "heidelbergmaterials.wd3.myworkdayjobs.com",
+    "tenant": "heidelbergmaterials",
+    "site": "Ghacem_Careers",
+    "name": "Heidelberg Materials"
+   },
+   "india_jobs": 0,
+   "site_total": 2,
    "facet": false
   },
   {
@@ -276,8 +450,8 @@
     "site": "careersHEIDELBERG",
     "name": "Heidelberg Materials"
    },
-   "india_jobs": 4,
-   "site_total": 73,
+   "india_jobs": 3,
+   "site_total": 80,
    "facet": true
   }
  ],
@@ -297,6 +471,7 @@
   }
  ],
  "INEOS": [],
+ "Imperial Chemical Industries": [],
  "International Flavors & Fragrances": [
   {
    "platform": "workday",
@@ -311,6 +486,7 @@
    "facet": true
   }
  ],
+ "International Flavors & Frags": [],
  "International Paper": [
   {
    "platform": "workday",
@@ -325,10 +501,26 @@
    "facet": false
   }
  ],
+ "JSR": [],
+ "KKPC-Korea Kumho": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "korea",
+    "name": "KKPC-Korea Kumho"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Kaneka": [],
  "Kuraray": [],
  "LG Chem": [],
+ "LG Corporation": [],
  "Lubrizol": [],
+ "Lyondell Chemical": [],
  "LyondellBasell": [],
+ "Mativ Holdings": [],
  "Mitsubishi Chemical Group": [
   {
    "platform": "workday",
@@ -343,6 +535,8 @@
    "facet": true
   }
  ],
+ "Mitsui Chemicals": [],
+ "Mohawk": [],
  "Momentive": [
   {
    "platform": "workday",
@@ -357,6 +551,7 @@
    "facet": false
   }
  ],
+ "Monsanto": [],
  "Mosaic": [
   {
    "platform": "workday",
@@ -367,7 +562,7 @@
     "name": "Mosaic"
    },
    "india_jobs": 0,
-   "site_total": 101,
+   "site_total": 100,
    "facet": false
   },
   {
@@ -379,7 +574,7 @@
     "name": "Mosaic"
    },
    "india_jobs": 0,
-   "site_total": 12,
+   "site_total": 15,
    "facet": false
   },
   {
@@ -392,9 +587,25 @@
    "site_total": 3
   }
  ],
+ "NOVA Chemicals": [],
+ "Nan Ya Plastic": [],
+ "NewMarket": [],
+ "Nitto Denko": [],
+ "Nok": [],
  "Nouryon": [],
  "Novelis": [],
  "O-I Glass": [],
+ "Olin": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "olin",
+    "name": "Olin"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "Owens Corning": [
   {
    "platform": "workday",
@@ -405,7 +616,7 @@
     "name": "Owens Corning"
    },
    "india_jobs": 0,
-   "site_total": 117,
+   "site_total": 121,
    "facet": false
   },
   {
@@ -431,12 +642,29 @@
     "name": "PPG"
    },
    "india_jobs": 0,
-   "site_total": 721,
+   "site_total": 641,
    "facet": false
   }
  ],
- "PPG Industries": [],
+ "PPG Industries": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "ppg.wd5.myworkdayjobs.com",
+    "tenant": "ppg",
+    "site": "PPG_CAREERS",
+    "name": "PPG Industries"
+   },
+   "india_jobs": 0,
+   "site_total": 641,
+   "facet": false
+  }
+ ],
+ "Potash of Saskatchewan": [],
+ "Praxair": [],
  "RPM International": [],
+ "Rhodia": [],
+ "Rohm and Haas": [],
  "SABIC": [],
  "SI Group": [
   {
@@ -461,6 +689,32 @@
   }
  ],
  "Sasol": [],
+ "Scotts Miracle-Gro": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "scottsmiraclegro.wd5.myworkdayjobs.com",
+    "tenant": "scottsmiraclegro",
+    "site": "SMGExternal",
+    "name": "Scotts Miracle-Gro"
+   },
+   "india_jobs": 0,
+   "site_total": 168,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "scottsmiraclegro.wd5.myworkdayjobs.com",
+    "tenant": "scottsmiraclegro",
+    "site": "SMGIntern",
+    "name": "Scotts Miracle-Gro"
+   },
+   "india_jobs": 0,
+   "site_total": 2,
+   "facet": false
+  }
+ ],
  "Sealed Air": [
   {
    "platform": "greenhouse",
@@ -469,7 +723,7 @@
     "name": "Sealed Air"
    },
    "india_jobs": 0,
-   "site_total": 31
+   "site_total": 43
   }
  ],
  "Sherwin-Williams": [
@@ -499,12 +753,20 @@
   }
  ],
  "Shin-Etsu": [],
+ "Shin-Etsu Chemical": [],
+ "Showa Denko": [],
+ "Sigma-Aldrich": [],
  "Sika": [],
  "Solvay": [],
  "Sumitomo Chemical": [],
  "Syensqo": [],
  "Teijin": [],
  "Toray": [],
+ "Tosoh": [],
  "UBE": [],
- "Wacker Chemie": []
+ "UBE Industries": [],
+ "Valvoline": [],
+ "Wacker": [],
+ "Wacker Chemie": [],
+ "mg technologies": []
 }

@@ -6,6 +6,12 @@
    "tenant": "riotinto",
    "site": "RioTinto_Careers",
    "name": "Rio Tinto"
+  },
+  {
+   "name": "Glencore",
+   "host": "glencorecorp.wd3.myworkdayjobs.com",
+   "tenant": "glencorecorp",
+   "site": "External"
   }
  ],
  "sf_rss": [
@@ -23,6 +29,11 @@
    "name": "ArcelorMittal",
    "host": "emfg.fa.em4.oraclecloud.com",
    "site": "CX_4001"
+  },
+  {
+   "name": "Resideo Technologies",
+   "host": "ehtl.fa.us6.oraclecloud.com",
+   "site": "CX"
   }
  ]
 }

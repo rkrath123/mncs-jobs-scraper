@@ -5,8 +5,10 @@
 import csv
 import io
 import json
+import re
 import sys
 import tempfile
+import time
 import unittest
 import urllib.error
 import urllib.parse
@@ -227,6 +229,67 @@ class Workday(unittest.TestCase):
         self.assertEqual((j["age_days"], j["job_id"], j["relevance"]), (2, "R1", "title"))
         self.assertEqual(calls[1]["appliedFacets"], {"locations": ["abc123"]})
 
+    def test_fetch_ashby_keeps_india_postings_and_reads_country_from_address(self):
+        rows = {"jobs": [
+            {"id": "1", "title": "SRE", "location": "Bengaluru", "secondaryLocations": [],
+             "publishedAt": "2026-12-01T00:00:00.000+00:00", "isListed": True,
+             "jobUrl": "https://jobs.ashbyhq.com/acme/1", "descriptionPlain": "sre on call"},
+            {"id": "2", "title": "SRE", "location": "Remote", "secondaryLocations": [],
+             "address": {"postalAddress": {"addressCountry": "India"}}, "isListed": True,
+             "descriptionPlain": "sre"},
+            {"id": "3", "title": "SRE", "location": "Austin", "secondaryLocations": [{"location": "Pune"}],
+             "isListed": True, "descriptionPlain": "sre"},
+            {"id": "4", "title": "SRE", "location": "London", "secondaryLocations": [], "isListed": True,
+             "descriptionPlain": "sre"},
+            {"id": "5", "title": "SRE", "location": "Pune", "secondaryLocations": [], "isListed": False,
+             "descriptionPlain": "sre"}]}
+        with mock.patch.object(je, "http_json", lambda *a, **k: rows):
+            jobs = je.fetch_ashby({"name": "Acme", "board": "acme"}, args(keywords=["sre"]))
+        by_id = {j["job_id"]: j for j in jobs}
+        self.assertEqual(sorted(by_id), ["1", "2", "3"])
+        self.assertEqual(by_id["1"]["url"], "https://jobs.ashbyhq.com/acme/1")
+        self.assertIn("India", by_id["2"]["location"])
+        self.assertEqual(by_id["2"]["url"], "https://jobs.ashbyhq.com/acme/2")
+        self.assertIn("Pune", by_id["3"]["location"])
+
+    def test_fetch_radancy_reads_job_location_whatever_the_other_classes_are(self):
+        def card(jid, loc_class, loc):
+            return (f'<li><a href="/job/x/title-{jid}/1/{jid}" data-job-id="{jid}"><h2>Engineer {jid}</h2>'
+                    f'<span class="{loc_class}">{loc}</span></a></li>')
+        frag = "".join([card("1", "job-info job-location loc", "Bengaluru, Karnataka, India"),
+                        card("2", "job-location 1", "Chennai, India"),
+                        card("3", "job-location", "Pune, Maharashtra"),
+                        card("4", "job-info job-location loc", "Johnston, Rhode Island")])
+        with mock.patch.object(je, "http_json", lambda *a, **k: {"results": frag}), \
+                mock.patch.object(je, "fill_posted", lambda jobs: jobs):
+            jobs = je.fetch_radancy({"name": "Acme", "host": "jobs.acme.com", "path": "search-jobs"},
+                                    args(keywords=["engineer"]))
+        self.assertEqual(sorted(j["job_id"] for j in jobs), ["1", "2", "3"])
+
+    def test_fetch_oracle_reads_past_max_per_term_until_postings_are_too_old(self):
+        today = date.today().isoformat()
+        old = (date.today() - timedelta(days=60)).isoformat()
+        calls = []
+
+        def fake(url, *a, **k):
+            offset = int(re.search(r"offset%3D(\d+)", url).group(1))
+            calls.append(offset)
+            if offset < 100:  # recent jobs of other countries; India's job is the 90th hit of the world
+                reqs = [{"Id": str(offset + i), "Title": "SRE", "PostedDate": today, "PrimaryLocation": "Austin, US",
+                         "PrimaryLocationCountry": "US"} for i in range(25)]
+                if offset == 75:
+                    reqs[15].update(Id="in-1", PrimaryLocation="Pune, India", PrimaryLocationCountry="IN")
+            else:  # older than max_age_days: nothing after this can be wanted
+                reqs = [{"Id": str(offset + i), "Title": "SRE", "PostedDate": old, "PrimaryLocation": "Pune, India",
+                         "PrimaryLocationCountry": "IN"} for i in range(25)]
+            return {"items": [{"TotalJobsCount": 5000, "requisitionList": reqs}]}
+
+        c = {"name": "Acme", "host": "x.fa.oraclecloud.com", "site": "CX_1"}
+        with mock.patch.object(je, "http_json", fake):
+            jobs = je.fetch_oracle(c, args(max_per_term=40, max_age_days=14))
+        self.assertIn("in-1", [j["job_id"] for j in jobs])
+        self.assertEqual(calls, [0, 25, 50, 75, 100])
+
     def test_fetch_workday_text_fallback_filters_non_india(self):
         def fake(url, body=None, headers=None, **kw):
             if body["limit"] == 1:
@@ -288,6 +351,23 @@ class SuccessFactorsRss(unittest.TestCase):
         self.assertEqual(first["title"], "Platform Engineer")
         self.assertEqual(first["url"], "https://h/job/Pune-Platform/123/")
         self.assertEqual(first["posted"], "2025-11-10")
+
+    def test_phrase_keywords_are_quoted_and_a_full_page_is_repeated_per_city(self):
+        urls = []
+
+        def fake(url, *a, **k):
+            urls.append(urllib.parse.unquote(url))
+            n = 20 if "(devops) AND locationSearch:(India)" in urls[-1] else 0  # a full page: 20 items
+            items = "".join(f"<item><title>Dev {i} (Pune, IN)</title><link>https://h/job/{i}/</link>"
+                            f"<pubDate>Mon, 10 Nov 2025 00:00:00 GMT</pubDate></item>" for i in range(n))
+            return f"<rss><channel>{items}</channel></rss>".encode()
+
+        with mock.patch.object(je, "http_get", fake):
+            je.fetch_sf_rss({"name": "Acme", "host": "h"}, args(keywords=["site reliability", "devops"]))
+        queries = [u.split("keywords=")[1] for u in urls]
+        self.assertIn('("site reliability") AND locationSearch:(India)', queries)
+        self.assertEqual(sum("(site reliability)" in q for q in queries), 0)  # a short page is not repeated
+        self.assertIn("(devops) AND locationSearch:(Hyderabad)", queries)
 
 
 class NewPlatforms(unittest.TestCase):
@@ -881,6 +961,45 @@ class MainRun(unittest.TestCase):
             rescue = json.loads((Path(d) / "shards" / "rescue-3.json").read_text())
         self.assertEqual((rescue["rescued"], rescue["jobs"], rescue["errors"]), ([], [], {}))
 
+    def test_count_rescue_prints_the_number_of_sites_and_scans_nothing(self):
+        calls = {"n": 0}
+
+        def fetcher(c, a):
+            calls["n"] += 1
+            if c["name"] in ("B", "D"):
+                raise RuntimeError("HTTP Error 429")
+            if c["name"] == "C":
+                raise RuntimeError("HTTP Error 404")   # permanent: not counted
+            return [self.job(c["name"])]
+
+        with tempfile.TemporaryDirectory() as d:
+            cfg = self.rescue_cfg(d)
+            sh = f"{d}/shards"
+            self.run_shards(d, cfg, [["--dump-jobs", f"{sh}/0.json"]], fetcher)
+            scanned = calls["n"]
+            out = self.run_shards(d, cfg, [["--rescue", sh, "--count-rescue"]], fetcher)
+        self.assertEqual(out.strip(), "2")
+        self.assertEqual(calls["n"], scanned)   # counting does not scan
+
+    def test_time_budget_leaves_the_unscanned_sites_to_the_rescue(self):
+        def fetcher(c, a):
+            if c["name"] == "A":
+                time.sleep(0.2)   # longer than the budget: the sites after it are not started
+            return [self.job(c["name"])]
+
+        with tempfile.TemporaryDirectory() as d:
+            cfg = self.rescue_cfg(d)
+            sh = f"{d}/shards"
+            self.run_shards(d, cfg, [["--workers", "1", "--time-budget", "0.001", "--retry-failed", "2",
+                                      "--retry-wait", "0", "--dump-jobs", f"{sh}/0.json"]], fetcher)
+            first = json.loads((Path(d) / "shards" / "0.json").read_text())
+            out = self.run_shards(d, cfg, [["--rescue", sh, "--count-rescue"]], fetcher)
+            self.run_shards(d, cfg, [["--rescue", sh, "--dump-jobs", f"{sh}/rescue-0.json"],
+                                     ["--merge-jobs", sh]], fetcher)
+        self.assertEqual(sorted(first["errors"]), ["B", "C", "D"])
+        self.assertEqual(first["errors"]["B"], je.BUDGET_EXCEEDED)
+        self.assertEqual(out.strip(), "3")
+
     def test_missing_shard_file_is_rescued_instead_of_stopping_the_report(self):
         def fetcher(c, a):
             return [self.job(c["name"])]
@@ -996,7 +1115,7 @@ class Configs(unittest.TestCase):
     def test_required_fields_per_ats(self):
         need = {"workday": ("host", "tenant", "site"), "oracle": ("host", "site"), "sf_rss": ("host",),
                 "greenhouse": ("board",), "smartrecruiters": ("company_id",), "lever": ("company_id",),
-                "jibe": ("host",), "eightfold": ("host", "domain"), "radancy": ("host", "path"),
+                "ashby": ("board",), "jibe": ("host",), "eightfold": ("host", "domain"), "radancy": ("host", "path"),
                 "phenom": ("host", "lang", "page_id", "region"), "avature": ("base",),
                 "cornerstone": ("host", "site", "corp"), "taleo": ("host",), "coveo": ("page",),
                 "connectid": ("site", "api"), "avature_folder": ("base",), "manual": ("platform", "url")}
@@ -1019,7 +1138,8 @@ class Configs(unittest.TestCase):
                     ident = {"workday": (c.get("host"), c.get("tenant"), c.get("site")),
                              "greenhouse": (c.get("board"),),
                              "smartrecruiters": (c.get("company_id"),),
-                             "lever": (c.get("company_id"),)}.get(kind)
+                             "lever": (c.get("company_id"),),
+                             "ashby": (c.get("board"),)}.get(kind)
                     if ident:
                         ident = (kind,) + ident
                         other = ids.setdefault(ident, c["name"])

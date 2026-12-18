@@ -7,8 +7,8 @@ and then looks at what is behind them:
 
   * SuccessFactors (jobs2web) RSS     -> /services/rss/job/
   * Jibe                              -> /api/jobs
-  * Oracle HCM / Eightfold / Phenom / Workday / Greenhouse / Lever / SmartRecruiters found in the page
-  * Taleo / Avature / Ashby / Workable / iCIMS ... are only reported ("unsupported"), nothing is scraped from them
+  * Oracle HCM / Eightfold / Phenom / Workday / Greenhouse / Lever / Ashby / SmartRecruiters found in the page
+  * Taleo / Avature / Workable / iCIMS ... are only reported ("unsupported"), nothing is scraped from them
 
 Every config it proposes is tested with the real scraper functions (broad keyword, India only). Result goes to
 sectors/<sector>/discovery2.json; tools/apply_discovery2.py puts the verified ones into companies.json.
@@ -44,10 +44,11 @@ SIG = {
     "eightfold": r"([a-z0-9\-]{1,60}\.eightfold\.ai)",
     "greenhouse": r"(?:boards|job-boards)\.greenhouse\.io/(?:embed/job_board\?for=)?([a-z0-9\-_]+)",
     "lever": r"jobs\.lever\.co/([a-z0-9\-_]+)",
+    "ashby": r"jobs\.ashbyhq\.com/([A-Za-z0-9\-_.]+)",
     "smartrecruiters": r"(?:careers|jobs)\.smartrecruiters\.com/([A-Za-z0-9\-_]+)",
 }
 UNSUPPORTED = {"taleo": r"[a-z0-9\-]{1,60}\.taleo\.net", "avature": r"[a-z0-9\-.]{1,60}\.avature\.net",
-               "ashby": r"jobs\.ashbyhq\.com/[a-z0-9\-_.]+", "workable": r"apply\.workable\.com/[a-z0-9\-_]+",
+               "workable": r"apply\.workable\.com/[a-z0-9\-_]+",
                "icims": r"[a-z0-9\-]{1,60}\.icims\.com", "brassring": r"brassring\.com",
                "successfactors-page": r"career\d*\.successfactors\.(?:com|eu)/career\?company=[A-Za-z0-9_\-]+"}
 
@@ -144,7 +145,7 @@ def _test(platform, cfg):
         return None
 
 
-MARK = {"workday": "myworkday", "oracle": "oraclecloud", "greenhouse": "greenhouse.io", "lever": "jobs.lever.co",
+MARK = {"workday": "myworkday", "oracle": "oraclecloud", "greenhouse": "greenhouse.io", "lever": "jobs.lever.co", "ashby": "ashbyhq.com",
         "smartrecruiters": "smartrecruiters.com", "eightfold": "eightfold.ai"}
 
 
@@ -189,6 +190,8 @@ def probe_host(name, host):
         found.append(("greenhouse", {"name": name, "board": m.group(1)}))
     for m in finditer("lever", blob):
         found.append(("lever", {"name": name, "company_id": m.group(1)}))
+    for m in finditer("ashby", blob):
+        found.append(("ashby", {"name": name, "board": m.group(1)}))
     for m in finditer("smartrecruiters", blob):
         found.append(("smartrecruiters", {"name": name, "company_id": m.group(1)}))
     for m in finditer("eightfold", blob):

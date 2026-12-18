@@ -203,6 +203,46 @@
    "name": "Hexcel",
    "section": null,
    "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "EADS",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Finmeccanica",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "L-3 Communications",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Goodrich",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Rockwell Collins",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Singapore Technologies",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Alliant Techsystems",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "BWX Technologies",
+   "section": null,
+   "subgroup": "fortune1000_2024"
   }
  ],
  "configured_elsewhere": [

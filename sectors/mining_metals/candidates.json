@@ -15,11 +15,6 @@
    "subgroup": ""
   },
   {
-   "name": "Glencore",
-   "section": 24,
-   "subgroup": ""
-  },
-  {
    "name": "Vale",
    "section": 24,
    "subgroup": ""
@@ -113,11 +108,487 @@
    "name": "Heraeus Holding",
    "section": null,
    "subgroup": "fortune_global_500"
+  },
+  {
+   "name": "BHP Billiton",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Alcan",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Weyerhaeuser",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "UPM-Kymmene",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "SCA-Svenska Cellulosa",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "JFE Holdings",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Georgia-Pacific",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Areva Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Stora Enso",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Vale do Rio Doce",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Newmont Mining",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Norilsk Nickel",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Arcelor",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Sumitomo Metal Industries",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Oji Paper",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "China Steel",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Temple-Inland",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Nippon Unipac",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Barrick Gold",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "MeadWestvaco",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Kobe Steel",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Inco",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Corus Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Smurfit-Stone",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "M-real",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Sappi",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "US Steel",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Freeport Copper",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Metalurgica Gerdau",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Phelps Dodge",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Abitibi Consolidated",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Owens-Illinois",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Bunzl",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Xstrata",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Bluescope Steel",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Rexam",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Gold Fields",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Impala Platinum Holdings",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Norske Skogindustrier",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Mitsubishi Materials",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Noranda",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Toyo Seikan Kaisha",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Pactiv",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Plum Creek Timber",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Boise Cascade",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Placer Dome",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Severstal",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Grupo Mexico",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Acerinox",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Domtar",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Ispat International",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Holmen",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Louisiana-Pacific",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Iscor",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Aracruz Celulose",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Sumitomo Metal Mining",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Bemis",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Teck Cominco",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "AK Steel Holding",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "INI Steel",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Minara Resources",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Salzgitter",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Nippon Light Metal",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Bowater",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "International Steel Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Nisshin Steel",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Daio Paper",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Antofagasta",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "WMC Resources",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Buenaventura",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "CMPC",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Cameco",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "CSN-Cia Siderurgica",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Peabody Energy",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Vulcan Materials",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Cleveland-Cliffs",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Steel Dynamics",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "United States Steel",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Reliance",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Commercial Metals",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Packaging Corp. of America",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "UFP Industries",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Cornerstone Building Brands",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Ryerson Holding",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Worthington Enterprises",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Fortune Brands Innovations",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "JELD-WEN Holding",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "ATI",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Sylvamo",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Kaiser Aluminum",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Advanced Drainage Systems",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "MasterBrand",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Griffon",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Carpenter Technology",
+   "section": null,
+   "subgroup": "fortune1000_2024"
   }
  ],
  "configured_elsewhere": [
   {
    "name": "Rio Tinto",
+   "section": 24,
+   "subgroup": "",
+   "configured_in": "mining_metals"
+  },
+  {
+   "name": "Glencore",
    "section": 24,
    "subgroup": "",
    "configured_in": "mining_metals"
@@ -138,6 +609,12 @@
    "name": "Metso",
    "section": 24,
    "subgroup": "",
+   "configured_in": "mining_metals"
+  },
+  {
+   "name": "Resideo Technologies",
+   "section": null,
+   "subgroup": "fortune1000_2024",
    "configured_in": "mining_metals"
   }
  ]

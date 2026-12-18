@@ -158,6 +158,66 @@
    "name": "Alaska Air",
    "section": null,
    "subgroup": "fortune1000"
+  },
+  {
+   "name": "Japan Airlines Systems",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Qantas Airways",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Northwest Airlines",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Continental Airlines",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Thai Airways International",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "US Airways Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "JetBlue Airways",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Spirit Airlines",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Frontier Group Holdings",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "SkyWest",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Hawaiian Holdings",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Allegiant Travel",
+   "section": null,
+   "subgroup": "fortune1000_2024"
   }
  ],
  "configured_elsewhere": [

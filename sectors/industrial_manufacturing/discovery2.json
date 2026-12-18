@@ -1,4 +1,33 @@
 {
+ "A.O. Smith": {
+  "hosts": [
+   "jobs.aosmith.com",
+   "www.aosmith.com",
+   "aosmith.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "A.O. Smith",
+     "host": "jobs.aosmith.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.aosmith.com"
+   }
+  ],
+  "unsupported": [
+   "successfactors-page"
+  ]
+ },
+ "ALFA": {
+  "hosts": [
+   "www.alfa.com",
+   "alfa.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Acuity Brands": {
   "hosts": [
    "careers.acuitybrands.com"
@@ -16,6 +45,24 @@
   ],
   "unsupported": []
  },
+ "Aisin Seiki": {
+  "hosts": [
+   "www.aisin.com",
+   "aisin.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Allete": {
+  "hosts": [
+   "www.allete.com",
+   "allete.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "taleo"
+  ]
+ },
  "Alpla": {
   "hosts": [
    "jobs.alpla.com",
@@ -29,6 +76,25 @@
   "hosts": [
    "www.amcor.com",
    "amcor.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "American Axle & Manufacturing": {
+  "hosts": [
+   "www.american.com",
+   "american.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "American Standard": {
+  "hosts": [
+   "careers.americanstandard.com",
+   "www.americanstandard.com",
+   "americanstandard.com",
+   "www.american-standard.com",
+   "american-standard.com"
   ],
   "results": [],
   "unsupported": []
@@ -68,6 +134,40 @@
   ],
   "unsupported": []
  },
+ "Arcelik": {
+  "hosts": [
+   "www.arcelik.com",
+   "arcelik.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "ArvinMeritor": {
+  "hosts": [
+   "www.arvinmeritor.com",
+   "arvinmeritor.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Astra International": {
+  "hosts": [
+   "www.astra.com",
+   "astra.com",
+   "www.astrainternational.com",
+   "astrainternational.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Atkore": {
+  "hosts": [
+   "www.atkore.com",
+   "atkore.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Atlas Copco": {
   "hosts": [
    "jobs.atlascopcogroup.com",
@@ -79,8 +179,26 @@
   "results": [],
   "unsupported": []
  },
+ "Avtovaz": {
+  "hosts": [
+   "careers.avtovaz.com",
+   "jobs.avtovaz.com",
+   "www.avtovaz.com",
+   "avtovaz.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "BSH Hausgeraete": {
   "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Barloworld": {
+  "hosts": [
+   "www.barloworld.com",
+   "barloworld.com"
+  ],
   "results": [],
   "unsupported": []
  },
@@ -118,6 +236,35 @@
   "results": [],
   "unsupported": []
  },
+ "Bidvest Group": {
+  "hosts": [
+   "www.bidvest.com",
+   "bidvest.com",
+   "www.bidvestgroup.com",
+   "bidvestgroup.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Black & Decker": {
+  "hosts": [
+   "www.black-decker.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Black & Decker",
+     "host": "sbdinc.wd1.myworkdayjobs.com",
+     "tenant": "sbdinc",
+     "site": "Stanley_Black_Decker_Career_Site"
+    },
+    "india_jobs": 5,
+    "found_on": "www.black-decker.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Bosch": {
   "hosts": [
    "careers.bosch.com",
@@ -134,6 +281,15 @@
     "found_on": "jobs.bosch.com"
    }
   ],
+  "unsupported": []
+ },
+ "Brunswick": {
+  "hosts": [
+   "careers.brunswick.com",
+   "www.brunswick.com",
+   "brunswick.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "CRRC Group": {
@@ -158,10 +314,64 @@
   "results": [],
   "unsupported": []
  },
+ "Chart Industries": {
+  "hosts": [
+   "careers.chartindustries.com",
+   "jobs.chartindustries.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Chart Industries",
+     "host": "jobs.chartindustries.com"
+    },
+    "india_jobs": 20,
+    "found_on": "jobs.chartindustries.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "China Resources Entertainment": {
+  "hosts": [
+   "careers.china.com",
+   "jobs.china.com",
+   "www.china.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Cooper Industries": {
+  "hosts": [
+   "www.cooperindustries.com",
+   "cooperindustries.com",
+   "www.cooper.com",
+   "cooper.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Crane": {
   "hosts": [
    "www.crane.com",
    "crane.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Daewoo Ship & Marine": {
+  "hosts": [
+   "careers.daewoo.com",
+   "jobs.daewoo.com",
+   "www.daewoo.com",
+   "daewoo.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Daikin": {
+  "hosts": [
+   "www.daikin.com"
   ],
   "results": [],
   "unsupported": []
@@ -174,6 +384,11 @@
    "daikinindustries.com",
    "www.daikin-industries.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "DaimlerChrysler": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -205,6 +420,32 @@
   ],
   "unsupported": []
  },
+ "Deere & Co": {
+  "hosts": [
+   "careers.deere.com",
+   "jobs.deere.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Deere & Co",
+     "host": "jobs.deere.com"
+    },
+    "india_jobs": 2,
+    "found_on": "jobs.deere.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Delphi": {
+  "hosts": [
+   "www.delphi.com",
+   "delphi.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Demag Cranes": {
   "hosts": [
    "careers.demagcranes.com",
@@ -220,6 +461,16 @@
   "hosts": [
    "www.deutz.com",
    "deutz.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Dogan Holding": {
+  "hosts": [
+   "www.dogan-holding.com",
+   "dogan-holding.com",
+   "www.dogan.com",
+   "dogan.com"
   ],
   "results": [],
   "unsupported": []
@@ -243,12 +494,68 @@
   ],
   "unsupported": []
  },
+ "ESAB": {
+  "hosts": [
+   "www.esab.com",
+   "esab.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Ebara": {
+  "hosts": [
+   "www.ebara.com",
+   "ebara.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Electrolux": {
   "hosts": [
    "www.electrolux.com",
    "electrolux.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Emerson Electric": {
+  "hosts": [
+   "www.emersonelectric.com"
+  ],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Emerson Electric",
+     "host": "hdjq.fa.us2.oraclecloud.com",
+     "site": "CX_1"
+    },
+    "india_jobs": 20,
+    "found_on": "www.emersonelectric.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Encore Wire": {
+  "hosts": [
+   "www.encorewire.com",
+   "encorewire.com",
+   "www.encore.com",
+   "encore.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Encore Wire",
+     "host": "prysmiangroup.wd3.myworkdayjobs.com",
+     "tenant": "prysmiangroup",
+     "site": "Careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.encorewire.com"
+   }
+  ],
   "unsupported": []
  },
  "Endress+Hauser": {
@@ -300,6 +607,17 @@
   "results": [],
   "unsupported": []
  },
+ "Federal-Mogul": {
+  "hosts": [
+   "careers.federalmogul.com",
+   "jobs.federalmogul.com",
+   "www.federalmogul.com",
+   "federalmogul.com",
+   "www.federal-mogul.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Festo": {
   "hosts": [
    "jobs.festo.com"
@@ -326,6 +644,17 @@
   "results": [],
   "unsupported": []
  },
+ "Fortune Brands": {
+  "hosts": [
+   "www.fortunebrands.com",
+   "careers.fortune-brands.com",
+   "jobs.fortune-brands.com",
+   "www.fortune-brands.com",
+   "fortune-brands.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Foxconn": {
   "hosts": [
    "www.foxconn.com",
@@ -334,7 +663,50 @@
   "results": [],
   "unsupported": []
  },
+ "Fuji Electric": {
+  "hosts": [
+   "www.fujielectric.com",
+   "www.fuji.com",
+   "fuji.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Fuji Heavy Industries": {
+  "hosts": [
+   "www.fujiheavyindustries.com",
+   "fujiheavyindustries.com",
+   "www.fuji.com",
+   "fuji.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Funai Electric": {
+  "hosts": [
+   "www.funaielectric.com",
+   "funaielectric.com",
+   "www.funai.com",
+   "funai.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Furukawa Electric": {
+  "hosts": [
+   "www.furukawaelectric.com",
+   "www.furukawa.com",
+   "furukawa.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "GKN": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Gamesa": {
   "hosts": [],
   "results": [],
   "unsupported": []
@@ -358,6 +730,15 @@
   ],
   "unsupported": []
  },
+ "Generac": {
+  "hosts": [
+   "careers.generac.com",
+   "www.generac.com",
+   "generac.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Generac Holdings": {
   "hosts": [
    "careers.generac.com",
@@ -365,6 +746,28 @@
    "generac.com",
    "careers.generacholdings.com",
    "jobs.generacholdings.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "General Electric": {
+  "hosts": [
+   "www.generalelectric.com",
+   "generalelectric.com",
+   "www.general-electric.com",
+   "general-electric.com",
+   "www.general.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Genuine Parts": {
+  "hosts": [
+   "www.genuineparts.com",
+   "genuineparts.com",
+   "www.genuine-parts.com",
+   "genuine-parts.com",
+   "careers.genuine.com"
   ],
   "results": [],
   "unsupported": []
@@ -394,6 +797,26 @@
    "glatt.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Graco": {
+  "hosts": [
+   "www.graco.com",
+   "graco.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Graco",
+     "host": "graco.wd501.myworkdayjobs.com",
+     "tenant": "graco",
+     "site": "Graco_Careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.graco.com"
+   }
+  ],
   "unsupported": []
  },
  "Graphic Packaging Holding": {
@@ -449,6 +872,27 @@
   ],
   "unsupported": []
  },
+ "Grupo Carso": {
+  "hosts": [
+   "careers.grupocarso.com",
+   "jobs.grupocarso.com",
+   "www.grupocarso.com",
+   "grupocarso.com",
+   "www.grupo-carso.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Grupo Imsa": {
+  "hosts": [
+   "www.grupoimsa.com",
+   "grupoimsa.com",
+   "www.grupo.com",
+   "grupo.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Guala Closures": {
   "hosts": [
    "www.gualaclosures.com",
@@ -466,6 +910,14 @@
    "hager.com",
    "careers.hagergroup.com",
    "www.hagergroup.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Haier": {
+  "hosts": [
+   "www.haier.com",
+   "haier.com"
   ],
   "results": [],
   "unsupported": []
@@ -587,6 +1039,25 @@
   ],
   "unsupported": []
  },
+ "Honeywell International": {
+  "hosts": [
+   "careers.honeywell.com",
+   "www.honeywell.com"
+  ],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Honeywell International",
+     "host": "ibqbjb.fa.ocs.oraclecloud.com",
+     "site": "Honeywell"
+    },
+    "india_jobs": 44,
+    "found_on": "www.honeywell.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Hubbell": {
   "hosts": [
    "careers.hubbell.com",
@@ -601,7 +1072,30 @@
    "www.huhtamaki.com",
    "huhtamaki.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Huhtamaki",
+     "host": "huhtamaki.wd103.myworkdayjobs.com",
+     "tenant": "huhtamaki",
+     "site": "External"
+    },
+    "india_jobs": 0,
+    "found_on": "www.huhtamaki.com"
+   },
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Huhtamaki",
+     "host": "huhtamaki.wd103.myworkdayjobs.com",
+     "tenant": "huhtamaki",
+     "site": "DirectsExternal"
+    },
+    "india_jobs": 0,
+    "found_on": "www.huhtamaki.com"
+   }
+  ],
   "unsupported": []
  },
  "Husqvarna": {
@@ -612,10 +1106,47 @@
   "results": [],
   "unsupported": []
  },
+ "Hutchison Whampoa": {
+  "hosts": [
+   "hutchisonwhampoa.com",
+   "www.hutchison-whampoa.com",
+   "hutchison-whampoa.com",
+   "hutchison.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Hyster-Yale": {
+  "hosts": [
+   "www.hysteryale.com",
+   "hysteryale.com",
+   "careers.hyster-yale.com",
+   "www.hyster-yale.com",
+   "hyster-yale.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Hyster-Yale Materials Handling": {
   "hosts": [
    "www.hyster.com",
    "hyster.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Hyundai Heavy Industries": {
+  "hosts": [
+   "www.hyundai.com",
+   "hyundai.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "IDEX": {
+  "hosts": [
+   "www.idex.com",
+   "idex.com"
   ],
   "results": [],
   "unsupported": []
@@ -637,6 +1168,16 @@
   "unsupported": [
    "icims"
   ]
+ },
+ "ITT Industries": {
+  "hosts": [
+   "careers.ittindustries.com",
+   "jobs.ittindustries.com",
+   "www.ittindustries.com",
+   "ittindustries.com"
+  ],
+  "results": [],
+  "unsupported": []
  },
  "ITW": {
   "hosts": [],
@@ -675,6 +1216,19 @@
    "careers.ingersollrand.com",
    "www.ingersollrand.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "Invensys": {
+  "hosts": [
+   "www.invensys.com",
+   "invensys.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Ishikawajima-Harima": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -736,6 +1290,17 @@
   "hosts": [
    "www.kawasaki.com",
    "kawasaki.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Kawasaki Heavy Industries": {
+  "hosts": [
+   "careers.kawasakiheavyindustries.com",
+   "jobs.kawasakiheavyindustries.com",
+   "www.kawasakiheavyindustries.com",
+   "kawasakiheavyindustries.com",
+   "www.kawasaki.com"
   ],
   "results": [],
   "unsupported": []
@@ -803,6 +1368,15 @@
   "results": [],
   "unsupported": []
  },
+ "Kumho Industrial": {
+  "hosts": [
+   "careers.kumhoindustrial.com",
+   "jobs.kumhoindustrial.com",
+   "www.kumhoindustrial.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Lanxess": {
   "hosts": [
    "www.lanxess.com",
@@ -851,6 +1425,18 @@
    "icims"
   ]
  },
+ "Lennox International": {
+  "hosts": [
+   "www.lennox.com",
+   "lennox.com",
+   "www.lennoxinternational.com",
+   "lennoxinternational.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "icims"
+  ]
+ },
  "Liebherr": {
   "hosts": [
    "careers.liebherr.com"
@@ -887,6 +1473,30 @@
   ],
   "unsupported": []
  },
+ "M": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "MAN Group": {
+  "hosts": [
+   "www.mangroup.com",
+   "mangroup.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Mabuchi Motor": {
+  "hosts": [
+   "www.mabuchi-motor.com",
+   "careers.mabuchi.com",
+   "jobs.mabuchi.com",
+   "www.mabuchi.com",
+   "mabuchi.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Mahle": {
   "hosts": [
    "careers.mahle.com"
@@ -912,6 +1522,14 @@
   "results": [],
   "unsupported": []
  },
+ "Makita": {
+  "hosts": [
+   "www.makita.com",
+   "makita.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Markem-Imaje": {
   "hosts": [
    "www.markemimaje.com",
@@ -920,7 +1538,19 @@
    "markem-imaje.com",
    "www.markem.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Markem-Imaje",
+     "host": "dover.wd103.myworkdayjobs.com",
+     "tenant": "dover",
+     "site": "Dover"
+    },
+    "india_jobs": 0,
+    "found_on": "www.markem-imaje.com"
+   }
+  ],
   "unsupported": []
  },
  "Masco": {
@@ -945,6 +1575,22 @@
   ],
   "unsupported": []
  },
+ "Matsushita Electric Indl": {
+  "hosts": [
+   "www.matsushita.com",
+   "matsushita.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Matsushita Electric Works": {
+  "hosts": [
+   "www.matsushita.com",
+   "matsushita.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Mattel": {
   "hosts": [
    "careers.mattel.com",
@@ -955,11 +1601,37 @@
   "results": [],
   "unsupported": []
  },
+ "Maytag": {
+  "hosts": [
+   "careers.maytag.com",
+   "jobs.maytag.com",
+   "www.maytag.com",
+   "maytag.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Merloni Elettrodomestici": {
+  "hosts": [
+   "merloni.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Middleby": {
   "hosts": [
    "careers.middleby.com",
    "www.middleby.com",
    "middleby.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Midea": {
+  "hosts": [
+   "careers.midea.com",
+   "www.midea.com",
+   "midea.com"
   ],
   "results": [],
   "unsupported": []
@@ -983,10 +1655,31 @@
   "results": [],
   "unsupported": []
  },
+ "Mohawk Industries": {
+  "hosts": [
+   "www.mohawkindustries.com",
+   "mohawkindustries.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Molex": {
   "hosts": [
    "www.molex.com",
    "molex.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "avature"
+  ]
+ },
+ "Mueller Industries": {
+  "hosts": [
+   "www.muellerindustries.com",
+   "muellerindustries.com",
+   "careers.mueller-industries.com",
+   "jobs.mueller-industries.com",
+   "www.mueller-industries.com"
   ],
   "results": [],
   "unsupported": []
@@ -1001,6 +1694,29 @@
   "results": [],
   "unsupported": []
  },
+ "Navistar International": {
+  "hosts": [
+   "careers.navistar.com",
+   "jobs.navistar.com",
+   "www.navistar.com",
+   "navistar.com",
+   "www.navistarinternational.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "Navistar International",
+     "host": "careers.navistar.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.navistar.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
+ },
  "Newell Brands": {
   "hosts": [
    "careers.newellbrands.com",
@@ -1008,6 +1724,14 @@
    "www.newellbrands.com",
    "newellbrands.com",
    "careers.newell-brands.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Nexans": {
+  "hosts": [
+   "www.nexans.com",
+   "nexans.com"
   ],
   "results": [],
   "unsupported": []
@@ -1033,10 +1757,21 @@
  },
  "Nordson": {
   "hosts": [
-   "www.nordson.com",
-   "nordson.com"
+   "www.nordson.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Nordson",
+     "host": "nordsonhcm.wd501.myworkdayjobs.com",
+     "tenant": "nordsonhcm",
+     "site": "nordsoncareers"
+    },
+    "india_jobs": 16,
+    "found_on": "www.nordson.com"
+   }
+  ],
   "unsupported": []
  },
  "Oshkosh": {
@@ -1061,6 +1796,28 @@
      "site": "REC_Ext_Gateway"
     },
     "india_jobs": 42,
+    "found_on": "www.otis.com"
+   }
+  ],
+  "unsupported": [
+   "avature"
+  ]
+ },
+ "Otis Worldwide": {
+  "hosts": [
+   "otisworldwide.com",
+   "www.otis.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Otis Worldwide",
+     "host": "otis.wd504.myworkdayjobs.com",
+     "tenant": "otis",
+     "site": "REC_Ext_Gateway"
+    },
+    "india_jobs": 54,
     "found_on": "www.otis.com"
    }
   ],
@@ -1093,6 +1850,14 @@
   "results": [],
   "unsupported": []
  },
+ "Perodua": {
+  "hosts": [
+   "www.perodua.com",
+   "perodua.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Phoenix Contact": {
   "hosts": [
    "jobs.phoenixcontact.com",
@@ -1100,6 +1865,14 @@
    "phoenixcontact.com",
    "www.phoenix-contact.com",
    "phoenix-contact.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Pioneer": {
+  "hosts": [
+   "www.pioneer.com",
+   "pioneer.com"
   ],
   "results": [],
   "unsupported": []
@@ -1138,6 +1911,14 @@
    "jobs.rehau.com",
    "www.rehau.com",
    "rehau.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Remgro": {
+  "hosts": [
+   "www.remgro.com",
+   "remgro.com"
   ],
   "results": [],
   "unsupported": []
@@ -1193,8 +1974,46 @@
   "results": [],
   "unsupported": []
  },
+ "SPX": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "SPX Technologies": {
   "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Samsung Heavy Industries": {
+  "hosts": [
+   "careers.samsungheavyindustries.com",
+   "jobs.samsungheavyindustries.com",
+   "www.samsungheavyindustries.com",
+   "samsungheavyindustries.com",
+   "www.samsung.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Samsung Heavy Industries",
+     "host": "sec.wd3.myworkdayjobs.com",
+     "tenant": "sec",
+     "site": "Samsung_Careers"
+    },
+    "india_jobs": 29,
+    "found_on": "www.samsung.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Sankyo (machinery)": {
+  "hosts": [
+   "careers.sankyo.com",
+   "jobs.sankyo.com",
+   "www.sankyo.com",
+   "sankyo.com"
+  ],
   "results": [],
   "unsupported": []
  },
@@ -1203,6 +2022,14 @@
    "jobs.sanmina.com",
    "www.sanmina.com",
    "sanmina.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Sanyo Electric": {
+  "hosts": [
+   "www.sanyo-electric.com",
+   "sanyo-electric.com"
   ],
   "results": [],
   "unsupported": []
@@ -1224,6 +2051,17 @@
     "found_on": "www.secotools.com"
    }
   ],
+  "unsupported": []
+ },
+ "SembCorp Industries": {
+  "hosts": [
+   "careers.sembcorpindustries.com",
+   "jobs.sembcorpindustries.com",
+   "www.sembcorpindustries.com",
+   "sembcorpindustries.com",
+   "www.sembcorp.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Sidel": {
@@ -1283,6 +2121,52 @@
   "results": [],
   "unsupported": []
  },
+ "Sime Darby": {
+  "hosts": [
+   "www.simedarby.com",
+   "simedarby.com",
+   "www.sime.com",
+   "sime.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Sime Darby",
+     "host": "simedarby.wd3.myworkdayjobs.com",
+     "tenant": "simedarby",
+     "site": "SimeCareerSite"
+    },
+    "india_jobs": 0,
+    "found_on": "www.sime.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Snap-on": {
+  "hosts": [
+   "www.snapon.com",
+   "snapon.com",
+   "www.snap-on.com",
+   "snap-on.com",
+   "careers.snap.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "icims"
+  ]
+ },
+ "Sonae SGPS": {
+  "hosts": [
+   "careers.sonaesgps.com",
+   "jobs.sonaesgps.com",
+   "www.sonaesgps.com",
+   "sonaesgps.com",
+   "www.sonae.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Sonoco Products": {
   "hosts": [
    "careers.sonocoproducts.com",
@@ -1292,6 +2176,38 @@
    "careers.sonoco.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Stanley Electric": {
+  "hosts": [
+   "www.stanleyelectric.com",
+   "stanleyelectric.com",
+   "www.stanley-electric.com",
+   "www.stanley.com",
+   "stanley.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Stanley Works": {
+  "hosts": [
+   "www.stanleyworks.com",
+   "stanleyworks.com",
+   "www.stanley-works.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Stanley Works",
+     "host": "sbdinc.wd1.myworkdayjobs.com",
+     "tenant": "sbdinc",
+     "site": "Stanley_Black_Decker_Career_Site"
+    },
+    "india_jobs": 5,
+    "found_on": "www.stanley-works.com"
+   }
+  ],
   "unsupported": []
  },
  "Steelcase": {
@@ -1311,6 +2227,24 @@
     "found_on": "www.steelcase.com"
    }
   ],
+  "unsupported": []
+ },
+ "Sumitomo Electric": {
+  "hosts": [
+   "www.sumitomoelectric.com",
+   "sumitomoelectric.com",
+   "careers.sumitomo-electric.com",
+   "jobs.sumitomo-electric.com",
+   "www.sumitomo-electric.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Sumitomo Heavy Industries": {
+  "hosts": [
+   "www.sumitomo.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Swagelok": {
@@ -1357,6 +2291,14 @@
   "results": [],
   "unsupported": []
  },
+ "Tatung": {
+  "hosts": [
+   "www.tatung.com",
+   "tatung.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Tetra Pak": {
   "hosts": [
    "jobs.tetrapak.com"
@@ -1374,13 +2316,31 @@
   ],
   "unsupported": []
  },
+ "Thomson": {
+  "hosts": [
+   "www.thomson.com",
+   "thomson.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Timken": {
   "hosts": [
    "careers.timken.com",
    "www.timken.com",
    "timken.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Timken",
+     "host": "careers.timken.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.timken.com"
+   }
+  ],
   "unsupported": []
  },
  "Tokai Rika": {
@@ -1394,12 +2354,55 @@
   "results": [],
   "unsupported": []
  },
+ "Tomkins": {
+  "hosts": [
+   "www.tomkins.com",
+   "tomkins.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Toro": {
   "hosts": [
    "www.toro.com",
    "toro.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Toyoda Gosei": {
+  "hosts": [
+   "www.toyodagosei.com",
+   "toyodagosei.com",
+   "www.toyoda-gosei.com",
+   "careers.toyoda.com",
+   "jobs.toyoda.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Toyota Industries": {
+  "hosts": [
+   "www.toyotaindustries.com",
+   "toyotaindustries.com",
+   "www.toyota-industries.com",
+   "careers.toyota.com",
+   "jobs.toyota.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Toyota Industries",
+     "host": "careers.toyota.com",
+     "lang": "en_us",
+     "page_id": "page24",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.toyota.com"
+   }
+  ],
   "unsupported": []
  },
  "Trelleborg": {
@@ -1419,6 +2422,14 @@
   "results": [],
   "unsupported": []
  },
+ "Tyco International": {
+  "hosts": [
+   "www.tyco.com",
+   "tyco.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Tyrolit": {
   "hosts": [
    "careers.tyrolit.com",
@@ -1428,12 +2439,48 @@
   "results": [],
   "unsupported": []
  },
+ "United Technologies": {
+  "hosts": [
+   "careers.united.com",
+   "www.united.com",
+   "united.com",
+   "careers.unitedtechnologies.com",
+   "jobs.unitedtechnologies.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "United Technologies",
+     "host": "careers.united.com",
+     "lang": "en_us",
+     "page_id": "page13",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.united.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Vermeer": {
   "hosts": [
    "www.vermeer.com",
    "vermeer.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Vermeer",
+     "host": "vermeer.wd5.myworkdayjobs.com",
+     "tenant": "vermeer",
+     "site": "externalcareersite"
+    },
+    "india_jobs": 0,
+    "found_on": "www.vermeer.com"
+   }
+  ],
   "unsupported": []
  },
  "Videojet": {
@@ -1475,10 +2522,67 @@
   ],
   "unsupported": []
  },
+ "WW Grainger": {
+  "hosts": [
+   "www.wwgrainger.com",
+   "wwgrainger.com",
+   "www.ww-grainger.com",
+   "ww-grainger.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Watts Water": {
+  "hosts": [
+   "www.wattswater.com",
+   "wattswater.com",
+   "www.watts-water.com",
+   "watts-water.com",
+   "www.watts.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Watts Water",
+     "host": "wattswater.wd5.myworkdayjobs.com",
+     "tenant": "wattswater",
+     "site": "External"
+    },
+    "india_jobs": 0,
+    "found_on": "www.watts.com"
+   },
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Watts Water",
+     "host": "wattswater.wd5.myworkdayjobs.com",
+     "tenant": "wattswater",
+     "site": "Intern-External"
+    },
+    "india_jobs": 0,
+    "found_on": "www.watts.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Wesfarmers": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "WestRock": {
   "hosts": [
    "www.westrock.com",
    "westrock.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Westinghouse Air Brake Technologies": {
+  "hosts": [
+   "www.westinghouse.com",
+   "westinghouse.com"
   ],
   "results": [],
   "unsupported": []

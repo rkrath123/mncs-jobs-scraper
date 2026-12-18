@@ -90,6 +90,24 @@
    "tenant": "bacardi",
    "site": "Jobs_Bacardi",
    "name": "Bacardi"
+  },
+  {
+   "host": "churchdwight.wd1.myworkdayjobs.com",
+   "tenant": "churchdwight",
+   "site": "chdcareers",
+   "name": "Church & Dwight"
+  },
+  {
+   "name": "AB InBev",
+   "host": "abinbev.wd1.myworkdayjobs.com",
+   "tenant": "abinbev",
+   "site": "IND"
+  },
+  {
+   "name": "Mondelez International",
+   "host": "mdlz.wd3.myworkdayjobs.com",
+   "tenant": "mdlz",
+   "site": "External"
   }
  ],
  "smartrecruiters": [
@@ -148,6 +166,10 @@
   {
    "name": "Glanbia",
    "host": "careers.glanbia.com"
+  },
+  {
+   "name": "Agfa-Gevaert",
+   "host": "careers.agfa.com"
   }
  ],
  "phenom": [

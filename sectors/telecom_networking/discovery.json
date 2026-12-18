@@ -25,7 +25,38 @@
    "facet": true
   }
  ],
+ "AT&T Wireless": [],
+ "Adtran": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "adtran.wd3.myworkdayjobs.com",
+    "tenant": "adtran",
+    "site": "ANS",
+    "name": "Adtran"
+   },
+   "india_jobs": 0,
+   "site_total": 6,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "adtran.wd3.myworkdayjobs.com",
+    "tenant": "adtran",
+    "site": "ADTRAN",
+    "name": "Adtran"
+   },
+   "india_jobs": 1,
+   "site_total": 39,
+   "facet": false
+  }
+ ],
+ "Advanced Info Service": [],
+ "Alltel": [],
+ "Altice USA": [],
  "Amdocs": [],
+ "America Telecom": [],
  "América Móvil": [],
  "Arista Networks": [
   {
@@ -38,8 +69,44 @@
    "site_total": 222
   }
  ],
+ "BCE": [],
  "BT Group": [],
+ "BellSouth": [],
+ "Brasil Telecom": [],
+ "Cable & Wireless": [],
+ "Calix": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "calix.wd1.myworkdayjobs.com",
+    "tenant": "calix",
+    "site": "External",
+    "name": "Calix"
+   },
+   "india_jobs": 0,
+   "site_total": 11,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "calix.wd1.myworkdayjobs.com",
+    "tenant": "calix",
+    "site": "ExternalInternational",
+    "name": "Calix"
+   },
+   "india_jobs": 10,
+   "site_total": 11,
+   "facet": false
+  }
+ ],
+ "Carso Global Telecom": [],
+ "CenturyTel": [],
+ "Cesky Telecom": [],
  "Charter Communications": [],
+ "China Mobile (HK) Hong": [],
+ "China Unicom": [],
+ "Chunghwa Telecom": [],
  "Ciena": [
   {
    "platform": "workday",
@@ -68,6 +135,7 @@
    "facet": false
   }
  ],
+ "Citizens Communications": [],
  "Citrix": [],
  "CommScope": [],
  "Deutsche Telekom": [],
@@ -84,9 +152,27 @@
    "site_total": 76
   }
  ],
+ "Far EasTone Telecom": [],
+ "France Telecom": [],
+ "Frontier Communications": [
+  {
+   "platform": "ashby",
+   "config": {
+    "board": "frontier",
+    "name": "Frontier Communications"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  }
+ ],
+ "Hellenic Telecom": [],
+ "Iridium": [],
  "Juniper Networks": [],
  "KDDI": [],
+ "KT": [],
+ "Level 3 Communications": [],
  "Lumen Technologies": [],
+ "MTN Group": [],
  "Mavenir": [
   {
    "platform": "workday",
@@ -113,6 +199,8 @@
    "facet": true
   }
  ],
+ "Maxis Communications": [],
+ "Mobilcom": [],
  "Motorola Solutions": [
   {
    "platform": "workday",
@@ -128,6 +216,7 @@
   }
  ],
  "NEC": [],
+ "NTL": [],
  "NTT": [],
  "Netcracker": [
   {
@@ -137,9 +226,11 @@
     "name": "Netcracker"
    },
    "india_jobs": 0,
-   "site_total": 14
+   "site_total": 15
   }
  ],
+ "Nextel Communications": [],
+ "Nippon Tel & Tel": [],
  "Nokia": [],
  "Ooredoo": [],
  "Orange": [
@@ -156,7 +247,50 @@
    "facet": false
   }
  ],
+ "PCCW": [],
+ "Pacific Century Regional": [],
+ "Pakistan Telecom": [],
+ "Portugal Telecom": [],
  "Qualcomm": [],
+ "Qwest Communications": [],
+ "Rakuten Mobile": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "rakuten.wd1.myworkdayjobs.com",
+    "tenant": "rakuten",
+    "site": "RakutenAsia",
+    "name": "Rakuten Mobile"
+   },
+   "india_jobs": 0,
+   "site_total": 24,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "rakuten.wd1.myworkdayjobs.com",
+    "tenant": "rakuten",
+    "site": "Kobo",
+    "name": "Rakuten Mobile"
+   },
+   "india_jobs": 0,
+   "site_total": 14,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "rakuten.wd1.myworkdayjobs.com",
+    "tenant": "rakuten",
+    "site": "RakutenMobile",
+    "name": "Rakuten Mobile"
+   },
+   "india_jobs": 0,
+   "site_total": 51,
+   "facet": false
+  }
+ ],
  "Ribbon Communications": [
   {
    "platform": "lever",
@@ -168,9 +302,16 @@
    "site_total": 3
   }
  ],
+ "Rogers Communications": [],
+ "Royal KPN": [],
+ "SBC Communications": [],
+ "Singapore Telecom": [],
  "Singtel": [],
  "SoftBank": [],
+ "SpectraSite": [],
  "Spirent Communications": [],
+ "Sprint FON": [],
+ "Sprint PCS": [],
  "Swisscom": [
   {
    "platform": "workday",
@@ -209,8 +350,62 @@
    "facet": false
   }
  ],
- "T-Mobile": [],
+ "Synchronoss": [],
+ "T-Mobile": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "tmobile.wd1.myworkdayjobs.com",
+    "tenant": "tmobile",
+    "site": "External",
+    "name": "T-Mobile"
+   },
+   "india_jobs": 0,
+   "site_total": 2000,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "tmobile.wd1.myworkdayjobs.com",
+    "tenant": "tmobile",
+    "site": "Alumni",
+    "name": "T-Mobile"
+   },
+   "india_jobs": 0,
+   "site_total": 1554,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "tmobile.wd1.myworkdayjobs.com",
+    "tenant": "tmobile",
+    "site": "ContractorConversion",
+    "name": "T-Mobile"
+   },
+   "india_jobs": 0,
+   "site_total": 3,
+   "facet": false
+  }
+ ],
+ "TDC Group": [],
+ "Taiwan Cellular": [],
+ "Tele & Data Systems": [],
+ "Tele Norte Leste": [],
+ "Tele2": [],
+ "Telecom Italia": [],
+ "Telecom of New Zealand": [],
+ "Telefsnica": [],
  "Telefónica": [],
+ "Telekom Austria": [],
+ "Telekom Indonesia": [],
+ "Telekom Malaysia": [],
+ "Telenor": [],
+ "Telephone & Data Systems": [],
+ "Telia": [],
+ "TeliaSonera Group": [],
+ "Telkom": [],
  "Telstra": [
   {
    "platform": "workday",
@@ -237,7 +432,36 @@
    "facet": true
   }
  ],
+ "Telus": [],
+ "Turkcell": [],
  "Verizon": [],
+ "Verizon Communications": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "verizon.wd12.myworkdayjobs.com",
+    "tenant": "verizon",
+    "site": "verizon-careers",
+    "name": "Verizon Communications"
+   },
+   "india_jobs": 8,
+   "site_total": 1100,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "verizon.wd12.myworkdayjobs.com",
+    "tenant": "verizon",
+    "site": "contractor_external_careers",
+    "name": "Verizon Communications"
+   },
+   "india_jobs": 0,
+   "site_total": 2,
+   "facet": false
+  }
+ ],
+ "Vimpel Communications": [],
  "Vodafone Group": [],
  "ZTE": [],
  "Zayo": [
@@ -266,5 +490,6 @@
    "facet": false
   }
  ],
+ "mmO2": [],
  "stc Group": []
 }

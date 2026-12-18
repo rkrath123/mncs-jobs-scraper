@@ -366,7 +366,9 @@ def fetch_oracle(c, a):
     jobs = {}
     for term in a.keywords:
         offset, total = 0, None
-        while offset < a.max_per_term:
+        # The keyword search is not limited to one country and runs newest first, so India's jobs can sit
+        # beyond the first max_per_term hits of the whole world: read on until the postings get too old.
+        while offset < max(a.max_per_term, 4000):
             finder = (f'findReqs;siteNumber={site},keyword="{term}",limit=25,'
                       f'offset={offset},sortBy=POSTING_DATES_DESC')
             url = (f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions"
@@ -391,7 +393,8 @@ def fetch_oracle(c, a):
                     f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{r['Id']}",
                     r["Id"], term, text=r.get("ShortDescriptionStr") or ""))
             offset += 25
-            if not reqs or offset >= total:
+            ages = [age_from_iso(r.get("PostedDate", "")) for r in reqs]
+            if not reqs or offset >= total or (all(x is not None and x > a.max_age_days for x in ages)):
                 break
     return list(jobs.values())
 
@@ -446,15 +449,25 @@ def fetch_jibe(c, a):
 
 
 # --------------------------------------------------------------------------- SuccessFactors RSS
+SF_RSS_PAGE = 20  # the RSS feed returns at most 20 items (newest first) and has no way to read further
+SF_RSS_CITIES = ["Bangalore", "Bengaluru", "Hyderabad", "Pune", "Chennai", "Mumbai", "Gurgaon", "Gurugram",
+                 "Noida", "Delhi", "Kolkata", "Ahmedabad", "Kochi", "Coimbatore", "Jaipur", "Indore"]
+
+
 def fetch_sf_rss(c, a):
-    """SuccessFactors career sites (ANZ, Standard Chartered, Swiss Re, Worldline): RSS search."""
+    """SuccessFactors career sites (ANZ, Standard Chartered, Swiss Re, Worldline): RSS search.
+    A keyword with a space is searched as a phrase: unquoted, SuccessFactors matches ANY of its words and the 20
+    newest hits are mostly unrelated jobs. A search that still fills the 20 items is repeated per city."""
     host, jobs = c["host"], {}
-    for term in a.keywords:
-        q = urllib.parse.quote(f"({term}) AND locationSearch:({a.country})", safe="():")
+
+    def read(term, place):
+        what = f'"{term}"' if " " in term else term
+        q = urllib.parse.quote(f"({what}) AND locationSearch:({place})", safe='():"')
         raw = http_get(f"https://{host}/services/rss/job/?locale=en_GB&keywords={q}").decode("utf-8", "replace")
         # some feeds contain a bare "&" (e.g. "Festo SE & Co. KG"), which is invalid XML
         root = ET.fromstring(re.sub(r"&(?!(?:[A-Za-z]+|#\d+|#x[0-9A-Fa-f]+);)", "&amp;", raw).encode("utf-8"))
-        for item in root.iter("item"):
+        items = list(root.iter("item"))
+        for item in items:
             pub = (item.findtext("pubDate") or "").strip()
             m = re.search(r"\d{1,2} \w{3} \d{4}", pub)
             if not m:  # placeholder item such as "No jobs currently available"
@@ -470,6 +483,12 @@ def fetch_sf_rss(c, a):
                                  loc, posted.isoformat(), (date.today() - posted).days, url,
                                  url.rstrip("/").rsplit("/", 1)[-1], term,
                                  text=strip_tags(item.findtext("description") or "")))
+        return len(items)
+
+    for term in a.keywords:
+        if read(term, a.country) >= SF_RSS_PAGE and a.country.lower() == "india":
+            for city in SF_RSS_CITIES:
+                read(term, city)
     return list(jobs.values())
 
 
@@ -761,7 +780,7 @@ def fetch_radancy(c, a):
                                  frag, re.S):
                 href, jid, inner = m.groups()
                 t = re.search(r"<h2[^>]*>(.*?)</h2>", inner, re.S)
-                l = re.search(r'class="job-location[^"]*"[^>]*>(.*?)</span>', inner, re.S)
+                l = re.search(r'class="(?:[^"]*\s)?job-location(?:\s[^"]*)?"[^>]*>(.*?)</span>', inner, re.S)
                 d = re.search(r'class="job-date-posted"[^>]*>(.*?)</span>', inner, re.S)
                 loc = strip_tags(l.group(1)) if l else ""
                 if not loc_ok(loc, a, c.get("location_hints", [])):
@@ -929,6 +948,31 @@ def fetch_lever(c, a):
                 c["name"], "lever", p["text"], loc, created.isoformat() if created else "",
                 (date.today() - created).days if created else None, p["hostedUrl"], p["id"],
                 term, text=text))
+    return list(jobs.values())
+
+
+# --------------------------------------------------------------------------- Ashby
+def fetch_ashby(c, a):
+    """Ashby job boards (OpenAI, Sophos, Verint): the public posting API returns every listed job with its description."""
+    jobs = {}
+    data = http_json(f"https://api.ashbyhq.com/posting-api/job-board/{c['board']}")
+    for p in data.get("jobs", []):
+        if p.get("isListed") is False:
+            continue
+        places = [p.get("location") or ""] + [
+            (x.get("location") if isinstance(x, dict) else x) or "" for x in p.get("secondaryLocations") or []]
+        loc = "; ".join(x for x in places if x)
+        country = ((p.get("address") or {}).get("postalAddress") or {}).get("addressCountry") or ""
+        if not loc_ok(loc, a) and country.lower() != a.country.lower():
+            continue
+        if country and country.lower() == a.country.lower() and not loc_ok(loc, a):
+            loc = f"{loc}; {country}" if loc else country  # the city line may name only a city abroad
+        text = p.get("descriptionPlain") or strip_tags(p.get("descriptionHtml") or "")
+        posted = p.get("publishedAt") or ""
+        for term in kw_hits(p["title"] + " " + text, a):
+            merge(jobs, make_job(c["name"], "ashby", p["title"], loc, posted[:10], age_from_iso(posted),
+                                 p.get("jobUrl") or f"https://jobs.ashbyhq.com/{c['board']}/{p['id']}",
+                                 p["id"], term, text=text))
     return list(jobs.values())
 
 
@@ -1520,7 +1564,7 @@ FETCHERS = {"workday": fetch_workday, "oracle": fetch_oracle, "greenhouse": fetc
             "jibe": fetch_jibe, "sf_rss": fetch_sf_rss, "eightfold": fetch_eightfold,
             "phenom": fetch_phenom, "goldman": fetch_goldman, "radancy": fetch_radancy,
             "icims": fetch_icims, "brassring": fetch_brassring, "deshaw": fetch_deshaw,
-            "smartrecruiters": fetch_smartrecruiters, "lever": fetch_lever, "bofa": fetch_bofa,
+            "smartrecruiters": fetch_smartrecruiters, "lever": fetch_lever, "ashby": fetch_ashby, "bofa": fetch_bofa,
             "amazon": fetch_amazon, "atlassian": fetch_atlassian, "avature": fetch_avature,
             "cornerstone": fetch_cornerstone, "apple": fetch_apple, "taleo": fetch_taleo, "google": fetch_google, "meta": fetch_meta, "ibm": fetch_ibm, "sap": fetch_sap,
             "coveo": fetch_coveo, "connectid": fetch_connectid,
@@ -1639,6 +1683,7 @@ def is_retryable_error(err):
                                             "Name or service not known", "site is down for maintenance"))
 
 
+BUDGET_EXCEEDED = "not scanned: the time budget of the run was used up"  # error of the sites left to the rescue
 SHARD_LOST = "shard did not finish (its runner failed)"  # error of the sites of a missing shard file
 
 
@@ -1702,7 +1747,7 @@ def load_shards(folder, tasks=(), expect=0):
 
 def split_terms(a, kind, c, parts=4):
     """Per-term search sites run the keyword list in parallel chunks; others run once."""
-    if (kind in ("greenhouse", "deshaw", "brassring", "lever", "bofa", "atlassian") or c.get("delay")
+    if (kind in ("greenhouse", "deshaw", "brassring", "lever", "ashby", "bofa", "atlassian") or c.get("delay")
             or len(a.keywords) < 2 * parts):
         return [a]
     chunks = []
@@ -1945,6 +1990,13 @@ def main(sector, config, output_dir):
                     help="scan again only the sites that failed with a temporary error (rate limit, timeout, 5xx) "
                          "in the shard files of DIR, on this runner (a new IP address); use with --dump-jobs, "
                          "and --shard I/N to split them over several runners")
+    ap.add_argument("--time-budget", type=float, default=0, metavar="MIN",
+                    help="stop starting new sites after MIN minutes (0 = no limit): the sites not scanned in time are "
+                         "listed as failed with a retryable error, so a --rescue run takes them over; no further "
+                         "retry rounds are made once the time is up")
+    ap.add_argument("--count-rescue", action="store_true",
+                    help="with --rescue DIR: only print how many sites a rescue would scan again, and stop "
+                         "(the workflow sizes the number of rescue runners from it)")
     ap.add_argument("--expect-shards", type=int, default=0, metavar="N",
                     help="with --rescue / --merge-jobs: the number of shards of the scan; the sites of a shard "
                          "without its result file (runner crashed) are rescued, or listed as failed")
@@ -1969,9 +2021,12 @@ def main(sector, config, output_dir):
     manual = [m for m in cfg.get("manual", [])
               if not wanted or any(w in m["name"].lower() for w in wanted)]
     if a.rescue:
-        if not a.dump_jobs:
+        if not a.dump_jobs and not a.count_rescue:
             ap.error("--rescue needs --dump-jobs")
         names = rescue_names(Path(a.rescue), tasks, a.expect_shards)
+        if a.count_rescue:
+            print(len(names))
+            return
         print(f"{len(names)} site(s) to rescue", file=sys.stderr)
         tasks = [t for t in tasks if t[1]["name"] in names]
     if a.shard:
@@ -1990,12 +2045,18 @@ def main(sector, config, output_dir):
         failed = sorted(errors)
     else:
         merged = {}
+        deadline = time.monotonic() + a.time_budget * 60 if a.time_budget else None
+
+        def fetch(k, c, b):
+            if deadline and time.monotonic() > deadline:   # the site is left to the rescue run
+                raise RuntimeError(BUDGET_EXCEEDED)
+            return FETCHERS[k](c, b)
 
         def run(batch):
             """Fetch every task of `batch` in parallel; return {company name: first error}."""
             errors = {}
             with cf.ThreadPoolExecutor(a.workers) as ex:
-                futs = {ex.submit(FETCHERS[k], c, b): c["name"]
+                futs = {ex.submit(fetch, k, c, b): c["name"]
                         for k, c in batch for b in split_terms(a, k, c)}
                 for fut in cf.as_completed(futs):
                     name = futs[fut]
@@ -2010,6 +2071,8 @@ def main(sector, config, output_dir):
 
         errors = run(tasks)
         for attempt in range(a.retry_failed):
+            if deadline and time.monotonic() > deadline:
+                break
             retryable = {name: err for name, err in errors.items() if is_retryable_error(err)}
             if not retryable:
                 break

@@ -41,6 +41,18 @@
    "tenant": "verizon",
    "site": "verizon-careers",
    "name": "Verizon"
+  },
+  {
+   "host": "calix.wd1.myworkdayjobs.com",
+   "tenant": "calix",
+   "site": "ExternalInternational",
+   "name": "Calix"
+  },
+  {
+   "name": "Rakuten Symphony",
+   "host": "rakuten.wd1.myworkdayjobs.com",
+   "tenant": "rakuten",
+   "site": "RakutenSymphony"
   }
  ],
  "smartrecruiters": [

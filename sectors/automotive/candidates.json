@@ -35,11 +35,6 @@
    "subgroup": "Global automobile manufacturers"
   },
   {
-   "name": "Renault",
-   "section": 10,
-   "subgroup": "Global automobile manufacturers"
-  },
-  {
    "name": "Hyundai",
    "section": 10,
    "subgroup": "Global automobile manufacturers"
@@ -225,9 +220,144 @@
    "subgroup": "flexiple_gcc"
   },
   {
-   "name": "MANN+HUMMEL",
+   "name": "Toyota Motor",
    "section": null,
-   "subgroup": "flexiple_gcc"
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Honda Motor",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Nissan Motor",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "BMW-Bayerische Motor",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Peugeot Groupe",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Hyundai Motor",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Suzuki Motor",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Fiat Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Mazda Motor",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "TRW Automotive Holdings",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Isuzu Motors",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Ssangyong Motor",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Denway Motors",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "China Motor",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Volkswagen",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Lear",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Hella",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Nexteer",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Gentex",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Goodyear Tire & Rubber",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Thor Industries",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Rivian Automotive",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "LCI Industries",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Winnebago Industries",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Patrick Industries",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Cooper-Standard Holdings",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "REV Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Wabash National",
+   "section": null,
+   "subgroup": "fortune1000_2024"
   }
  ],
  "configured_elsewhere": [
@@ -239,6 +369,12 @@
   },
   {
    "name": "Nissan",
+   "section": 10,
+   "subgroup": "Global automobile manufacturers",
+   "configured_in": "automotive"
+  },
+  {
+   "name": "Renault",
    "section": 10,
    "subgroup": "Global automobile manufacturers",
    "configured_in": "automotive"
@@ -343,6 +479,12 @@
    "name": "Polaris",
    "section": null,
    "subgroup": "fortune1000",
+   "configured_in": "automotive"
+  },
+  {
+   "name": "MANN+HUMMEL",
+   "section": null,
+   "subgroup": "flexiple_gcc",
    "configured_in": "automotive"
   }
  ]

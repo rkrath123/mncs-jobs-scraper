@@ -29,13 +29,21 @@
    "host": "livenation.wd503.myworkdayjobs.com",
    "tenant": "livenation",
    "site": "LNExternalSite"
+  },
+  {
+   "host": "dowjones.wd1.myworkdayjobs.com",
+   "tenant": "dowjones",
+   "site": "News_Corp_Careers",
+   "name": "Dow Jones"
+  },
+  {
+   "host": "comscore.wd5.myworkdayjobs.com",
+   "tenant": "comscore",
+   "site": "External",
+   "name": "Comscore"
   }
  ],
  "lever": [
-  {
-   "company_id": "spotify",
-   "name": "Spotify"
-  },
   {
    "company_id": "wmg",
    "name": "Warner Music Group"

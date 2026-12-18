@@ -25,5 +25,11 @@
    "name": "Yara International",
    "host": "jobs.yara.com"
   }
+ ],
+ "smartrecruiters": [
+  {
+   "name": "Syngenta",
+   "company_id": "syngentagroup"
+  }
  ]
 }

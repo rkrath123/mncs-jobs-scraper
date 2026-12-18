@@ -480,11 +480,6 @@
    "subgroup": "financial_services_value_today"
   },
   {
-   "name": "LPL Financial",
-   "section": null,
-   "subgroup": "financial_services_value_today"
-  },
-  {
    "name": "Regions Financial",
    "section": null,
    "subgroup": "financial_services_value_today"
@@ -1108,6 +1103,1031 @@
    "name": "Self Financial",
    "section": null,
    "subgroup": "flexiple_gcc"
+  },
+  {
+   "name": "American International Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "JP Morgan Chase",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Royal Bank of Scotland",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "HBOS",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Banco Santander Central",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Merrill Lynch",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Wachovia",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Lloyds TSB Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Bank One",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "BBVA-Banco Bilbao Vizcaya",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Washington Mutual",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "US Bancorp",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Natl Australia Bank",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "FleetBoston Financial",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "UniCredito Italiano",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Fortis",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Aegon Insurance Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Dexia",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Lehman Bros Holdings",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Bank of Nova Scotia",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "MBNA",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Sanpaolo IMI",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Canadian Imperial Bank",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Den Danske Bank",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Travelers Property Cas",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Bank of Montreal",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "National City",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Westpac Banking Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Kookmin Bank",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Almanij",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Millea Holdings",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "ANZ Banking",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Countrywide Financial",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "SunTrust Banks",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Capital One Financial",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "ACE",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Bank of New York",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "CNP Assurances",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "John Hancock Financial",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "BB&T",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Allied Irish Banks",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Svenska Handelsbanken",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Bear Stearns Companies",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Banca Intesa",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Marsh & McLennan",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Banco Bradesco Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Bank of Ireland",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Monte dei Paschi",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "SEB-Skand Enskilda",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "St Paul Companies",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Mitsui Sumitomo Insurance",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "SLM",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "CIC Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Golden West Financial",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Cathay Financial",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Eurohypo",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Power Corporation of Canada",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Banco do Brasil",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Forenings Sparbanken",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "BOC Hong Kong",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "XL Capital",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Mellon Financial",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Old Mutual",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Allianz Worldwide",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Standard Bank Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Erste Bank",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Firstrand",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Banco Popular Espaqol",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Sberbank of Russia",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Lincoln National",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Woori Finance Holdings",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Mitsubishi Estate",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Mitsubishi Tokyo Financial",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Alliance & Leicester",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Mizuho Financial",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Zurich Financial Services",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "SouthTrust",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Comerica",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "HVB-HypoVereinsbank",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "CIT Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "United Overseas Bank",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "UFJ Holdings",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Northern Rock",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Mitsui Fudosan",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Depfa Bank",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Itazsa",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Hartford Financial Service",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Safeco",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Shinhan Financial",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "AmSouth Bancorp",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Equity Office Properties",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Takefuji",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "BCP-Bco Com Portugujs",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Acom",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Nationwide Financial",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Abbey National",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Jefferson-Pilot",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Orix",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Charter One Financial",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Aiful",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "BPVN Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "National Bank of Canada",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Malayan Banking",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "St George Bank",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Marshall & Ilsley",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "ABSA Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Cheung Kong",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Loews",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Brascan",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Fubon Financial",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Natexis Banques Populaire",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Resona Holdings",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Turkiye Is Bankasi",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "National Bank of Greece",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Promise",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Banche Popolari Unite",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Banca Antonveneta",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Popular",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Sovereign Bancorp",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Sompo Japan Insurance",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Oversea-Chinese Banking",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Chinatrust Financial",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Industrial Bank of Korea",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "MBIA",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Royal & Sun Alliance",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Hana Bank",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Union Planters",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "First Tennessee Natl",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Sabanci Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Simon Property Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Capitalia",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Franklin Resources",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Synovus Financial",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Everest Re Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Suncorp-Metway",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Banca Naz del Lavoro",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Bank Mandiri",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Cincinnati Financial",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Swiss Life Holding",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Conseco",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Ambac Financial Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Torchmark",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Skandia Insurance",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "White Mountains Insurance",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Unibanco Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "New York Community",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Bradford & Bingley",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Yapi ve Kredi",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "GreenPoint Financial",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Sampo",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Sumitomo Trust & Banking",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "UnumProvident",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Daido Life Insurance",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Land Securities Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "North Fork Bancorp",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "AMP",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Mega Financial Holding",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Equity Residential",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Old Republic International",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Banco de Sabadell",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "PartnerRe",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Zions Bancorp",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Nipponkoa Insurance",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Discover Financial",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Ripple",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Nubank",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "MoneyGram",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "PNC",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Fifth Third",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Equitable",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Unum",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Manulife",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Great-West Lifeco",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Santander",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "BBVA",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Handelsbanken",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "BMO",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "DWS",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Nuveen",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Carlyle",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Liberty Mutual Insurance Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "USAA",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Truist Financial",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Hartford Financial Services Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "American Family Insurance Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Guardian Life Ins. Co. of America",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Ameriprise Financial",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Markel Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Farmers Insurance Exchange",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Western & Southern Financial Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Mutual of Omaha",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Raymond James Financial",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Auto-Owners Insurance",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Citizens Financial Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "W.R. Berkley",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Erie Insurance Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Arthur J. Gallagher",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Thrivent Financial for Lutherans",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "American Financial Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Genworth Financial",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Jefferies Financial Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Crown Castle",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Welltower",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Hanover Insurance Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Anywhere Real Estate",
+   "section": null,
+   "subgroup": "fortune1000_2024"
   }
  ],
  "configured_elsewhere": [
@@ -1544,6 +2564,12 @@
    "configured_in": "fintech"
   },
   {
+   "name": "LPL Financial",
+   "section": null,
+   "subgroup": "financial_services_value_today",
+   "configured_in": "fintech"
+  },
+  {
    "name": "AllianceBernstein",
    "section": null,
    "subgroup": "financial_services_value_today",
@@ -1565,6 +2591,12 @@
    "name": "Flywire",
    "section": null,
    "subgroup": "financial_services_value_today",
+   "configured_in": "fintech"
+  },
+  {
+   "name": "First American Financial",
+   "section": null,
+   "subgroup": "fortune1000_2024",
    "configured_in": "fintech"
   }
  ]

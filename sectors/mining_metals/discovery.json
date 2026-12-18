@@ -1,4 +1,23 @@
 {
+ "AK Steel Holding": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "aksteel.wd1.myworkdayjobs.com",
+    "tenant": "aksteel",
+    "site": "careers",
+    "name": "AK Steel Holding"
+   },
+   "india_jobs": 0,
+   "site_total": 175,
+   "facet": false
+  }
+ ],
+ "ATI": [],
+ "Abitibi Consolidated": [],
+ "Acerinox": [],
+ "Advanced Drainage Systems": [],
+ "Alcan": [],
  "Alcoa": [
   {
    "platform": "workday",
@@ -9,7 +28,7 @@
     "name": "Alcoa"
    },
    "india_jobs": 0,
-   "site_total": 116,
+   "site_total": 95,
    "facet": false
   }
  ],
@@ -24,16 +43,117 @@
     "name": "Anglo American"
    },
    "india_jobs": 0,
-   "site_total": 92,
+   "site_total": 100,
    "facet": false
   }
  ],
+ "Antofagasta": [],
+ "Aracruz Celulose": [],
+ "Arcelor": [],
  "ArcelorMittal": [],
+ "Areva Group": [],
  "Aurubis": [],
  "BHP": [],
+ "BHP Billiton": [],
+ "Barrick Gold": [],
  "Barrick Mining": [],
+ "Bemis": [],
+ "Bluescope Steel": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "bluescope.wd3.myworkdayjobs.com",
+    "tenant": "bluescope",
+    "site": "careers",
+    "name": "Bluescope Steel"
+   },
+   "india_jobs": 0,
+   "site_total": 26,
+   "facet": false
+  },
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "bluescope",
+    "name": "Bluescope Steel"
+   },
+   "india_jobs": 0,
+   "site_total": 7
+  }
+ ],
+ "Boise Cascade": [],
+ "Bowater": [],
+ "Buenaventura": [],
+ "Bunzl": [],
+ "CMPC": [],
+ "CSN-Cia Siderurgica": [],
+ "Cameco": [],
+ "Carpenter Technology": [],
  "China Minmetals": [],
+ "China Steel": [],
+ "Cleveland-Cliffs": [],
+ "Commercial Metals": [],
+ "Cornerstone Building Brands": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "cornerstonebuildingbrands",
+    "name": "Cornerstone Building Brands"
+   },
+   "india_jobs": 0,
+   "site_total": 4
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "cornerstone.wd501.myworkdayjobs.com",
+    "tenant": "cornerstone",
+    "site": "CornerstoneResearch_Careers",
+    "name": "Cornerstone Building Brands"
+   },
+   "india_jobs": 0,
+   "site_total": 8,
+   "facet": false
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "cornerstone",
+    "name": "Cornerstone Building Brands"
+   },
+   "india_jobs": 0,
+   "site_total": 2
+  }
+ ],
+ "Corus Group": [],
+ "Daio Paper": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "paper.wd3.myworkdayjobs.com",
+    "tenant": "paper",
+    "site": "Paper_Careers",
+    "name": "Daio Paper"
+   },
+   "india_jobs": 0,
+   "site_total": 1,
+   "facet": false
+  }
+ ],
+ "Domtar": [],
  "Epiroc": [],
+ "Fortune Brands Innovations": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "fortunebrands",
+    "name": "Fortune Brands Innovations"
+   },
+   "india_jobs": 0,
+   "site_total": 151
+  }
+ ],
+ "Freeport Copper": [],
  "Freeport-McMoRan": [
   {
    "platform": "smartrecruiters",
@@ -43,6 +163,20 @@
    },
    "india_jobs": 0,
    "site_total": 10
+  }
+ ],
+ "Georgia-Pacific": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "georgia.wd5.myworkdayjobs.com",
+    "tenant": "georgia",
+    "site": "TGC",
+    "name": "Georgia-Pacific"
+   },
+   "india_jobs": 0,
+   "site_total": 1623,
+   "facet": false
   }
  ],
  "Glencore": [
@@ -59,15 +193,115 @@
    "facet": false
   }
  ],
+ "Gold Fields": [],
+ "Griffon": [],
+ "Grupo Mexico": [],
  "Heraeus Holding": [],
+ "Holmen": [],
+ "INI Steel": [],
+ "Impala Platinum Holdings": [],
+ "Inco": [],
+ "International Steel Group": [
+  {
+   "platform": "ashby",
+   "config": {
+    "board": "steel",
+    "name": "International Steel Group"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Iscor": [],
+ "Ispat International": [],
+ "JELD-WEN Holding": [],
+ "JFE Holdings": [],
  "JFE Steel": [],
+ "Kaiser Aluminum": [],
+ "Kobe Steel": [],
+ "Louisiana-Pacific": [],
+ "M-real": [],
+ "MasterBrand": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "masterbrand.wd12.myworkdayjobs.com",
+    "tenant": "masterbrand",
+    "site": "Careers",
+    "name": "MasterBrand"
+   },
+   "india_jobs": 0,
+   "site_total": 132,
+   "facet": false
+  }
+ ],
+ "MeadWestvaco": [],
+ "Metalurgica Gerdau": [],
  "Metso": [],
+ "Minara Resources": [],
+ "Mitsubishi Materials": [],
  "Newmont": [],
+ "Newmont Mining": [],
+ "Nippon Light Metal": [],
  "Nippon Steel": [],
+ "Nippon Unipac": [],
+ "Nisshin Steel": [],
+ "Noranda": [],
+ "Norilsk Nickel": [],
  "Norsk Hydro": [],
+ "Norske Skogindustrier": [],
  "Nucor": [],
+ "Oji Paper": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "paper.wd3.myworkdayjobs.com",
+    "tenant": "paper",
+    "site": "Paper_Careers",
+    "name": "Oji Paper"
+   },
+   "india_jobs": 0,
+   "site_total": 1,
+   "facet": false
+  }
+ ],
  "Outokumpu": [],
+ "Owens-Illinois": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "owens.wd1.myworkdayjobs.com",
+    "tenant": "owens",
+    "site": "OCC",
+    "name": "Owens-Illinois"
+   },
+   "india_jobs": 0,
+   "site_total": 121,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "owens.wd1.myworkdayjobs.com",
+    "tenant": "owens",
+    "site": "OCCoj",
+    "name": "Owens-Illinois"
+   },
+   "india_jobs": 0,
+   "site_total": 44,
+   "facet": false
+  }
+ ],
  "POSCO": [],
+ "Packaging Corp. of America": [],
+ "Pactiv": [],
+ "Peabody Energy": [],
+ "Phelps Dodge": [],
+ "Placer Dome": [],
+ "Plum Creek Timber": [],
+ "Reliance": [],
+ "Resideo Technologies": [],
+ "Rexam": [],
  "Rio Tinto": [
   {
    "platform": "workday",
@@ -82,9 +316,168 @@
    "facet": false
   }
  ],
+ "Ryerson Holding": [],
+ "SCA-Svenska Cellulosa": [],
  "SSAB": [],
+ "Salzgitter": [],
+ "Sappi": [],
+ "Severstal": [],
+ "Smurfit-Stone": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "stone",
+    "name": "Smurfit-Stone"
+   },
+   "india_jobs": 0,
+   "site_total": 200
+  }
+ ],
+ "Steel Dynamics": [
+  {
+   "platform": "ashby",
+   "config": {
+    "board": "steel",
+    "name": "Steel Dynamics"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Stora Enso": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "storaenso.wd502.myworkdayjobs.com",
+    "tenant": "storaenso",
+    "site": "Stora_Enso_site_opportunities",
+    "name": "Stora Enso"
+   },
+   "india_jobs": 0,
+   "site_total": 133,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "storaenso.wd502.myworkdayjobs.com",
+    "tenant": "storaenso",
+    "site": "Finland",
+    "name": "Stora Enso"
+   },
+   "india_jobs": 0,
+   "site_total": 96,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "storaenso.wd502.myworkdayjobs.com",
+    "tenant": "storaenso",
+    "site": "Temporary_Internal_Site",
+    "name": "Stora Enso"
+   },
+   "india_jobs": 0,
+   "site_total": 49,
+   "facet": false
+  }
+ ],
+ "Sumitomo Metal Industries": [],
+ "Sumitomo Metal Mining": [],
+ "Sylvamo": [],
+ "Teck Cominco": [],
+ "Temple-Inland": [],
+ "Toyo Seikan Kaisha": [],
+ "UFP Industries": [],
+ "UPM-Kymmene": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "upm.wd103.myworkdayjobs.com",
+    "tenant": "upm",
+    "site": "Careers",
+    "name": "UPM-Kymmene"
+   },
+   "india_jobs": 0,
+   "site_total": 53,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "upm.wd103.myworkdayjobs.com",
+    "tenant": "upm",
+    "site": "seasonal_careers",
+    "name": "UPM-Kymmene"
+   },
+   "india_jobs": 0,
+   "site_total": 181,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "upm.wd103.myworkdayjobs.com",
+    "tenant": "upm",
+    "site": "UPMJobsInFinland",
+    "name": "UPM-Kymmene"
+   },
+   "india_jobs": 0,
+   "site_total": 30,
+   "facet": false
+  }
+ ],
+ "US Steel": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "us.wd103.myworkdayjobs.com",
+    "tenant": "us",
+    "site": "Tobii_Dynavox",
+    "name": "US Steel"
+   },
+   "india_jobs": 0,
+   "site_total": 28,
+   "facet": false
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "us",
+    "name": "US Steel"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "Umicore": [],
+ "United States Steel": [
+  {
+   "platform": "ashby",
+   "config": {
+    "board": "steel",
+    "name": "United States Steel"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "unitedstates",
+    "name": "United States Steel"
+   },
+   "india_jobs": 0,
+   "site_total": 5
+  }
+ ],
  "Vale": [],
+ "Vale do Rio Doce": [],
+ "Vulcan Materials": [],
+ "WMC Resources": [],
+ "Weyerhaeuser": [],
+ "Worthington Enterprises": [],
+ "Xstrata": [],
  "thyssenkrupp": [],
  "voestalpine": []
 }

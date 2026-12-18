@@ -1,4 +1,51 @@
 {
+ "Air Products & Chemicals": {
+  "hosts": [
+   "www.airproductschemicals.com",
+   "airproductschemicals.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Air Products & Chems": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Aire Liquide Group": {
+  "hosts": [
+   "careers.aire.com",
+   "jobs.aire.com",
+   "www.aire.com",
+   "aire.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Akzo Nobel Group": {
+  "hosts": [
+   "careers.akzonobel.com",
+   "www.akzonobel.com",
+   "akzonobel.com",
+   "www.akzo-nobel.com",
+   "akzo-nobel.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Akzo Nobel Group",
+     "host": "careers.akzonobel.com",
+     "lang": "en_gb",
+     "page_id": "page19",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.akzonobel.com"
+   }
+  ],
+  "unsupported": []
+ },
  "AkzoNobel": {
   "hosts": [
    "careers.akzonobel.com",
@@ -24,6 +71,14 @@
  "AptarGroup": {
   "hosts": [
    "aptargroup.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Ardagh": {
+  "hosts": [
+   "www.ardagh.com",
+   "ardagh.com"
   ],
   "results": [],
   "unsupported": []
@@ -57,6 +112,24 @@
   "results": [],
   "unsupported": []
  },
+ "Avient": {
+  "hosts": [
+   "jobs.avient.com",
+   "www.avient.com",
+   "avient.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Axalta": {
+  "hosts": [
+   "careers.axalta.com",
+   "www.axalta.com",
+   "axalta.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "BASF": {
   "hosts": [
    "careers.basf.com",
@@ -64,6 +137,13 @@
    "www.basf.com",
    "basf.com",
    "jobs.basf.io"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "BOC Group": {
+  "hosts": [
+   "bocgroup.com"
   ],
   "results": [],
   "unsupported": []
@@ -83,11 +163,33 @@
   "hosts": [
    "www.berryglobal.com",
    "berryglobal.com",
-   "careers.berryglobal.net",
    "www.berry.com",
    "berry.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "CF Industries Holdings": {
+  "hosts": [
+   "careers.cfindustries.com",
+   "www.cfindustries.com",
+   "cfindustries.com",
+   "cf-industries.com",
+   "www.cfindustriesholdings.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "CF Industries Holdings",
+     "host": "cfindustries.wd1.myworkdayjobs.com",
+     "tenant": "cfindustries",
+     "site": "careers"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.cfindustries.com"
+   }
+  ],
   "unsupported": []
  },
  "CRH": {
@@ -132,7 +234,9 @@
    "celanese.com"
   ],
   "results": [],
-  "unsupported": []
+  "unsupported": [
+   "icims"
+  ]
  },
  "Cemex": {
   "hosts": [
@@ -154,6 +258,11 @@
   "unsupported": [
    "successfactors-page"
   ]
+ },
+ "Ciba Specialty Chemicals": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
  },
  "Clariant": {
   "hosts": [
@@ -198,8 +307,8 @@
    "jobs.crowncork.com",
    "www.crowncork.com",
    "crowncork.com",
-   "careers.crowncork.net",
-   "www.crown.com"
+   "www.crown.com",
+   "crown.com"
   ],
   "results": [
    {
@@ -214,6 +323,38 @@
     "found_on": "jobs.crowncork.com"
    }
   ],
+  "unsupported": []
+ },
+ "DSM": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Dainippon Ink & Chems": {
+  "hosts": [
+   "www.dainippon.com",
+   "dainippon.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Degussa": {
+  "hosts": [
+   "www.degussa.com",
+   "degussa.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Dow Chemical": {
+  "hosts": [
+   "careers.dowchemical.com",
+   "jobs.dowchemical.com",
+   "www.dowchemical.com",
+   "dowchemical.com",
+   "careers.dow-chemical.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "DuPont": {
@@ -236,6 +377,11 @@
   ],
   "unsupported": []
  },
+ "EI du Pont de Nemours": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Eastman Chemical": {
   "hosts": [
    "careers.eastman.com",
@@ -243,6 +389,34 @@
    "www.eastman.com",
    "eastman.com",
    "careers.eastman.net"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Engelhard": {
+  "hosts": [
+   "engelhard.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Formosa Chems & Fibre": {
+  "hosts": [
+   "careers.formosa.com",
+   "jobs.formosa.com",
+   "www.formosa.com",
+   "formosa.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Formosa Plastics": {
+  "hosts": [
+   "www.formosaplastics.com",
+   "formosaplastics.com",
+   "www.formosa-plastics.com",
+   "formosa-plastics.com",
+   "careers.formosa.com"
   ],
   "results": [],
   "unsupported": []
@@ -256,6 +430,16 @@
   "results": [],
   "unsupported": []
  },
+ "Hanwha Chemical": {
+  "hosts": [
+   "www.hanwhachemical.com",
+   "hanwhachemical.com",
+   "www.hanwha.com",
+   "hanwha.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Heidelberg Materials": {
   "hosts": [
    "jobs.heidelbergmaterials.com",
@@ -264,7 +448,30 @@
    "www.heidelberg-materials.com",
    "heidelberg-materials.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Heidelberg Materials",
+     "host": "heidelbergmaterials.wd3.myworkdayjobs.com",
+     "tenant": "heidelbergmaterials",
+     "site": "Global_HM_Career_Site"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.heidelbergmaterials.com"
+   },
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Heidelberg Materials",
+     "host": "heidelbergmaterials.wd3.myworkdayjobs.com",
+     "tenant": "heidelbergmaterials",
+     "site": "hm_career_introduce_yourself"
+    },
+    "india_jobs": 0,
+    "found_on": "www.heidelbergmaterials.com"
+   }
+  ],
   "unsupported": []
  },
  "Holcim": {
@@ -285,6 +492,24 @@
   "results": [],
   "unsupported": []
  },
+ "Imperial Chemical Industries": {
+  "hosts": [
+   "www.imperialchemicalindustries.com",
+   "imperialchemicalindustries.com",
+   "www.imperial.com",
+   "imperial.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "International Flavors & Frags": {
+  "hosts": [
+   "www.flavors.com",
+   "flavors.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "International Paper": {
   "hosts": [
    "jobs.ipaper.io",
@@ -292,6 +517,27 @@
    "jobs.internationalpaper.com",
    "www.internationalpaper.com",
    "internationalpaper.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "JSR": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "KKPC-Korea Kumho": {
+  "hosts": [
+   "www.kkpc.com",
+   "kkpc.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Kaneka": {
+  "hosts": [
+   "www.kaneka.com",
+   "kaneka.com"
   ],
   "results": [],
   "unsupported": []
@@ -314,12 +560,56 @@
   "results": [],
   "unsupported": []
  },
+ "LG Corporation": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Lubrizol": {
   "hosts": [
    "jobs.lubrizol.com",
    "www.lubrizol.com",
    "lubrizol.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "Lyondell Chemical": {
+  "hosts": [
+   "www.lyondell.com",
+   "lyondell.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Mativ Holdings": {
+  "hosts": [
+   "careers.mativ.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Mativ Holdings",
+     "host": "careers.mativ.com"
+    },
+    "india_jobs": 1,
+    "found_on": "careers.mativ.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Mitsui Chemicals": {
+  "hosts": [
+   "www.mitsuichemicals.com",
+   "mitsuichemicals.com",
+   "www.mitsui.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Mohawk": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -342,13 +632,80 @@
   ],
   "unsupported": []
  },
+ "Monsanto": {
+  "hosts": [
+   "jobs.monsanto.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Monsanto",
+     "host": "bayer.wd103.myworkdayjobs.com",
+     "tenant": "bayer",
+     "site": "Bayer_External_Career_Site"
+    },
+    "india_jobs": 28,
+    "found_on": "jobs.monsanto.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Mosaic": {
   "hosts": [
    "www.mosaic.com",
-   "mosaic.com",
-   "careers.mosaic.net",
-   "mosaiccareers.com"
+   "mosaic.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "NOVA Chemicals": {
+  "hosts": [
+   "careers.novachemicals.com",
+   "jobs.novachemicals.com",
+   "www.novachemicals.com",
+   "novachemicals.com",
+   "www.nova.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Nan Ya Plastic": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "NewMarket": {
+  "hosts": [
+   "www.newmarket.com",
+   "newmarket.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Nitto Denko": {
+  "hosts": [
+   "www.nittodenko.com",
+   "nittodenko.com",
+   "nitto-denko.com",
+   "careers.nitto.com",
+   "www.nitto.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Nitto Denko",
+     "host": "careers.nitto.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.nitto.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Nok": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -382,15 +739,35 @@
   "results": [],
   "unsupported": []
  },
+ "Olin": {
+  "hosts": [
+   "www.olin.com",
+   "olin.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "taleo"
+  ]
+ },
  "Owens Corning": {
   "hosts": [
    "careers.owenscorning.com",
    "jobs.owenscorning.com",
    "www.owenscorning.com",
    "owenscorning.com",
-   "owenscorningcareers.com"
+   "www.owens-corning.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Owens Corning",
+     "host": "careers.owenscorning.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.owenscorning.com"
+   }
+  ],
   "unsupported": []
  },
  "PPG": {
@@ -398,8 +775,7 @@
    "careers.ppg.com",
    "jobs.ppg.com",
    "www.ppg.com",
-   "ppg.com",
-   "ppgcareers.com"
+   "ppg.com"
   ],
   "results": [
    {
@@ -428,12 +804,50 @@
   "results": [],
   "unsupported": []
  },
+ "Potash of Saskatchewan": {
+  "hosts": [
+   "www.potash.com",
+   "potash.com",
+   "careers.potashofsaskatchewan.com",
+   "jobs.potashofsaskatchewan.com",
+   "www.potashofsaskatchewan.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Praxair": {
+  "hosts": [
+   "www.praxair.com",
+   "praxair.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "RPM International": {
   "hosts": [
    "careers.rpminternational.com",
    "jobs.rpminternational.com",
    "www.rpminternational.com",
    "rpminternational.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Rhodia": {
+  "hosts": [
+   "www.rhodia.com",
+   "rhodia.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Rohm and Haas": {
+  "hosts": [
+   "www.rohmhaas.com",
+   "rohmhaas.com",
+   "www.rohm.com",
+   "rohm.com",
+   "www.rohmandhaas.com"
   ],
   "results": [],
   "unsupported": []
@@ -498,15 +912,45 @@
   ],
   "unsupported": []
  },
+ "Scotts Miracle-Gro": {
+  "hosts": [
+   "www.scottsmiraclegro.com",
+   "scottsmiraclegro.com",
+   "careers.scotts.com",
+   "www.scotts.com",
+   "scotts.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Scotts Miracle-Gro",
+     "host": "scottsmiraclegro.wd5.myworkdayjobs.com",
+     "tenant": "scottsmiraclegro",
+     "site": "SMGExternal"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.scotts.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Sealed Air": {
   "hosts": [
    "careers.sealedair.com",
-   "jobs.sealedair.com",
-   "www.sealedair.com",
-   "sealedair.com",
-   "sealedaircareers.com"
+   "jobs.sealedair.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Sealed Air",
+     "host": "jobs.sealedair.com"
+    },
+    "india_jobs": 4,
+    "found_on": "jobs.sealedair.com"
+   }
+  ],
   "unsupported": []
  },
  "Sherwin-Williams": {
@@ -534,6 +978,35 @@
    "www.shinetsu.com",
    "shinetsu.com",
    "www.shin-etsu.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Shin-Etsu Chemical": {
+  "hosts": [
+   "careers.shin.com",
+   "jobs.shin.com",
+   "www.shin.com",
+   "shin.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Showa Denko": {
+  "hosts": [
+   "www.showa.com",
+   "showa.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Sigma-Aldrich": {
+  "hosts": [
+   "www.sigmaaldrich.com",
+   "sigmaaldrich.com",
+   "www.sigma-aldrich.com",
+   "sigma-aldrich.com",
+   "www.sigma.com"
   ],
   "results": [],
   "unsupported": []
@@ -608,9 +1081,51 @@
   "results": [],
   "unsupported": []
  },
+ "Tosoh": {
+  "hosts": [
+   "www.tosoh.com",
+   "tosoh.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "UBE": {
   "hosts": [],
   "results": [],
+  "unsupported": []
+ },
+ "UBE Industries": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Valvoline": {
+  "hosts": [
+   "jobs.valvoline.com",
+   "www.valvoline.com",
+   "valvoline.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Wacker": {
+  "hosts": [
+   "careers.wacker.com",
+   "jobs.wacker.com",
+   "www.wacker.com",
+   "wacker.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Wacker",
+     "host": "jobs.wacker.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.wacker.com"
+   }
+  ],
   "unsupported": []
  },
  "Wacker Chemie": {
@@ -618,8 +1133,17 @@
    "www.wackerchemie.com",
    "wackerchemie.com",
    "www.wacker-chemie.com",
-   "wacker-chemie.com",
-   "careers.wacker.com"
+   "wacker-chemie.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "mg technologies": {
+  "hosts": [
+   "careers.mgtechnologies.com",
+   "jobs.mgtechnologies.com",
+   "www.mgtechnologies.com",
+   "mgtechnologies.com"
   ],
   "results": [],
   "unsupported": []

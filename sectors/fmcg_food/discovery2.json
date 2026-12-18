@@ -20,6 +20,55 @@
    "brassring"
   ]
  },
+ "Adolph Coors": {
+  "hosts": [
+   "careers.adolphcoors.com",
+   "jobs.adolphcoors.com",
+   "www.adolphcoors.com",
+   "adolphcoors.com",
+   "careers.adolph.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Agfa-Gevaert": {
+  "hosts": [
+   "www.agfagevaert.com",
+   "agfagevaert.com",
+   "www.agfa-gevaert.com",
+   "agfa-gevaert.com",
+   "careers.agfa.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Agfa-Gevaert",
+     "host": "careers.agfa.com"
+    },
+    "india_jobs": 2,
+    "found_on": "careers.agfa.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Ajinomoto": {
+  "hosts": [
+   "www.ajinomoto.com",
+   "ajinomoto.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Alberto-Culver": {
+  "hosts": [
+   "careers.alberto.com",
+   "www.alberto.com",
+   "alberto.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Albertsons": {
   "hosts": [
    "jobs.albertsons.com",
@@ -40,12 +89,39 @@
   ],
   "unsupported": []
  },
+ "Allied Domecq": {
+  "hosts": [
+   "careers.allieddomecq.com",
+   "jobs.allieddomecq.com",
+   "www.allieddomecq.com",
+   "allieddomecq.com",
+   "www.allied.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Altadis": {
+  "hosts": [
+   "www.altadis.com",
+   "altadis.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Altria": {
   "hosts": [
    "careers.altria.com",
    "jobs.altria.com",
    "www.altria.com",
    "altria.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "AmBev": {
+  "hosts": [
+   "www.ambev.com",
+   "ambev.com"
   ],
   "results": [],
   "unsupported": []
@@ -69,6 +145,16 @@
   ],
   "unsupported": []
  },
+ "Anheuser-Busch Companies": {
+  "hosts": [
+   "www.anheuserbuschcompanies.com",
+   "anheuserbuschcompanies.com",
+   "www.anheuser.com",
+   "anheuser.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Anheuser-Busch InBev": {
   "hosts": [
    "www.abinbev.com",
@@ -76,6 +162,17 @@
    "www.ab-inbev.com",
    "ab-inbev.com",
    "www.anheuserbuschinbev.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Archer Daniels": {
+  "hosts": [
+   "www.archer-daniels.com",
+   "archer-daniels.com",
+   "careers.archer.com",
+   "www.archer.com",
+   "archer.com"
   ],
   "results": [],
   "unsupported": []
@@ -102,8 +199,36 @@
   "results": [],
   "unsupported": []
  },
+ "Asahi Breweries": {
+  "hosts": [
+   "www.asahibreweries.com",
+   "asahibreweries.com",
+   "www.asahi.com",
+   "asahi.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Assoc British Foods": {
+  "hosts": [
+   "www.assoc.com",
+   "assoc.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Avon": {
   "hosts": [
+   "www.avon.com",
+   "avon.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Avon Products": {
+  "hosts": [
+   "www.avonproducts.com",
+   "avonproducts.com",
    "www.avon.com",
    "avon.com"
   ],
@@ -125,6 +250,15 @@
    "careers.barry-callebaut.com",
    "jobs.barry-callebaut.com",
    "www.barry-callebaut.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "BayWa": {
+  "hosts": [
+   "jobs.baywa.com",
+   "www.baywa.com",
+   "baywa.com"
   ],
   "results": [],
   "unsupported": []
@@ -155,6 +289,16 @@
    "careers.beiersdorf.com",
    "www.beiersdorf.com",
    "beiersdorf.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "British Amer Tobacco": {
+  "hosts": [
+   "careers.british.com",
+   "jobs.british.com",
+   "www.british.com",
+   "british.com"
   ],
   "results": [],
   "unsupported": []
@@ -202,6 +346,22 @@
   "results": [],
   "unsupported": []
  },
+ "CSM": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Cadbury Schweppes": {
+  "hosts": [
+   "jobs.cadburyschweppes.com",
+   "www.cadburyschweppes.com",
+   "cadburyschweppes.com",
+   "careers.cadbury-schweppes.com",
+   "jobs.cadbury-schweppes.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Campbell": {
   "hosts": [
    "www.campbells.com",
@@ -209,6 +369,16 @@
    "www.campbellsoup.com",
    "campbellsoup.com",
    "www.campbell.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Campbell Soup": {
+  "hosts": [
+   "www.campbellsoup.com",
+   "campbellsoup.com",
+   "www.campbell.com",
+   "campbell.com"
   ],
   "results": [],
   "unsupported": []
@@ -251,15 +421,34 @@
   ],
   "unsupported": []
  },
- "Church & Dwight": {
+ "Christian Dior": {
   "hosts": [
-   "careers.churchdwight.com",
-   "jobs.churchdwight.com",
-   "www.churchdwight.com",
-   "churchdwight.com",
-   "careers.church-dwight.com"
+   "www.christiandior.com",
+   "christiandior.com",
+   "careers.christian-dior.com",
+   "jobs.christian-dior.com",
+   "www.christian-dior.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Church & Dwight": {
+  "hosts": [
+   "careers.churchdwight.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Church & Dwight",
+     "host": "churchdwight.wd1.myworkdayjobs.com",
+     "tenant": "churchdwight",
+     "site": "chdcareers"
+    },
+    "india_jobs": 1,
+    "found_on": "careers.churchdwight.com"
+   }
+  ],
   "unsupported": []
  },
  "Clorox": {
@@ -268,6 +457,26 @@
    "clorox.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Coach": {
+  "hosts": [
+   "www.coach.com",
+   "coach.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Coach",
+     "host": "tapestry.wd108.myworkdayjobs.com",
+     "tenant": "tapestry",
+     "site": "Tapestry_Careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.coach.com"
+   }
+  ],
   "unsupported": []
  },
  "Coca-Cola": {
@@ -281,6 +490,44 @@
   "results": [],
   "unsupported": []
  },
+ "Coca-Cola Amatil": {
+  "hosts": [
+   "www.coca.com",
+   "coca.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Coca-Cola Enterprises": {
+  "hosts": [
+   "www.coca.com",
+   "coca.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Coca-Cola Femsa": {
+  "hosts": [
+   "careers.cocacolafemsa.com",
+   "jobs.cocacolafemsa.com",
+   "www.cocacolafemsa.com",
+   "cocacolafemsa.com",
+   "www.coca-cola-femsa.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Coca-Cola HBC": {
+  "hosts": [
+   "cocacolahbc.com",
+   "www.coca-cola-hbc.com",
+   "coca-cola-hbc.com",
+   "www.coca.com",
+   "coca.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Colgate-Palmolive": {
   "hosts": [
    "jobs.colgate.com",
@@ -288,6 +535,26 @@
    "colgate.com",
    "www.colgatepalmolive.com",
    "colgatepalmolive.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "ConAgra Foods": {
+  "hosts": [
+   "careers.conagrafoods.com",
+   "www.conagrafoods.com",
+   "conagrafoods.com",
+   "careers.conagra-foods.com",
+   "jobs.conagra-foods.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Conagra": {
+  "hosts": [
+   "jobs.conagra.com",
+   "www.conagra.com",
+   "conagra.com"
   ],
   "results": [],
   "unsupported": []
@@ -324,8 +591,22 @@
    "constellation-brands.com",
    "careers.constellation.com"
   ],
-  "results": [],
-  "unsupported": []
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Constellation Brands",
+     "host": "cbrands.wd5.myworkdayjobs.com",
+     "tenant": "cbrands",
+     "site": "CBI_External_Careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.constellationbrands.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
  },
  "Costa Coffee": {
   "hosts": [
@@ -357,12 +638,42 @@
   ],
   "unsupported": []
  },
+ "Danisco": {
+  "hosts": [
+   "careers.danisco.com",
+   "jobs.danisco.com",
+   "www.danisco.com",
+   "danisco.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Danone": {
   "hosts": [
    "careers.danone.com",
    "jobs.danone.com",
    "www.danone.com",
    "danone.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Dean Foods": {
+  "hosts": [
+   "www.deanfoods.com",
+   "deanfoods.com",
+   "www.dean.com",
+   "dean.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Del Monte Foods": {
+  "hosts": [
+   "careers.delmontefoods.com",
+   "www.delmontefoods.com",
+   "delmontefoods.com",
+   "www.del-monte-foods.com"
   ],
   "results": [],
   "unsupported": []
@@ -385,11 +696,64 @@
   "results": [],
   "unsupported": []
  },
+ "Eastman Kodak": {
+  "hosts": [
+   "careers.eastmankodak.com",
+   "jobs.eastmankodak.com",
+   "www.eastmankodak.com",
+   "eastmankodak.com",
+   "careers.eastman.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Edgewell Personal Care": {
   "hosts": [
    "careers.edgewell.com",
    "www.edgewell.com",
    "edgewell.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Energizer": {
+  "hosts": [
+   "www.energizer.com",
+   "energizer.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Energizer Holdings": {
+  "hosts": [
+   "www.energizer.com",
+   "energizer.com",
+   "careers.energizerholdings.com",
+   "www.energizerholdings.com",
+   "energizerholdings.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "Energizer Holdings",
+     "host": "careers.energizerholdings.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.energizerholdings.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
+ },
+ "Estee Lauder Companies": {
+  "hosts": [
+   "careers.esteelaudercompanies.com",
+   "jobs.esteelaudercompanies.com",
+   "www.esteelaudercompanies.com",
+   "esteelaudercompanies.com",
+   "estee.com"
   ],
   "results": [],
   "unsupported": []
@@ -415,6 +779,15 @@
     "found_on": "careers.elcompanies.com"
    }
   ],
+  "unsupported": []
+ },
+ "Femsa": {
+  "hosts": [
+   "careers.femsa.com",
+   "www.femsa.com",
+   "femsa.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Ferrero": {
@@ -464,11 +837,59 @@
   "results": [],
   "unsupported": []
  },
+ "Foster`s Group": {
+  "hosts": [
+   "careers.fosters.com",
+   "jobs.fosters.com",
+   "www.fosters.com",
+   "fosters.com",
+   "careers.foster-s.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Fraser & Neave": {
+  "hosts": [
+   "www.fraser.com",
+   "fraser.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Fresh Del Monte": {
+  "hosts": [
+   "www.freshdelmonte.com",
+   "freshdelmonte.com",
+   "www.fresh.com",
+   "fresh.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "FrieslandCampina": {
   "hosts": [
    "careers.frieslandcampina.com",
    "www.frieslandcampina.com",
    "frieslandcampina.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Fuji Photo Film": {
+  "hosts": [
+   "www.fuji.com",
+   "fuji.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Gallaher Group": {
+  "hosts": [
+   "careers.gallaher.com",
+   "jobs.gallaher.com",
+   "www.gallaher.com",
+   "gallaher.com",
+   "www.gallahergroup.com"
   ],
   "results": [],
   "unsupported": []
@@ -480,6 +901,14 @@
    "generalmills.com",
    "www.general-mills.com",
    "general-mills.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Gillette": {
+  "hosts": [
+   "www.gillette.com",
+   "gillette.com"
   ],
   "results": [],
   "unsupported": []
@@ -503,6 +932,17 @@
    "successfactors-page"
   ]
  },
+ "Groupe Danone": {
+  "hosts": [
+   "careers.groupedanone.com",
+   "jobs.groupedanone.com",
+   "www.groupedanone.com",
+   "groupedanone.com",
+   "careers.groupe.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Groupe Lactalis": {
   "hosts": [
    "www.groupelactalis.com",
@@ -510,6 +950,67 @@
    "www.groupe-lactalis.com",
    "groupe-lactalis.com",
    "careers.groupe.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Grupo Bimbo": {
+  "hosts": [
+   "careers.grupobimbo.com",
+   "www.grupobimbo.com",
+   "grupobimbo.com",
+   "www.grupo.com",
+   "grupo.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "Grupo Bimbo",
+     "host": "careers.grupobimbo.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.grupobimbo.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
+ },
+ "Grupo Modelo": {
+  "hosts": [
+   "www.grupomodelo.com",
+   "grupomodelo.com",
+   "grupo-modelo.com",
+   "www.grupo.com",
+   "grupo.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Gudang Garam": {
+  "hosts": [
+   "careers.gudanggaram.com",
+   "jobs.gudanggaram.com",
+   "www.gudanggaram.com",
+   "gudanggaram.com",
+   "www.gudang.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "HJ Heinz": {
+  "hosts": [
+   "www.hjheinz.com",
+   "hjheinz.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Hanjaya Mandala Sampoerna": {
+  "hosts": [
+   "www.hanjaya.com",
+   "hanjaya.com"
   ],
   "results": [],
   "unsupported": []
@@ -542,11 +1043,31 @@
   "results": [],
   "unsupported": []
  },
+ "Hermes International": {
+  "hosts": [
+   "www.hermes.com",
+   "hermes.com",
+   "www.hermesinternational.com",
+   "hermesinternational.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Hershey": {
   "hosts": [
    "careers.thehersheycompany.com",
    "www.thehersheycompany.com",
    "thehersheycompany.com",
+   "www.hershey.com",
+   "hershey.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Hershey Foods": {
+  "hosts": [
+   "www.hersheyfoods.com",
+   "hersheyfoods.com",
    "www.hershey.com",
    "hershey.com"
   ],
@@ -561,17 +1082,119 @@
   "results": [],
   "unsupported": []
  },
+ "Hormel Foods": {
+  "hosts": [
+   "www.hormelfoods.com",
+   "hormelfoods.com",
+   "www.hormel-foods.com",
+   "hormel-foods.com",
+   "www.hormel.com"
+  ],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Hormel Foods",
+     "host": "ekkh.fa.us2.oraclecloud.com",
+     "site": "CX_2002"
+    },
+    "india_jobs": 0,
+    "found_on": "www.hormelfoods.com"
+   },
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Hormel Foods",
+     "host": "ekkh.fa.us2.oraclecloud.com",
+     "site": "CX"
+    },
+    "india_jobs": 0,
+    "found_on": "www.hormelfoods.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Hyosung South": {
+  "hosts": [
+   "www.hyosung.com",
+   "hyosung.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Imperial Brands": {
+  "hosts": [
+   "careers.imperialbrands.com",
+   "jobs.imperialbrands.com",
+   "www.imperialbrands.com",
+   "imperialbrands.com",
+   "careers.imperial-brands.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Imperial Tobacco Group": {
+  "hosts": [
+   "www.imperialtobacco.com",
+   "imperialtobacco.com",
+   "careers.imperial-tobacco.com",
+   "www.imperial-tobacco.com",
+   "imperial-tobacco.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Interbrew": {
+  "hosts": [
+   "jobs.interbrew.com",
+   "www.interbrew.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "J.M. Smucker": {
   "hosts": [
    "jobs.jmsmucker.com",
    "www.jmsmucker.com",
    "jmsmucker.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "J.M. Smucker",
+     "host": "smucker.wd5.myworkdayjobs.com",
+     "tenant": "smucker",
+     "site": "US_External_Careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.jmsmucker.com"
+   },
+   {
+    "platform": "workday",
+    "config": {
+     "name": "J.M. Smucker",
+     "host": "smucker.wd5.myworkdayjobs.com",
+     "tenant": "smucker",
+     "site": "Canada_External_Careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.jmsmucker.com"
+   }
+  ],
   "unsupported": []
  },
  "JBS": {
   "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Japan Tobacco": {
+  "hosts": [
+   "japan-tobacco.com",
+   "www.japan.com",
+   "japan.com"
+  ],
   "results": [],
   "unsupported": []
  },
@@ -580,6 +1203,34 @@
    "japan-tobacco.com",
    "www.japan.com",
    "japan.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Jones Apparel Group": {
+  "hosts": [
+   "www.jones.com",
+   "jones.com",
+   "careers.jonesapparelgroup.com",
+   "jobs.jonesapparelgroup.com",
+   "www.jonesapparelgroup.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "KT&G": {
+  "hosts": [
+   "careers.kt-g.com",
+   "jobs.kt-g.com",
+   "www.kt-g.com",
+   "kt-g.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Kanebo": {
+  "hosts": [
+   "www.kanebo.com"
   ],
   "results": [],
   "unsupported": []
@@ -642,7 +1293,7 @@
     "config": {
      "name": "Kerry Group",
      "host": "jobs.kerry.com",
-     "lang": "en_gb",
+     "lang": "en_us",
      "page_id": "page1",
      "region": "global/en"
     },
@@ -675,6 +1326,22 @@
   ],
   "unsupported": []
  },
+ "Kimberly-Clark de Mexico": {
+  "hosts": [
+   "www.kimberly.com",
+   "kimberly.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Kirin Brewery": {
+  "hosts": [
+   "www.kirin.com",
+   "kirin.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Krispy Kreme": {
   "hosts": [
    "www.krispykreme.com",
@@ -705,11 +1372,39 @@
   "results": [],
   "unsupported": []
  },
+ "Liz Claiborne": {
+  "hosts": [
+   "www.lizclaiborne.com",
+   "lizclaiborne.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Luxottica Group": {
+  "hosts": [
+   "careers.luxottica.com",
+   "jobs.luxottica.com",
+   "www.luxottica.com",
+   "luxottica.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "L’Oréal": {
   "hosts": [
    "careers.loreal.com",
    "www.loreal.com",
    "loreal.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Maruha": {
+  "hosts": [
+   "careers.maruha.com",
+   "jobs.maruha.com",
+   "www.maruha.com",
+   "maruha.com"
   ],
   "results": [],
   "unsupported": []
@@ -746,6 +1441,23 @@
   "results": [],
   "unsupported": []
  },
+ "McCormick & Co": {
+  "hosts": [
+   "careers.mccormick.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "McCormick & Co",
+     "host": "careers.mccormick.com"
+    },
+    "india_jobs": 14,
+    "found_on": "careers.mccormick.com"
+   }
+  ],
+  "unsupported": []
+ },
  "McDonald’s": {
   "hosts": [
    "careers.mcdonalds.com",
@@ -753,6 +1465,21 @@
    "www.mcdonalds.com",
    "mcdonalds.com",
    "www.mcdonald-s.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Meiji Dairies": {
+  "hosts": [
+   "www.meiji.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Molson": {
+  "hosts": [
+   "www.molson.com",
+   "molson.com"
   ],
   "results": [],
   "unsupported": []
@@ -790,6 +1517,14 @@
   ],
   "unsupported": []
  },
+ "Mondelez": {
+  "hosts": [
+   "www.mondelez.com",
+   "mondelez.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Mondelez International": {
   "hosts": [
    "www.mondelez.com",
@@ -821,6 +1556,33 @@
   "results": [],
   "unsupported": []
  },
+ "Newell Rubbermaid": {
+  "hosts": [
+   "careers.newellrubbermaid.com",
+   "jobs.newellrubbermaid.com",
+   "www.newellrubbermaid.com",
+   "newellrubbermaid.com",
+   "www.newell-rubbermaid.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Nippon Meat Packers": {
+  "hosts": [
+   "www.nippon.com",
+   "nippon.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Nissin Food Products": {
+  "hosts": [
+   "www.nissin.com",
+   "nissin.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Olam Group": {
   "hosts": [
    "www.olam.com",
@@ -838,6 +1600,25 @@
     },
     "india_jobs": 0,
     "found_on": "careers.olamgroup.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Orkla": {
+  "hosts": [
+   "careers.orkla.com",
+   "www.orkla.com",
+   "orkla.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Orkla",
+     "host": "careers.orkla.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.orkla.com"
    }
   ],
   "unsupported": []
@@ -861,6 +1642,22 @@
    "www.papa-johns.com",
    "papa-johns.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "Pepsi Bottling Group": {
+  "hosts": [
+   "www.pepsibottling.com",
+   "pepsibottling.com",
+   "www.pepsi-bottling.com",
+   "pepsi-bottling.com",
+   "www.pepsi.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "PepsiAmericas": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -906,6 +1703,22 @@
   "results": [],
   "unsupported": []
  },
+ "Polo Ralph Lauren": {
+  "hosts": [
+   "www.poloralphlauren.com",
+   "poloralphlauren.com",
+   "www.polo-ralph-lauren.com",
+   "polo-ralph-lauren.com",
+   "careers.polo.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "RJ Reynolds Tobacco": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Reckitt": {
   "hosts": [
    "careers.reckitt.com"
@@ -925,6 +1738,29 @@
    "successfactors-page"
   ]
  },
+ "Reckitt Benckiser": {
+  "hosts": [
+   "www.reckittbenckiser.com",
+   "reckittbenckiser.com",
+   "www.reckitt-benckiser.com",
+   "reckitt-benckiser.com",
+   "careers.reckitt.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Reckitt Benckiser",
+     "host": "careers.reckitt.com"
+    },
+    "india_jobs": 20,
+    "found_on": "careers.reckitt.com"
+   }
+  ],
+  "unsupported": [
+   "successfactors-page"
+  ]
+ },
  "Red Bull": {
   "hosts": [
    "jobs.redbull.com",
@@ -932,6 +1768,15 @@
    "redbull.com",
    "careers.red-bull.com",
    "jobs.red-bull.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Reebok International": {
+  "hosts": [
+   "jobs.reebok.com",
+   "www.reebok.com",
+   "reebok.com"
   ],
   "results": [],
   "unsupported": []
@@ -958,6 +1803,22 @@
   "results": [],
   "unsupported": []
  },
+ "Royal Numico": {
+  "hosts": [
+   "www.royal.com",
+   "royal.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "SABMiller": {
+  "hosts": [
+   "www.sabmiller.com",
+   "sabmiller.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "SC Johnson": {
   "hosts": [
    "jobs.scjohnson.com",
@@ -965,6 +1826,39 @@
    "scjohnson.com",
    "careers.sc-johnson.com",
    "jobs.sc-johnson.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "San Miguel": {
+  "hosts": [
+   "www.sanmiguel.com",
+   "sanmiguel.com",
+   "careers.san-miguel.com",
+   "jobs.san-miguel.com",
+   "www.san-miguel.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Sara Lee": {
+  "hosts": [
+   "www.saralee.com",
+   "saralee.com",
+   "www.sara-lee.com",
+   "sara-lee.com",
+   "www.sara.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Scottish & Newcastle": {
+  "hosts": [
+   "careers.scottish-newcastle.com",
+   "jobs.scottish-newcastle.com",
+   "www.scottish-newcastle.com",
+   "scottish-newcastle.com",
+   "scottish.com"
   ],
   "results": [],
   "unsupported": []
@@ -999,6 +1893,45 @@
   ],
   "unsupported": []
  },
+ "Smithfield Foods": {
+  "hosts": [
+   "www.smithfieldfoods.com",
+   "smithfieldfoods.com",
+   "www.smithfield-foods.com",
+   "smithfield-foods.com",
+   "www.smithfield.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Smithfield Foods",
+     "host": "smithfieldfoods.wd1.myworkdayjobs.com",
+     "tenant": "smithfieldfoods",
+     "site": "Careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.smithfieldfoods.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Smucker": {
+  "hosts": [
+   "www.smucker.com",
+   "smucker.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Snow Brand Milk": {
+  "hosts": [
+   "www.snow.com",
+   "snow.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Starbucks": {
   "hosts": [
    "careers.starbucks.com",
@@ -1026,6 +1959,38 @@
    "careers.subway.com",
    "www.subway.com",
    "subway.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Sudzucker": {
+  "hosts": [
+   "careers.sudzucker.com",
+   "jobs.sudzucker.com",
+   "www.sudzucker.com",
+   "sudzucker.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Swatch Group": {
+  "hosts": [
+   "www.swatch.com",
+   "swatch.com",
+   "jobs.swatchgroup.com",
+   "www.swatchgroup.com",
+   "swatchgroup.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Swedish Match": {
+  "hosts": [
+   "www.swedishmatch.com",
+   "swedishmatch.com",
+   "careers.swedish-match.com",
+   "jobs.swedish-match.com",
+   "www.swedish-match.com"
   ],
   "results": [],
   "unsupported": []
@@ -1060,6 +2025,38 @@
   "results": [],
   "unsupported": []
  },
+ "Tiger Brands": {
+  "hosts": [
+   "careers.tigerbrands.com",
+   "www.tigerbrands.com",
+   "tigerbrands.com",
+   "www.tiger-brands.com",
+   "tiger-brands.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Toray Industries": {
+  "hosts": [
+   "careers.torayindustries.com",
+   "jobs.torayindustries.com",
+   "www.torayindustries.com",
+   "torayindustries.com",
+   "www.toray.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "UST": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Universal": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Wendy’s": {
   "hosts": [
    "careers.wendys.com",
@@ -1080,6 +2077,11 @@
   "results": [],
   "unsupported": []
  },
+ "Wm Wrigley Jr": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Woolworths Group": {
   "hosts": [
    "careers.woolworths.com",
@@ -1091,6 +2093,29 @@
   "results": [],
   "unsupported": []
  },
+ "Yamaha": {
+  "hosts": [
+   "www.yamaha.com",
+   "yamaha.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Yamazaki Baking": {
+  "hosts": [
+   "www.yamazakibaking.com",
+   "yamazakibaking.com",
+   "www.yamazaki-baking.com",
+   "yamazaki-baking.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Yue Yuen Industrial": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Yum! Brands": {
   "hosts": [
    "jobs.yum.com",
@@ -1098,6 +2123,17 @@
    "yum.com",
    "careers.yumbrands.com",
    "jobs.yumbrands.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "adidas-Salomon": {
+  "hosts": [
+   "www.adidassalomon.com",
+   "adidassalomon.com",
+   "careers.adidas-salomon.com",
+   "www.adidas-salomon.com",
+   "adidas-salomon.com"
   ],
   "results": [],
   "unsupported": []

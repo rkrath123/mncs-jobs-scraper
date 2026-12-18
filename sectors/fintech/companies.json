@@ -195,12 +195,6 @@
    "site": "vanguard_external"
   },
   {
-   "name": "Mr. Cooper",
-   "host": "nationstar.wd5.myworkdayjobs.com",
-   "tenant": "nationstar",
-   "site": "MrCooper"
-  },
-  {
    "name": "Voya",
    "host": "godirect.wd5.myworkdayjobs.com",
    "tenant": "godirect",
@@ -445,6 +439,12 @@
    "host": "flywire.wd108.myworkdayjobs.com",
    "tenant": "flywire",
    "site": "flywirecareers"
+  },
+  {
+   "host": "lplfinancial.wd1.myworkdayjobs.com",
+   "tenant": "lplfinancial",
+   "site": "India_Ext",
+   "name": "LPL Financial"
   }
  ],
  "oracle": [

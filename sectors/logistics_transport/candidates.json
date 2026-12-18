@@ -223,6 +223,391 @@
    "name": "BNSF Railway",
    "section": null,
    "subgroup": "gcc_parents"
+  },
+  {
+   "name": "United Parcel Service",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "East Japan Railway",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Moller-Maersk",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Central Japan Railway",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Burlington Santa Fe",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Deutsche Lufthansa",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "West Japan Railway",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "BAA",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Canadian National",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Autostrade",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Yamato Transport",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "ASFA-Autoroutes",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Nippon Yusen",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Tokyu",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "MTR",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Kinki Nippon Railway",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Mitsui OSK Lines",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "AMR",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Canadian Pacific Railway",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Exel",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Tobu Railway",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "UAL",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Abertis Infraestructuras",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Iberia",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Odakyu Electric Railway",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Seibu Railway",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Malaysia International Shipping",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Nagoya Railroad",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Hankyu",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Keio Electric Railway",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Brisa",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Kawasaki Kisen Kaisha",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Ryanair Holdings",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Alitalia Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Peninsular & Oriental",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Imperial Holdings",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Hyundai Merchant Marine",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "CH Robinson Worldwide",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Eurotunnel",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Expeditors International",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "SNCF Participations",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Financiere de l`Odet",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Keihin Electric Express",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "FirstGroup",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Seino Transportation",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Neptune Orient Lines",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Hanjin Shipping",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Teekay Shipping",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Kuhne & Nagel International",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "CNF",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Arriva",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Cosco Pacific",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Laidlaw International",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Associated British Ports",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Ryder",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Penske",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Descartes",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Kinaxis",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "BNSF",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Geotab",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "C.H. Robinson Worldwide",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "J.B. Hunt Transport Services",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Expeditors Intl. of Washington",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Knight-Swift Transportation Hldgs.",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Old Dominion Freight Line",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "U-Haul Holding",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Schneider National",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Landstar System",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "ArcBest",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Hub Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Greenbrier",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "RXO",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Werner Enterprises",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Matson",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Kirby",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Trinity Industries",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Saia",
+   "section": null,
+   "subgroup": "fortune1000_2024"
   }
  ],
  "configured_elsewhere": [
@@ -314,6 +699,12 @@
    "name": "Cubic Corporation",
    "section": 28,
    "subgroup": "",
+   "configured_in": "logistics_transport"
+  },
+  {
+   "name": "project44",
+   "section": null,
+   "subgroup": "sector_gap_check",
    "configured_in": "logistics_transport"
   }
  ]

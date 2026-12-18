@@ -1,19 +1,62 @@
 {
  "AB InBev": [
   {
+   "platform": "workday",
+   "config": {
+    "host": "abinbev.wd1.myworkdayjobs.com",
+    "tenant": "abinbev",
+    "site": "JPN",
+    "name": "AB InBev"
+   },
+   "india_jobs": 0,
+   "site_total": 4,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "abinbev.wd1.myworkdayjobs.com",
+    "tenant": "abinbev",
+    "site": "KOR",
+    "name": "AB InBev"
+   },
+   "india_jobs": 0,
+   "site_total": 3,
+   "facet": false
+  },
+  {
    "platform": "greenhouse",
    "config": {
     "board": "abinbev",
     "name": "AB InBev"
    },
    "india_jobs": 0,
-   "site_total": 54
+   "site_total": 48
   }
  ],
  "ADM": [],
+ "Adolph Coors": [],
+ "Agfa-Gevaert": [],
+ "Ajinomoto": [],
+ "Alberto-Culver": [],
  "Albertsons": [],
+ "Allied Domecq": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "allied",
+    "name": "Allied Domecq"
+   },
+   "india_jobs": 0,
+   "site_total": 2
+  }
+ ],
+ "Altadis": [],
  "Altria": [],
+ "AmBev": [],
  "Amway": [],
+ "Andersons": [],
+ "Anheuser-Busch Companies": [],
  "Anheuser-Busch InBev": [
   {
    "platform": "workday",
@@ -49,6 +92,17 @@
    "site_total": 58
   }
  ],
+ "Archer Daniels": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "archer",
+    "name": "Archer Daniels"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "Archer Daniels Midland": [
   {
    "platform": "greenhouse",
@@ -61,7 +115,23 @@
   }
  ],
  "Arla Foods": [],
+ "Asahi Breweries": [],
+ "Assoc British Foods": [],
  "Avon": [],
+ "Avon Products": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "avon.wd5.myworkdayjobs.com",
+    "tenant": "avon",
+    "site": "AvonCareers",
+    "name": "Avon Products"
+   },
+   "india_jobs": 0,
+   "site_total": 18,
+   "facet": false
+  }
+ ],
  "Bacardi": [
   {
    "platform": "workday",
@@ -77,6 +147,7 @@
   }
  ],
  "Barry Callebaut": [],
+ "BayWa": [],
  "Beam Suntory": [
   {
    "platform": "smartrecruiters",
@@ -98,6 +169,7 @@
   }
  ],
  "Beiersdorf": [],
+ "British Amer Tobacco": [],
  "British American Tobacco": [
   {
    "platform": "workday",
@@ -108,7 +180,7 @@
     "name": "British American Tobacco"
    },
    "india_jobs": 0,
-   "site_total": 91,
+   "site_total": 100,
    "facet": false
   }
  ],
@@ -139,7 +211,36 @@
   }
  ],
  "Bunge": [],
+ "CHS": [],
  "CJ Corp": [],
+ "CSM": [],
+ "Cadbury Schweppes": [],
+ "Cal-Maine Foods": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "maine.wd5.myworkdayjobs.com",
+    "tenant": "maine",
+    "site": "Judicial",
+    "name": "Cal-Maine Foods"
+   },
+   "india_jobs": 0,
+   "site_total": 17,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "maine.wd5.myworkdayjobs.com",
+    "tenant": "maine",
+    "site": "Executive",
+    "name": "Cal-Maine Foods"
+   },
+   "india_jobs": 0,
+   "site_total": 255,
+   "facet": false
+  }
+ ],
  "Campbell": [
   {
    "platform": "workday",
@@ -154,8 +255,24 @@
    "facet": false
   }
  ],
+ "Campbell Soup": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "campbellsoup.wd5.myworkdayjobs.com",
+    "tenant": "campbellsoup",
+    "site": "ExternalCareers_GlobalSite",
+    "name": "Campbell Soup"
+   },
+   "india_jobs": 0,
+   "site_total": 243,
+   "facet": false
+  }
+ ],
  "Cargill": [],
  "Carlsberg": [],
+ "Central Garden & Pet": [],
+ "Christian Dior": [],
  "Church & Dwight": [
   {
    "platform": "workday",
@@ -166,7 +283,7 @@
     "name": "Church & Dwight"
    },
    "india_jobs": 0,
-   "site_total": 4,
+   "site_total": 3,
    "facet": false
   },
   {
@@ -177,21 +294,9 @@
     "site": "chdcareers",
     "name": "Church & Dwight"
    },
-   "india_jobs": 0,
-   "site_total": 92,
-   "facet": false
-  },
-  {
-   "platform": "workday",
-   "config": {
-    "host": "churchdwight.wd1.myworkdayjobs.com",
-    "tenant": "churchdwight",
-    "site": "waterpikcareers",
-    "name": "Church & Dwight"
-   },
-   "india_jobs": 0,
-   "site_total": 1,
-   "facet": false
+   "india_jobs": 1,
+   "site_total": 80,
+   "facet": true
   },
   {
    "platform": "workday",
@@ -202,17 +307,8 @@
     "name": "Church & Dwight"
    },
    "india_jobs": 0,
-   "site_total": 14,
+   "site_total": 6,
    "facet": false
-  },
-  {
-   "platform": "greenhouse",
-   "config": {
-    "board": "dwight",
-    "name": "Church & Dwight"
-   },
-   "india_jobs": 0,
-   "site_total": 2
   }
  ],
  "Clorox": [
@@ -225,7 +321,7 @@
     "name": "Clorox"
    },
    "india_jobs": 0,
-   "site_total": 197,
+   "site_total": 189,
    "facet": false
   },
   {
@@ -237,12 +333,30 @@
     "name": "Clorox"
    },
    "india_jobs": 0,
-   "site_total": 5,
+   "site_total": 6,
    "facet": false
   }
  ],
+ "Coach": [],
  "Coca-Cola": [],
+ "Coca-Cola Amatil": [],
+ "Coca-Cola Consolidated": [],
+ "Coca-Cola Enterprises": [],
+ "Coca-Cola Femsa": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "femsa",
+    "name": "Coca-Cola Femsa"
+   },
+   "india_jobs": 0,
+   "site_total": 14
+  }
+ ],
+ "Coca-Cola HBC": [],
  "Colgate-Palmolive": [],
+ "ConAgra Foods": [],
+ "Conagra": [],
  "Conagra Brands": [
   {
    "platform": "workday",
@@ -265,7 +379,7 @@
     "name": "Conagra Brands"
    },
    "india_jobs": 0,
-   "site_total": 10,
+   "site_total": 11,
    "facet": false
   },
   {
@@ -277,14 +391,44 @@
     "name": "Conagra Brands"
    },
    "india_jobs": 0,
-   "site_total": 2,
+   "site_total": 3,
    "facet": false
   }
  ],
  "Constellation Brands": [],
+ "Corteva": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "corteva.wd5.myworkdayjobs.com",
+    "tenant": "corteva",
+    "site": "CTP",
+    "name": "Corteva"
+   },
+   "india_jobs": 0,
+   "site_total": 12,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "corteva.wd5.myworkdayjobs.com",
+    "tenant": "corteva",
+    "site": "Corteva",
+    "name": "Corteva"
+   },
+   "india_jobs": 2,
+   "site_total": 43,
+   "facet": true
+  }
+ ],
  "Costa Coffee": [],
  "Coty": [],
+ "Danisco": [],
  "Danone": [],
+ "Darling Ingredients": [],
+ "Dean Foods": [],
+ "Del Monte Foods": [],
  "Diageo": [
   {
    "platform": "workday",
@@ -311,13 +455,44 @@
   }
  ],
  "Dunkin’": [],
+ "Eastman Kodak": [],
  "Edgewell Personal Care": [],
+ "Energizer": [],
+ "Energizer Holdings": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "energizerholdings",
+    "name": "Energizer Holdings"
+   },
+   "india_jobs": 0,
+   "site_total": 4
+  }
+ ],
+ "Estee Lauder Companies": [],
  "Estée Lauder": [],
+ "Femsa": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "femsa",
+    "name": "Femsa"
+   },
+   "india_jobs": 0,
+   "site_total": 14
+  }
+ ],
  "Ferrero": [],
  "Firmenich": [],
+ "Flowers Foods": [],
  "Fonterra": [],
  "Forever Living": [],
+ "Foster`s Group": [],
+ "Fraser & Neave": [],
+ "Fresh Del Monte": [],
  "FrieslandCampina": [],
+ "Fuji Photo Film": [],
+ "Gallaher Group": [],
  "General Mills": [
   {
    "platform": "greenhouse",
@@ -329,13 +504,75 @@
    "site_total": 1
   }
  ],
+ "Gillette": [],
  "Glanbia": [],
+ "Groupe Danone": [],
  "Groupe Lactalis": [],
+ "Grupo Bimbo": [],
+ "Grupo Modelo": [],
+ "Gudang Garam": [],
+ "HJ Heinz": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "heinz.wd1.myworkdayjobs.com",
+    "tenant": "heinz",
+    "site": "KraftHeinz_Careers_France",
+    "name": "HJ Heinz"
+   },
+   "india_jobs": 0,
+   "site_total": 4,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "heinz.wd1.myworkdayjobs.com",
+    "tenant": "heinz",
+    "site": "KraftHeinz_Careers",
+    "name": "HJ Heinz"
+   },
+   "india_jobs": 100,
+   "site_total": 970,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "heinz.wd1.myworkdayjobs.com",
+    "tenant": "heinz",
+    "site": "KraftHeinz_Careers_UR",
+    "name": "HJ Heinz"
+   },
+   "india_jobs": 0,
+   "site_total": 63,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "heinz.wd1.myworkdayjobs.com",
+    "tenant": "heinz",
+    "site": "KraftHeinz_Careers_BC",
+    "name": "HJ Heinz"
+   },
+   "india_jobs": 0,
+   "site_total": 281,
+   "facet": false
+  }
+ ],
+ "Hanjaya Mandala Sampoerna": [],
  "Heineken": [],
  "Henkel": [],
  "Herbalife": [],
+ "Hermes International": [],
  "Hershey": [],
+ "Hershey Foods": [],
  "Hormel": [],
+ "Hormel Foods": [],
+ "Hyosung South": [],
+ "Imperial Brands": [],
+ "Imperial Tobacco Group": [],
  "Ingredion": [
   {
    "platform": "workday",
@@ -362,6 +599,7 @@
    "facet": false
   }
  ],
+ "Interbrew": [],
  "J.M. Smucker": [
   {
    "platform": "workday",
@@ -372,7 +610,7 @@
     "name": "J.M. Smucker"
    },
    "india_jobs": 0,
-   "site_total": 114,
+   "site_total": 99,
    "facet": false
   },
   {
@@ -384,7 +622,7 @@
     "name": "J.M. Smucker"
    },
    "india_jobs": 0,
-   "site_total": 2,
+   "site_total": 3,
    "facet": false
   },
   {
@@ -396,11 +634,22 @@
     "name": "J.M. Smucker"
    },
    "india_jobs": 0,
-   "site_total": 122,
+   "site_total": 110,
    "facet": false
   }
  ],
  "JBS": [],
+ "Japan Tobacco": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "japan",
+    "name": "Japan Tobacco"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "Japan Tobacco International": [
   {
    "platform": "greenhouse",
@@ -412,6 +661,9 @@
    "site_total": 1
   }
  ],
+ "Jones Apparel Group": [],
+ "KT&G": [],
+ "Kanebo": [],
  "Kao": [
   {
    "platform": "greenhouse",
@@ -474,6 +726,30 @@
    "site_total": 1
   }
  ],
+ "Kimberly-Clark de Mexico": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "kimberlyclark.wd1.myworkdayjobs.com",
+    "tenant": "kimberlyclark",
+    "site": "GLOBAL",
+    "name": "Kimberly-Clark de Mexico"
+   },
+   "india_jobs": 5,
+   "site_total": 138,
+   "facet": true
+  },
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "kimberlyclark",
+    "name": "Kimberly-Clark de Mexico"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Kirin Brewery": [],
  "Kraft Heinz": [
   {
    "platform": "workday",
@@ -585,6 +861,42 @@
    "site_total": 1
   }
  ],
+ "Land O'Lakes": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "landolakes.wd1.myworkdayjobs.com",
+    "tenant": "landolakes",
+    "site": "LandOLakes",
+    "name": "Land O'Lakes"
+   },
+   "india_jobs": 0,
+   "site_total": 149,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "landolakes.wd1.myworkdayjobs.com",
+    "tenant": "landolakes",
+    "site": "Stealth",
+    "name": "Land O'Lakes"
+   },
+   "india_jobs": 0,
+   "site_total": 4,
+   "facet": false
+  },
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "landolakes",
+    "name": "Land O'Lakes"
+   },
+   "india_jobs": 0,
+   "site_total": 3
+  }
+ ],
+ "Liz Claiborne": [],
  "Louis Dreyfus Company": [
   {
    "platform": "smartrecruiters",
@@ -596,6 +908,7 @@
    "site_total": 360
   }
  ],
+ "Luxottica Group": [],
  "L’Oréal": [],
  "Mars": [
   {
@@ -635,14 +948,48 @@
    "facet": false
   }
  ],
+ "Maruha": [],
  "McCain Foods": [],
  "McCormick": [],
+ "McCormick & Co": [],
  "McDonald’s": [],
+ "Meiji Dairies": [],
+ "MillerKnoll": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "millerknoll.wd1.myworkdayjobs.com",
+    "tenant": "millerknoll",
+    "site": "MillerKnoll",
+    "name": "MillerKnoll"
+   },
+   "india_jobs": 24,
+   "site_total": 184,
+   "facet": true
+  }
+ ],
+ "Molson": [],
  "Molson Coors": [],
+ "Molson Coors Beverage": [],
+ "Mondelez": [],
  "Mondelez International": [],
  "Monster Beverage": [],
  "Nestlé": [],
+ "Newell Rubbermaid": [],
+ "Nippon Meat Packers": [],
+ "Nissin Food Products": [],
  "Olam Group": [],
+ "Orkla": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "orkla",
+    "name": "Orkla"
+   },
+   "india_jobs": 0,
+   "site_total": 56
+  }
+ ],
  "Papa John's": [
   {
    "platform": "greenhouse",
@@ -677,12 +1024,28 @@
    "site_total": 2
   }
  ],
+ "Pepsi Bottling Group": [],
+ "PepsiAmericas": [],
  "PepsiCo": [],
  "Perfetti Van Melle": [],
  "Philip Morris International": [],
  "Pizza Hut": [],
+ "Polo Ralph Lauren": [],
+ "Post Holdings": [
+  {
+   "platform": "ashby",
+   "config": {
+    "board": "post",
+    "name": "Post Holdings"
+   },
+   "india_jobs": 0,
+   "site_total": 4
+  }
+ ],
  "Procter & Gamble": [],
+ "RJ Reynolds Tobacco": [],
  "Reckitt": [],
+ "Reckitt Benckiser": [],
  "Red Bull": [
   {
    "platform": "smartrecruiters",
@@ -694,9 +1057,42 @@
    "site_total": 1231
   }
  ],
+ "Reebok International": [],
  "Restaurant Brands International": [],
  "Royal Caribbean Group": [],
+ "Royal Numico": [],
+ "SABMiller": [],
  "SC Johnson": [],
+ "San Miguel": [],
+ "Sara Lee": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "sara.wd103.myworkdayjobs.com",
+    "tenant": "sara",
+    "site": "SaraAssicurazioni",
+    "name": "Sara Lee"
+   },
+   "india_jobs": 0,
+   "site_total": 1,
+   "facet": false
+  }
+ ],
+ "Scottish & Newcastle": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "newcastle.wd3.myworkdayjobs.com",
+    "tenant": "newcastle",
+    "site": "NBSCareers",
+    "name": "Scottish & Newcastle"
+   },
+   "india_jobs": 0,
+   "site_total": 8,
+   "facet": false
+  }
+ ],
+ "Seaboard": [],
  "Shake Shack": [
   {
    "platform": "workday",
@@ -721,11 +1117,122 @@
   }
  ],
  "Shiseido": [],
+ "Smithfield Foods": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "smithfieldfoods.wd1.myworkdayjobs.com",
+    "tenant": "smithfieldfoods",
+    "site": "Careers",
+    "name": "Smithfield Foods"
+   },
+   "india_jobs": 0,
+   "site_total": 521,
+   "facet": false
+  }
+ ],
+ "Smucker": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "smucker.wd5.myworkdayjobs.com",
+    "tenant": "smucker",
+    "site": "US_External_Careers",
+    "name": "Smucker"
+   },
+   "india_jobs": 0,
+   "site_total": 99,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "smucker.wd5.myworkdayjobs.com",
+    "tenant": "smucker",
+    "site": "Canada_External_Careers",
+    "name": "Smucker"
+   },
+   "india_jobs": 0,
+   "site_total": 3,
+   "facet": false
+  }
+ ],
+ "Snow Brand Milk": [],
+ "Spectrum Brands Holdings": [],
  "Starbucks": [],
  "Subway": [],
- "Symrise": [],
- "Sysco": [],
+ "Sudzucker": [],
+ "Swatch Group": [],
+ "Swedish Match": [],
+ "Symrise": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "symrise.wd103.myworkdayjobs.com",
+    "tenant": "symrise",
+    "site": "symrisecareers",
+    "name": "Symrise"
+   },
+   "india_jobs": 0,
+   "site_total": 10,
+   "facet": false
+  }
+ ],
+ "Sysco": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "sysco.wd5.myworkdayjobs.com",
+    "tenant": "sysco",
+    "site": "syscocareers",
+    "name": "Sysco"
+   },
+   "india_jobs": 0,
+   "site_total": 2000,
+   "facet": false
+  }
+ ],
  "Tate & Lyle": [],
+ "Tempur Sealy International": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "tempur-sealy",
+    "name": "Tempur Sealy International"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Tiger Brands": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "tigerbrands.wd103.myworkdayjobs.com",
+    "tenant": "tigerbrands",
+    "site": "TigerBrands",
+    "name": "Tiger Brands"
+   },
+   "india_jobs": 0,
+   "site_total": 44,
+   "facet": false
+  }
+ ],
+ "Toray Industries": [],
+ "TreeHouse Foods": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "treehouse.wd1.myworkdayjobs.com",
+    "tenant": "treehouse",
+    "site": "TreeHouseCareers",
+    "name": "TreeHouse Foods"
+   },
+   "india_jobs": 0,
+   "site_total": 206,
+   "facet": false
+  }
+ ],
  "Tyson Foods": [
   {
    "platform": "workday",
@@ -776,6 +1283,7 @@
    "facet": false
   }
  ],
+ "UST": [],
  "Unilever": [
   {
    "platform": "workday",
@@ -826,8 +1334,44 @@
    "facet": false
   }
  ],
+ "Universal": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "universal",
+    "name": "Universal"
+   },
+   "india_jobs": 0,
+   "site_total": 2
+  }
+ ],
  "Wendy’s": [],
  "Wilmar International": [],
+ "Wm Wrigley Jr": [],
  "Woolworths Group": [],
- "Yum! Brands": []
+ "Yamaha": [],
+ "Yamazaki Baking": [],
+ "Yue Yuen Industrial": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "industrial",
+    "name": "Yue Yuen Industrial"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Yum! Brands": [],
+ "adidas-Salomon": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "salomon",
+    "name": "adidas-Salomon"
+   },
+   "india_jobs": 0,
+   "site_total": 58
+  }
+ ]
 }

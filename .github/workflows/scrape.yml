@@ -18,6 +18,10 @@ env:
   # Scheduled runs have no inputs, so they fall back to the same list as the input's default.
   KEYWORDS: ${{ inputs.keywords || 'Reliability Manager,Lead SRE,sre,site reliability,devops,devsecops,kubernetes,cloud native,terraform,platform engineer,cloud engineer,infrastructure engineer,mlops,llmops,aiops,ai platform,ai infrastructure,ai engineer,machine learning engineer,langchain,langgraph,RAG,FDE,Forward Deployed Engineer' }}
 
+  # Minutes a scrape or rescue runner may spend starting new sites (a slow or rate-limited site can take many
+  # minutes). The sites not scanned in time are left to the rescue job; those the rescue cannot finish are listed as failed.
+  TIME_BUDGET: 18
+
 concurrency:
   group: scrape
   cancel-in-progress: false
@@ -25,7 +29,8 @@ concurrency:
 jobs:
   # The career sites are scanned by 16 parallel jobs, each on its own runner (own IP address, so the
   # sites' per-IP rate limits are not shared). Every job scans every 16th site and uploads its jobs as JSON,
-  # with the sites that failed. The `rescue` job below scans those again on fresh runners.
+  # with the sites that failed or were not reached within the time budget. The `rescue` job below scans those again
+  # on fresh runners.
   scrape:
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -55,7 +60,7 @@ jobs:
           fi
 
       - name: Scrape shard ${{ matrix.shard }}/16
-        run: python3 scrape_all.py --keywords "$KEYWORDS" --shard ${{ matrix.shard }}/16 --dump-jobs shards/${{ matrix.shard }}.json --workers 12 --retry-failed 2 --retry-wait 15
+        run: python3 scrape_all.py --keywords "$KEYWORDS" --shard ${{ matrix.shard }}/16 --dump-jobs shards/${{ matrix.shard }}.json --workers 12 --retry-failed 2 --retry-wait 15 --time-budget "$TIME_BUDGET"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -63,18 +68,59 @@ jobs:
           path: shards/${{ matrix.shard }}.json
           retention-days: 1
 
-  # Scans again, on new runners (new IP addresses), the sites that failed with a temporary error (HTTP 429, timeout,
-  # 5xx) and the sites of a shard whose runner crashed. Permanent answers (404, 403 ...) are not repeated. Each runner
-  # takes every 4th of them; with nothing to rescue it ends in seconds.
-  rescue:
+  # Counts the sites that failed with a temporary error (HTTP 429, timeout, 5xx) or whose shard runner crashed, and
+  # sizes the rescue from it: one rescue runner per 6 sites, between 1 and 16, none when there is nothing to rescue.
+  plan:
     needs: scrape
     if: ${{ !cancelled() }}   # also when a scrape runner crashed: the other shards still have sites to rescue
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      count: ${{ steps.size.outputs.count }}
+      shards: ${{ steps.size.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          merge-multiple: true
+          path: shards-in
+
+      - name: Size the rescue
+        id: size
+        run: |
+          # If counting fails, fall back to a fixed rescue of 4 runners instead of skipping it.
+          # (the count is the last line printed; a failure leaves something else there)
+          count=$(python3 scrape_all.py --keywords "$KEYWORDS" --rescue shards-in --expect-shards 16 --count-rescue | tail -n 1) || true
+          if [[ "$count" =~ ^[0-9]+$ ]]; then
+            runners=$(( (count + 5) / 6 ))
+            (( runners > 16 )) && runners=16
+          else
+            echo "::warning::Could not count the sites to rescue; using 4 rescue runners."
+            count=1000; runners=4
+          fi
+          if (( runners < 1 )); then shards='[0]'; else shards=$(python3 -c "import json,sys; print(json.dumps(list(range(int(sys.argv[1])))))" "$runners"); fi
+          echo "$count sites to rescue on $runners runner(s)"
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          echo "shards=$shards" >> "$GITHUB_OUTPUT"
+
+  # Scans again, on new runners (new IP addresses), the sites that failed with a temporary error and the sites of a
+  # shard whose runner crashed. Permanent answers (404, 403 ...) are not repeated. Each runner takes every Nth of
+  # them, N being the number of runners the `plan` job chose; with nothing to rescue the job is skipped.
+  rescue:
+    needs: [scrape, plan]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.count != '0' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3]
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     env:
       TZ: Asia/Kolkata
     steps:
@@ -101,10 +147,19 @@ jobs:
           merge-multiple: true
           path: shards-in
 
-      - name: Rescue shard ${{ matrix.shard }}/4
-        run: python3 scrape_all.py --keywords "$KEYWORDS" --rescue shards-in --expect-shards 16 --shard ${{ matrix.shard }}/4 --dump-jobs shards/rescue-${{ matrix.shard }}.json --workers 12 --retry-failed 2 --retry-wait 15
+      # The rescue is best effort: when it fails, the report is still published with the sites of this
+      # rescue shard listed as failed (what the scrape shards found stays in the report).
+      - name: Rescue shard ${{ matrix.shard }}/${{ strategy.job-total }}
+        id: rescue
+        continue-on-error: true
+        run: python3 scrape_all.py --keywords "$KEYWORDS" --rescue shards-in --expect-shards 16 --shard ${{ matrix.shard }}/${{ strategy.job-total }} --dump-jobs shards/rescue-${{ matrix.shard }}.json --workers 12 --retry-failed 2 --retry-wait 15 --time-budget "$TIME_BUDGET"
+
+      - name: Flag a failed rescue
+        if: ${{ steps.rescue.outcome == 'failure' }}
+        run: echo "::warning::Rescue shard ${{ matrix.shard }}/${{ strategy.job-total }} failed. The report is still published without its rescued sites."
 
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
         with:
           name: shard-rescue-${{ matrix.shard }}
           path: shards/rescue-${{ matrix.shard }}.json
@@ -112,7 +167,7 @@ jobs:
 
   # One job merges the shards, updates the state, builds the site and publishes it.
   publish:
-    needs: [scrape, rescue]
+    needs: [scrape, plan, rescue]
     if: ${{ !cancelled() }}   # a crashed runner must not stop the report; its sites are listed as failed
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -146,8 +201,8 @@ jobs:
           path: shards
 
       - name: Flag failed runners
-        if: ${{ needs.scrape.result != 'success' || needs.rescue.result != 'success' }}
-        run: echo "::warning::A scrape or rescue runner failed (scrape=${{ needs.scrape.result }}, rescue=${{ needs.rescue.result }}). The report is still published; the sites of a missing shard are listed as failed."
+        if: ${{ needs.scrape.result != 'success' || needs.plan.result != 'success' || (needs.rescue.result != 'success' && needs.rescue.result != 'skipped') }}
+        run: echo "::warning::A scrape or rescue runner failed (scrape=${{ needs.scrape.result }}, plan=${{ needs.plan.result }}, rescue=${{ needs.rescue.result }}). The report is still published; the sites of a missing shard are listed as failed."
 
       - name: Merge the shards into one report
         run: python3 scrape_all.py --keywords "$KEYWORDS" --merge-jobs shards --expect-shards 16

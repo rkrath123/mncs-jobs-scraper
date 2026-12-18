@@ -69,6 +69,7 @@
   }
  ],
  "All Nippon Airways": [],
+ "Allegiant Travel": [],
  "American Airlines": [
   {
    "platform": "workday",
@@ -98,6 +99,17 @@
  "Asiana Airlines": [],
  "British Airways": [],
  "Cathay Pacific": [],
+ "Continental Airlines": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "continental",
+    "name": "Continental Airlines"
+   },
+   "india_jobs": 14,
+   "site_total": 533
+  }
+ ],
  "Delta Air Lines": [],
  "Emirates": [],
  "Ethiopian Airlines": [],
@@ -128,6 +140,17 @@
    "facet": false
   }
  ],
+ "Frontier Group Holdings": [
+  {
+   "platform": "ashby",
+   "config": {
+    "board": "frontier",
+    "name": "Frontier Group Holdings"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  }
+ ],
  "Gulf Air": [
   {
    "platform": "greenhouse",
@@ -139,6 +162,7 @@
    "site_total": 31
   }
  ],
+ "Hawaiian Holdings": [],
  "Japan Airlines": [
   {
    "platform": "greenhouse",
@@ -150,6 +174,18 @@
    "site_total": 1
   }
  ],
+ "Japan Airlines Systems": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "japan",
+    "name": "Japan Airlines Systems"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "JetBlue Airways": [],
  "KLM": [],
  "Korean Air": [
   {
@@ -164,6 +200,20 @@
  ],
  "Lufthansa": [],
  "Malaysia Airlines": [],
+ "Northwest Airlines": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "northwest.wd1.myworkdayjobs.com",
+    "tenant": "northwest",
+    "site": "Northwest_Careers",
+    "name": "Northwest Airlines"
+   },
+   "india_jobs": 0,
+   "site_total": 125,
+   "facet": false
+  }
+ ],
  "Oman Air": [
   {
    "platform": "greenhouse",
@@ -176,9 +226,11 @@
   }
  ],
  "Qantas": [],
+ "Qantas Airways": [],
  "Qatar Airways": [],
  "Saudia": [],
  "Singapore Airlines": [],
+ "SkyWest": [],
  "Southwest Airlines": [
   {
    "platform": "smartrecruiters",
@@ -190,9 +242,34 @@
    "site_total": 1
   }
  ],
+ "Spirit Airlines": [],
  "Swiss International Air Lines": [],
  "Thai Airways": [],
+ "Thai Airways International": [],
  "Turkish Airlines": [],
+ "US Airways Group": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "us.wd103.myworkdayjobs.com",
+    "tenant": "us",
+    "site": "Tobii_Dynavox",
+    "name": "US Airways Group"
+   },
+   "india_jobs": 0,
+   "site_total": 28,
+   "facet": false
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "us",
+    "name": "US Airways Group"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "United Airlines": [],
  "Vietnam Airlines": [],
  "flydubai": []

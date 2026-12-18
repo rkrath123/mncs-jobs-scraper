@@ -2,7 +2,7 @@
 """Find which candidates of a sector have a scrapable career site with jobs in India.
 
 For each company in sectors/<sector>/candidates.json it guesses ATS identifiers from the name and checks:
-  Workday (robots.txt gives the site names, jobs API gives the India count), Greenhouse, Lever, SmartRecruiters.
+  Workday (robots.txt gives the site names, jobs API gives the India count), Greenhouse, Lever, Ashby, SmartRecruiters.
 Only public JSON endpoints that the career sites themselves use; nothing is bypassed.
 Result: sectors/<sector>/discovery.json (+ a table). Review it, then put the verified entries into
 sectors/<sector>/companies.json (same format as fintech/energy). Companies that match nothing need a
@@ -110,6 +110,15 @@ def try_lever(slug):
     return [{"platform": "lever", "config": {"company_id": slug}, "india_jobs": n, "site_total": len(d)}]
 
 
+def try_ashby(slug):
+    d = get(f"https://api.ashbyhq.com/posting-api/job-board/{slug}")
+    if not d or not d.get("jobs"):
+        return []
+    n = sum(1 for j in d["jobs"] if INDIA_RE.search(json.dumps([j.get("location"), j.get("secondaryLocations"),
+                                                                 j.get("address")]).lower()))
+    return [{"platform": "ashby", "config": {"board": slug}, "india_jobs": n, "site_total": len(d["jobs"])}]
+
+
 def try_smartrecruiters(slug):
     d = get(f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?country=in&limit=1")
     if not d or "totalFound" not in d:
@@ -124,7 +133,7 @@ def try_smartrecruiters(slug):
 def discover(name, extra):
     found = []
     for slug in slugs(name, extra):
-        for fn in (try_workday, try_greenhouse, try_lever, try_smartrecruiters):
+        for fn in (try_workday, try_greenhouse, try_lever, try_ashby, try_smartrecruiters):
             for r in fn(slug):
                 r["config"]["name"] = name
                 found.append(r)

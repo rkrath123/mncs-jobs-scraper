@@ -20,16 +20,6 @@
    "subgroup": ""
   },
   {
-   "name": "Sophos",
-   "section": 12,
-   "subgroup": ""
-  },
-  {
-   "name": "Gen Digital",
-   "section": 12,
-   "subgroup": ""
-  },
-  {
    "name": "Rapid7",
    "section": 12,
    "subgroup": ""
@@ -123,6 +113,12 @@
    "configured_in": "cybersecurity"
   },
   {
+   "name": "Sophos",
+   "section": 12,
+   "subgroup": "",
+   "configured_in": "cybersecurity"
+  },
+  {
    "name": "Trend Micro",
    "section": 12,
    "subgroup": "",
@@ -136,6 +132,12 @@
   },
   {
    "name": "McAfee",
+   "section": 12,
+   "subgroup": "",
+   "configured_in": "cybersecurity"
+  },
+  {
+   "name": "Gen Digital",
    "section": 12,
    "subgroup": "",
    "configured_in": "cybersecurity"

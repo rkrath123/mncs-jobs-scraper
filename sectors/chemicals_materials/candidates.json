@@ -120,11 +120,6 @@
    "subgroup": "fortune_global_500"
   },
   {
-   "name": "Holcim",
-   "section": null,
-   "subgroup": "fortune_global_500"
-  },
-  {
    "name": "PPG Industries",
    "section": null,
    "subgroup": "india_mnc_audit_external"
@@ -198,6 +193,246 @@
    "name": "Heidelberg Materials",
    "section": null,
    "subgroup": "indian_companies_dataset"
+  },
+  {
+   "name": "Dow Chemical",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "EI du Pont de Nemours",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Akzo Nobel Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Aire Liquide Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Shin-Etsu Chemical",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Degussa",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Air Products & Chems",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Praxair",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Nan Ya Plastic",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Rohm and Haas",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "BOC Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "DSM",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Imperial Chemical Industries",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Ciba Specialty Chemicals",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Mitsui Chemicals",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Formosa Chems & Fibre",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Formosa Plastics",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Monsanto",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Nitto Denko",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Showa Denko",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "mg technologies",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Engelhard",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "LG Corporation",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "KKPC-Korea Kumho",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Dainippon Ink & Chems",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Lyondell Chemical",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Rhodia",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Hanwha Chemical",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Nok",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Sigma-Aldrich",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Potash of Saskatchewan",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "UBE Industries",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Kaneka",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "International Flavors & Frags",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "NOVA Chemicals",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "JSR",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Tosoh",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Wacker",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Ardagh",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Mohawk",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Air Products & Chemicals",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Olin",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "CF Industries Holdings",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Scotts Miracle-Gro",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Avient",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "NewMarket",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Valvoline",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Mativ Holdings",
+   "section": null,
+   "subgroup": "fortune1000_2024"
   }
  ],
  "configured_elsewhere": [
@@ -322,9 +557,21 @@
    "configured_in": "chemicals_materials"
   },
   {
+   "name": "Holcim",
+   "section": null,
+   "subgroup": "fortune_global_500",
+   "configured_in": "chemicals_materials"
+  },
+  {
    "name": "Momentive",
    "section": null,
    "subgroup": "indian_companies_dataset",
+   "configured_in": "chemicals_materials"
+  },
+  {
+   "name": "Axalta",
+   "section": null,
+   "subgroup": "sector_gap_check",
    "configured_in": "chemicals_materials"
   }
  ]

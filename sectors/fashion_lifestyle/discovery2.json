@@ -15,6 +15,29 @@
   "results": [],
   "unsupported": []
  },
+ "Carter's": {
+  "hosts": [
+   "careers.carters.com",
+   "www.carters.com",
+   "carters.com",
+   "careers.carter.com",
+   "jobs.carter.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Carter's",
+     "host": "carters.wd1.myworkdayjobs.com",
+     "tenant": "carters",
+     "site": "CartersCareers"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.carters.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Cartier": {
   "hosts": [
    "careers.cartier.com",
@@ -43,12 +66,44 @@
   "results": [],
   "unsupported": []
  },
+ "Crocs": {
+  "hosts": [
+   "careers.crocs.com",
+   "www.crocs.com",
+   "crocs.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Deckers": {
   "hosts": [
    "www.deckers.com",
    "deckers.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Deckers Outdoor": {
+  "hosts": [
+   "careers.deckersoutdoor.com",
+   "jobs.deckersoutdoor.com",
+   "www.deckersoutdoor.com",
+   "deckersoutdoor.com",
+   "www.deckers.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Deckers Outdoor",
+     "host": "deckers.wd5.myworkdayjobs.com",
+     "tenant": "deckers",
+     "site": "Deckers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.deckers.com"
+   }
+  ],
   "unsupported": []
  },
  "Fossil Group": {
@@ -58,6 +113,16 @@
    "fossil.com",
    "www.fossilgroup.com",
    "fossilgroup.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "G-III Apparel Group": {
+  "hosts": [
+   "www.giiiapparel.com",
+   "giiiapparel.com",
+   "www.giiiapparelgroup.com",
+   "giiiapparelgroup.com"
   ],
   "results": [],
   "unsupported": []
@@ -78,6 +143,25 @@
    "hanesbrands.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Kontoor Brands": {
+  "hosts": [
+   "www.kontoorbrands.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Kontoor Brands",
+     "host": "kbi.wd5.myworkdayjobs.com",
+     "tenant": "kbi",
+     "site": "Kontoor"
+    },
+    "india_jobs": 1,
+    "found_on": "www.kontoorbrands.com"
+   }
+  ],
   "unsupported": []
  },
  "Levi Strauss": {
@@ -126,6 +210,30 @@
    "rolex.com"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Skechers U.S.A.": {
+  "hosts": [
+   "careers.skechersusa.com",
+   "jobs.skechersusa.com",
+   "www.skechersusa.com",
+   "skechersusa.com",
+   "careers.skechers.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Skechers U.S.A.",
+     "host": "careers.skechers.com",
+     "lang": "en_us",
+     "page_id": "page14",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.skechers.com"
+   }
+  ],
   "unsupported": []
  },
  "Tapestry": {

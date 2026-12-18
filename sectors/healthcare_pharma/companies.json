@@ -274,6 +274,36 @@
    "host": "teladoc.wd503.myworkdayjobs.com",
    "tenant": "teladoc",
    "site": "teladochealth_is_hiring"
+  },
+  {
+   "host": "convatec.wd1.myworkdayjobs.com",
+   "tenant": "convatec",
+   "site": "ConvaTec",
+   "name": "Convatec"
+  },
+  {
+   "host": "sartorius.wd3.myworkdayjobs.com",
+   "tenant": "sartorius",
+   "site": "sartoriuscareers",
+   "name": "Sartorius"
+  },
+  {
+   "host": "cgm.wd3.myworkdayjobs.com",
+   "tenant": "cgm",
+   "site": "cgm",
+   "name": "CompuGroup Medical"
+  },
+  {
+   "name": "Becton Dickinson",
+   "host": "bdx.wd1.myworkdayjobs.com",
+   "tenant": "bdx",
+   "site": "EXTERNAL_CAREER_SITE_INDIA"
+  },
+  {
+   "host": "owensminor.wd1.myworkdayjobs.com",
+   "tenant": "owensminor",
+   "site": "OMCareers",
+   "name": "Owens & Minor"
   }
  ],
  "smartrecruiters": [
@@ -366,6 +396,13 @@
    "page_id": "page37",
    "region": "fr/fr",
    "country_value": "India"
+  },
+  {
+   "name": "Eli Lilly",
+   "host": "careers.lilly.com",
+   "lang": "en_us",
+   "page_id": "page7",
+   "region": "global/en"
   }
  ],
  "oracle": [

@@ -8,6 +8,14 @@
   "results": [],
   "unsupported": []
  },
+ "Autogrill": {
+  "hosts": [
+   "www.autogrill.com",
+   "autogrill.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Best Western": {
   "hosts": [
    "jobs.bestwestern.com",
@@ -19,6 +27,89 @@
   "results": [],
   "unsupported": []
  },
+ "Bloomin' Brands": {
+  "hosts": [
+   "jobs.bloominbrands.com",
+   "www.bloominbrands.com",
+   "bloominbrands.com",
+   "www.bloomin.com",
+   "bloomin.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Boyd Gaming": {
+  "hosts": [
+   "careers.boydgaming.com",
+   "www.boydgaming.com",
+   "boydgaming.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Brinker International": {
+  "hosts": [
+   "www.brinker.com",
+   "brinker.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Caesars Entertainment": {
+  "hosts": [
+   "www.caesarsentertainment.com",
+   "careers.caesars-entertainment.com",
+   "jobs.caesars-entertainment.com",
+   "www.caesars-entertainment.com",
+   "caesars-entertainment.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Carnival Corporation": {
+  "hosts": [
+   "jobs.carnival.com",
+   "www.carnival.com",
+   "carnival.com",
+   "jobs.carnivalcorporation.com",
+   "www.carnivalcorporation.com"
+  ],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Carnival Corporation",
+     "host": "eicl.fa.em5.oraclecloud.com",
+     "site": "CORP"
+    },
+    "india_jobs": 0,
+    "found_on": "www.carnivalcorporation.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Cendant": {
+  "hosts": [
+   "careers.cendant.com",
+   "jobs.cendant.com",
+   "www.cendant.com",
+   "cendant.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Cheesecake Factory": {
+  "hosts": [
+   "www.cheesecakefactory.com",
+   "cheesecakefactory.com",
+   "www.cheesecake.com",
+   "cheesecake.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "icims"
+  ]
+ },
  "Choice Hotels": {
   "hosts": [
    "careers.choicehotels.com",
@@ -26,6 +117,48 @@
    "www.choicehotels.com",
    "choicehotels.com",
    "careers.choice-hotels.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Cracker Barrel Old Country Store": {
+  "hosts": [
+   "careers.crackerbarreloldcountrystore.com",
+   "jobs.crackerbarreloldcountrystore.com",
+   "www.crackerbarreloldcountrystore.com",
+   "crackerbarreloldcountrystore.com",
+   "careers.cracker.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Darden Restaurants": {
+  "hosts": [
+   "www.dardenrestaurants.com",
+   "dardenrestaurants.com",
+   "www.darden.com",
+   "darden.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "DraftKings": {
+  "hosts": [
+   "careers.draftkings.com",
+   "jobs.draftkings.com",
+   "www.draftkings.com",
+   "draftkings.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Enterprise Inns": {
+  "hosts": [
+   "www.enterpriseinns.com",
+   "enterpriseinns.com",
+   "careers.enterprise.com",
+   "jobs.enterprise.com",
+   "www.enterprise.com"
   ],
   "results": [],
   "unsupported": []
@@ -54,6 +187,32 @@
   ],
   "unsupported": []
  },
+ "GTech Holdings": {
+  "hosts": [
+   "www.gtechholdings.com",
+   "gtechholdings.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Genting": {
+  "hosts": [
+   "www.genting.com",
+   "genting.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Harrah`s Entertain": {
+  "hosts": [
+   "careers.harrah.com",
+   "jobs.harrah.com",
+   "www.harrah.com",
+   "harrah.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Hilton": {
   "hosts": [
    "careers.hilton.com",
@@ -69,6 +228,54 @@
     },
     "india_jobs": 10,
     "found_on": "jobs.hilton.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Hilton Grand Vacations": {
+  "hosts": [
+   "jobs.hiltongrandvacations.com",
+   "www.hiltongrandvacations.com",
+   "hiltongrandvacations.com",
+   "www.hilton-grand-vacations.com",
+   "hilton-grand-vacations.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Hilton Hotels": {
+  "hosts": [
+   "www.hiltonhotels.com"
+  ],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Hilton Hotels",
+     "host": "efet.fa.us2.oraclecloud.com",
+     "site": "CX_1"
+    },
+    "india_jobs": 11,
+    "found_on": "www.hiltonhotels.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Hilton Worldwide Holdings": {
+  "hosts": [
+   "jobs.hiltonworldwide.com",
+   "www.hiltonworldwide.com"
+  ],
+  "results": [
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Hilton Worldwide Holdings",
+     "host": "efet.fa.us2.oraclecloud.com",
+     "site": "CX_1"
+    },
+    "india_jobs": 10,
+    "found_on": "www.hiltonworldwide.com"
    }
   ],
   "unsupported": []
@@ -99,6 +306,78 @@
   "results": [],
   "unsupported": []
  },
+ "InterContinental Hotels": {
+  "hosts": [
+   "careers.intercontinentalhotels.com",
+   "jobs.intercontinentalhotels.com",
+   "www.intercontinentalhotels.com",
+   "intercontinentalhotels.com",
+   "careers.intercontinental-hotels.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "International Game Technology": {
+  "hosts": [
+   "www.game.com",
+   "game.com",
+   "www.internationalgametechnology.com",
+   "internationalgametechnology.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Kangwon Land": {
+  "hosts": [
+   "www.kangwonland.com",
+   "kangwonland.com",
+   "careers.kangwon-land.com",
+   "jobs.kangwon-land.com",
+   "www.kangwon-land.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Las Vegas Sands": {
+  "hosts": [
+   "www.lasvegassands.com",
+   "lasvegassands.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "MGM Mirage": {
+  "hosts": [
+   "www.mgmmirage.com",
+   "mgmmirage.com",
+   "www.mgm-mirage.com",
+   "mgm-mirage.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "MGM Resorts International": {
+  "hosts": [
+   "careers.mgmresorts.com",
+   "www.mgmresorts.com",
+   "mgmresorts.com",
+   "www.mgmresortsinternational.com",
+   "mgmresortsinternational.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Mandalay Resort Group": {
+  "hosts": [
+   "www.mandalayresort.com",
+   "mandalayresort.com",
+   "www.mandalay.com",
+   "mandalay.com",
+   "www.mandalayresortgroup.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Mandarin Oriental": {
   "hosts": [
    "careers.mandarinoriental.com",
@@ -123,6 +402,39 @@
      "site": "CX"
     },
     "india_jobs": 17,
+    "found_on": "careers.marriott.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Marriott Vacations Worldwide": {
+  "hosts": [
+   "careers.marriottvacationsworldwide.com",
+   "jobs.marriottvacationsworldwide.com",
+   "www.marriottvacationsworldwide.com",
+   "marriottvacationsworldwide.com",
+   "careers.marriott.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Marriott Vacations Worldwide",
+     "host": "mymvw.wd5.myworkdayjobs.com",
+     "tenant": "mymvw",
+     "site": "MVW"
+    },
+    "india_jobs": 0,
+    "found_on": "www.marriottvacationsworldwide.com"
+   },
+   {
+    "platform": "oracle",
+    "config": {
+     "name": "Marriott Vacations Worldwide",
+     "host": "ejwl.fa.us2.oraclecloud.com",
+     "site": "CX"
+    },
+    "india_jobs": 23,
     "found_on": "careers.marriott.com"
    }
   ],
@@ -177,6 +489,83 @@
   ],
   "unsupported": []
  },
+ "Mitchells & Butlers": {
+  "hosts": [
+   "www.mitchellsbutlers.com",
+   "mitchellsbutlers.com",
+   "www.mitchells-butlers.com",
+   "mitchells-butlers.com",
+   "www.mitchells.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "MyTravel Group": {
+  "hosts": [
+   "www.mytravel.com",
+   "mytravel.com",
+   "careers.mytravelgroup.com",
+   "jobs.mytravelgroup.com",
+   "www.mytravelgroup.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "OPAP": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Outback Steakhouse": {
+  "hosts": [
+   "outbacksteakhouse.com",
+   "careers.outback.com",
+   "www.outback.com",
+   "outback.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "PENN Entertainment": {
+  "hosts": [
+   "www.pennentertainment.com",
+   "pennentertainment.com",
+   "www.penn-entertainment.com",
+   "penn-entertainment.com",
+   "www.penn.com"
+  ],
+  "results": [
+   {
+    "platform": "greenhouse",
+    "config": {
+     "name": "PENN Entertainment",
+     "board": "penninteractive"
+    },
+    "india_jobs": 0,
+    "found_on": "www.pennentertainment.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Peloton Interactive": {
+  "hosts": [
+   "www.pelotoninteractive.com",
+   "pelotoninteractive.com",
+   "www.peloton-interactive.com",
+   "peloton-interactive.com",
+   "www.peloton.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Punch Taverns": {
+  "hosts": [
+   "www.punch.com",
+   "punch.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Radisson Hotel Group": {
   "hosts": [
    "careers.radissonhotel.com",
@@ -184,6 +573,17 @@
    "www.radissonhotel.com",
    "radissonhotel.com",
    "careers.radisson-hotel.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Rank Group": {
+  "hosts": [
+   "careers.rank.com",
+   "www.rank.com",
+   "rank.com",
+   "www.rankgroup.com",
+   "rankgroup.com"
   ],
   "results": [],
   "unsupported": []
@@ -199,12 +599,150 @@
   "results": [],
   "unsupported": []
  },
+ "Sodexho Alliance": {
+  "hosts": [
+   "www.sodexhoalliance.com",
+   "www.sodexho-alliance.com",
+   "www.sodexho.com",
+   "sodexho.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Starwood Hotels": {
+  "hosts": [
+   "www.starwoodhotels.com",
+   "starwoodhotels.com",
+   "www.starwood-hotels.com",
+   "starwood-hotels.com",
+   "careers.starwood.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "TabCorp Holdings": {
+  "hosts": [
+   "careers.tabcorp.com",
+   "jobs.tabcorp.com",
+   "www.tabcorp.com",
+   "tabcorp.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Texas Roadhouse": {
+  "hosts": [
+   "careers.texasroadhouse.com",
+   "jobs.texasroadhouse.com",
+   "www.texasroadhouse.com",
+   "texasroadhouse.com",
+   "www.texas.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Topgolf Callaway Brands": {
+  "hosts": [
+   "careers.topgolfcallawaybrands.com",
+   "jobs.topgolfcallawaybrands.com",
+   "www.topgolfcallawaybrands.com",
+   "topgolfcallawaybrands.com",
+   "careers.topgolf.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Topgolf Callaway Brands",
+     "host": "topgolf.wd501.myworkdayjobs.com",
+     "tenant": "topgolf",
+     "site": "TopgolfCareers"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.topgolf.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Travel + Leisure": {
+  "hosts": [
+   "careers.travelleisure.com",
+   "jobs.travelleisure.com",
+   "www.travelleisure.com",
+   "travelleisure.com",
+   "careers.travel-leisure.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Vail Resorts": {
+  "hosts": [
+   "jobs.vailresorts.com",
+   "www.vailresorts.com",
+   "vailresorts.com",
+   "www.vail.com",
+   "vail.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Wendy`s International": {
+  "hosts": [
+   "careers.wendys.com",
+   "jobs.wendys.com",
+   "www.wendys.com",
+   "wendys.com",
+   "www.wendy.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Whitbread Holdings": {
+  "hosts": [
+   "www.whitbread.com",
+   "whitbread.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "William Hill Org": {
+  "hosts": [
+   "careers.william.com",
+   "jobs.william.com",
+   "www.william.com",
+   "william.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Wyndham Hotels & Resorts": {
   "hosts": [
    "www.wyndhamhotelsresorts.com",
    "wyndhamhotelsresorts.com",
    "www.wyndham.com",
    "wyndham.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Wynn Resorts": {
+  "hosts": [
+   "jobs.wynnresorts.com",
+   "www.wynnresorts.com",
+   "wynnresorts.com",
+   "www.wynn-resorts.com",
+   "wynn-resorts.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Yum China Holdings": {
+  "hosts": [
+   "www.yumchina.com",
+   "careers.yumchinaholdings.com",
+   "jobs.yumchinaholdings.com",
+   "www.yumchinaholdings.com",
+   "yumchinaholdings.com"
   ],
   "results": [],
   "unsupported": []

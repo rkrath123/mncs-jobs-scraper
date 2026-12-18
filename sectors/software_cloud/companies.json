@@ -191,6 +191,48 @@
    "host": "veradigm.wd12.myworkdayjobs.com",
    "tenant": "veradigm",
    "site": "VR"
+  },
+  {
+   "host": "genesys.wd1.myworkdayjobs.com",
+   "tenant": "genesys",
+   "site": "Genesys",
+   "name": "Genesys"
+  },
+  {
+   "name": "Blackline",
+   "host": "blackline.wd108.myworkdayjobs.com",
+   "tenant": "blackline",
+   "site": "BlackLineCareers"
+  },
+  {
+   "host": "vertexinc.wd1.myworkdayjobs.com",
+   "tenant": "vertexinc",
+   "site": "Referrals",
+   "name": "Vertex Inc"
+  },
+  {
+   "host": "automationanywhere.wd5.myworkdayjobs.com",
+   "tenant": "automationanywhere",
+   "site": "AutomationAnywhereJobs",
+   "name": "Automation Anywhere"
+  },
+  {
+   "host": "rocket.wd5.myworkdayjobs.com",
+   "tenant": "rocket",
+   "site": "rocket_careers",
+   "name": "Rocket Software"
+  },
+  {
+   "name": "Avalara",
+   "host": "avalara.wd1.myworkdayjobs.com",
+   "tenant": "avalara",
+   "site": "avalara_careers"
+  },
+  {
+   "name": "HP",
+   "host": "hp.wd5.myworkdayjobs.com",
+   "tenant": "hp",
+   "site": "ExternalCareerSite"
   }
  ],
  "greenhouse": [
@@ -309,6 +351,34 @@
   {
    "board": "deliveroo",
    "name": "Deliveroo"
+  },
+  {
+   "name": "Esri",
+   "board": "esri"
+  },
+  {
+   "name": "Fastly",
+   "board": "fastly"
+  },
+  {
+   "name": "GoDaddy",
+   "board": "godaddy"
+  },
+  {
+   "board": "appian",
+   "name": "Appian"
+  },
+  {
+   "board": "celonis",
+   "name": "Celonis"
+  },
+  {
+   "board": "smartsheet",
+   "name": "Smartsheet"
+  },
+  {
+   "board": "zuora",
+   "name": "Zuora"
   }
  ],
  "smartrecruiters": [
@@ -377,10 +447,6 @@
   {
    "name": "Aptean",
    "host": "careers.aptean.com"
-  },
-  {
-   "name": "Avalara",
-   "host": "careers.avalara.com"
   },
   {
    "name": "Cvent",
@@ -491,6 +557,32 @@
   {
    "company_id": "sonatype",
    "name": "Sonatype"
+  },
+  {
+   "company_id": "coupa",
+   "name": "Coupa"
+  }
+ ],
+ "ashby": [
+  {
+   "name": "Verint",
+   "board": "verint"
+  },
+  {
+   "name": "SurveyMonkey",
+   "board": "surveymonkey"
+  },
+  {
+   "name": "UiPath",
+   "board": "uipath"
+  },
+  {
+   "name": "OpenAI",
+   "board": "openai"
+  },
+  {
+   "name": "Harvey",
+   "board": "harvey"
   }
  ]
 }

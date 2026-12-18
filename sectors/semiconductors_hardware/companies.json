@@ -137,6 +137,18 @@
    "tenant": "gn",
    "site": "GN-Careers",
    "name": "GN Store Nord"
+  },
+  {
+   "name": "Altera",
+   "host": "altera.wd1.myworkdayjobs.com",
+   "tenant": "altera",
+   "site": "altera"
+  },
+  {
+   "name": "BlackBerry QNX",
+   "host": "bb.wd3.myworkdayjobs.com",
+   "tenant": "bb",
+   "site": "QNX"
   }
  ],
  "smartrecruiters": [
@@ -276,6 +288,16 @@
  "apple": [
   {
    "name": "Apple"
+  }
+ ],
+ "ashby": [
+  {
+   "name": "Netgear",
+   "board": "netgear"
+  },
+  {
+   "name": "Cerebras",
+   "board": "cerebras"
   }
  ]
 }

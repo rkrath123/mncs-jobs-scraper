@@ -82,6 +82,18 @@
    "tenant": "copart",
    "site": "copart",
    "name": "Copart"
+  },
+  {
+   "host": "cdw.wd5.myworkdayjobs.com",
+   "tenant": "cdw",
+   "site": "Careers",
+   "name": "CDW"
+  },
+  {
+   "host": "saks.wd1.myworkdayjobs.com",
+   "tenant": "saks",
+   "site": "careers_at_saks",
+   "name": "Saks"
   }
  ],
  "oracle": [

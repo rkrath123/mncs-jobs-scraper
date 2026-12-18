@@ -72,6 +72,12 @@
    "tenant": "momentive",
    "site": "MC",
    "name": "Momentive"
+  },
+  {
+   "host": "axalta.wd1.myworkdayjobs.com",
+   "tenant": "axalta",
+   "site": "Axalta",
+   "name": "Axalta"
   }
  ],
  "sf_rss": [
@@ -98,6 +104,10 @@
   {
    "name": "Ball Corporation",
    "host": "jobs.ball.com"
+  },
+  {
+   "name": "Holcim",
+   "host": "careers.holcimgroup.com"
   }
  ],
  "smartrecruiters": [

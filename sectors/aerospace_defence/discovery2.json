@@ -4,6 +4,16 @@
   "results": [],
   "unsupported": []
  },
+ "Alliant Techsystems": {
+  "hosts": [
+   "www.allianttechsystems.com",
+   "allianttechsystems.com",
+   "www.alliant.com",
+   "alliant.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Astroscale": {
   "hosts": [
    "www.astroscale.com",
@@ -18,6 +28,13 @@
    "jobs.baesystems.com",
    "www.baesystems.com",
    "baesystems.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "BWX Technologies": {
+  "hosts": [
+   "bwxtechnologies.com"
   ],
   "results": [],
   "unsupported": []
@@ -38,8 +55,7 @@
    "careers.bombardier.com",
    "jobs.bombardier.com",
    "www.bombardier.com",
-   "bombardier.com",
-   "jobs.bombardier.io"
+   "bombardier.com"
   ],
   "results": [
    {
@@ -79,6 +95,15 @@
   "results": [],
   "unsupported": []
  },
+ "EADS": {
+  "hosts": [
+   "jobs.eads.com",
+   "www.eads.com",
+   "eads.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Elbit Systems": {
   "hosts": [
    "www.elbit.com",
@@ -93,9 +118,7 @@
  "Embraer": {
   "hosts": [
    "www.embraer.com",
-   "embraer.com",
-   "jobs.embraer.io",
-   "careers.embraer.io"
+   "embraer.com"
   ],
   "results": [],
   "unsupported": []
@@ -119,6 +142,13 @@
   ],
   "unsupported": []
  },
+ "Finmeccanica": {
+  "hosts": [
+   "www.finmeccanica.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "General Atomics": {
   "hosts": [
    "www.generalatomics.com",
@@ -136,9 +166,16 @@
   "hosts": [
    "www.gd.com",
    "gd.com",
-   "gdcareers.com",
-   "jobs.gd.io",
-   "careers.gd.io"
+   "www.generaldynamics.com",
+   "generaldynamics.com",
+   "careers.general-dynamics.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Goodrich": {
+  "hosts": [
+   "careers.goodrich.com"
   ],
   "results": [],
   "unsupported": []
@@ -234,6 +271,11 @@
   "results": [],
   "unsupported": []
  },
+ "L-3 Communications": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "L3Harris": {
   "hosts": [
    "careers.l3harris.com",
@@ -247,9 +289,7 @@
  "Leonardo": {
   "hosts": [
    "www.leonardo.com",
-   "leonardo.com",
-   "jobs.leonardo.io",
-   "careers.leonardo.io"
+   "leonardo.com"
   ],
   "results": [],
   "unsupported": []
@@ -258,9 +298,9 @@
   "hosts": [
    "www.lockheedmartin.com",
    "lockheedmartin.com",
-   "lockheedmartincareers.com",
    "www.lockheed-martin.com",
-   "lockheed-martin.com"
+   "lockheed-martin.com",
+   "www.lockheed.com"
   ],
   "results": [
    {
@@ -365,6 +405,17 @@
   "results": [],
   "unsupported": []
  },
+ "Rockwell Collins": {
+  "hosts": [
+   "jobs.rockwellcollins.com",
+   "www.rockwellcollins.com",
+   "rockwellcollins.com",
+   "www.rockwell.com",
+   "rockwell.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "SES": {
   "hosts": [],
   "results": [],
@@ -392,6 +443,17 @@
   "results": [],
   "unsupported": []
  },
+ "Singapore Technologies": {
+  "hosts": [
+   "www.singapore.com",
+   "singapore.com",
+   "careers.singaporetechnologies.com",
+   "jobs.singaporetechnologies.com",
+   "www.singaporetechnologies.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "SpaceX": {
   "hosts": [
    "www.spacex.com",
@@ -415,9 +477,7 @@
  "Spirit AeroSystems": {
   "hosts": [
    "www.spiritaerosystems.com",
-   "careers.spirit.com",
-   "jobs.spirit.io",
-   "careers.spirit.io"
+   "careers.spirit.com"
   ],
   "results": [
    {
@@ -450,8 +510,7 @@
    "careers.textron.com",
    "jobs.textron.com",
    "www.textron.com",
-   "textron.com",
-   "careers.textron.net"
+   "textron.com"
   ],
   "results": [],
   "unsupported": [

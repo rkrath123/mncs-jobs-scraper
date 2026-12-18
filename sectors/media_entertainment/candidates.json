@@ -58,6 +58,376 @@
    "name": "Sky",
    "section": null,
    "subgroup": "gcc_parents"
+  },
+  {
+   "name": "Time Warner",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Viacom",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Clear Channel Communications",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Thomson Corporation",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Gannett",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Omnicom Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Tribune",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Vivendi Universal",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Dai Nippon Printing",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Toppan Printing",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "McGraw-Hill Companies",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "WPP",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Hughes Electronics",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Cablevision NY Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Cox Communications",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "VNU",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "British Sky Broadcasting",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Lagardere SCA",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Liberty Media",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Reed Elsevier",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Publicis Groupe",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Mediaset",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "EchoStar Communications",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Dentsu",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Interpublic Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "New York Times",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Washington Post",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Reuters Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Knight Ridder",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Oriental Land",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Univision Communications",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "EMI Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Quebecor",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Publishing & Broadcasting",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Fuji Television Network",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "EW Scripps",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Nippon TV Network",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "RR Donnelley & Sons",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "ITV",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Daily Mail & General",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Grupo Televisa",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Singapore Press",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "M6-Metropole Television",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Regal Entertainment Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "EMAP",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Shaw Communications",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Belo",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Pixar",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "McClatchy",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Central European Media",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Tokyo Broadcasting System",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Axel Springer",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Metro-Goldwyn-Mayer",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Sogecable",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Sony Pictures",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Pinterest",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Reddit",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Universal Music",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "iHeartMedia",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "SiriusXM",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Fubo",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Paramount Global",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Live Nation Entertainment",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Endeavor Group Holdings",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Take-Two Interactive Software",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Nexstar Media Group",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "TelevisaUnivision",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "AMC Entertainment Holdings",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Gray Television",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Sinclair",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Cinemark Holdings",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "TEGNA",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "AMC Networks",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Playtika Holding",
+   "section": null,
+   "subgroup": "fortune1000_2024"
   }
  ],
  "configured_elsewhere": [
@@ -131,6 +501,18 @@
    "name": "Live Nation",
    "section": null,
    "subgroup": "fortune1000",
+   "configured_in": "media_entertainment"
+  },
+  {
+   "name": "Dow Jones",
+   "section": null,
+   "subgroup": "forbes2000_hsaur",
+   "configured_in": "media_entertainment"
+  },
+  {
+   "name": "Comscore",
+   "section": null,
+   "subgroup": "sector_gap_check",
    "configured_in": "media_entertainment"
   }
  ]

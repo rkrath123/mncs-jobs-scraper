@@ -1,8 +1,10 @@
 {
  "ATR": [],
  "Airbus": [],
+ "Alliant Techsystems": [],
  "Astroscale": [],
  "BAE Systems": [],
+ "BWX Technologies": [],
  "Blue Origin": [
   {
    "platform": "workday",
@@ -55,9 +57,11 @@
  "Bombardier": [],
  "CAE": [],
  "Dassault Aviation": [],
+ "EADS": [],
  "Elbit Systems": [],
  "Embraer": [],
  "Eutelsat": [],
+ "Finmeccanica": [],
  "GE Aerospace": [
   {
    "platform": "workday",
@@ -95,6 +99,18 @@
    "site_total": 1
   }
  ],
+ "General Dynamics": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "general",
+    "name": "General Dynamics"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Goodrich": [],
  "Gulfstream": [],
  "HEICO": [],
  "Hexcel": [],
@@ -115,6 +131,7 @@
  "ICEYE": [],
  "Intelsat": [],
  "Kongsberg Gruppen": [],
+ "L-3 Communications": [],
  "L3Harris": [],
  "Leonardo": [],
  "Lockheed Martin": [
@@ -127,7 +144,7 @@
     "name": "Lockheed Martin"
    },
    "india_jobs": 0,
-   "site_total": 26,
+   "site_total": 25,
    "facet": false
   },
   {
@@ -254,7 +271,7 @@
     "name": "Northrop Grumman"
    },
    "india_jobs": 0,
-   "site_total": 3679,
+   "site_total": 3436,
    "facet": false
   }
  ],
@@ -308,6 +325,7 @@
   }
  ],
  "Rheinmetall": [],
+ "Rockwell Collins": [],
  "SES": [
   {
    "platform": "greenhouse",
@@ -321,6 +339,7 @@
  ],
  "Saab": [],
  "Safran": [],
+ "Singapore Technologies": [],
  "SpaceX": [
   {
    "platform": "greenhouse",

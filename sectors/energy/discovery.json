@@ -1,5 +1,307 @@
 {
+ "ADNOC": [],
+ "AEM": [],
  "AES Corporation": [],
+ "APA": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "apa.wd105.myworkdayjobs.com",
+    "tenant": "apa",
+    "site": "APA-PrivateCareersPage01102026",
+    "name": "APA"
+   },
+   "india_jobs": 0,
+   "site_total": 10,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "apa.wd105.myworkdayjobs.com",
+    "tenant": "apa",
+    "site": "APA-Careers",
+    "name": "APA"
+   },
+   "india_jobs": 0,
+   "site_total": 14,
+   "facet": false
+  }
+ ],
+ "AWG": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "awg.wd3.myworkdayjobs.com",
+    "tenant": "awg",
+    "site": "A1",
+    "name": "AWG"
+   },
+   "india_jobs": 0,
+   "site_total": 26,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "awg.wd3.myworkdayjobs.com",
+    "tenant": "awg",
+    "site": "AW",
+    "name": "AWG"
+   },
+   "india_jobs": 0,
+   "site_total": 55,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "awg.wd3.myworkdayjobs.com",
+    "tenant": "awg",
+    "site": "broadbean_external",
+    "name": "AWG"
+   },
+   "india_jobs": 0,
+   "site_total": 103,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "awg.wd3.myworkdayjobs.com",
+    "tenant": "awg",
+    "site": "Spa",
+    "name": "AWG"
+   },
+   "india_jobs": 0,
+   "site_total": 9,
+   "facet": false
+  }
+ ],
+ "Adams Resources & Energy": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "adams.wd1.myworkdayjobs.com",
+    "tenant": "adams",
+    "site": "ASU",
+    "name": "Adams Resources & Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 26,
+   "facet": false
+  }
+ ],
+ "Aker Kvaerner": [],
+ "Allegheny Energy": [],
+ "Alliance Resource Partners": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "alliance.wd3.myworkdayjobs.com",
+    "tenant": "alliance",
+    "site": "nissanjobs",
+    "name": "Alliance Resource Partners"
+   },
+   "india_jobs": 13,
+   "site_total": 311,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "alliance.wd3.myworkdayjobs.com",
+    "tenant": "alliance",
+    "site": "NissanPrivateExternal",
+    "name": "Alliance Resource Partners"
+   },
+   "india_jobs": 9,
+   "site_total": 36,
+   "facet": true
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "alliance",
+    "name": "Alliance Resource Partners"
+   },
+   "india_jobs": 0,
+   "site_total": 2
+  }
+ ],
+ "Alliant Energy": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "alliantenergy.wd1.myworkdayjobs.com",
+    "tenant": "alliantenergy",
+    "site": "alliant",
+    "name": "Alliant Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 19,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "alliantenergy.wd1.myworkdayjobs.com",
+    "tenant": "alliantenergy",
+    "site": "travero",
+    "name": "Alliant Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 4,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "alliantenergy.wd1.myworkdayjobs.com",
+    "tenant": "alliantenergy",
+    "site": "viewonly",
+    "name": "Alliant Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 6,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "alliantenergy.wd1.myworkdayjobs.com",
+    "tenant": "alliantenergy",
+    "site": "private_alliant",
+    "name": "Alliant Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 2,
+   "facet": false
+  }
+ ],
+ "Alpha Metallurgical Resources": [],
+ "Amerada Hess": [],
+ "Ameren": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "ameren.wd1.myworkdayjobs.com",
+    "tenant": "ameren",
+    "site": "External",
+    "name": "Ameren"
+   },
+   "india_jobs": 0,
+   "site_total": 83,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "ameren.wd1.myworkdayjobs.com",
+    "tenant": "ameren",
+    "site": "Collegiate",
+    "name": "Ameren"
+   },
+   "india_jobs": 0,
+   "site_total": 11,
+   "facet": false
+  }
+ ],
+ "American Electric": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "american.wd1.myworkdayjobs.com",
+    "tenant": "american",
+    "site": "AU",
+    "name": "American Electric"
+   },
+   "india_jobs": 0,
+   "site_total": 102,
+   "facet": false
+  }
+ ],
+ "American Electric Power": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "american.wd1.myworkdayjobs.com",
+    "tenant": "american",
+    "site": "AU",
+    "name": "American Electric Power"
+   },
+   "india_jobs": 0,
+   "site_total": 100,
+   "facet": false
+  }
+ ],
+ "American Water Works": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "american.wd1.myworkdayjobs.com",
+    "tenant": "american",
+    "site": "AU",
+    "name": "American Water Works"
+   },
+   "india_jobs": 0,
+   "site_total": 100,
+   "facet": false
+  }
+ ],
+ "Anadarko Petroleum": [],
+ "Antero Resources": [],
+ "Apache": [],
+ "Aquila": [],
+ "Arch Resources": [
+  {
+   "platform": "ashby",
+   "config": {
+    "board": "arch",
+    "name": "Arch Resources"
+   },
+   "india_jobs": 0,
+   "site_total": 6
+  }
+ ],
+ "Atmos Energy": [],
+ "Australian Gas Light": [],
+ "BG Group": [],
+ "BJ Services": [],
+ "Burlington Resources": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "burlington.wd5.myworkdayjobs.com",
+    "tenant": "burlington",
+    "site": "BurlingtonCareers",
+    "name": "Burlington Resources"
+   },
+   "india_jobs": 0,
+   "site_total": 328,
+   "facet": false
+  }
+ ],
+ "CMS Energy": [],
+ "CNOOC Hong": [],
+ "CNX Resources": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "cnx.wd1.myworkdayjobs.com",
+    "tenant": "cnx",
+    "site": "externalagent_philippines",
+    "name": "CNX Resources"
+   },
+   "india_jobs": 0,
+   "site_total": 1,
+   "facet": false
+  }
+ ],
+ "California Resources": [],
+ "Calpine": [],
+ "Calumet": [],
+ "Canadian Natural Resources": [],
  "Castrol": [
   {
    "platform": "greenhouse",
@@ -12,15 +314,381 @@
   }
  ],
  "Cenovus Energy": [],
+ "CenterPoint Energy": [],
+ "Centrica": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "centrica.wd3.myworkdayjobs.com",
+    "tenant": "centrica",
+    "site": "Centrica",
+    "name": "Centrica"
+   },
+   "india_jobs": 0,
+   "site_total": 55,
+   "facet": false
+  }
+ ],
+ "Cepsa": [],
+ "Cez": [],
+ "Cheniere": [],
+ "Cheniere Energy": [],
+ "Chesapeake Energy": [],
+ "ChevronTexaco": [],
+ "Chord Energy": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "chordenergy.wd1.myworkdayjobs.com",
+    "tenant": "chordenergy",
+    "site": "external",
+    "name": "Chord Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 8,
+   "facet": false
+  }
+ ],
+ "Chubu Electric Power": [],
+ "Chugoku Electric Power": [],
+ "Cinergy": [],
+ "Civitas Resources": [],
+ "ConocoPhillips": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "conocophillips.wd1.myworkdayjobs.com",
+    "tenant": "conocophillips",
+    "site": "External",
+    "name": "ConocoPhillips"
+   },
+   "india_jobs": 0,
+   "site_total": 23,
+   "facet": false
+  }
+ ],
+ "Consol Energy": [],
+ "Consolidated Edison": [],
+ "Constellation Energy": [],
+ "Continental Resources": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "continental",
+    "name": "Continental Resources"
+   },
+   "india_jobs": 14,
+   "site_total": 540
+  }
+ ],
+ "Cosmo Oil": [],
+ "Coterra Energy": [],
+ "CrossAmerica Partners": [],
+ "DPL": [],
+ "DTE Energy": [],
+ "Delek US Holdings": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "us.wd103.myworkdayjobs.com",
+    "tenant": "us",
+    "site": "Tobii_Dynavox",
+    "name": "Delek US Holdings"
+   },
+   "india_jobs": 0,
+   "site_total": 28,
+   "facet": false
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "us",
+    "name": "Delek US Holdings"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Devon Energy": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "devonenergy.wd5.myworkdayjobs.com",
+    "tenant": "devonenergy",
+    "site": "Careers",
+    "name": "Devon Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 44,
+   "facet": false
+  }
+ ],
+ "Diamondback Energy": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "diamondbackenergy.wd12.myworkdayjobs.com",
+    "tenant": "diamondbackenergy",
+    "site": "DBE",
+    "name": "Diamondback Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 27,
+   "facet": false
+  }
+ ],
  "Dominion Energy": [],
- "Duke Energy": [],
+ "Dominion Resources": [],
+ "Duke Energy": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "dukeenergy.wd1.myworkdayjobs.com",
+    "tenant": "dukeenergy",
+    "site": "Search",
+    "name": "Duke Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 79,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "dukeenergy.wd1.myworkdayjobs.com",
+    "tenant": "dukeenergy",
+    "site": "nosearch",
+    "name": "Duke Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 4,
+   "facet": false
+  }
+ ],
+ "Dynegy": [],
+ "E.ON": [],
+ "EDF": [],
+ "EDF Renewables": [],
+ "EDP-Elec de Portugal": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "portugal",
+    "name": "EDP-Elec de Portugal"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
  "ENEOS Holdings": [],
+ "EOG Resources": [],
+ "Edison": [],
+ "Edison International": [],
+ "El Paso": [],
+ "Eletrobras": [],
+ "EnBW-Energie Baden": [],
+ "EnCana": [],
+ "EnLink Midstream": [
+  {
+   "platform": "ashby",
+   "config": {
+    "board": "midstream",
+    "name": "EnLink Midstream"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  }
+ ],
+ "Enagas": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "enagas.wd3.myworkdayjobs.com",
+    "tenant": "enagas",
+    "site": "Portal_Externo",
+    "name": "Enagas"
+   },
+   "india_jobs": 0,
+   "site_total": 36,
+   "facet": false
+  }
+ ],
  "Enbridge": [],
+ "Endesa Group": [],
+ "Enel": [],
+ "Energy East": [],
  "Energy Transfer": [],
+ "Eni": [],
+ "Enphase": [],
+ "Enphase Energy": [],
+ "Ensco International": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "ensco",
+    "name": "Ensco International"
+   },
+   "india_jobs": 0,
+   "site_total": 43
+  }
+ ],
+ "Entergy": [],
+ "Enterprise Products Partners": [],
+ "Equinor": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "equinor.wd3.myworkdayjobs.com",
+    "tenant": "equinor",
+    "site": "EQNR",
+    "name": "Equinor"
+   },
+   "india_jobs": 0,
+   "site_total": 1,
+   "facet": false
+  }
+ ],
+ "Equitable Resources": [],
+ "Evergy": [],
+ "Eversource Energy": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "eversource.wd1.myworkdayjobs.com",
+    "tenant": "eversource",
+    "site": "ExternalSite",
+    "name": "Eversource Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 211,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "eversource.wd1.myworkdayjobs.com",
+    "tenant": "eversource",
+    "site": "Eversource_Confidential",
+    "name": "Eversource Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 12,
+   "facet": false
+  }
+ ],
  "Exelon": [],
+ "Exxon Mobil": [],
+ "FPL Group": [],
+ "FirstEnergy": [],
+ "Formosa Petrochemical": [],
  "Fortum": [],
+ "Gas Natural SDG": [],
+ "Genesis Energy": [
+  {
+   "platform": "ashby",
+   "config": {
+    "board": "genesis",
+    "name": "Genesis Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 66
+  },
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "genesis",
+    "name": "Genesis Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "GlobalSantaFe": [],
+ "Great Plains Energy": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "plains.wd1.myworkdayjobs.com",
+    "tenant": "plains",
+    "site": "Plains",
+    "name": "Great Plains Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 81,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "plains.wd1.myworkdayjobs.com",
+    "tenant": "plains",
+    "site": "Plains_Trucking",
+    "name": "Great Plains Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 3,
+   "facet": false
+  }
+ ],
+ "Green Plains": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "plains.wd1.myworkdayjobs.com",
+    "tenant": "plains",
+    "site": "Plains",
+    "name": "Green Plains"
+   },
+   "india_jobs": 0,
+   "site_total": 79,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "plains.wd1.myworkdayjobs.com",
+    "tenant": "plains",
+    "site": "Plains_Trucking",
+    "name": "Green Plains"
+   },
+   "india_jobs": 0,
+   "site_total": 3,
+   "facet": false
+  }
+ ],
+ "HF Sinclair": [],
+ "Hawaiian Electric": [],
+ "Hawaiian Electric Industries": [],
+ "Hellenic Petroleum": [],
+ "Helmerich & Payne": [],
+ "Hess": [],
+ "Hokkaido Electric Power": [],
+ "Hokuriku Electric Power": [],
+ "Hong Kong & China Gas": [],
+ "Hongkong Electric": [],
+ "Husky Energy": [],
+ "Iberdrola": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "iberdrola.wd3.myworkdayjobs.com",
+    "tenant": "iberdrola",
+    "site": "Iberdrola",
+    "name": "Iberdrola"
+   },
+   "india_jobs": 0,
+   "site_total": 223,
+   "facet": false
+  }
+ ],
  "Idemitsu Kosan": [],
+ "International Power": [],
  "Jinko Solar": [],
+ "Kansai Electric Power": [],
+ "Kelda Group": [],
+ "Kerr-McGee": [],
+ "KeySpan": [],
+ "Kinder Morgan": [],
  "Korea Electric Power": [
   {
    "platform": "greenhouse",
@@ -32,18 +700,782 @@
    "site_total": 1
   }
  ],
+ "Korea Gas": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "korea",
+    "name": "Korea Gas"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Kyushu Electric Power": [],
  "LM Wind Power": [],
  "LONGi Green Energy": [],
+ "Liberty Energy": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "liberty.wd5.myworkdayjobs.com",
+    "tenant": "liberty",
+    "site": "lu_job_board_staff",
+    "name": "Liberty Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 56,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "liberty.wd5.myworkdayjobs.com",
+    "tenant": "liberty",
+    "site": "lu_job_board_faculty",
+    "name": "Liberty Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 56,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "liberty.wd5.myworkdayjobs.com",
+    "tenant": "liberty",
+    "site": "lu_job_board_student",
+    "name": "Liberty Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 69,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "liberty.wd5.myworkdayjobs.com",
+    "tenant": "liberty",
+    "site": "lu_job_board_confidential",
+    "name": "Liberty Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 35,
+   "facet": false
+  }
+ ],
+ "Lukoil Holding": [],
+ "MDU Resources": [],
+ "MOL": [],
+ "Marathon Oil": [],
  "Marathon Petroleum": [],
+ "Matador Resources": [],
+ "Mirant": [],
+ "Murphy Oil": [],
+ "NGL Energy Partners": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "nglenergypartners.wd5.myworkdayjobs.com",
+    "tenant": "nglenergypartners",
+    "site": "jobs",
+    "name": "NGL Energy Partners"
+   },
+   "india_jobs": 0,
+   "site_total": 5,
+   "facet": false
+  }
+ ],
+ "NRG Energy": [],
+ "NStar": [],
+ "Nabors Industries": [],
+ "National Fuel Gas": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "national",
+    "name": "National Fuel Gas"
+   },
+   "india_jobs": 0,
+   "site_total": 5
+  }
+ ],
+ "National Grid": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "national",
+    "name": "National Grid"
+   },
+   "india_jobs": 0,
+   "site_total": 5
+  }
+ ],
+ "National Grid Transco": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "national",
+    "name": "National Grid Transco"
+   },
+   "india_jobs": 0,
+   "site_total": 5
+  }
+ ],
+ "Newfield Exploration": [],
+ "Nexen": [],
  "NextEra Energy": [],
+ "NiSource": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "nisource.wd1.myworkdayjobs.com",
+    "tenant": "nisource",
+    "site": "NiSource",
+    "name": "NiSource"
+   },
+   "india_jobs": 0,
+   "site_total": 38,
+   "facet": false
+  }
+ ],
+ "Nippon Mining": [],
+ "Nippon Oil": [],
+ "Noble Corporation": [],
+ "Northeast Utilities": [],
+ "Northumbrian Water": [],
+ "OGE Energy": [],
  "OMV Group": [],
+ "Occidental Petroleum": [],
+ "Oneok": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "oneok.wd1.myworkdayjobs.com",
+    "tenant": "oneok",
+    "site": "ONEOK",
+    "name": "Oneok"
+   },
+   "india_jobs": 0,
+   "site_total": 88,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "oneok.wd1.myworkdayjobs.com",
+    "tenant": "oneok",
+    "site": "Scout",
+    "name": "Oneok"
+   },
+   "india_jobs": 0,
+   "site_total": 5,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "oneok.wd1.myworkdayjobs.com",
+    "tenant": "oneok",
+    "site": "ONEOK_Early_Careers",
+    "name": "Oneok"
+   },
+   "india_jobs": 0,
+   "site_total": 16,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "oneok.wd1.myworkdayjobs.com",
+    "tenant": "oneok",
+    "site": "ONEOK_2",
+    "name": "Oneok"
+   },
+   "india_jobs": 0,
+   "site_total": 39,
+   "facet": false
+  }
+ ],
+ "Origin Energy": [],
  "Orsted": [],
+ "Osaka Gas": [],
+ "Ovintiv": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "ovintiv.wd3.myworkdayjobs.com",
+    "tenant": "ovintiv",
+    "site": "ovintivcareers",
+    "name": "Ovintiv"
+   },
+   "india_jobs": 0,
+   "site_total": 10,
+   "facet": false
+  }
+ ],
+ "PBF Energy": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "pbfenergy.wd1.myworkdayjobs.com",
+    "tenant": "pbfenergy",
+    "site": "PBF",
+    "name": "PBF Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 44,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "pbfenergy.wd1.myworkdayjobs.com",
+    "tenant": "pbfenergy",
+    "site": "JobFair",
+    "name": "PBF Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 3,
+   "facet": false
+  }
+ ],
+ "PG&E": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "pg.wd5.myworkdayjobs.com",
+    "tenant": "pg",
+    "site": "1000",
+    "name": "PG&E"
+   },
+   "india_jobs": 34,
+   "site_total": 802,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "pg.wd5.myworkdayjobs.com",
+    "tenant": "pg",
+    "site": "1001",
+    "name": "PG&E"
+   },
+   "india_jobs": 0,
+   "site_total": 8,
+   "facet": false
+  }
+ ],
  "PKN ORLEN Group": [],
+ "PPL": [],
+ "PTT Public Company": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "public",
+    "name": "PTT Public Company"
+   },
+   "india_jobs": 0,
+   "site_total": 6
+  }
+ ],
+ "Par Pacific Holdings": [],
+ "Patterson-UTI Energy": [],
+ "Pepco Holdings": [],
+ "Permian Resources": [],
+ "Petro-Canada": [],
+ "Petrobras": [],
+ "Petrobras-Petrsleo Brasil": [],
+ "Petrol Ofisi": [],
  "Petroleum Geo-Services": [],
+ "Petronas Gas": [],
  "Phillips 66": [],
+ "Pinnacle West": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "pinnacle.wd1.myworkdayjobs.com",
+    "tenant": "pinnacle",
+    "site": "Pinnacle",
+    "name": "Pinnacle West"
+   },
+   "india_jobs": 2,
+   "site_total": 10,
+   "facet": false
+  }
+ ],
+ "Pinnacle West Capital": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "pinnacle.wd1.myworkdayjobs.com",
+    "tenant": "pinnacle",
+    "site": "Pinnacle",
+    "name": "Pinnacle West Capital"
+   },
+   "india_jobs": 3,
+   "site_total": 11,
+   "facet": false
+  }
+ ],
+ "Pioneer Natural Resources": [],
+ "Plains GP Holdings": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "plains.wd1.myworkdayjobs.com",
+    "tenant": "plains",
+    "site": "Plains",
+    "name": "Plains GP Holdings"
+   },
+   "india_jobs": 0,
+   "site_total": 79,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "plains.wd1.myworkdayjobs.com",
+    "tenant": "plains",
+    "site": "Plains_Trucking",
+    "name": "Plains GP Holdings"
+   },
+   "india_jobs": 0,
+   "site_total": 3,
+   "facet": false
+  }
+ ],
+ "Plug Power": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "plugpower.wd5.myworkdayjobs.com",
+    "tenant": "plugpower",
+    "site": "Plug_Power_Inc",
+    "name": "Plug Power"
+   },
+   "india_jobs": 1,
+   "site_total": 90,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "plugpower.wd5.myworkdayjobs.com",
+    "tenant": "plugpower",
+    "site": "Indeed",
+    "name": "Plug Power"
+   },
+   "india_jobs": 1,
+   "site_total": 12,
+   "facet": false
+  }
+ ],
+ "Pogo Producing": [],
+ "Portland General Electric": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "portlandgeneral.wd5.myworkdayjobs.com",
+    "tenant": "portlandgeneral",
+    "site": "pgn",
+    "name": "Portland General Electric"
+   },
+   "india_jobs": 0,
+   "site_total": 28,
+   "facet": false
+  },
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "general",
+    "name": "Portland General Electric"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Premcor": [],
+ "ProFrac Holding": [],
+ "Progress Energy": [],
+ "Pub Svc Enterprise": [],
+ "Public Power": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "public",
+    "name": "Public Power"
+   },
+   "india_jobs": 0,
+   "site_total": 6
+  }
+ ],
+ "Public Service Enterprise Group": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "public",
+    "name": "Public Service Enterprise Group"
+   },
+   "india_jobs": 0,
+   "site_total": 6
+  }
+ ],
+ "Puget Energy": [],
+ "Questar": [],
+ "RWE": [],
+ "Range Resources": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "range",
+    "name": "Range Resources"
+   },
+   "india_jobs": 0,
+   "site_total": 21
+  },
+  {
+   "platform": "ashby",
+   "config": {
+    "board": "range",
+    "name": "Range Resources"
+   },
+   "india_jobs": 0,
+   "site_total": 51
+  }
+ ],
+ "Red Eectrica de Espaqa": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "red.wd1.myworkdayjobs.com",
+    "tenant": "red",
+    "site": "VV",
+    "name": "Red Eectrica de Espaqa"
+   },
+   "india_jobs": 0,
+   "site_total": 6,
+   "facet": false
+  }
+ ],
+ "Reliant Resources": [],
+ "Repsol-YPF": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "repsol.wd3.myworkdayjobs.com",
+    "tenant": "repsol",
+    "site": "Repsol",
+    "name": "Repsol-YPF"
+   },
+   "india_jobs": 0,
+   "site_total": 66,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "repsol.wd3.myworkdayjobs.com",
+    "tenant": "repsol",
+    "site": "Sinopec",
+    "name": "Repsol-YPF"
+   },
+   "india_jobs": 0,
+   "site_total": 1,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "repsol.wd3.myworkdayjobs.com",
+    "tenant": "repsol",
+    "site": "Ref_Ext",
+    "name": "Repsol-YPF"
+   },
+   "india_jobs": 0,
+   "site_total": 31,
+   "facet": false
+  }
+ ],
+ "Royal Dutch/Shell Group": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "shell.wd3.myworkdayjobs.com",
+    "tenant": "shell",
+    "site": "ShellCareers",
+    "name": "Royal Dutch/Shell Group"
+   },
+   "india_jobs": 9,
+   "site_total": 134,
+   "facet": true
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "shell.wd3.myworkdayjobs.com",
+    "tenant": "shell",
+    "site": "Fasttrack",
+    "name": "Royal Dutch/Shell Group"
+   },
+   "india_jobs": 0,
+   "site_total": 3,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "shell.wd3.myworkdayjobs.com",
+    "tenant": "shell",
+    "site": "Proactive",
+    "name": "Royal Dutch/Shell Group"
+   },
+   "india_jobs": 4,
+   "site_total": 12,
+   "facet": false
+  }
+ ],
+ "S-Oil South": [],
  "SBM Offshore": [],
+ "SK Corporation": [],
+ "SSE": [],
+ "Santos": [],
+ "Saudi Aramco": [],
+ "Scana": [],
+ "Scottish & Southern": [],
+ "Scottish Power": [],
+ "Sempra": [],
+ "Sempra Energy": [],
+ "Severn Trent": [],
+ "Shikoku Electric Power": [],
+ "Sibneft": [],
+ "Sierra Pacific Resources": [],
+ "Smith International": [],
+ "SolarEdge": [],
  "Southern Company": [],
+ "Southwest Gas Holdings": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "southwest",
+    "name": "Southwest Gas Holdings"
+   },
+   "india_jobs": 0,
+   "site_total": 1
+  }
+ ],
+ "Southwestern Energy": [],
+ "Spire": [
+  {
+   "platform": "greenhouse",
+   "config": {
+    "board": "spire",
+    "name": "Spire"
+   },
+   "india_jobs": 0,
+   "site_total": 18
+  }
+ ],
+ "Statoil Group": [],
  "Suncor Energy": [],
+ "Sunoco": [],
+ "Surgutneftegas Oil": [],
+ "TECO Energy": [],
+ "TXU": [],
+ "Talen Energy": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "talenenergy.wd1.myworkdayjobs.com",
+    "tenant": "talenenergy",
+    "site": "TalenCareers",
+    "name": "Talen Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 51,
+   "facet": false
+  }
+ ],
+ "Talisman Energy": [],
+ "Targa Resources": [],
+ "Tatneft": [],
+ "Technip": [],
+ "Tenaga Nasional": [],
+ "Tesoro Petroleum": [],
+ "Tohoku Electric Power": [],
+ "Tokyo Electric Power": [],
+ "Tokyo Gas": [],
+ "Total": [],
  "Trafigura Group": [],
- "Valero Energy": []
+ "TransAlta": [],
+ "TransCanada": [],
+ "Transmontaigne": [],
+ "Tupras-Turkiye Petrol": [],
+ "UES of": [],
+ "UGI": [],
+ "Unisn Fenosa": [],
+ "United Utilities": [],
+ "Unocal": [],
+ "Valero": [],
+ "Valero Energy": [],
+ "Vattenfall Europe": [
+  {
+   "platform": "smartrecruiters",
+   "config": {
+    "company_id": "vattenfall",
+    "name": "Vattenfall Europe"
+   },
+   "india_jobs": 0,
+   "site_total": 204
+  }
+ ],
+ "Verbund-Austrian Electric": [],
+ "Vertex Energy": [],
+ "Vistra": [],
+ "WEC Energy Group": [],
+ "WPS Resources": [],
+ "Weatherford International": [],
+ "Western Midstream Partners": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "western.wd1.myworkdayjobs.com",
+    "tenant": "western",
+    "site": "WESTERN",
+    "name": "Western Midstream Partners"
+   },
+   "india_jobs": 0,
+   "site_total": 7,
+   "facet": false
+  },
+  {
+   "platform": "ashby",
+   "config": {
+    "board": "midstream",
+    "name": "Western Midstream Partners"
+   },
+   "india_jobs": 0,
+   "site_total": 10
+  }
+ ],
+ "Williams": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "williams.wd5.myworkdayjobs.com",
+    "tenant": "williams",
+    "site": "External",
+    "name": "Williams"
+   },
+   "india_jobs": 0,
+   "site_total": 120,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "williams.wd5.myworkdayjobs.com",
+    "tenant": "williams",
+    "site": "PowerExternal",
+    "name": "Williams"
+   },
+   "india_jobs": 0,
+   "site_total": 37,
+   "facet": false
+  }
+ ],
+ "Williams Companies": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "williams.wd5.myworkdayjobs.com",
+    "tenant": "williams",
+    "site": "External",
+    "name": "Williams Companies"
+   },
+   "india_jobs": 0,
+   "site_total": 120,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "williams.wd5.myworkdayjobs.com",
+    "tenant": "williams",
+    "site": "PowerExternal",
+    "name": "Williams Companies"
+   },
+   "india_jobs": 0,
+   "site_total": 37,
+   "facet": false
+  }
+ ],
+ "Wisconsin Energy": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "wisconsin.wd1.myworkdayjobs.com",
+    "tenant": "wisconsin",
+    "site": "UW_Comprehensives",
+    "name": "Wisconsin Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 403,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "wisconsin.wd1.myworkdayjobs.com",
+    "tenant": "wisconsin",
+    "site": "UW_Students",
+    "name": "Wisconsin Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 239,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "wisconsin.wd1.myworkdayjobs.com",
+    "tenant": "wisconsin",
+    "site": "UW_Madison",
+    "name": "Wisconsin Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 352,
+   "facet": false
+  },
+  {
+   "platform": "workday",
+   "config": {
+    "host": "wisconsin.wd1.myworkdayjobs.com",
+    "tenant": "wisconsin",
+    "site": "UW_Milwaukee",
+    "name": "Wisconsin Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 34,
+   "facet": false
+  }
+ ],
+ "Woodside Petroleum": [],
+ "XTO Energy": [],
+ "Xcel Energy": [
+  {
+   "platform": "workday",
+   "config": {
+    "host": "xcelenergy.wd1.myworkdayjobs.com",
+    "tenant": "xcelenergy",
+    "site": "External",
+    "name": "Xcel Energy"
+   },
+   "india_jobs": 0,
+   "site_total": 158,
+   "facet": false
+  }
+ ],
+ "YTL": [],
+ "Yukos": []
 }

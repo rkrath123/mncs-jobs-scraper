@@ -185,6 +185,12 @@
    "tenant": "keppel",
    "site": "keppelcareers",
    "name": "Keppel Ltd"
+  },
+  {
+   "name": "Trafigura Group",
+   "host": "trafigura.wd3.myworkdayjobs.com",
+   "tenant": "trafigura",
+   "site": "TrafiguraCareerSite"
   }
  ],
  "oracle": [

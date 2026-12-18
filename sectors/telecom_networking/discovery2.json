@@ -1,4 +1,52 @@
 {
+ "AT&T Wireless": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Adtran": {
+  "hosts": [
+   "www.adtran.com",
+   "adtran.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Adtran",
+     "host": "adtran.wd3.myworkdayjobs.com",
+     "tenant": "adtran",
+     "site": "ADTRAN"
+    },
+    "india_jobs": 0,
+    "found_on": "www.adtran.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Advanced Info Service": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Alltel": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Altice USA": {
+  "hosts": [
+   "www.alticeusa.com",
+   "alticeusa.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "America Telecom": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "América Móvil": {
   "hosts": [
    "www.americamovil.com",
@@ -6,6 +54,49 @@
    "www.america.com",
    "america.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "BCE": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "BellSouth": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Brasil Telecom": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Cable & Wireless": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Calix": {
+  "hosts": [
+   "www.calix.com",
+   "calix.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Carso Global Telecom": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "CenturyTel": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Cesky Telecom": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -17,6 +108,26 @@
    "spectrum.com",
    "jobs.charter.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "China Mobile (HK) Hong": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "China Unicom": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Chunghwa Telecom": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Citizens Communications": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -50,6 +161,42 @@
   "results": [],
   "unsupported": []
  },
+ "Far EasTone Telecom": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "France Telecom": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Frontier Communications": {
+  "hosts": [
+   "careers.frontiercommunications.com",
+   "jobs.frontiercommunications.com",
+   "www.frontiercommunications.com",
+   "frontiercommunications.com",
+   "careers.frontier.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Hellenic Telecom": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Iridium": {
+  "hosts": [
+   "www.iridium.com",
+   "iridium.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "icims"
+  ]
+ },
  "Juniper Networks": {
   "hosts": [
    "www.junipernetworks.com",
@@ -69,6 +216,16 @@
   "results": [],
   "unsupported": []
  },
+ "KT": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Level 3 Communications": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Lumen Technologies": {
   "hosts": [
    "careers.lumen.com",
@@ -80,7 +237,27 @@
   "results": [],
   "unsupported": []
  },
+ "MTN Group": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Maxis Communications": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Mobilcom": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "NEC": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "NTL": {
   "hosts": [],
   "results": [],
   "unsupported": []
@@ -95,6 +272,16 @@
    "www.netcracker.com",
    "netcracker.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "Nextel Communications": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Nippon Tel & Tel": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -136,6 +323,54 @@
   "results": [],
   "unsupported": []
  },
+ "PCCW": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Pacific Century Regional": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Pakistan Telecom": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Portugal Telecom": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Qwest Communications": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Rakuten Mobile": {
+  "hosts": [
+   "www.rakutenmobile.com",
+   "rakutenmobile.com",
+   "www.rakuten-mobile.com",
+   "rakuten-mobile.com",
+   "www.rakuten.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Rakuten Mobile",
+     "host": "rakuten.wd1.myworkdayjobs.com",
+     "tenant": "rakuten",
+     "site": "RakutenRewards"
+    },
+    "india_jobs": 0,
+    "found_on": "www.rakuten.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Ribbon Communications": {
   "hosts": [
    "www.ribboncommunications.com",
@@ -144,6 +379,42 @@
    "ribbon-communications.com",
    "careers.ribbon.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "Rogers Communications": {
+  "hosts": [
+   "www.rogerscommunications.com",
+   "rogerscommunications.com",
+   "jobs.rogers.com",
+   "www.rogers.com",
+   "rogers.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Rogers Communications",
+     "host": "jobs.rogers.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.rogers.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Royal KPN": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "SBC Communications": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Singapore Telecom": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -165,12 +436,27 @@
   "results": [],
   "unsupported": []
  },
+ "SpectraSite": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Spirent Communications": {
   "hosts": [
    "www.spirentcommunications.com",
    "www.spirent.com",
    "spirent.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "Sprint FON": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Sprint PCS": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -182,6 +468,16 @@
   "results": [],
   "unsupported": []
  },
+ "Synchronoss": {
+  "hosts": [
+   "www.synchronoss.com",
+   "synchronoss.com"
+  ],
+  "results": [],
+  "unsupported": [
+   "icims"
+  ]
+ },
  "T-Mobile": {
   "hosts": [
    "careers.tmobile.com",
@@ -190,6 +486,58 @@
    "careers.t-mobile.com",
    "jobs.t-mobile.com"
   ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "T-Mobile",
+     "host": "tmobile.wd1.myworkdayjobs.com",
+     "tenant": "tmobile",
+     "site": "External"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.tmobile.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "TDC Group": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Taiwan Cellular": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Tele & Data Systems": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Tele Norte Leste": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Tele2": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Telecom Italia": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Telecom of New Zealand": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Telefsnica": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -212,6 +560,97 @@
   ],
   "unsupported": []
  },
+ "Telekom Austria": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Telekom Indonesia": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Telekom Malaysia": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Telenor": {
+  "hosts": [
+   "careers.telenor.com",
+   "www.telenor.com",
+   "telenor.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Telephone & Data Systems": {
+  "hosts": [
+   "careers.telephonedata.com",
+   "jobs.telephonedata.com",
+   "www.telephonedata.com",
+   "telephonedata.com",
+   "www.telephone.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Telia": {
+  "hosts": [
+   "www.telia.com",
+   "telia.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "TeliaSonera Group": {
+  "hosts": [
+   "www.teliasonera.com",
+   "teliasonera.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Telkom": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Telus": {
+  "hosts": [
+   "careers.telus.com",
+   "www.telus.com",
+   "telus.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Telus",
+     "host": "careers.telus.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.telus.com"
+   },
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Telus",
+     "host": "lifeworks.wd3.myworkdayjobs.com",
+     "tenant": "lifeworks",
+     "site": "External"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.telus.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Turkcell": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "Verizon": {
   "hosts": [
    "careers.verizon.com",
@@ -219,6 +658,16 @@
    "www.verizon.com",
    "verizon.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "Verizon Communications": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
+ "Vimpel Communications": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },
@@ -232,6 +681,11 @@
    "www.zayo.com",
    "zayo.com"
   ],
+  "results": [],
+  "unsupported": []
+ },
+ "mmO2": {
+  "hosts": [],
   "results": [],
   "unsupported": []
  },

@@ -78,6 +78,16 @@
   "results": [],
   "unsupported": []
  },
+ "Allegiant Travel": {
+  "hosts": [
+   "www.allegianttravel.com",
+   "allegianttravel.com",
+   "www.allegiant.com",
+   "allegiant.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "American Airlines": {
   "hosts": [
    "jobs.aa.com",
@@ -121,13 +131,24 @@
   "results": [],
   "unsupported": []
  },
+ "Continental Airlines": {
+  "hosts": [
+   "careers.continentalairlines.com",
+   "jobs.continentalairlines.com",
+   "www.continentalairlines.com",
+   "continentalairlines.com",
+   "jobs.continental.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Delta Air Lines": {
   "hosts": [
    "www.delta.com",
    "delta.com",
-   "deltacareers.com",
    "www.deltaairlines.com",
-   "deltaairlines.com"
+   "deltaairlines.com",
+   "www.delta-air-lines.com"
   ],
   "results": [],
   "unsupported": [
@@ -137,9 +158,7 @@
  "Emirates": {
   "hosts": [
    "www.emirates.com",
-   "emirates.com",
-   "careers.emirates.net",
-   "emiratescareers.com"
+   "emirates.com"
   ],
   "results": [],
   "unsupported": [
@@ -204,6 +223,15 @@
   "results": [],
   "unsupported": []
  },
+ "Frontier Group Holdings": {
+  "hosts": [
+   "careers.frontier.com",
+   "www.frontier.com",
+   "frontier.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Gulf Air": {
   "hosts": [
    "www.gulfair.com",
@@ -211,6 +239,16 @@
    "careers.gulfair.net",
    "gulfaircareers.com",
    "careers.gulf-air.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Hawaiian Holdings": {
+  "hosts": [
+   "careers.hawaiianholdings.com",
+   "jobs.hawaiianholdings.com",
+   "www.hawaiianholdings.com",
+   "hawaiianholdings.com"
   ],
   "results": [],
   "unsupported": []
@@ -224,6 +262,37 @@
    "careers.japan.net"
   ],
   "results": [],
+  "unsupported": []
+ },
+ "Japan Airlines Systems": {
+  "hosts": [
+   "www.japanairlines.com",
+   "japanairlines.com",
+   "www.japan.com",
+   "japan.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "JetBlue Airways": {
+  "hosts": [
+   "www.jetblueairways.com",
+   "jetblueairways.com",
+   "careers.jetblue.com",
+   "www.jetblue.com",
+   "jetblue.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "JetBlue Airways",
+     "host": "careers.jetblue.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.jetblue.com"
+   }
+  ],
   "unsupported": []
  },
  "KLM": {
@@ -261,6 +330,26 @@
   "results": [],
   "unsupported": []
  },
+ "Northwest Airlines": {
+  "hosts": [
+   "www.northwest.com",
+   "northwest.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Northwest Airlines",
+     "host": "northwest.wd1.myworkdayjobs.com",
+     "tenant": "northwest",
+     "site": "Northwest_Careers"
+    },
+    "india_jobs": 0,
+    "found_on": "www.northwest.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Oman Air": {
   "hosts": [
    "careers.omanair.com",
@@ -281,13 +370,24 @@
   "results": [],
   "unsupported": []
  },
+ "Qantas Airways": {
+  "hosts": [
+   "www.qantasairways.com",
+   "qantasairways.com",
+   "careers.qantas-airways.com",
+   "jobs.qantas-airways.com",
+   "www.qantas-airways.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Qatar Airways": {
   "hosts": [
    "careers.qatarairways.com",
    "www.qatarairways.com",
    "qatarairways.com",
-   "qatarairwayscareers.com",
-   "www.qatar-airways.com"
+   "www.qatar-airways.com",
+   "qatar-airways.com"
   ],
   "results": [],
   "unsupported": [
@@ -327,6 +427,28 @@
   "results": [],
   "unsupported": []
  },
+ "SkyWest": {
+  "hosts": [
+   "careers.skywest.com",
+   "jobs.skywest.com",
+   "www.skywest.com",
+   "skywest.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "SkyWest",
+     "host": "jobs.skywest.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.skywest.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
+ },
  "Southwest Airlines": {
   "hosts": [
    "careers.southwest.com",
@@ -337,6 +459,27 @@
   ],
   "results": [],
   "unsupported": []
+ },
+ "Spirit Airlines": {
+  "hosts": [
+   "spiritairlines.com",
+   "spirit-airlines.com",
+   "careers.spirit.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "Spirit Airlines",
+     "host": "careers.spirit.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.spirit.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
  },
  "Swiss International Air Lines": {
   "hosts": [
@@ -360,6 +503,17 @@
   "results": [],
   "unsupported": []
  },
+ "Thai Airways International": {
+  "hosts": [
+   "www.thaiairways.com",
+   "thaiairways.com",
+   "careers.thai-airways.com",
+   "jobs.thai-airways.com",
+   "www.thai-airways.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Turkish Airlines": {
   "hosts": [
    "careers.turkishairlines.com",
@@ -367,6 +521,17 @@
    "www.turkishairlines.com",
    "turkishairlines.com",
    "turkish-airlines.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "US Airways Group": {
+  "hosts": [
+   "careers.usairways.com",
+   "www.usairways.com",
+   "usairways.com",
+   "www.us-airways.com",
+   "us-airways.com"
   ],
   "results": [],
   "unsupported": []

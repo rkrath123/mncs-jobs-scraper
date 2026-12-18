@@ -11,11 +11,23 @@
   "hosts": [
    "www.allisontransmission.com",
    "allisontransmission.com",
-   "allisontransmissioncareers.com",
    "allison-transmission.com",
-   "www.allison.com"
+   "www.allison.com",
+   "allison.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Allison Transmission",
+     "host": "allisontransmission.wd1.myworkdayjobs.com",
+     "tenant": "allisontransmission",
+     "site": "ATI-External"
+    },
+    "india_jobs": 0,
+    "found_on": "www.allisontransmission.com"
+   }
+  ],
   "unsupported": []
  },
  "Aston Martin": {
@@ -67,6 +79,11 @@
   ],
   "unsupported": []
  },
+ "BMW-Bayerische Motor": {
+  "hosts": [],
+  "results": [],
+  "unsupported": []
+ },
  "BYD": {
   "hosts": [],
   "results": [],
@@ -76,6 +93,26 @@
   "hosts": [
    "www.bridgestone.com",
    "bridgestone.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "China Motor": {
+  "hosts": [
+   "careers.china.com",
+   "jobs.china.com",
+   "www.china.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Cooper-Standard Holdings": {
+  "hosts": [
+   "careers.cooperstandard.com",
+   "www.cooperstandard.com",
+   "cooperstandard.com",
+   "www.cooper.com",
+   "cooper.com"
   ],
   "results": [],
   "unsupported": []
@@ -103,10 +140,15 @@
  "Denso": {
   "hosts": [
    "careers.denso.com",
-   "www.denso.com",
-   "densocareers.com",
-   "jobs.denso.io",
-   "careers.denso.io"
+   "www.denso.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Denway Motors": {
+  "hosts": [
+   "www.denway.com",
+   "denway.com"
   ],
   "results": [],
   "unsupported": []
@@ -129,6 +171,17 @@
     "found_on": "jobs.ferrari.com"
    }
   ],
+  "unsupported": []
+ },
+ "Fiat Group": {
+  "hosts": [
+   "www.fiat.com",
+   "fiat.com",
+   "careers.fiatgroup.com",
+   "www.fiatgroup.com",
+   "fiatgroup.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Ford": {
@@ -220,6 +273,46 @@
   ],
   "unsupported": []
  },
+ "Gentex": {
+  "hosts": [
+   "careers.gentex.com",
+   "www.gentex.com",
+   "gentex.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Gentex",
+     "host": "gentex.wd5.myworkdayjobs.com",
+     "tenant": "gentex",
+     "site": "Gentex"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.gentex.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Goodyear Tire & Rubber": {
+  "hosts": [
+   "careers.goodyear.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "Goodyear Tire & Rubber",
+     "host": "goodyear.wd1.myworkdayjobs.com",
+     "tenant": "goodyear",
+     "site": "GoodyearCareers"
+    },
+    "india_jobs": 5,
+    "found_on": "careers.goodyear.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Harley-Davidson": {
   "hosts": [
    "jobs.harley-davidson.com",
@@ -228,7 +321,17 @@
    "www.harleydavidson.com",
    "harleydavidson.com"
   ],
-  "results": [],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Harley-Davidson",
+     "host": "jobs.harley-davidson.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.harley-davidson.com"
+   }
+  ],
   "unsupported": []
  },
  "Harman": {
@@ -242,19 +345,51 @@
   "results": [],
   "unsupported": []
  },
+ "Hella": {
+  "hosts": [
+   "jobs.hella.com",
+   "www.hella.com",
+   "hella.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Honda": {
   "hosts": [
    "careers.honda.com",
    "jobs.honda.com",
    "www.honda.com",
-   "honda.com",
-   "jobs.honda.io"
+   "honda.com"
   ],
   "results": [
    {
     "platform": "phenom",
     "config": {
      "name": "Honda",
+     "host": "careers.honda.com",
+     "lang": "en_us",
+     "page_id": "page13",
+     "region": "global/en"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.honda.com"
+   }
+  ],
+  "unsupported": []
+ },
+ "Honda Motor": {
+  "hosts": [
+   "careers.hondamotor.com",
+   "jobs.hondamotor.com",
+   "www.hondamotor.com",
+   "hondamotor.com",
+   "careers.honda.com"
+  ],
+  "results": [
+   {
+    "platform": "phenom",
+    "config": {
+     "name": "Honda Motor",
      "host": "careers.honda.com",
      "lang": "en_us",
      "page_id": "page13",
@@ -285,11 +420,32 @@
   "results": [],
   "unsupported": []
  },
+ "Hyundai Motor": {
+  "hosts": [
+   "careers.hyundaimotor.com",
+   "jobs.hyundaimotor.com",
+   "www.hyundaimotor.com",
+   "hyundaimotor.com",
+   "www.hyundai.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Isuzu": {
   "hosts": [
    "www.isuzu.com",
    "isuzu.com",
    "careers.isuzu.net"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Isuzu Motors": {
+  "hosts": [
+   "www.isuzumotors.com",
+   "isuzumotors.com",
+   "www.isuzu.com",
+   "isuzu.com"
   ],
   "results": [],
   "unsupported": []
@@ -310,6 +466,17 @@
   "results": [],
   "unsupported": []
  },
+ "LCI Industries": {
+  "hosts": [
+   "careers.lciindustries.com",
+   "jobs.lciindustries.com",
+   "www.lciindustries.com",
+   "lciindustries.com",
+   "careers.lci-industries.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "LKQ": {
   "hosts": [],
   "results": [],
@@ -323,13 +490,32 @@
   "results": [],
   "unsupported": []
  },
+ "Lear": {
+  "hosts": [
+   "jobs.lear.com",
+   "www.lear.com",
+   "lear.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Lear",
+     "host": "jobs.lear.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.lear.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Lear Corporation": {
   "hosts": [
    "jobs.lear.com",
    "www.lear.com",
    "lear.com",
-   "careers.lear.net",
-   "jobs.lear.io"
+   "careers.learcorporation.com",
+   "jobs.learcorporation.com"
   ],
   "results": [
    {
@@ -393,6 +579,17 @@
   "results": [],
   "unsupported": []
  },
+ "Mazda Motor": {
+  "hosts": [
+   "careers.mazdamotor.com",
+   "jobs.mazdamotor.com",
+   "www.mazdamotor.com",
+   "www.mazda-motor.com",
+   "mazda-motor.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Mercedes-Benz": {
   "hosts": [
    "careers.mercedes-benz.com",
@@ -443,10 +640,40 @@
   "results": [],
   "unsupported": []
  },
+ "Nexteer": {
+  "hosts": [
+   "jobs.nexteer.com",
+   "www.nexteer.com",
+   "nexteer.com"
+  ],
+  "results": [
+   {
+    "platform": "sf_rss",
+    "config": {
+     "name": "Nexteer",
+     "host": "jobs.nexteer.com"
+    },
+    "india_jobs": 0,
+    "found_on": "jobs.nexteer.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Nissan": {
   "hosts": [
    "www.nissan.com",
    "nissan.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Nissan Motor": {
+  "hosts": [
+   "careers.nissan-motor.com",
+   "jobs.nissan-motor.com",
+   "www.nissan-motor.com",
+   "nissan-motor.com",
+   "www.nissan.com"
   ],
   "results": [],
   "unsupported": []
@@ -474,6 +701,28 @@
    "icims"
   ]
  },
+ "Patrick Industries": {
+  "hosts": [
+   "careers.patrickindustries.com",
+   "jobs.patrickindustries.com",
+   "www.patrickindustries.com",
+   "patrickindustries.com",
+   "patrick-industries.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Peugeot Groupe": {
+  "hosts": [
+   "www.peugeotgroupe.com",
+   "peugeotgroupe.com",
+   "www.peugeot-groupe.com",
+   "peugeot-groupe.com",
+   "www.peugeot.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Porsche": {
   "hosts": [
    "jobs.porsche.com",
@@ -483,6 +732,26 @@
   "results": [],
   "unsupported": []
  },
+ "REV Group": {
+  "hosts": [
+   "careers.revgroup.com",
+   "www.revgroup.com"
+  ],
+  "results": [
+   {
+    "platform": "workday",
+    "config": {
+     "name": "REV Group",
+     "host": "terex.wd1.myworkdayjobs.com",
+     "tenant": "terex",
+     "site": "terexcareers"
+    },
+    "india_jobs": 2,
+    "found_on": "www.revgroup.com"
+   }
+  ],
+  "unsupported": []
+ },
  "Renault": {
   "hosts": [
    "www.renault.com",
@@ -490,6 +759,29 @@
   ],
   "results": [],
   "unsupported": []
+ },
+ "Rivian Automotive": {
+  "hosts": [
+   "www.rivianautomotive.com",
+   "rivianautomotive.com",
+   "careers.rivian.com",
+   "www.rivian.com",
+   "rivian.com"
+  ],
+  "results": [
+   {
+    "platform": "jibe",
+    "config": {
+     "name": "Rivian Automotive",
+     "host": "careers.rivian.com"
+    },
+    "india_jobs": 0,
+    "found_on": "careers.rivian.com"
+   }
+  ],
+  "unsupported": [
+   "icims"
+  ]
  },
  "Scania": {
   "hosts": [
@@ -509,6 +801,17 @@
     "found_on": "jobs.scania.com"
    }
   ],
+  "unsupported": []
+ },
+ "Ssangyong Motor": {
+  "hosts": [
+   "careers.ssangyongmotor.com",
+   "jobs.ssangyongmotor.com",
+   "www.ssangyongmotor.com",
+   "ssangyongmotor.com",
+   "www.ssangyong.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Subaru": {
@@ -547,6 +850,27 @@
   "results": [],
   "unsupported": []
  },
+ "Suzuki Motor": {
+  "hosts": [
+   "careers.suzukimotor.com",
+   "suzukimotor.com",
+   "www.suzuki.com",
+   "suzuki.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "TRW Automotive Holdings": {
+  "hosts": [
+   "www.trwautomotive.com",
+   "www.trw-automotive.com",
+   "careers.trwautomotiveholdings.com",
+   "jobs.trwautomotiveholdings.com",
+   "www.trwautomotiveholdings.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Tenneco": {
   "hosts": [
    "jobs.tenneco.com",
@@ -560,10 +884,17 @@
  "Tesla": {
   "hosts": [
    "www.tesla.com",
-   "tesla.com",
-   "teslacareers.com",
-   "jobs.tesla.io",
-   "careers.tesla.io"
+   "tesla.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Thor Industries": {
+  "hosts": [
+   "www.thorindustries.com",
+   "thorindustries.com",
+   "www.thor.com",
+   "thor.com"
   ],
   "results": [],
   "unsupported": []
@@ -573,21 +904,9 @@
    "careers.toyota.com",
    "jobs.toyota.com",
    "www.toyota.com",
-   "toyota.com",
-   "careers.toyota.net"
+   "toyota.com"
   ],
   "results": [
-   {
-    "platform": "workday",
-    "config": {
-     "name": "Toyota",
-     "host": "toyota.wd503.myworkdayjobs.com",
-     "tenant": "toyota",
-     "site": "TMNA"
-    },
-    "india_jobs": 0,
-    "found_on": "careers.toyota.com"
-   },
    {
     "platform": "phenom",
     "config": {
@@ -603,11 +922,29 @@
   ],
   "unsupported": []
  },
+ "Toyota Motor": {
+  "hosts": [
+   "careers.toyotamotor.com",
+   "jobs.toyotamotor.com",
+   "www.toyotamotor.com",
+   "toyotamotor.com",
+   "careers.toyota-motor.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
  "Visteon": {
   "hosts": [
    "www.visteon.com",
-   "visteon.com",
-   "visteoncareers.com"
+   "visteon.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Volkswagen": {
+  "hosts": [
+   "www.volkswagen.com",
+   "volkswagen.com"
   ],
   "results": [],
   "unsupported": []
@@ -618,7 +955,7 @@
    "volkswagen.com",
    "www.vwgroup.com",
    "vwgroup.com",
-   "vwgroupcareers.com"
+   "www.volkswagengroup.com"
   ],
   "results": [],
   "unsupported": []
@@ -642,6 +979,27 @@
     "found_on": "jobs.volvocars.com"
    }
   ],
+  "unsupported": []
+ },
+ "Wabash National": {
+  "hosts": [
+   "www.wabashnational.com",
+   "wabashnational.com",
+   "www.wabash.com",
+   "wabash.com"
+  ],
+  "results": [],
+  "unsupported": []
+ },
+ "Winnebago Industries": {
+  "hosts": [
+   "careers.winnebagoindustries.com",
+   "jobs.winnebagoindustries.com",
+   "www.winnebagoindustries.com",
+   "winnebagoindustries.com",
+   "www.winnebago-industries.com"
+  ],
+  "results": [],
   "unsupported": []
  },
  "Yamaha Motor": {

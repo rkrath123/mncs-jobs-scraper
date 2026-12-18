@@ -213,6 +213,7 @@ and Lever (Extreme Networks).
 | Greenhouse | Coinbase, Tide, Stripe, Adyen, Payoneer, Clearwater Analytics, Block | Cognite | `boards-api.greenhouse.io` |
 | SmartRecruiters | Experian, Avaloq, Wise | SGS | `api.smartrecruiters.com` postings API |
 | Lever | Dun & Bradstreet, Nium | | `api.lever.co` postings API |
+| Ashby | | | `api.ashbyhq.com/posting-api/job-board/<board>` (config key `board`) |
 | Phenom | Allianz | | `/widgets` search API |
 | Radancy (TalentBrew) | Moody's, Citizens, Intuit | | search-results HTML fragment, country matched client side |
 | iCIMS portal | MSCI | | server-rendered search pages |

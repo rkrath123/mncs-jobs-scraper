@@ -5,11 +5,6 @@
  "rule": "product_based_only",
  "candidates": [
   {
-   "name": "Mondelez International",
-   "section": 19,
-   "subgroup": "Consumer goods and personal care"
-  },
-  {
    "name": "L’Oréal",
    "section": 19,
    "subgroup": "Consumer goods and personal care"
@@ -21,11 +16,6 @@
   },
   {
    "name": "SC Johnson",
-   "section": 19,
-   "subgroup": "Consumer goods and personal care"
-  },
-  {
-   "name": "Church & Dwight",
    "section": 19,
    "subgroup": "Consumer goods and personal care"
   },
@@ -350,11 +340,6 @@
    "subgroup": "gcc_parents"
   },
   {
-   "name": "AB InBev",
-   "section": null,
-   "subgroup": "gcc_parents"
-  },
-  {
    "name": "Japan Tobacco International",
    "section": null,
    "subgroup": "gcc_parents"
@@ -363,6 +348,556 @@
    "name": "Royal Caribbean Group",
    "section": null,
    "subgroup": "gcc_parents"
+  },
+  {
+   "name": "British Amer Tobacco",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Anheuser-Busch Companies",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Groupe Danone",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Japan Tobacco",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Sara Lee",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Coca-Cola Enterprises",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Fuji Photo Film",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "ConAgra Foods",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Archer Daniels",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Gillette",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Cadbury Schweppes",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Christian Dior",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "HJ Heinz",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Imperial Tobacco Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Interbrew",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Eastman Kodak",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Pepsi Bottling Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "SABMiller",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Altadis",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Kirin Brewery",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Campbell Soup",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Reckitt Benckiser",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Assoc British Foods",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Allied Domecq",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Scottish & Newcastle",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Ajinomoto",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Dean Foods",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Avon Products",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Gallaher Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Grupo Modelo",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Estee Lauder Companies",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "adidas-Salomon",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Hershey Foods",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Foster`s Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Femsa",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Asahi Breweries",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Wm Wrigley Jr",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Orkla",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Luxottica Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Sudzucker",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Jones Apparel Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Swatch Group",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Toray Industries",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Newell Rubbermaid",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "RJ Reynolds Tobacco",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "AmBev",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Liz Claiborne",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Royal Numico",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Yamaha",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "UST",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Yue Yuen Industrial",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Hormel Foods",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Coca-Cola HBC",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Hermes International",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Smithfield Foods",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Coca-Cola Amatil",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Coach",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Adolph Coors",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Nippon Meat Packers",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "McCormick & Co",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Energizer Holdings",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "KT&G",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Coca-Cola Femsa",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Gudang Garam",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "PepsiAmericas",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Alberto-Culver",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Polo Ralph Lauren",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Reebok International",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Danisco",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Kimberly-Clark de Mexico",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Tiger Brands",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Kanebo",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Grupo Bimbo",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "San Miguel",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Molson",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "CSM",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Fraser & Neave",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Nissin Food Products",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Fresh Del Monte",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Maruha",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Yamazaki Baking",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Swedish Match",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Hyosung South",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Del Monte Foods",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Meiji Dairies",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Snow Brand Milk",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Hanjaya Mandala Sampoerna",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "BayWa",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Universal",
+   "section": null,
+   "subgroup": "forbes2000_hsaur"
+  },
+  {
+   "name": "Mondelez",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Imperial Brands",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Conagra",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Smucker",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "Energizer",
+   "section": null,
+   "subgroup": "sector_gap_check"
+  },
+  {
+   "name": "CHS",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Corteva",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Land O'Lakes",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Andersons",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Molson Coors Beverage",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Seaboard",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Post Holdings",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Darling Ingredients",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Coca-Cola Consolidated",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Flowers Foods",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Tempur Sealy International",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "MillerKnoll",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Spectrum Brands Holdings",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "TreeHouse Foods",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Central Garden & Pet",
+   "section": null,
+   "subgroup": "fortune1000_2024"
+  },
+  {
+   "name": "Cal-Maine Foods",
+   "section": null,
+   "subgroup": "fortune1000_2024"
   }
  ],
  "configured_elsewhere": [
@@ -392,6 +927,12 @@
   },
   {
    "name": "PepsiCo",
+   "section": 19,
+   "subgroup": "Consumer goods and personal care",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "Mondelez International",
    "section": 19,
    "subgroup": "Consumer goods and personal care",
    "configured_in": "fmcg_food"
@@ -440,6 +981,12 @@
   },
   {
    "name": "Kenvue",
+   "section": 19,
+   "subgroup": "Consumer goods and personal care",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "Church & Dwight",
    "section": 19,
    "subgroup": "Consumer goods and personal care",
    "configured_in": "fmcg_food"
@@ -526,6 +1073,18 @@
    "name": "Bacardi",
    "section": null,
    "subgroup": "indian_companies_dataset",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "AB InBev",
+   "section": null,
+   "subgroup": "gcc_parents",
+   "configured_in": "fmcg_food"
+  },
+  {
+   "name": "Agfa-Gevaert",
+   "section": null,
+   "subgroup": "forbes2000_hsaur",
    "configured_in": "fmcg_food"
   }
  ]
