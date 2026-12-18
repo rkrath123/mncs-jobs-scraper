@@ -1683,6 +1683,7 @@ def is_retryable_error(err):
                                             "Name or service not known", "site is down for maintenance"))
 
 
+BUDGET_EXCEEDED = "not scanned: the time budget of the run was used up"  # error of the sites left to the rescue
 SHARD_LOST = "shard did not finish (its runner failed)"  # error of the sites of a missing shard file
 
 
@@ -1989,6 +1990,13 @@ def main(sector, config, output_dir):
                     help="scan again only the sites that failed with a temporary error (rate limit, timeout, 5xx) "
                          "in the shard files of DIR, on this runner (a new IP address); use with --dump-jobs, "
                          "and --shard I/N to split them over several runners")
+    ap.add_argument("--time-budget", type=float, default=0, metavar="MIN",
+                    help="stop starting new sites after MIN minutes (0 = no limit): the sites not scanned in time are "
+                         "listed as failed with a retryable error, so a --rescue run takes them over; no further "
+                         "retry rounds are made once the time is up")
+    ap.add_argument("--count-rescue", action="store_true",
+                    help="with --rescue DIR: only print how many sites a rescue would scan again, and stop "
+                         "(the workflow sizes the number of rescue runners from it)")
     ap.add_argument("--expect-shards", type=int, default=0, metavar="N",
                     help="with --rescue / --merge-jobs: the number of shards of the scan; the sites of a shard "
                          "without its result file (runner crashed) are rescued, or listed as failed")
@@ -2013,9 +2021,12 @@ def main(sector, config, output_dir):
     manual = [m for m in cfg.get("manual", [])
               if not wanted or any(w in m["name"].lower() for w in wanted)]
     if a.rescue:
-        if not a.dump_jobs:
+        if not a.dump_jobs and not a.count_rescue:
             ap.error("--rescue needs --dump-jobs")
         names = rescue_names(Path(a.rescue), tasks, a.expect_shards)
+        if a.count_rescue:
+            print(len(names))
+            return
         print(f"{len(names)} site(s) to rescue", file=sys.stderr)
         tasks = [t for t in tasks if t[1]["name"] in names]
     if a.shard:
@@ -2034,12 +2045,18 @@ def main(sector, config, output_dir):
         failed = sorted(errors)
     else:
         merged = {}
+        deadline = time.monotonic() + a.time_budget * 60 if a.time_budget else None
+
+        def fetch(k, c, b):
+            if deadline and time.monotonic() > deadline:   # the site is left to the rescue run
+                raise RuntimeError(BUDGET_EXCEEDED)
+            return FETCHERS[k](c, b)
 
         def run(batch):
             """Fetch every task of `batch` in parallel; return {company name: first error}."""
             errors = {}
             with cf.ThreadPoolExecutor(a.workers) as ex:
-                futs = {ex.submit(FETCHERS[k], c, b): c["name"]
+                futs = {ex.submit(fetch, k, c, b): c["name"]
                         for k, c in batch for b in split_terms(a, k, c)}
                 for fut in cf.as_completed(futs):
                     name = futs[fut]
@@ -2054,6 +2071,8 @@ def main(sector, config, output_dir):
 
         errors = run(tasks)
         for attempt in range(a.retry_failed):
+            if deadline and time.monotonic() > deadline:
+                break
             retryable = {name: err for name, err in errors.items() if is_retryable_error(err)}
             if not retryable:
                 break

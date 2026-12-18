@@ -8,6 +8,7 @@ import json
 import re
 import sys
 import tempfile
+import time
 import unittest
 import urllib.error
 import urllib.parse
@@ -959,6 +960,45 @@ class MainRun(unittest.TestCase):
                             lambda c, a: [self.job(c["name"])])
             rescue = json.loads((Path(d) / "shards" / "rescue-3.json").read_text())
         self.assertEqual((rescue["rescued"], rescue["jobs"], rescue["errors"]), ([], [], {}))
+
+    def test_count_rescue_prints_the_number_of_sites_and_scans_nothing(self):
+        calls = {"n": 0}
+
+        def fetcher(c, a):
+            calls["n"] += 1
+            if c["name"] in ("B", "D"):
+                raise RuntimeError("HTTP Error 429")
+            if c["name"] == "C":
+                raise RuntimeError("HTTP Error 404")   # permanent: not counted
+            return [self.job(c["name"])]
+
+        with tempfile.TemporaryDirectory() as d:
+            cfg = self.rescue_cfg(d)
+            sh = f"{d}/shards"
+            self.run_shards(d, cfg, [["--dump-jobs", f"{sh}/0.json"]], fetcher)
+            scanned = calls["n"]
+            out = self.run_shards(d, cfg, [["--rescue", sh, "--count-rescue"]], fetcher)
+        self.assertEqual(out.strip(), "2")
+        self.assertEqual(calls["n"], scanned)   # counting does not scan
+
+    def test_time_budget_leaves_the_unscanned_sites_to_the_rescue(self):
+        def fetcher(c, a):
+            if c["name"] == "A":
+                time.sleep(0.2)   # longer than the budget: the sites after it are not started
+            return [self.job(c["name"])]
+
+        with tempfile.TemporaryDirectory() as d:
+            cfg = self.rescue_cfg(d)
+            sh = f"{d}/shards"
+            self.run_shards(d, cfg, [["--workers", "1", "--time-budget", "0.001", "--retry-failed", "2",
+                                      "--retry-wait", "0", "--dump-jobs", f"{sh}/0.json"]], fetcher)
+            first = json.loads((Path(d) / "shards" / "0.json").read_text())
+            out = self.run_shards(d, cfg, [["--rescue", sh, "--count-rescue"]], fetcher)
+            self.run_shards(d, cfg, [["--rescue", sh, "--dump-jobs", f"{sh}/rescue-0.json"],
+                                     ["--merge-jobs", sh]], fetcher)
+        self.assertEqual(sorted(first["errors"]), ["B", "C", "D"])
+        self.assertEqual(first["errors"]["B"], je.BUDGET_EXCEEDED)
+        self.assertEqual(out.strip(), "3")
 
     def test_missing_shard_file_is_rescued_instead_of_stopping_the_report(self):
         def fetcher(c, a):
