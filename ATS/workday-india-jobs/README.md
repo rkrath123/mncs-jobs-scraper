@@ -46,6 +46,11 @@ Default keywords: `sre|site reliability,devops|dev ops|devsecops,kubernetes|k8s`
 | `--max-sites N` | all | only the first N sites (testing) |
 | `--csv` | `workday.csv` | sites list: a URL or local CSV with `name,url` columns. Default is the local `workday.csv` next to the script, downloaded on first use |
 | `--refresh-csv` | off | download `workday.csv` again from GitHub before running |
+
+`workday.csv` is the upstream list plus the sites we added. `python3 sync_workday_csv.py` brings it up to date (new
+upstream sites are appended, upstream's corrected names are used, a board that moved to another Workday host is
+replaced; our own rows stay). The `scrape_workday` GitHub Action runs it first (`sync` job), so every runner scans
+the same, current list; `--dry-run` only shows the changes. Unlike `--refresh-csv`, it does not drop our own rows.
 | `--no-details` | off | skip the per-job detail request (faster; location may stay "2 Locations", no description) |
 | `--workers`, `--concurrency` | 25, 25 | parallel sites / in-flight requests (lower them if you see many HTTP 429) |
 | `--rate` | 20 | max requests started per second across all sites (`0` = unlimited). Workday is behind Cloudflare, which rate-limits **per IP for all tenants**: too fast and most sites answer HTTP 429. `--rate` is the ceiling: on HTTP 429 the script pauses every request (10s, doubling up to 120s) **and halves its speed**, then speeds up again after clean requests, so it settles at what Workday currently tolerates (about 10 requests/s in practice) |

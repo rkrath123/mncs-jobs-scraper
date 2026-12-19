@@ -31,6 +31,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The site list is workday.csv, a copy of the upstream list (kalil0321/ats-scrapers) plus the sites we added. This
+  # job brings it up to date once, so that every job below scans the same list: sites added upstream since the last
+  # commit of the file are scanned, upstream's corrected company names are used, and a board that moved to another
+  # Workday host is read at its new address. If the upstream list cannot be read, the committed file is used as it is.
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Update workday.csv from the upstream list
+        working-directory: ATS/workday-india-jobs
+        run: |
+          python3 sync_workday_csv.py | tee sync.log
+          { echo "### Site list"; echo '```'; head -n 60 sync.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workday-csv
+          path: ATS/workday-india-jobs/workday.csv
+          retention-days: 1
+
   # The Workday sites are scanned by 16 parallel jobs, each on its own runner (own IP address, and Workday/Cloudflare
   # rate-limits per IP, so the limit is not shared). Every job scans every 16th site and uploads its jobs as JSON.
   # Some runners get an IP address that Workday has already throttled (HTTP 429 on nearly every request): such a
@@ -39,6 +65,7 @@ jobs:
   # --probe-days 0: every run probes every site again. With the default (12 hours) a second run on the same day would
   # skip the sites that had no India job at the first one, and miss a job posted in between.
   scrape:
+    needs: sync
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
@@ -56,6 +83,12 @@ jobs:
 
       - name: Install dependencies
         run: python3 -m pip install httpx
+
+      # The site list of this run (see the `sync` job): every job must scan the same one.
+      - uses: actions/download-artifact@v4
+        with:
+          name: workday-csv
+          path: ATS/workday-india-jobs
 
       # Posting details (description, location, date) are cached by the script; keep that cache between runs
       # so a repeat run only fetches postings it has not seen. Every shard has its own cache (the site split is
@@ -86,6 +119,7 @@ jobs:
   # A posting's keywords come from its whole title and description, so any runner reports the same ones and the merge
   # needs nothing but the URL.
   scrape-heavy:
+    needs: sync
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
@@ -103,6 +137,12 @@ jobs:
 
       - name: Install dependencies
         run: python3 -m pip install httpx
+
+      # The site list of this run (see the `sync` job): every job must scan the same one.
+      - uses: actions/download-artifact@v4
+        with:
+          name: workday-csv
+          path: ATS/workday-india-jobs
 
       # The last restore key seeds the first run from the cache of the normal shard that used to scan Accenture.
       - name: Restore details cache
@@ -145,6 +185,12 @@ jobs:
 
       - name: Install dependencies
         run: python3 -m pip install httpx
+
+      # The site list of this run (see the `sync` job): every job must scan the same one.
+      - uses: actions/download-artifact@v4
+        with:
+          name: workday-csv
+          path: ATS/workday-india-jobs
 
       - uses: actions/download-artifact@v4
         with:
@@ -195,6 +241,12 @@ jobs:
       - name: Install dependencies
         run: python3 -m pip install httpx
 
+      # The site list of this run (see the `sync` job): every job must scan the same one.
+      - uses: actions/download-artifact@v4
+        with:
+          name: workday-csv
+          path: ATS/workday-india-jobs
+
       - uses: actions/download-artifact@v4
         with:
           pattern: shard-*
@@ -234,6 +286,12 @@ jobs:
 
       - name: Install dependencies
         run: python3 -m pip install httpx
+
+      # The site list of this run (see the `sync` job): every job must scan the same one.
+      - uses: actions/download-artifact@v4
+        with:
+          name: workday-csv
+          path: ATS/workday-india-jobs
 
       - uses: actions/download-artifact@v4
         with:
@@ -277,6 +335,12 @@ jobs:
 
       - name: Install dependencies
         run: python3 -m pip install httpx
+
+      # The site list of this run (see the `sync` job): every job must scan the same one.
+      - uses: actions/download-artifact@v4
+        with:
+          name: workday-csv
+          path: ATS/workday-india-jobs
 
       # The gh-pages branch holds the published site (the other reports live in it too).
       - name: Restore previous site
