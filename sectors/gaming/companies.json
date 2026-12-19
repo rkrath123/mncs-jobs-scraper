@@ -20,6 +20,10 @@
   {
    "name": "Zynga",
    "board": "zyngacareers"
+  },
+  {
+   "board": "hasbro",
+   "name": "Hasbro"
   }
  ],
  "workday": [
