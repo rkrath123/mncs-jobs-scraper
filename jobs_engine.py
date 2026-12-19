@@ -314,6 +314,26 @@ def find_country_facet(groups, country):
     return (info[0], info[1]) if info else None
 
 
+def find_location_facets(groups, a):
+    """A site without a country facet value, but with location values such as 'Bangalore, IN': the
+    (facetParameter, [ids], job count) of the location facet group that has the most jobs in the country."""
+    found = {}
+
+    def walk(gs):
+        for g in gs or []:
+            param = g.get("facetParameter", "")
+            for v in g.get("values", []):
+                if "values" in v:
+                    walk([v])
+                elif "id" in v and "location" in param.lower() and loc_ok(v.get("descriptor", ""), a):
+                    found.setdefault(param, []).append((v["id"], v.get("count") or 0))
+    walk(groups)
+    if not found:
+        return None
+    param = max(found, key=lambda k: sum(n for _, n in found[k]))
+    return param, [i for i, _ in found[param]], sum(n for _, n in found[param])
+
+
 def fetch_workday(c, a):
     host, tenant, site = c["host"], c["tenant"], c["site"]
     api = f"https://{host}/wday/cxs/{tenant}/{site}/jobs"
@@ -325,6 +345,10 @@ def fetch_workday(c, a):
     facet = (facet_info[0], facet_info[1]) if facet_info else None
     count = facet_info[2] if facet_info else None
     applied = {facet[0]: [facet[1]]} if facet else {}
+    if not facet:  # no country value (FICO, Moog, ...): filter on the location values that name India's cities
+        places = find_location_facets(probe.get("facets"), a)
+        if places:
+            facet, applied, count = places[0], {places[0]: places[1]}, places[2]
     global_total = probe.get("total")
     if not facet:
         log.debug("%s: no '%s' location facet, falling back to text match", c["name"], a.country)
@@ -1077,18 +1101,29 @@ def fetch_amazon(c, a):
 
 # --------------------------------------------------------------------------- Atlassian
 def fetch_atlassian(c, a):
-    """Atlassian: one public JSON listing of all jobs (with descriptions), filtered locally."""
+    """Atlassian: the all-jobs page lists every job in a table (title link, location). The old JSON listing is
+    empty now. A job's description is on its detail page, read only for the jobs in the country."""
     jobs = {}
-    for p in http_json("https://www.atlassian.com/endpoint/careers/listings"):
-        locs = "; ".join(p.get("locations") or [])
+    page = http_text("https://www.atlassian.com/company/careers/all-jobs")
+    for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", page, re.S):
+        link = re.search(r'<a\b[^>]*href="(/company/careers/details/(\d+))[^"]*"[^>]*>(.*?)</a>', row, re.S)
+        cells = re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.S)
+        if not link or not cells:
+            continue
+        title, locs = strip_tags(link.group(3)), strip_tags(cells[-1])
         if not loc_ok(locs, a):
             continue
-        text = strip_tags(" ".join(p.get(k) or "" for k in ("overview", "responsibilities", "qualifications")))
-        url = (p.get("portalJobPost") or {}).get("portalUrl") or p["applyUrl"]
-        for term in kw_hits(p["title"] + " " + text, a):
-            merge(jobs, make_job(c["name"], "atlassian", p["title"], locs, "", None, url, p["id"], term,
+        url = "https://www.atlassian.com" + link.group(1)
+        text = ""
+        if not kw_hits(title, a):
+            try:
+                text = strip_tags(http_text(url))
+            except Exception:
+                pass
+        for term in kw_hits(title + " " + text, a):
+            merge(jobs, make_job(c["name"], "atlassian", title, locs, "", None, url, link.group(2), term,
                                  text=text))
-    return fill_posted(list(jobs.values()), "in_iframe=1")  # the listing has no date; the iCIMS page has
+    return list(jobs.values())
 
 
 # --------------------------------------------------------------------------- Avature

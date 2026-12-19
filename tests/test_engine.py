@@ -303,6 +303,25 @@ class Workday(unittest.TestCase):
             jobs = je.fetch_workday(c, args())
         self.assertEqual([j["location"] for j in jobs], ["Pune"])
 
+    def test_fetch_workday_filters_on_india_location_values_when_there_is_no_country_value(self):
+        # FICO, Moog: the 'locations' facet has 'Bangalore, IN' but no 'India'; 'Indianapolis, IN' is not India
+        applied = []
+
+        def fake(url, body=None, headers=None, **kw):
+            if body["limit"] == 1:
+                return {"total": 90, "facets": [{"facetParameter": "locations", "values": [
+                    {"descriptor": "Bangalore, IN", "id": "b1", "count": 7},
+                    {"descriptor": "Indianapolis, IN", "id": "i1", "count": 3},
+                    {"descriptor": "Denver, US", "id": "d1", "count": 9}]}]}
+            applied.append(body["appliedFacets"])
+            return {"total": 1, "jobPostings": [{"title": "SRE", "externalPath": "/job/a_1", "locationsText": "2 Locations"}]}
+
+        c = {"name": "Acme", "host": "h.wd1.myworkdayjobs.com", "tenant": "t", "site": "S"}
+        with mock.patch.object(je, "http_json", fake):
+            jobs = je.fetch_workday(c, args())
+        self.assertEqual(applied, [{"locations": ["b1"]}])
+        self.assertEqual([j["location"] for j in jobs], ["2 Locations"])
+
     def test_fetch_workday_skips_when_facet_count_is_zero(self):
         calls = []
         def fake(url, body=None, headers=None, **kw):
@@ -371,6 +390,18 @@ class SuccessFactorsRss(unittest.TestCase):
 
 
 class NewPlatforms(unittest.TestCase):
+    def test_atlassian_reads_the_all_jobs_table_and_keeps_india(self):
+        page = """<table><tr><th>Position</th><th>Location</th></tr>
+            <tr><td><a href="/company/careers/details/26530">Senior SRE</a></td><td>Bengaluru or Remote</td></tr>
+            <tr><td><a href="/company/careers/details/1">Senior SRE</a></td><td>Sydney or Remote</td></tr>
+            <tr><td><a href="/company/careers/details/2">Account Executive</a></td><td>Bengaluru or Remote</td></tr></table>"""
+
+        def fake(url, *a, **k):
+            return page if url.endswith("all-jobs") else "<p>We run kubernetes</p>"
+        with mock.patch.object(je, "http_text", fake):
+            jobs = je.fetch_atlassian({"name": "Atlassian"}, args(keywords=["sre", "kubernetes"]))
+        self.assertEqual([(j["job_id"], j["location"]) for j in jobs], [("26530", "Bengaluru or Remote"), ("2", "Bengaluru or Remote")])  # 2: found in its description
+
     def test_avature_keeps_india_and_reads_location_from_posting_when_list_has_none(self):
         listing = """<article class="article"><div class="article__header__text">
             <a href="https://x.avature.net/careers/JobDetail/SRE-1/1?b=SRE">SRE</a>

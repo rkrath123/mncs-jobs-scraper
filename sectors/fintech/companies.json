@@ -445,6 +445,12 @@
    "tenant": "lplfinancial",
    "site": "India_Ext",
    "name": "LPL Financial"
+  },
+  {
+   "host": "aresmgmt.wd1.myworkdayjobs.com",
+   "tenant": "aresmgmt",
+   "site": "external",
+   "name": "Ares Management"
   }
  ],
  "oracle": [
@@ -534,7 +540,7 @@
   },
   {
    "name": "Optiver",
-   "board": "optiverprivate"
+   "board": "optiverus"
   },
   {
    "name": "Qube Research & Technologies",

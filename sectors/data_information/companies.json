@@ -24,6 +24,12 @@
    "host": "ironmountain.wd5.myworkdayjobs.com",
    "tenant": "ironmountain",
    "site": "iron-mountain-jobs"
+  },
+  {
+   "host": "costar.wd1.myworkdayjobs.com",
+   "tenant": "costar",
+   "site": "costarcareers",
+   "name": "CoStar"
   }
  ],
  "oracle": [
