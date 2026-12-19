@@ -371,6 +371,18 @@ class SuccessFactorsRss(unittest.TestCase):
 
 
 class NewPlatforms(unittest.TestCase):
+    def test_atlassian_reads_the_all_jobs_table_and_keeps_india(self):
+        page = """<table><tr><th>Position</th><th>Location</th></tr>
+            <tr><td><a href="/company/careers/details/26530">Senior SRE</a></td><td>Bengaluru or Remote</td></tr>
+            <tr><td><a href="/company/careers/details/1">Senior SRE</a></td><td>Sydney or Remote</td></tr>
+            <tr><td><a href="/company/careers/details/2">Account Executive</a></td><td>Bengaluru or Remote</td></tr></table>"""
+
+        def fake(url, *a, **k):
+            return page if url.endswith("all-jobs") else "<p>We run kubernetes</p>"
+        with mock.patch.object(je, "http_text", fake):
+            jobs = je.fetch_atlassian({"name": "Atlassian"}, args(keywords=["sre", "kubernetes"]))
+        self.assertEqual([(j["job_id"], j["location"]) for j in jobs], [("26530", "Bengaluru or Remote"), ("2", "Bengaluru or Remote")])  # 2: found in its description
+
     def test_avature_keeps_india_and_reads_location_from_posting_when_list_has_none(self):
         listing = """<article class="article"><div class="article__header__text">
             <a href="https://x.avature.net/careers/JobDetail/SRE-1/1?b=SRE">SRE</a>
