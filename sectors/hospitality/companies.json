@@ -31,5 +31,13 @@
    "name": "McDonald's",
    "host": "jobs.mcdonalds.com"
   }
+ ],
+ "eightfold": [
+  {
+   "name": "Starbucks",
+   "host": "starbucks.eightfold.ai",
+   "domain": "starbucks.com",
+   "api": "pcsx"
+  }
  ]
 }

@@ -54,6 +54,12 @@
    "tenant": "curtisswright",
    "site": "cw_external_career_site",
    "name": "Curtiss-Wright"
+  },
+  {
+   "host": "flir.wd1.myworkdayjobs.com",
+   "tenant": "flir",
+   "site": "flircareers",
+   "name": "Teledyne FLIR"
   }
  ],
  "jibe": [
@@ -66,6 +72,13 @@
   {
    "name": "L3Harris Technologies",
    "host": "jobs.l3harris.com"
+  }
+ ],
+ "taleo": [
+  {
+   "name": "Textron",
+   "host": "textron.taleo.net",
+   "section": "textron"
   }
  ]
 }
