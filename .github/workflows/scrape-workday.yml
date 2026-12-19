@@ -31,6 +31,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The site list is workday.csv, a copy of the upstream list (kalil0321/ats-scrapers) plus the sites we added. This
+  # job brings it up to date once, so that every job below scans the same list: sites added upstream since the last
+  # commit of the file are scanned, upstream's corrected company names are used, and a board that moved to another
+  # Workday host is read at its new address. If the upstream list cannot be read, the committed file is used as it is.
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Update workday.csv from the upstream list
+        working-directory: ATS/workday-india-jobs
+        run: |
+          python3 sync_workday_csv.py | tee sync.log
+          { echo "### Site list"; echo '```'; head -n 60 sync.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workday-csv
+          path: ATS/workday-india-jobs/workday.csv
+          retention-days: 1
+
   # The Workday sites are scanned by 16 parallel jobs, each on its own runner (own IP address, and Workday/Cloudflare
   # rate-limits per IP, so the limit is not shared). Every job scans every 16th site and uploads its jobs as JSON.
   # Some runners get an IP address that Workday has already throttled (HTTP 429 on nearly every request): such a
@@ -39,6 +65,7 @@ jobs:
   # --probe-days 0: every run probes every site again. With the default (12 hours) a second run on the same day would
   # skip the sites that had no India job at the first one, and miss a job posted in between.
   scrape:
+    needs: sync
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
@@ -56,6 +83,12 @@ jobs:
 
       - name: Install dependencies
         run: python3 -m pip install httpx
+
+      # The site list of this run (see the `sync` job): every job must scan the same one.
+      - uses: actions/download-artifact@v4
+        with:
+          name: workday-csv
+          path: ATS/workday-india-jobs
 
       # Posting details (description, location, date) are cached by the script; keep that cache between runs
       # so a repeat run only fetches postings it has not seen. Every shard has its own cache (the site split is
@@ -86,6 +119,7 @@ jobs:
   # A posting's keywords come from its whole title and description, so any runner reports the same ones and the merge
   # needs nothing but the URL.
   scrape-heavy:
+    needs: sync
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
@@ -103,6 +137,12 @@ jobs:
 
       - name: Install dependencies
         run: python3 -m pip install httpx
+
+      # The site list of this run (see the `sync` job): every job must scan the same one.
+      - uses: actions/download-artifact@v4
+        with:
+          name: workday-csv
+          path: ATS/workday-india-jobs
 
       # The last restore key seeds the first run from the cache of the normal shard that used to scan Accenture.
       - name: Restore details cache
@@ -125,17 +165,70 @@ jobs:
           path: ATS/workday-india-jobs/shards/heavy-${{ matrix.shard }}.json
           retention-days: 1
 
-  # Scans again, on new runners, the sites that failed with a temporary error (HTTP 429, timeout, 5xx) or that a
-  # throttled runner did not reach. Each runner takes every 8th of them. With nothing to rescue it ends in seconds.
-  rescue:
+  # Counts the sites the rescue would scan (failed with a temporary error, or not reached by a throttled runner) and
+  # sizes the rescue from it: one rescue runner per 4 sites, between 1 and 16, none when there is nothing to rescue.
+  # Workday throttles per IP address, so more runners (new IP addresses) are what makes a big rescue finish.
+  plan:
     needs: [scrape, scrape-heavy]
-    if: ${{ !cancelled() }}   # also when a scrape runner crashed: the other shards still have sites to rescue
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      count: ${{ steps.size.outputs.count }}
+      shards: ${{ steps.size.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python3 -m pip install httpx
+
+      # The site list of this run (see the `sync` job): every job must scan the same one.
+      - uses: actions/download-artifact@v4
+        with:
+          name: workday-csv
+          path: ATS/workday-india-jobs
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          merge-multiple: true
+          path: ATS/workday-india-jobs/shards-in
+
+      - name: Size the rescue
+        id: size
+        working-directory: ATS/workday-india-jobs
+        run: |
+          # If counting fails, fall back to a fixed rescue of 8 runners instead of skipping it.
+          # (the count is the last line printed; a failure leaves something else there)
+          count=$(python3 workday_india_jobs.py -k "$KEYWORDS" --rescue shards-in --heavy "$HEAVY" --count-rescue | tail -n 1) || true
+          if [[ "$count" =~ ^[0-9]+$ ]]; then
+            runners=$(( (count + 3) / 4 ))
+            (( runners > 16 )) && runners=16
+          else
+            echo "::warning::Could not count the sites to rescue; using 8 rescue runners."
+            count=1000; runners=8
+          fi
+          if (( runners < 1 )); then shards='[0]'; else shards=$(python3 -c "import json,sys; print(json.dumps(list(range(int(sys.argv[1])))))" "$runners"); fi
+          echo "$count sites to rescue on $runners runner(s)"
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          echo "shards=$shards" >> "$GITHUB_OUTPUT"
+
+  # Scans again, on new runners, the sites that failed with a temporary error (HTTP 429, timeout, 5xx) or that a
+  # throttled runner did not reach. Each runner takes every Nth of them, N being the number of runners the `plan`
+  # job chose; with nothing to rescue the job is skipped.
+  rescue:
+    needs: [scrape, scrape-heavy, plan]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.count != '0' }}   # also when a scrape runner crashed
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     env:
       TZ: Asia/Kolkata
     steps:
@@ -148,15 +241,21 @@ jobs:
       - name: Install dependencies
         run: python3 -m pip install httpx
 
+      # The site list of this run (see the `sync` job): every job must scan the same one.
+      - uses: actions/download-artifact@v4
+        with:
+          name: workday-csv
+          path: ATS/workday-india-jobs
+
       - uses: actions/download-artifact@v4
         with:
           pattern: shard-*
           merge-multiple: true
           path: ATS/workday-india-jobs/shards-in
 
-      - name: Rescue shard ${{ matrix.shard }}/8
+      - name: Rescue shard ${{ matrix.shard }}/${{ strategy.job-total }}
         working-directory: ATS/workday-india-jobs
-        run: python3 workday_india_jobs.py -k "$KEYWORDS" --rescue shards-in --heavy "$HEAVY" --shard ${{ matrix.shard }}/8 --max-minutes ${{ inputs.minutes }} --dump-jobs shards/rescue-${{ matrix.shard }}.json
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --rescue shards-in --heavy "$HEAVY" --shard ${{ matrix.shard }}/${{ strategy.job-total }} --max-minutes ${{ inputs.minutes }} --dump-jobs shards/rescue-${{ matrix.shard }}.json
 
       - uses: actions/upload-artifact@v4
         with:
@@ -188,6 +287,12 @@ jobs:
       - name: Install dependencies
         run: python3 -m pip install httpx
 
+      # The site list of this run (see the `sync` job): every job must scan the same one.
+      - uses: actions/download-artifact@v4
+        with:
+          name: workday-csv
+          path: ATS/workday-india-jobs
+
       - uses: actions/download-artifact@v4
         with:
           pattern: shard-*
@@ -215,7 +320,7 @@ jobs:
 
   # One job merges the shards, builds the report and publishes it.
   publish:
-    needs: [scrape, scrape-heavy, rescue, rescue-heavy]
+    needs: [scrape, scrape-heavy, plan, rescue, rescue-heavy]
     if: ${{ !cancelled() }}   # a crashed runner must not stop the report; its sites are listed as not scanned
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -230,6 +335,12 @@ jobs:
 
       - name: Install dependencies
         run: python3 -m pip install httpx
+
+      # The site list of this run (see the `sync` job): every job must scan the same one.
+      - uses: actions/download-artifact@v4
+        with:
+          name: workday-csv
+          path: ATS/workday-india-jobs
 
       # The gh-pages branch holds the published site (the other reports live in it too).
       - name: Restore previous site
@@ -248,8 +359,8 @@ jobs:
           path: ATS/workday-india-jobs/shards
 
       - name: Flag failed runners
-        if: ${{ needs.scrape.result != 'success' || needs['scrape-heavy'].result != 'success' || needs.rescue.result != 'success' || needs['rescue-heavy'].result != 'success' }}
-        run: echo "::warning::A scrape or rescue runner failed (scrape=${{ needs.scrape.result }}, scrape-heavy=${{ needs['scrape-heavy'].result }}, rescue=${{ needs.rescue.result }}, rescue-heavy=${{ needs['rescue-heavy'].result }}). The report is still published; sites of a missing scrape shard are listed as not scanned."
+        if: ${{ needs.scrape.result != 'success' || needs['scrape-heavy'].result != 'success' || needs.plan.result != 'success' || (needs.rescue.result != 'success' && needs.rescue.result != 'skipped') || needs['rescue-heavy'].result != 'success' }}
+        run: echo "::warning::A scrape or rescue runner failed (scrape=${{ needs.scrape.result }}, scrape-heavy=${{ needs['scrape-heavy'].result }}, plan=${{ needs.plan.result }}, rescue=${{ needs.rescue.result }}, rescue-heavy=${{ needs['rescue-heavy'].result }}). The report is still published; sites of a missing scrape shard are listed as not scanned."
 
       - name: Merge the shards into one Workday report
         working-directory: ATS/workday-india-jobs

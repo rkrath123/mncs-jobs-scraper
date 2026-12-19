@@ -7,10 +7,12 @@ Needs httpx (the script itself needs it); the tests are skipped when it is not i
 import argparse
 import asyncio
 import csv
+import io
 import json
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from unittest import mock
@@ -1020,6 +1022,21 @@ class RunAndOutput(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(sites(heavy="accenture", keyword_shard="1/2"), [])         # runner 1 had nothing to redo
             self.assertEqual(sites(heavy="accenture"), ["Acme"])                         # the normal rescue leaves it out
             self.assertEqual(sites(), ["Accenture", "Acme"])
+
+    def test_count_rescue_prints_how_many_sites_a_rescue_would_scan(self):
+        sites = [w.Site(n, f"https://{n.lower()}.wd1.myworkdayjobs.com/c", n.lower(), "wd1", "c")
+                 for n in ("A", "B", "C", "Accenture")]
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "sites.csv"
+            p.write_text("name,slug,url\n" + "".join(f"{s.name},{s.tenant}/{s.site},{s.url}\n" for s in sites),
+                         encoding="utf-8")
+            w.dump_shard([], [(sites[0], "HTTP 429"), (sites[1], w.BUDGET_REASON + ", not scanned"),
+                              (sites[3], "HTTP 429")], str(Path(d) / "0.json"))
+            out = io.StringIO()
+            argv = ["prog", "-k", "devops", "--csv", str(p), "--rescue", d, "--heavy", "accenture", "--count-rescue"]
+            with mock.patch.object(sys, "argv", argv), redirect_stdout(out):
+                w.main()
+        self.assertEqual(out.getvalue().strip(), "2")   # A and B; the heavy site is left to its own runner
 
     def test_merge_expects_the_heavy_runners_and_merges_their_jobs(self):
         ac = w.Site("Accenture", "https://accenture.wd103.myworkdayjobs.com/ac", "accenture", "wd103", "ac")

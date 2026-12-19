@@ -1191,6 +1191,9 @@ def main() -> None:
     ap.add_argument("--rescue", default="", metavar="DIR",
                     help="scan only the sites that failed with a temporary error or the time budget in the shard files "
                          "of DIR (use with --shard I/N so several runners, each with a new IP address, share them)")
+    ap.add_argument("--count-rescue", action="store_true",
+                    help="with --rescue DIR: only print how many sites this rescue would scan, and stop "
+                         "(the workflow sizes the number of rescue runners from it)")
     ap.add_argument("--max-minutes", type=float, default=0, metavar="N",
                     help="stop starting new sites after N minutes (a throttled runner); the sites not scanned are "
                          "listed as failed in the report. Default 0 = no limit")
@@ -1223,6 +1226,11 @@ def main() -> None:
         jobs, failed = load_shards(args.merge_jobs, args.expect_shards, listed, args.expect_heavy, args.heavy)
     else:
         rescued = None
+        if args.count_rescue:
+            if not args.rescue:
+                ap.error("--count-rescue needs --rescue")
+            print(len(sites_to_scan(args, load_sites(args.csv or str(ensure_local_csv(args.refresh_csv))))))
+            return
         if args.rescue:   # the sites this run takes over: their earlier failure is replaced by this run's result
             rescued = [s.url for s in sites_to_scan(args, load_sites(args.csv or str(ensure_local_csv(args.refresh_csv))))]
         jobs, failed = asyncio.run(run(args))
