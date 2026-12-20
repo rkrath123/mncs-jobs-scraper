@@ -576,8 +576,9 @@ class FullPipeline(unittest.TestCase):
             self.run_main(d)
             state_file = Path(d, "out", "seen_jobs.json")
             state = json.loads(state_file.read_text())
-            for e in state.values():
-                e["first_seen"] = "2026-01-01"
+            for url, e in state.items():
+                if url != "_sites":   # the remembered Workday sites are no job
+                    e["first_seen"] = "2026-01-01"
             state_file.write_text(json.dumps(state))
             page = self.run_main(d)
         rows = run_in_chrome(page, [{"name": "x", "steps": [{"reset": 1}]}])["scenarios"][0]["snaps"][-1]["rows"]

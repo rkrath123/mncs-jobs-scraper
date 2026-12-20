@@ -15,6 +15,7 @@ import argparse
 import concurrent.futures as cf
 import copy
 import csv
+import hashlib
 import html as htmllib
 import json
 import logging
@@ -27,6 +28,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import webbrowser
+import zlib
 try:  # macOS allows only 256 open files by default; a full run opens many sockets
     import resource
     _soft, _hard = resource.getrlimit(resource.RLIMIT_NOFILE)
@@ -336,7 +338,9 @@ def find_location_facets(groups, a):
     return param, [i for i, _ in found[param]], sum(n for _, n in found[param])
 
 
-def fetch_workday(c, a):
+def workday_scope(c, a):
+    """What a search of one Workday site needs: (api, web, headers, facet, applied filter, India job count,
+    total jobs). The facet is None for a site that names no country or Indian city (a text match is then used)."""
     host, tenant, site = c["host"], c["tenant"], c["site"]
     api = f"https://{host}/wday/cxs/{tenant}/{site}/jobs"
     web = (f"https://{host}/recruiting/{tenant}/{site}" if "myworkdaysite" in host
@@ -351,7 +355,24 @@ def fetch_workday(c, a):
         places = find_location_facets(probe.get("facets"), a)
         if places:
             facet, applied, count = places[0], {places[0]: places[1]}, places[2]
-    global_total = probe.get("total")
+    return api, web, hdr, facet, applied, count, probe.get("total")
+
+
+def workday_fingerprint(c, a):
+    """A short text that changes when the site's India jobs change: their count and the newest 20 (two requests,
+    where a full scan takes about 25). None when the site has no India filter to read it from."""
+    api, _web, hdr, facet, applied, count, total = workday_scope(c, a)
+    if count == 0 or total == 0:
+        return "0"
+    if not facet:
+        return None
+    r = http_json(api, {"appliedFacets": applied, "limit": 20, "offset": 0, "searchText": ""}, hdr)
+    return f"{count}|{r.get('total')}|" + ",".join(p.get("externalPath", "") for p in r.get("jobPostings", []))
+
+
+def fetch_workday(c, a):
+    host, tenant, site = c["host"], c["tenant"], c["site"]
+    api, web, hdr, facet, applied, count, global_total = workday_scope(c, a)
     if not facet:
         log.debug("%s: no '%s' location facet, falling back to text match", c["name"], a.country)
     if count == 0 or global_total == 0:
@@ -1744,12 +1765,77 @@ def add_skills(jobs, a, state=None):
             j["relevance"] = "title"
 
 
+# --------------------------------------------------------------------------- unchanged sites
+# A Workday site costs about 25 requests (one search per keyword) and Workday throttles hard when every run
+# repeats them for all ~385 sites. So the state remembers each site's jobs with a fingerprint (the India job count
+# and the newest 20 jobs, two requests): a site whose fingerprint is unchanged is not searched again.
+SITE_FPS = {}   # company name -> {"fp": fingerprint, "reused": True when its jobs came from the state}
+
+
+def scan_key(a):
+    """What the remembered jobs of a site depend on: another keyword list or filter means a new search."""
+    parts = [sorted(x.lower() for x in a.keywords), sorted(x.lower() for x in a.skills), a.country,
+             a.max_age_days, a.max_per_term, bool(a.title_only), bool(a.remote_only)]
+    return hashlib.md5(json.dumps(parts).encode()).hexdigest()[:12]
+
+
+def refresh_seconds(name):
+    """A site is searched in full at least every 20-31 hours (spread by name, so they do not all fall due
+    together), whatever its fingerprint says."""
+    return (20 + zlib.crc32(name.encode()) % 12) * 3600
+
+
+def reuse_unchanged_sites(tasks, a, memory, merged):
+    """Fingerprint the Workday sites of `tasks`; put the remembered jobs of the unchanged ones into `merged`
+    and return their names. A site whose fingerprint cannot be read is simply searched in full."""
+    key, now, reused = scan_key(a), time.time(), set()
+    sites = [c for k, c in tasks if k == "workday"]
+
+    def probe(c):
+        try:
+            return c["name"], workday_fingerprint(c, a)
+        except Exception as e:   # the full search reports the error
+            log.debug("%s: fingerprint failed: %s", c["name"], e)
+            return c["name"], None
+    with cf.ThreadPoolExecutor(a.workers) as ex:
+        for name, fp in ex.map(probe, sites):
+            if fp is None:
+                continue
+            e = memory.get(name) or {}
+            same = (e.get("fp") == fp and e.get("key") == key
+                    and now - e.get("t", 0) < refresh_seconds(name))
+            SITE_FPS[name] = {"fp": fp, "reused": same}
+            if not same:
+                continue
+            reused.add(name)
+            for j in e.get("jobs", []):
+                j = {**j, "matched": set(j["matched"]), "text": "", "detail": ""}
+                if ISO_DAY_RE.fullmatch(j.get("posted") or ""):
+                    j["age_days"] = age_from_iso(j["posted"])   # it has aged since the search
+                merge(merged, j)
+    return reused
+
+
+def remember_sites(state, fps, errors, jobs, key):
+    """Put the jobs of the sites searched in full into the state, with the fingerprint they were found under."""
+    sites, now = state.setdefault("_sites", {}), time.time()
+    by_company = {}
+    for j in jobs:
+        by_company.setdefault(j["company"], []).append(
+            {**{k: v for k, v in j.items() if k not in ("text", "detail", "_sk", "first_seen")},
+             "matched": sorted(j["matched"])})
+    for name, f in fps.items():
+        if name not in errors and not f["reused"]:
+            sites[name] = {"fp": f["fp"], "key": key, "t": now, "jobs": by_company.get(name, [])}
+    state["_sites"] = {n: e for n, e in sites.items() if now - e.get("t", 0) < 3 * 86400}
+
+
 def dump_jobs(path, jobs, n_sites, errors, rescued=None):
     """Shard result for --merge-jobs: jobs without their (large) description text. `rescued` (a --rescue run):
     the sites it scanned again, whose earlier failure is replaced by this file's result."""
     out = [{**{k: v for k, v in j.items() if k not in ("text", "detail")},
             "matched": sorted(j["matched"]), **({"_sk": sorted(j["_sk"])} if "_sk" in j else {})} for j in jobs]
-    data = {"sites": n_sites, "errors": errors, "jobs": out}
+    data = {"sites": n_sites, "errors": errors, "jobs": out, "fps": SITE_FPS}
     if rescued is not None:
         data["rescued"] = rescued
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -1794,11 +1880,12 @@ def rescue_names(folder, tasks, expect=0):
     return {n for n, err in failed.items() if is_retryable_error(err)}
 
 
-def load_shards(folder, tasks=(), expect=0):
+def load_shards(folder, tasks=(), expect=0, fps=None):
     """Read what dump_jobs wrote; the same job found by two shards is merged.
 
     A site that a --rescue run scanned again takes that run's result, not its first error. With `expect` = N, a
-    missing `I.json` (its runner crashed) does not stop the report: its sites are listed as failed (`tasks`: all)."""
+    missing `I.json` (its runner crashed) does not stop the report: its sites are listed as failed (`tasks`: all).
+    `fps` (a dict) collects the sites' fingerprints (see reuse_unchanged_sites)."""
     merged, n_sites, errors, first_errors, rescued = {}, 0, {}, {}, set()
     files = sorted(folder.glob("*.json"))
     if not files and not expect:
@@ -1811,6 +1898,8 @@ def load_shards(folder, tasks=(), expect=0):
         else:
             n_sites += d["sites"]
             first_errors.update(d["errors"])
+        if fps is not None:
+            fps.update(d.get("fps", {}))
         for j in d["jobs"]:
             j["matched"] = set(j["matched"])
             if "_sk" in j:
@@ -2120,8 +2209,10 @@ def main(sector, config, output_dir):
     state = load_state(state_path)
     skills_key = ",".join(sorted(x.lower() for x in a.skills))
     sector_of = {c["name"]: c["sector"] for k in FETCHERS for c in cfg.get(k, []) if c.get("sector")}
+    fps = SITE_FPS
     if a.merge_jobs:
-        jobs, n_sites, errors = load_shards(Path(a.merge_jobs), tasks, a.expect_shards)
+        fps = {}
+        jobs, n_sites, errors = load_shards(Path(a.merge_jobs), tasks, a.expect_shards, fps)
         failed = sorted(errors)
     else:
         merged = {}
@@ -2149,7 +2240,11 @@ def main(sector, config, output_dir):
                         errors.setdefault(name, str(e))
             return errors
 
-        errors = run(tasks)
+        reused = reuse_unchanged_sites(tasks, a, state.get("_sites", {}), merged)
+        if reused:
+            print(f"{len(reused)} Workday site(s) unchanged since their last search: their jobs are taken from "
+                  f"the state.", file=sys.stderr)
+        errors = run([t for t in tasks if t[1]["name"] not in reused])
         for attempt in range(a.retry_failed):
             if deadline and time.monotonic() > deadline:
                 break
@@ -2207,6 +2302,7 @@ def main(sector, config, output_dir):
                 entry["posted"] = site_date
             if j["location"]:
                 entry["loc"] = j["location"]
+    remember_sites(state, fps, errors, jobs, scan_key(a))
     cutoff = (date.today() - timedelta(days=90)).isoformat()
     state = {u: e for u, e in state.items() if e.get("last_seen", today) >= cutoff}
     out_root.mkdir(parents=True, exist_ok=True)

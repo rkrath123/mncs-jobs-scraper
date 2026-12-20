@@ -23,6 +23,14 @@ sys.path.insert(0, str(BASE))
 
 import jobs_engine as je  # noqa: E402
 
+REAL_FINGERPRINT = je.workday_fingerprint
+
+
+def setUpModule():   # the fake Workday sites of the main() tests must not be fingerprinted over the network
+    patcher = mock.patch.object(je, "workday_fingerprint", lambda c, a: None)
+    patcher.start()
+    unittest.addModuleCleanup(patcher.stop)
+
 
 def args(**kw):
     base = dict(country="India", country_code="IN", keywords=["devops"], skills=["Docker", "Helm"],
@@ -359,6 +367,90 @@ RSS = """<?xml version="1.0"?><rss><channel>
 <item><title>Ops (Festo SE & Co. KG, Bengaluru, IN)</title><link>https://h/job/B/125/</link>
 <pubDate>Tue, 11 Nov 2025 00:00:00 GMT</pubDate></item>
 </channel></rss>"""
+
+
+class UnchangedSites(unittest.TestCase):
+    """A Workday site whose India jobs did not change is not searched again: the state remembers its jobs."""
+
+    CFG = {"workday": [{"name": "Acme", "host": "h", "tenant": "t", "site": "s"}]}
+
+    def setUp(self):
+        je.SITE_FPS.clear()
+        self.addCleanup(je.SITE_FPS.clear)
+
+    def run_main(self, d, fp, searches):
+        def fetcher(c, a):
+            searches.append(c["name"])
+            return [je.make_job("Acme", "workday", "DevOps Engineer", "Pune", "2026-12-18", 2,
+                                "https://x/acme/1", 1, "devops")]
+        cfg = Path(d) / "c.json"
+        cfg.write_text(json.dumps(self.CFG))
+        argv = ["prog", "--config", str(cfg), "--output-dir", str(Path(d) / "out"), "--show-all",
+                "--max-age-days", "3650", "--keywords", "devops", "--skills", "Docker"]
+        je.SITE_FPS.clear()
+        with mock.patch.object(sys, "argv", argv), mock.patch.dict(je.FETCHERS, {"workday": fetcher}), \
+                mock.patch.object(je, "workday_fingerprint", lambda c, a: fp), \
+                redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            je.main("Test", str(cfg), str(Path(d) / "out"))
+        with open(next((Path(d) / "out").glob("*/jobs.csv"))) as f:
+            return list(csv.DictReader(f))
+
+    def test_unchanged_site_is_not_searched_again_but_keeps_its_jobs(self):
+        searches = []
+        with tempfile.TemporaryDirectory() as d:
+            first = self.run_main(d, "1|1|/job/a", searches)
+            second = self.run_main(d, "1|1|/job/a", searches)
+            third = self.run_main(d, "2|2|/job/b,/job/a", searches)
+        self.assertEqual(searches, ["Acme", "Acme"])   # runs 1 and 3 only
+        self.assertEqual([r["url"] for r in second], [r["url"] for r in first])
+        self.assertEqual(second[0]["matched"], first[0]["matched"])
+        self.assertEqual(len(third), 1)
+
+    def test_changed_keywords_or_unreadable_fingerprint_search_again(self):
+        searches = []
+        with tempfile.TemporaryDirectory() as d:
+            self.run_main(d, None, searches)
+            self.run_main(d, None, searches)
+        self.assertEqual(searches, ["Acme", "Acme"])
+        a, b = args(keywords=["devops"], skills=[], max_age_days=14, title_only=False, remote_only=False), \
+            args(keywords=["sre"], skills=[], max_age_days=14, title_only=False, remote_only=False)
+        self.assertNotEqual(je.scan_key(a), je.scan_key(b))
+
+    def test_old_memory_is_searched_in_full(self):
+        a = args(skills=[], max_age_days=14, title_only=False, remote_only=False)
+        key = je.scan_key(a)
+        c = {"name": "Acme", "host": "h", "tenant": "t", "site": "s"}
+        job = {"company": "Acme", "url": "https://x/1", "matched": ["devops"], "posted": "2026-12-01"}
+        stale = {"Acme": {"fp": "f", "key": key, "t": time.time() - 40 * 3600, "jobs": [job]}}
+        fresh = {"Acme": {"fp": "f", "key": key, "t": time.time() - 3600, "jobs": [job]}}
+        with mock.patch.object(je, "workday_fingerprint", lambda c, a: "f"):
+            merged = {}
+            self.assertEqual(je.reuse_unchanged_sites([("workday", c)], a, stale, merged), set())
+            self.assertEqual(je.reuse_unchanged_sites([("workday", c)], a, fresh, merged), {"Acme"})
+        self.assertEqual(merged["https://x/1"]["matched"], {"devops"})
+        self.assertEqual(merged["https://x/1"]["age_days"], je.age_from_iso("2026-12-01"))
+
+    def test_fingerprint_changes_with_the_newest_jobs_and_is_zero_without_india_jobs(self):
+        groups = [{"facetParameter": "locations", "values": [{"descriptor": "India", "id": "i", "count": 3}]}]
+
+        def fake(url, body=None, headers=None, **k):
+            if body["limit"] == 1:
+                return {"facets": groups, "total": 50}
+            return {"total": 3, "jobPostings": [{"externalPath": "/job/a"}, {"externalPath": "/job/b"}]}
+        c = {"name": "Acme", "host": "h", "tenant": "t", "site": "s"}
+        with mock.patch.object(je, "http_json", fake):
+            self.assertEqual(REAL_FINGERPRINT(c, args()), "3|3|/job/a,/job/b")
+        none = [{"facetParameter": "locations", "values": [{"descriptor": "India", "id": "i", "count": 0}]}]
+        with mock.patch.object(je, "http_json", lambda *a, **k: {"facets": none, "total": 50}):
+            self.assertEqual(REAL_FINGERPRINT(c, args()), "0")
+
+    def test_shards_carry_fingerprints_to_the_merge(self):
+        with tempfile.TemporaryDirectory() as d:
+            je.SITE_FPS["Acme"] = {"fp": "x", "reused": False}
+            je.dump_jobs(Path(d) / "0.json", [], 1, {})
+            fps = {}
+            je.load_shards(Path(d), fps=fps)
+        self.assertEqual(fps, {"Acme": {"fp": "x", "reused": False}})
 
 
 class SuccessFactorsRss(unittest.TestCase):
@@ -1135,7 +1227,8 @@ class MainRun(unittest.TestCase):
                     je.main("Test", str(cfg), str(Path(d) / "out"))
                 with open(next((Path(d) / "out").glob("*/jobs.csv"))) as f:
                     results.append(list(csv.DictReader(f))[0])
-        self.assertEqual(len(calls), 1)  # second run reads skills, work mode and date from the state
+        # second run reads skills, work mode and date from the state (the other calls fingerprint the site)
+        self.assertEqual([u for u in calls if "/d/" in u], ["https://x/d/Good"])
         self.assertEqual({k: results[0][k] for k in ("matched", "work_mode", "posted")},
                          {k: results[1][k] for k in ("matched", "work_mode", "posted")})
         self.assertEqual((results[1]["work_mode"], results[1]["posted"]), ("remote", "2026-11-20"))
