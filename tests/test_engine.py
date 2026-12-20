@@ -515,6 +515,14 @@ class NewPlatforms(unittest.TestCase):
             je.add_skills([job], args())
         self.assertEqual((len(calls), job["posted"]), (2, "2026-11-23"))
 
+    def test_workday_undated_job_is_read_again_although_the_state_remembers_it(self):
+        job = je.make_job("X", "workday", "SRE", "", "", None, "u", "1", "sre", detail="https://d")
+        detail = {"jobPostingInfo": {"jobDescription": "k8s", "startDate": "2026-11-23"}}
+        state = {"u": {"kw": "", "wm": "onsite", "sk": []}}   # an earlier run saw it undated
+        with mock.patch.object(je, "http_json", lambda *a, **k: detail):
+            je.add_skills([job], args(skills=[]), state)
+        self.assertEqual(job["posted"], "2026-11-23")
+
     def test_eightfold_uses_creation_date_when_posted_date_is_zero(self):
         # Infineon: postedTs is 0 for some jobs, creationTs is set
         pos = [{"id": 1, "name": "Staff SRE", "locations": ["Bangalore"], "postedTs": 0,

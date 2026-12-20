@@ -1664,7 +1664,10 @@ def add_skills(jobs, a, state=None):
     cache = {}
     for j in jobs:
         e = (state or {}).get(j["url"])
-        if j["detail"] and not j["text"] and e and e.get("kw") == key and "wm" in e:
+        # an undated job is read again unless the state has its date: a tenant that hides the date in the
+        # list (Nationwide, Apollo) would otherwise stay undated for as long as the state remembers the job
+        if (j["detail"] and not j["text"] and e and e.get("kw") == key and "wm" in e
+                and (j["posted"] or ISO_DAY_RE.fullmatch(e.get("posted", "")))):
             cache[j["url"]] = e
     todo = [j for j in jobs if j["detail"] and not j["text"] and j["url"] not in cache]
     if todo:
