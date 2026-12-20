@@ -675,7 +675,8 @@ def fetch_eightfold(c, a):
                 locs = "; ".join(p.get("locations") or [p.get("location", "")])
                 if not loc_ok(locs, a):
                     continue
-                ts = p.get(c.get("date_field", "postedTs")) or p.get("postedTs") or p.get("t_create")
+                ts = (p.get(c.get("date_field", "postedTs")) or p.get("postedTs") or p.get("t_create")
+                      or p.get("creationTs"))  # Infineon: postedTs is 0 for some jobs
                 created = date.fromtimestamp(ts) if ts else None
                 if c.get("detail_date"):
                     if p["id"] not in detail_dates:
@@ -1100,6 +1101,9 @@ def fetch_amazon(c, a):
 
 
 # --------------------------------------------------------------------------- Atlassian
+ATLASSIAN_ICIMS_RE = re.compile(r'https://careers-[a-z-]+-atlassian\.icims\.com/jobs/\d+/[^"&?\\]*/job')
+
+
 def fetch_atlassian(c, a):
     """Atlassian: the all-jobs page lists every job in a table (title link, location). The old JSON listing is
     empty now. A job's description is on its detail page, read only for the jobs in the country."""
@@ -1114,15 +1118,27 @@ def fetch_atlassian(c, a):
         if not loc_ok(locs, a):
             continue
         url = "https://www.atlassian.com" + link.group(1)
-        text = ""
-        if not kw_hits(title, a):
-            try:
-                text = strip_tags(http_text(url))
-            except Exception:
-                pass
+        text, portal = "", ""
+        try:  # the detail page has the description and the link to the iCIMS posting, which has the date
+            detail = http_text(url)
+            text = strip_tags(detail)
+            m = ATLASSIAN_ICIMS_RE.search(detail)
+            portal = m.group(0) if m else ""
+        except Exception as e:
+            log.debug("atlassian detail fetch failed for %s: %s", url, e)
         for term in kw_hits(title + " " + text, a):
             merge(jobs, make_job(c["name"], "atlassian", title, locs, "", None, url, link.group(2), term,
-                                 text=text))
+                                 text=text, detail=portal))
+    for j in jobs.values():
+        portal, j["detail"] = j["detail"], ""   # the link was only for the date
+        if portal:
+            try:
+                d = page_posted(http_text(portal + "?in_iframe=1", retries=2, timeout=20))
+            except Exception as e:
+                log.debug("posting date fetch failed for %s: %s", portal, e)
+                continue
+            if d:
+                j["posted"], j["age_days"] = d.isoformat(), (date.today() - d).days
     return list(jobs.values())
 
 
@@ -1680,6 +1696,13 @@ def add_skills(jobs, a, state=None):
                 print(f"  descriptions: {done[0]}/{len(todo)}", file=sys.stderr, flush=True)
     with cf.ThreadPoolExecutor(a.workers) as ex:
         list(ex.map(load, jobs))
+    # A page that failed under the load of the first pass (rate limit, timeout) leaves a job without text and,
+    # for tenants that hide the date in the list, without a posting date: read those again, slower.
+    again = [j for j in jobs if j["detail"] and not j["text"] and not j["posted"] and j["url"] not in cache]
+    if again:
+        time.sleep(10)
+        with cf.ThreadPoolExecutor(min(2, a.workers)) as ex:
+            list(ex.map(load, again))
     for j in jobs:
         e = cache.get(j["url"])
         if e:

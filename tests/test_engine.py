@@ -500,6 +500,45 @@ class NewPlatforms(unittest.TestCase):
         self.assertEqual((job["posted"], job["location"]), ("2026-11-23", "Pune, IN"))
         self.assertEqual(job["age_days"], (date.today() - date(2026, 11, 23)).days)
 
+    def test_workday_detail_is_read_again_when_the_first_attempt_failed(self):
+        # Nationwide, Rackspace: the list has no date; a detail page that failed under load is retried
+        job = je.make_job("X", "workday", "SRE", "", "", None, "u", "1", "sre", detail="https://d")
+        detail = {"jobPostingInfo": {"jobDescription": "k8s", "startDate": "2026-11-23"}}
+        calls = []
+
+        def fake(*a, **k):
+            calls.append(1)
+            if len(calls) == 1:
+                raise OSError("timed out")
+            return detail
+        with mock.patch.object(je, "http_json", fake), mock.patch.object(je.time, "sleep", lambda s: None):
+            je.add_skills([job], args())
+        self.assertEqual((len(calls), job["posted"]), (2, "2026-11-23"))
+
+    def test_eightfold_uses_creation_date_when_posted_date_is_zero(self):
+        # Infineon: postedTs is 0 for some jobs, creationTs is set
+        pos = [{"id": 1, "name": "Staff SRE", "locations": ["Bangalore"], "postedTs": 0,
+                "creationTs": 1778576443, "positionUrl": "/careers/job/1"}]
+        with mock.patch.object(je, "eightfold_pcsx", lambda url, delay: {"data": {"count": 1, "positions": pos}}):
+            jobs = je.fetch_eightfold({"name": "I", "host": "h", "domain": "d", "api": "pcsx"}, args(keywords=["sre"]))
+        self.assertEqual(jobs[0]["posted"], date.fromtimestamp(1778576443).isoformat())
+
+    def test_atlassian_date_comes_from_the_icims_posting(self):
+        page = """<table><tr><td><a href="/company/careers/details/7">Senior SRE</a></td><td>Bengaluru or Remote</td></tr></table>"""
+        icims = "https://careers-apac-atlassian.icims.com/jobs/7/senior-sre/job"
+        ld = '<script type="application/ld+json">{"datePosted": "2026-12-01T00:00:00+00:00"}</script>'
+
+        def fake(url, *a, **k):
+            if url.endswith("all-jobs"):
+                return page
+            if "icims.com" in url:
+                return ld if url.endswith("in_iframe=1") else ""
+            return f'<a href="https://docs.google.com/forms?x={icims}?mode=apply">apply</a>'
+        with mock.patch.object(je, "http_text", fake):
+            jobs = je.fetch_atlassian({"name": "Atlassian"}, args(keywords=["sre"]))
+        self.assertEqual((jobs[0]["posted"], jobs[0]["detail"], jobs[0]["url"]),
+                         ("2026-12-01", "", "https://www.atlassian.com/company/careers/details/7"))
+
     def test_cornerstone_filters_on_country_code_and_builds_urls(self):
         page = '{"cloud":"https://eu.api.csod.com/","token":"tok"}'
         rows = {"data": {"totalCount": 1, "requisitions": [{
