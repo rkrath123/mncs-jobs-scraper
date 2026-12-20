@@ -2178,10 +2178,14 @@ def main(sector, config, output_dir):
         entry = state.setdefault(j["url"], {"first_seen": today})
         entry["last_seen"] = today
         j["first_seen"] = entry["first_seen"]
+        site_date = j["posted"]
+        if not j["posted"]:   # no date from the site (Atlassian while iCIMS is down): the day it was first seen
+            j["posted"] = entry["first_seen"]
+            j["age_days"] = (date.today() - date.fromisoformat(entry["first_seen"])).days
         if "_sk" in j:  # what the description gave: later runs reuse it instead of fetching the page again
             entry.update(kw=skills_key, wm=j["work_mode"], sk=sorted(j["_sk"]))
-            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", j["posted"] or ""):
-                entry["posted"] = j["posted"]
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", site_date or ""):
+                entry["posted"] = site_date
             if j["location"]:
                 entry["loc"] = j["location"]
     cutoff = (date.today() - timedelta(days=90)).isoformat()
