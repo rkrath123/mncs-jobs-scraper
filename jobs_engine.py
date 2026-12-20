@@ -105,7 +105,9 @@ def http_get(url, body=None, headers=None, retries=3, timeout=10):
                 final = r.geturl()
                 if final != url and OUTAGE_URL_RE.search(final) and not OUTAGE_URL_RE.search(url):
                     raise SiteDown(f"site is down for maintenance (redirected to {final})")
-                return r.read()
+                body_bytes = r.read()
+            report_domain_success(url)
+            return body_bytes
         except SiteDown:
             raise
         except urllib.error.HTTPError as e:
@@ -519,49 +521,47 @@ def fetch_sf_rss(c, a):
 # --------------------------------------------------------------------------- Eightfold & Rate Pacing
 _domain_pacer_lock = _pace_lock = threading.Lock()
 _domain_next_slot = _pace_next = {}  # domain/host -> earliest time next request may start
-_domain_gate_until = {}              # domain -> circuit breaker pause time from 429 backoff
+_domain_gate_until = {}              # host -> time its 429 pause ends
+_host_429s = {}                      # host -> 429s in a row
 _domain_penalty = {}                 # domain -> current backoff penalty in seconds
 _domain_buckets = {}                 # domain -> DomainTokenBucket
 
 
 class DomainTokenBucket:
-    """High-throughput Token Bucket rate limiter with circuit-breaker pause on 429."""
+    """Token bucket for a domain whose rate adapts: a 429 cuts it (x0.7, down to MIN_RATE), every success
+    raises it again (up to the domain's own rate), so the scan settles on what the sites accept."""
+    MIN_RATE = 3.0
+
     def __init__(self, rate=15.0, capacity=5.0):
+        self.max_rate = rate
         self.rate = rate          # tokens per second
         self.capacity = capacity  # burst capacity
         self.tokens = capacity
         self.last_time = time.monotonic()
-        self.gate_until = 0.0
         self.lock = threading.Lock()
 
     def acquire(self):
         with self.lock:
             now = time.monotonic()
-            if self.gate_until > now:
-                wait = self.gate_until - now
-                self.tokens = 0.0
-                self.last_time = self.gate_until
+            elapsed = max(0.0, now - self.last_time)
+            self.last_time = now
+            self.tokens = min(self.capacity, self.tokens + elapsed * self.rate)
+            if self.tokens >= 1.0:
+                self.tokens -= 1.0
+                wait = 0.0
             else:
-                elapsed = max(0.0, now - self.last_time)
-                self.last_time = now
-                self.tokens = min(self.capacity, self.tokens + elapsed * self.rate)
-                if self.tokens >= 1.0:
-                    self.tokens -= 1.0
-                    wait = 0.0
-                else:
-                    wait = (1.0 - self.tokens) / self.rate
-                    self.tokens = 0.0
+                wait = (1.0 - self.tokens) / self.rate
+                self.tokens = 0.0
         if wait > 0:
             time.sleep(wait)
 
-    def on_429(self, retry_after=12.0):
+    def on_429(self):
         with self.lock:
-            now = time.monotonic()
-            wait = float(retry_after) if str(retry_after).isdigit() and int(retry_after) >= 5 else 12.0
-            self.gate_until = max(self.gate_until, now + wait)
-            self.tokens = 0.0
-            self.last_time = now + wait
-            return wait
+            self.rate = max(min(self.MIN_RATE, self.max_rate), self.rate * 0.7)
+
+    def on_success(self):
+        with self.lock:
+            self.rate = min(self.max_rate, self.rate + 0.05)
 
 
 DOMAIN_RATES = {
@@ -588,6 +588,10 @@ def pace_domain(domain_or_host, custom_gap=None):
     if custom_gap == 0:
         return
     d = domain_or_host if custom_gap is not None else root_domain(domain_or_host)
+    if custom_gap is None:   # a host that answered 429 waits out its own pause; the other hosts go on
+        gate = _domain_gate_until.get(url_host(domain_or_host), 0.0)
+        if gate > time.monotonic():
+            time.sleep(gate - time.monotonic())
     if custom_gap is not None:
         with _domain_pacer_lock:
             now = time.monotonic()
@@ -613,19 +617,34 @@ def pace(host, gap):
     pace_domain(host, custom_gap=gap)
 
 
-def report_domain_success(domain_or_host):
-    pass
+def url_host(url_or_host):
+    host = urllib.parse.urlsplit(url_or_host).netloc if "://" in str(url_or_host) else str(url_or_host)
+    return host.split(":")[0].lower()
 
 
-def report_domain_429(domain_or_host, retry_after=""):
+def _bucket(domain_or_host):
     d = root_domain(domain_or_host)
     bucket = _domain_buckets.get(d)
     if bucket is None:
         with _domain_pacer_lock:
             bucket = _domain_buckets.setdefault(d, DomainTokenBucket(rate=DOMAIN_RATES.get(d, 25.0), capacity=6.0))
-    wait = bucket.on_429(retry_after)
+    return bucket
+
+
+def report_domain_success(domain_or_host):
+    _bucket(domain_or_host).on_success()
+    _host_429s.pop(url_host(domain_or_host), None)
+
+
+def report_domain_429(domain_or_host, retry_after=""):
+    """A 429 pauses only the host that sent it (12 s, doubling with each 429 in a row, at most 60 s, or
+    its Retry-After) and slows the domain's request rate; the other hosts of the domain go on."""
+    host = url_host(domain_or_host)
+    _bucket(domain_or_host).on_429()
     with _domain_pacer_lock:
-        _domain_gate_until[d] = max(_domain_gate_until.get(d, 0.0), time.monotonic() + wait)
+        n = _host_429s[host] = _host_429s.get(host, 0) + 1
+        wait = float(retry_after) if str(retry_after).isdigit() and int(retry_after) >= 5 else min(12.0 * 2 ** (n - 1), 60.0)
+        _domain_gate_until[host] = max(_domain_gate_until.get(host, 0.0), time.monotonic() + wait)
     return wait
 
 

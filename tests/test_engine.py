@@ -846,12 +846,28 @@ class Pacing(unittest.TestCase):
         self.assertEqual(je.root_domain("https://cisco.wd5.myworkdayjobs.com/path"), "myworkdayjobs.com")
         self.assertEqual(je.root_domain("eightfold.ai"), "eightfold.ai")
 
-    def test_circuit_breaker_on_429(self):
+    def test_429_pauses_only_the_host_and_slows_the_domain(self):
         je._domain_gate_until.clear()
-        je._domain_penalty.clear()
-        wait = je.report_domain_429("https://adobe.wd5.myworkdayjobs.com/jobs", retry_after="15")
-        self.assertEqual(wait, 15.0)
-        self.assertGreaterEqual(je._domain_gate_until["myworkdayjobs.com"], 15.0)
+        je._host_429s.clear()
+        je._domain_buckets.clear()
+        url = "https://adobe.wd5.myworkdayjobs.com/jobs"
+        self.assertEqual(je.report_domain_429(url, retry_after="15"), 15.0)
+        self.assertGreater(je._domain_gate_until["adobe.wd5.myworkdayjobs.com"], 0)
+        self.assertNotIn("nvidia.wd5.myworkdayjobs.com", je._domain_gate_until)   # other tenants go on
+        self.assertNotIn("myworkdayjobs.com", je._domain_gate_until)
+        bucket = je._domain_buckets["myworkdayjobs.com"]
+        self.assertLess(bucket.rate, bucket.max_rate)
+        # no Retry-After: 12 s, doubling with every 429 in a row, at most 60 s; a success starts over
+        je._host_429s.clear()
+        self.assertEqual([je.report_domain_429(url) for _ in range(5)], [12.0, 24.0, 48.0, 60.0, 60.0])
+        je.report_domain_success(url)
+        self.assertEqual(je.report_domain_429(url), 12.0)
+        for _ in range(30):
+            je.report_domain_429(url)
+        self.assertGreaterEqual(bucket.rate, bucket.MIN_RATE)
+        je._domain_gate_until.clear()
+        je._host_429s.clear()
+        je._domain_buckets.clear()
 
 
 class Outputs(unittest.TestCase):
