@@ -216,7 +216,8 @@
   {
    "name": "STMicroelectronics",
    "host": "stmicroelectronics.eightfold.ai",
-   "domain": "stmicroelectronics.com"
+   "domain": "stmicroelectronics.com",
+   "api": "pcsx"
   }
  ],
  "phenom": [
