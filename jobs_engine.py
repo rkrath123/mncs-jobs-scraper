@@ -318,7 +318,7 @@ def find_country_facet(groups, country):
     return (info[0], info[1]) if info else None
 
 
-def find_location_facets(groups, a):
+def find_location_facets(groups, a, hints=()):
     """A site without a country facet value, but with location values such as 'Bangalore, IN': the
     (facetParameter, [ids], job count) of the location facet group that has the most jobs in the country."""
     found = {}
@@ -329,7 +329,7 @@ def find_location_facets(groups, a):
             for v in g.get("values", []):
                 if "values" in v:
                     walk([v])
-                elif "id" in v and "location" in param.lower() and loc_ok(v.get("descriptor", ""), a):
+                elif "id" in v and "location" in param.lower() and loc_ok(v.get("descriptor", ""), a, hints):
                     found.setdefault(param, []).append((v["id"], v.get("count") or 0))
     walk(groups)
     if not found:
@@ -340,7 +340,9 @@ def find_location_facets(groups, a):
 
 def workday_scope(c, a):
     """What a search of one Workday site needs: (api, web, headers, facet, applied filter, India job count,
-    total jobs). The facet is None for a site that names no country or Indian city (a text match is then used)."""
+    total jobs, exact). The facet is None for a site that names no country or Indian city (a text match is then
+    used). `exact` is True for a country value, False for location values: those can miss jobs whose location is
+    not one of them ("IND - Remote"), so the site is also searched without the filter."""
     host, tenant, site = c["host"], c["tenant"], c["site"]
     api = f"https://{host}/wday/cxs/{tenant}/{site}/jobs"
     web = (f"https://{host}/recruiting/{tenant}/{site}" if "myworkdaysite" in host
@@ -351,20 +353,21 @@ def workday_scope(c, a):
     facet = (facet_info[0], facet_info[1]) if facet_info else None
     count = facet_info[2] if facet_info else None
     applied = {facet[0]: [facet[1]]} if facet else {}
+    exact = bool(facet)
     if not facet:  # no country value (FICO, Moog, ...): filter on the location values that name India's cities
-        places = find_location_facets(probe.get("facets"), a)
+        places = find_location_facets(probe.get("facets"), a, c.get("location_hints", []))
         if places:
             facet, applied, count = places[0], {places[0]: places[1]}, places[2]
-    return api, web, hdr, facet, applied, count, probe.get("total")
+    return api, web, hdr, facet, applied, count, probe.get("total"), exact
 
 
 def workday_fingerprint(c, a):
     """A short text that changes when the site's India jobs change: their count and the newest 20 (two requests,
     where a full scan takes about 25). None when the site has no India filter to read it from."""
-    api, _web, hdr, facet, applied, count, total = workday_scope(c, a)
+    api, _web, hdr, facet, applied, count, total, exact = workday_scope(c, a)
     if count == 0 or total == 0:
         return "0"
-    if not facet:
+    if not exact:   # location values only: the newest 20 of them would not show every India job
         return None
     r = http_json(api, {"appliedFacets": applied, "limit": 20, "offset": 0, "searchText": ""}, hdr)
     return f"{count}|{r.get('total')}|" + ",".join(p.get("externalPath", "") for p in r.get("jobPostings", []))
@@ -372,38 +375,43 @@ def workday_fingerprint(c, a):
 
 def fetch_workday(c, a):
     host, tenant, site = c["host"], c["tenant"], c["site"]
-    api, web, hdr, facet, applied, count, global_total = workday_scope(c, a)
+    api, web, hdr, facet, applied, count, global_total, exact = workday_scope(c, a)
     if not facet:
         log.debug("%s: no '%s' location facet, falling back to text match", c["name"], a.country)
     if count == 0 or global_total == 0:
         log.debug("%s: '%s' location facet reports 0 jobs", c["name"], a.country)
         return []
     jobs = {}
-    for term in a.keywords:
-        offset, total = 0, None
-        while offset < a.max_per_term:
-            r = http_json(api, {"appliedFacets": applied, "limit": 20, "offset": offset,
-                                "searchText": term}, hdr)
-            if total is None:  # Workday only reports 'total' on the first page
-                total = r.get("total", 0)
-            postings = r.get("jobPostings", [])
-            for p in postings:
-                if "title" not in p or "externalPath" not in p:  # Workday placeholder entry
-                    continue
-                loc = p.get("locationsText", "")
-                if not facet and not loc_ok(loc + " " + p["externalPath"], a,
-                                            c.get("location_hints", [])):
-                    continue
-                posted = p.get("postedOn", "")
-                merge(jobs, make_job(c["name"], "workday", p["title"], loc,
-                                     posted.replace("Posted ", ""), age_from_text(posted),
-                                     web + p["externalPath"],
-                                     (p.get("bulletFields") or [""])[0], term,
-                                     detail=f"https://{host}/wday/cxs/{tenant}/{site}"
-                                            + p["externalPath"]))
-            offset += 20
-            if not postings or offset >= total:
-                break
+
+    def search(filters, text_match):
+        for term in a.keywords:
+            offset, total = 0, None
+            while offset < a.max_per_term:
+                r = http_json(api, {"appliedFacets": filters, "limit": 20, "offset": offset,
+                                    "searchText": term}, hdr)
+                if total is None:  # Workday only reports 'total' on the first page
+                    total = r.get("total", 0)
+                postings = r.get("jobPostings", [])
+                for p in postings:
+                    if "title" not in p or "externalPath" not in p:  # Workday placeholder entry
+                        continue
+                    loc = p.get("locationsText", "")
+                    if text_match and not loc_ok(loc + " " + p["externalPath"], a, c.get("location_hints", [])):
+                        continue
+                    posted = p.get("postedOn", "")
+                    merge(jobs, make_job(c["name"], "workday", p["title"], loc,
+                                         posted.replace("Posted ", ""), age_from_text(posted),
+                                         web + p["externalPath"],
+                                         (p.get("bulletFields") or [""])[0], term,
+                                         detail=f"https://{host}/wday/cxs/{tenant}/{site}"
+                                                + p["externalPath"]))
+                offset += 20
+                if not postings or offset >= total:
+                    break
+
+    search(applied, text_match=not facet)
+    if facet and not exact:   # location values miss jobs located "IND - Remote" or "Telangana": search the site too
+        search({}, text_match=True)
     return list(jobs.values())
 
 

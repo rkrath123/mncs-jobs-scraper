@@ -77,7 +77,7 @@ LISTERS = {"greenhouse": list_greenhouse, "lever": list_lever, "ashby": list_ash
 # For platforms whose search is server side (keyword) the scraper's recall can only be judged against a listing
 # made without keywords. Each function yields {"url", "title", "location", "text", "posted_age"} for India jobs.
 def india_workday(c, a, full_text_up_to=None):
-    api, web, hdr, facet, applied, count, total = E.workday_scope(c, a)
+    api, web, hdr, facet, applied, count, total, _exact = E.workday_scope(c, a)
     if not facet:
         raise RuntimeError("no India filter on this site")
     rows, off = [], 0

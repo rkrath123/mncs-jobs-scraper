@@ -327,8 +327,33 @@ class Workday(unittest.TestCase):
         c = {"name": "Acme", "host": "h.wd1.myworkdayjobs.com", "tenant": "t", "site": "S"}
         with mock.patch.object(je, "http_json", fake):
             jobs = je.fetch_workday(c, args())
-        self.assertEqual(applied, [{"locations": ["b1"]}])
+        # the location values can miss jobs, so the site is also searched without the filter (text match)
+        self.assertEqual(applied, [{"locations": ["b1"]}, {}])
         self.assertEqual([j["location"] for j in jobs], ["2 Locations"])
+
+    def test_workday_location_values_do_not_hide_jobs_located_elsewhere(self):
+        # Veralto: "IND - Remote" names no Indian city (its URL does); Sandoz: "Telangana (Sandoz)" is only known from location_hints
+        postings = [{"title": "ML Engineer", "externalPath": "/job/Bangalore-Karnataka-India/ML_R1", "locationsText": "IND - Remote"},
+                    {"title": "SRE", "externalPath": "/job/Telangana-Sandoz/SRE_R2", "locationsText": "Telangana (Sandoz)"},
+                    {"title": "SRE", "externalPath": "/job/Denver/SRE_R3", "locationsText": "Denver, US"}]
+
+        def fake(url, body=None, headers=None, **kw):
+            if body["limit"] == 1:
+                return {"total": 90, "facets": [{"facetParameter": "locations", "values": [
+                    {"descriptor": "Mumbai", "id": "m1", "count": 2}, {"descriptor": "Denver", "id": "d1", "count": 9}]}]}
+            if body["appliedFacets"]:   # the Mumbai filter finds none of them
+                return {"total": 0, "jobPostings": []}
+            return {"total": 3, "jobPostings": postings}
+
+        c = {"name": "Acme", "host": "h.wd1.myworkdayjobs.com", "tenant": "t", "site": "S",
+             "location_hints": ["Telangana"]}
+        with mock.patch.object(je, "http_json", fake):
+            jobs = je.fetch_workday(c, args())
+            scope = je.workday_scope(c, args())
+        self.assertEqual(sorted(j["title"] for j in jobs), ["ML Engineer", "SRE"])
+        self.assertFalse(scope[-1])   # location values only, not a country value
+        with mock.patch.object(je, "http_json", fake):
+            self.assertIsNone(REAL_FINGERPRINT(c, args()))   # such a site is always searched in full
 
     def test_fetch_workday_skips_when_facet_count_is_zero(self):
         calls = []
