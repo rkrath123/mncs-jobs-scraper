@@ -453,6 +453,67 @@ class UnchangedSites(unittest.TestCase):
         self.assertEqual(fps, {"Acme": {"fp": "x", "reused": False}})
 
 
+class ListingTask(unittest.TestCase):
+    """Phenom / Eightfold / Jibe: a fuzzy keyword search must not hide a job whose title has the keyword."""
+    KW = ["devops", "sre", "kubernetes", "terraform", "mlops", "ai engineer", "cloud engineer", "platform engineer"]
+
+    def test_listing_sites_get_one_more_task_with_an_empty_search(self):
+        chunks = je.split_terms(args(keywords=self.KW), "phenom", {"name": "X"})
+        self.assertEqual([x.keywords for x in chunks][-1], [""])
+        self.assertEqual(sorted(k for x in chunks[:-1] for k in x.keywords), sorted(self.KW))
+        self.assertEqual(chunks[-1].listing_keywords, self.KW)
+        self.assertFalse(any(hasattr(x, "listing_keywords") for x in chunks[:-1]))
+
+    def test_other_sites_and_rate_limited_sites_get_no_listing_task(self):
+        for kind, c in (("workday", {}), ("greenhouse", {}), ("eightfold", {"delay": 2})):
+            chunks = je.split_terms(args(keywords=self.KW), kind, {"name": "X", **c})
+            self.assertFalse(any(hasattr(x, "listing_keywords") for x in chunks), kind)
+        self.assertEqual(len(je.split_terms(args(keywords=["devops"]), "phenom", {"name": "X"})), 2)  # search + listing
+
+    def test_listing_keeps_only_jobs_with_a_keyword_and_tags_them(self):
+        def fetcher(c, a):
+            self.assertEqual(a.keywords, [""])
+            return [je.make_job("X", "phenom", "Senior Manager-Infrastructure Operations-AI Engineer", "Pune", "", 4,
+                                "https://x/1", 1, "", text="Runs the platform."),
+                    je.make_job("X", "phenom", "Accountant", "Pune", "", 4, "https://x/2", 2, "",
+                                text="We use Kubernetes for payroll."),
+                    je.make_job("X", "phenom", "Receptionist", "Pune", "", 4, "https://x/3", 3, "", text="Welcome guests.")]
+        with mock.patch.dict(je.FETCHERS, {"phenom": fetcher}):
+            jobs = je.run_fetcher("phenom", {"name": "X"}, je.listing_task(args(keywords=self.KW)))
+        by_url = {j["url"]: j for j in jobs}
+        self.assertEqual(sorted(by_url), ["https://x/1", "https://x/2"])
+        self.assertEqual(by_url["https://x/1"]["matched"], {"ai engineer"})
+        self.assertEqual(by_url["https://x/1"]["relevance"], "title")
+        self.assertEqual((by_url["https://x/2"]["matched"], by_url["https://x/2"]["relevance"]),
+                         ({"kubernetes"}, "description"))
+
+    def test_search_task_is_passed_through_unchanged(self):
+        job = je.make_job("X", "phenom", "Receptionist", "Pune", "", 4, "https://x/3", 3, "devops")
+        with mock.patch.dict(je.FETCHERS, {"phenom": lambda c, a: [job]}):
+            self.assertEqual(je.run_fetcher("phenom", {"name": "X"}, args(keywords=["devops"])), [job])
+
+    def test_main_reports_the_job_only_the_listing_finds(self):
+        """The keyword search finds nothing, the listing finds the title match: it is in the report once."""
+        def fetcher(c, a):
+            if a.keywords == [""]:
+                return [je.make_job("Allianz", "phenom", "AI Engineer (Agentic AI)", "Pune, India", "2026-12-17", 4,
+                                    "https://x/ai", 1, "", text="")]
+            return []
+        with tempfile.TemporaryDirectory() as d:
+            cfg = Path(d) / "c.json"
+            cfg.write_text(json.dumps({"phenom": [{"name": "Allianz", "host": "h", "sector": "fintech"}]}))
+            argv = ["prog", "--config", str(cfg), "--output-dir", str(Path(d) / "out"), "--show-all",
+                    "--max-age-days", "3650", "--keywords", ",".join(self.KW)]
+            out = io.StringIO()
+            with mock.patch.object(sys, "argv", argv), mock.patch.dict(je.FETCHERS, {"phenom": fetcher}), \
+                    redirect_stdout(out), redirect_stderr(io.StringIO()):
+                je.main("Test", str(cfg), str(Path(d) / "out"))
+            with open(next((Path(d) / "out").glob("*/jobs.csv"))) as f:
+                rows = list(csv.DictReader(f))
+        self.assertEqual([(r["company"], r["title"], r["matched"]) for r in rows],
+                         [("Allianz", "AI Engineer (Agentic AI)", "ai engineer")])
+
+
 class SuccessFactorsRss(unittest.TestCase):
     def test_parses_filters_and_tolerates_bare_ampersand(self):
         with mock.patch.object(je, "http_get", lambda *a, **k: RSS.encode()):

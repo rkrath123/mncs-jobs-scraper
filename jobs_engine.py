@@ -1914,16 +1914,52 @@ def load_shards(folder, tasks=(), expect=0, fps=None):
     return list(merged.values()), n_sites, errors
 
 
+# Platforms whose keyword search is fuzzy and can leave out a job that has the keyword in its title (the audit found
+# Allianz's "AI Engineer" job missing from Phenom's results for "ai engineer"): besides the keyword searches they get
+# one more task that lists the country's jobs with an empty search and matches the keywords here.
+LISTING_KINDS = {"phenom", "eightfold", "jibe"}
+LISTING_CAP = 1500   # most jobs read by that listing
+
+
+def listing_task(a):
+    """Arguments of the listing task: an empty search over all of the country's jobs; `listing_keywords` are
+    the keywords the jobs are matched against."""
+    b = copy.copy(a)
+    b.keywords, b.max_per_term, b.listing_keywords = [""], LISTING_CAP, list(a.keywords)
+    return b
+
+
+def run_fetcher(kind, c, b):
+    """FETCHERS[kind](c, b); for a listing task only the jobs that contain one of its keywords, tagged with them."""
+    jobs = FETCHERS[kind](c, b)
+    wanted = getattr(b, "listing_keywords", None)
+    if not wanted:
+        return jobs
+    kept = []
+    for j in jobs:
+        hits = [k for k in wanted if has_term(j["title"] + " " + j["text"], k)]
+        if hits:
+            j["matched"] = set(hits)
+            j["relevance"] = ("title" if (TITLE_RE and TITLE_RE.search(j["title"]))
+                              or any(has_term(j["title"], k) for k in hits) else "description")
+            kept.append(j)
+    return kept
+
+
 def split_terms(a, kind, c, parts=4):
-    """Per-term search sites run the keyword list in parallel chunks; others run once."""
+    """Per-term search sites run the keyword list in parallel chunks; others run once. A site of LISTING_KINDS
+    gets the listing task as well."""
     if (kind in ("greenhouse", "deshaw", "brassring", "lever", "ashby", "bofa", "atlassian") or c.get("delay")
             or len(a.keywords) < 2 * parts):
-        return [a]
-    chunks = []
-    for i in range(parts):
-        b = copy.copy(a)
-        b.keywords = a.keywords[i::parts]
-        chunks.append(b)
+        chunks = [a]
+    else:
+        chunks = []
+        for i in range(parts):
+            b = copy.copy(a)
+            b.keywords = a.keywords[i::parts]
+            chunks.append(b)
+    if kind in LISTING_KINDS and not c.get("delay"):
+        chunks.append(listing_task(a))
     return chunks
 
 
@@ -2221,7 +2257,7 @@ def main(sector, config, output_dir):
         def fetch(k, c, b):
             if deadline and time.monotonic() > deadline:   # the site is left to the rescue run
                 raise RuntimeError(BUDGET_EXCEEDED)
-            return FETCHERS[k](c, b)
+            return run_fetcher(k, c, b)
 
         def run(batch):
             """Fetch every task of `batch` in parallel; return {company name: first error}."""
