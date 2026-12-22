@@ -21,6 +21,7 @@ URL = {
     "smartrecruiters": lambda c: f"https://jobs.smartrecruiters.com/{c['company_id']}",
     "jibe": lambda c: f"https://{c['host']}/jobs",
     "directapply": lambda c: f"https://{c['host']}/jobs/",
+    "wp_ajax": lambda c: c["site"],
     "sf_rss": lambda c: f"https://{c['host']}/search/",
     "eightfold": lambda c: f"https://{c['host']}/careers",
     "phenom": lambda c: f"https://{c['host']}/{c.get('region', 'global/en')}/search-results",

@@ -604,6 +604,37 @@ def fetch_directapply(c, a):
     return list(jobs.values())
 
 
+# --------------------------------------------------------------------------- WordPress job table
+def fetch_wp_ajax(c, a):
+    """Voya India: a WordPress site whose admin-ajax action (config `action`) answers with a table of every open job
+    (Req ID, Title, Location). Its search matches titles only and the table has no date, so the whole list is read
+    and each job page is keyword-matched (title and description)."""
+    site = c["site"].rstrip("/")
+    table = http_get(f"{site}/wp-admin/admin-ajax.php",
+                     urllib.parse.urlencode({"action": c["action"], "search": "", "location": ""}).encode(),
+                     {"Content-Type": "application/x-www-form-urlencoded",
+                      "X-Requested-With": "XMLHttpRequest"}, timeout=40).decode("utf-8", "replace")
+    rows = [(url, rid, htmllib.unescape(strip_tags(title)), htmllib.unescape(strip_tags(loc)))
+            for url, rid, title, loc in re.findall(
+                r"<tr><td><a href='([^']+)'>([^<]*)</a></td><td><a[^>]*>(.*?)</a></td><td>(.*?)</td></tr>", table, re.S)]
+    rows = [r for r in rows if loc_ok(r[3], a, c.get("location_hints", []))]
+
+    def read(row):
+        try:
+            return strip_tags(re.sub(r"<(script|style)\b.*?</\1>", " ", http_text(row[0]), flags=re.S))[:20000]
+        except Exception as e:
+            log.debug("%s: job page %s failed: %s", c["name"], row[0], e)
+            return ""
+    with cf.ThreadPoolExecutor(4) as ex:
+        texts = list(ex.map(read, rows))
+    jobs = {}
+    for (url, rid, title, loc), text in zip(rows, texts):
+        for term in a.keywords:
+            if has_term(title + " " + text, term):
+                merge(jobs, make_job(c["name"], "wp_ajax", title, loc, None, None, url, rid, term, text=text))
+    return list(jobs.values())
+
+
 # --------------------------------------------------------------------------- SuccessFactors RSS
 SF_RSS_PAGE = 20  # the RSS feed returns at most 20 items (newest first) and has no way to read further
 SF_RSS_CITIES = ["Bangalore", "Bengaluru", "Hyderabad", "Pune", "Chennai", "Mumbai", "Gurgaon", "Gurugram",
@@ -1769,7 +1800,7 @@ def fetch_connectid(c, a):
 
 
 FETCHERS = {"workday": fetch_workday, "oracle": fetch_oracle, "greenhouse": fetch_greenhouse,
-            "jibe": fetch_jibe, "directapply": fetch_directapply, "sf_rss": fetch_sf_rss, "eightfold": fetch_eightfold,
+            "jibe": fetch_jibe, "directapply": fetch_directapply, "wp_ajax": fetch_wp_ajax, "sf_rss": fetch_sf_rss, "eightfold": fetch_eightfold,
             "phenom": fetch_phenom, "goldman": fetch_goldman, "radancy": fetch_radancy,
             "icims": fetch_icims, "brassring": fetch_brassring, "deshaw": fetch_deshaw,
             "smartrecruiters": fetch_smartrecruiters, "lever": fetch_lever, "ashby": fetch_ashby, "bofa": fetch_bofa,

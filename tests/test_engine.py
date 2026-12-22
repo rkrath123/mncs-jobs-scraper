@@ -1190,6 +1190,39 @@ class BofaOutage(unittest.TestCase):
         self.assertEqual(len(urls), 2)   # the extra request is made only when the India search is empty
 
 
+class WpAjax(unittest.TestCase):
+    ROW = "<tr><td><a href='https://v.in/career-inner-page/{id}/'>{id}</a></td><td><a href='#'>{title}</a></td><td>{loc}</td></tr>"
+
+    def run_fetcher(self, rows, pages, keywords=("sre", "kubernetes")):
+        table = "<table>" + "".join(self.ROW.format(**r) for r in rows) + "</table>"
+        sent = []
+
+        def fake_get(url, data=None, *x, **k):
+            sent.append((url, data))
+            return table.encode()
+        with mock.patch.object(je, "http_get", fake_get), \
+                mock.patch.object(je, "http_text", lambda url, **k: pages[url.rstrip("/").rsplit("/", 1)[1]]):
+            jobs = je.fetch_wp_ajax({"name": "Voya India", "site": "https://v.in/", "action": "fetch_job_listings"},
+                                    args(keywords=list(keywords)))
+        return jobs, sent
+
+    def test_keeps_india_jobs_whose_page_has_the_keyword(self):
+        rows = [{"id": "1", "title": "Platform Engineer", "loc": "India"},
+                {"id": "2", "title": "Accountant", "loc": "India"},
+                {"id": "3", "title": "SRE Lead", "loc": "Denver, USA"}]
+        pages = {"1": "<script>x</script>You run Kubernetes clusters", "2": "Books and ledgers", "3": "SRE"}
+        jobs, sent = self.run_fetcher(rows, pages)
+        self.assertEqual([(j["title"], j["location"], j["url"], sorted(j["matched"])) for j in jobs],
+                         [("Platform Engineer", "India", "https://v.in/career-inner-page/1/", ["kubernetes"])])
+        self.assertFalse(jobs[0]["posted"])
+        self.assertEqual(sent[0][0], "https://v.in/wp-admin/admin-ajax.php")
+        self.assertIn(b"action=fetch_job_listings", sent[0][1])
+
+    def test_keyword_in_title_alone_is_enough(self):
+        jobs, _ = self.run_fetcher([{"id": "9", "title": "SRE Manager", "loc": "India"}], {"9": "nothing relevant"})
+        self.assertEqual([j["title"] for j in jobs], ["SRE Manager"])
+
+
 class JibeGone(unittest.TestCase):
     def test_a_site_that_serves_a_web_page_instead_of_json_says_so(self):
         page = b"<html><head><title>Careers Update | Gallagher</title></head><body>unavailable</body></html>"

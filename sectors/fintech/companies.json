@@ -177,6 +177,12 @@
    "name": "Lloyds Technology Centre",
    "host": "lbg.wd3.myworkdayjobs.com",
    "tenant": "lbg",
+   "site": "Lloyds_Technology_Centre"
+  },
+  {
+   "name": "Lloyds Technology Centre",
+   "host": "lbg.wd3.myworkdayjobs.com",
+   "tenant": "lbg",
    "site": "Lloyds_Technology_Centre",
    "location_hints": [
     "Hyderabad"
@@ -819,6 +825,13 @@
   {
    "name": "Macquarie Group",
    "base": "https://recruitment.macquarie.com/en_US/careers"
+  }
+ ],
+ "wp_ajax": [
+  {
+   "name": "Voya India",
+   "site": "https://www.voyaindia.com",
+   "action": "fetch_job_listings"
   }
  ]
 }
