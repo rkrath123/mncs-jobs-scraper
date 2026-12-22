@@ -6,6 +6,7 @@ import csv
 import io
 import json
 import re
+import socket
 import sys
 import tempfile
 import time
@@ -1272,6 +1273,20 @@ class JibeGone(unittest.TestCase):
             with self.assertRaises(RuntimeError) as cm:
                 je.jibe_json("https://x/api/jobs")
         self.assertIn("not JSON", str(cm.exception))
+
+    def test_a_server_that_does_not_answer_is_called_unreachable_and_an_http_error_is_not(self):
+        def timeout(*a, **k):
+            raise urllib.error.URLError(socket.timeout("timed out"))
+
+        def forbidden(*a, **k):
+            raise urllib.error.HTTPError("https://x", 403, "Forbidden", {}, None)
+        with mock.patch.object(je, "http_get", timeout):
+            with self.assertRaises(RuntimeError) as cm:
+                je.jibe_json("https://x/api/jobs")
+        self.assertIn("Jibe career site unreachable", str(cm.exception))
+        with mock.patch.object(je, "http_get", forbidden):
+            with self.assertRaises(urllib.error.HTTPError):
+                je.jibe_json("https://x/api/jobs")
 
 
 class RateLimitedEightfold(unittest.TestCase):

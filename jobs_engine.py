@@ -524,6 +524,11 @@ def jibe_json(url):
     (or a redirect to one) instead of JSON: say so, instead of 'Expecting value: line 1 column 1'."""
     try:
         return http_json(url)
+    except (urllib.error.URLError, socket.timeout) as e:
+        if isinstance(e, urllib.error.HTTPError):
+            raise
+        raise RuntimeError(f"Jibe career site unreachable ({getattr(e, 'reason', e)}): the site's server does not "
+                           "answer (a Jibe/iCIMS outage or maintenance, not a missing job list)") from None
     except json.JSONDecodeError as e:
         title = re.search(r"<title[^>]*>\s*([^<]{1,80}?)\s*</title>", e.doc or "", re.I)
         raise RuntimeError("career site does not serve its job list (the page says "
