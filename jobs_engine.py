@@ -19,6 +19,7 @@ import hashlib
 import html as htmllib
 import json
 import logging
+import random
 import re
 import socket
 import sys
@@ -87,6 +88,17 @@ _dead_hosts = set()
 _dead_hosts_lock = threading.Lock()
 
 
+CHALLENGE_TRIES = 6   # attempts for a request that Cloudflare answered with a challenge (see is_challenge)
+
+
+def is_challenge(e):
+    """True for a 429 that is Cloudflare's bot challenge (`cf-mitigated: challenge`, no Retry-After), not a rate limit.
+    Workday answers so from GitHub's runner addresses at some hours, for any request rate and any HTTP client (measured:
+    urllib, curl, 0.3 to 15 requests/s), and the same request often passes a few seconds later. Pausing the whole host,
+    as for a rate limit, only wastes the time budget: the request is retried alone, after a short random pause."""
+    return e.code == 429 and "challenge" in ((e.headers.get("cf-mitigated") or "") if e.headers else "").lower()
+
+
 def http_get(url, body=None, headers=None, retries=3, timeout=10):
     """GET (or POST when body is given) with retries; returns the raw response bytes."""
     host = urllib.parse.urlsplit(url).netloc
@@ -98,8 +110,9 @@ def http_get(url, body=None, headers=None, retries=3, timeout=10):
     if data is not None:
         h["Content-Type"] = "application/json"
     h.update(headers or {})
-    err = None
-    for attempt in range(retries):
+    err, attempt, tries = None, -1, retries
+    while attempt + 1 < tries:
+        attempt += 1
         pace_domain(url)
         try:
             req = urllib.request.Request(url, data=data, headers=h)
@@ -117,7 +130,11 @@ def http_get(url, body=None, headers=None, retries=3, timeout=10):
             if e.code in (400, 401, 403, 404, 422):  # retrying will not help
                 raise
             err = e
-            if e.code == 429:  # rate limited: circuit-breaker pause across all threads
+            if is_challenge(e):
+                if retries > 1:   # a caller that passes retries=1 handles the 429 itself
+                    tries = max(tries, CHALLENGE_TRIES)
+                time.sleep(random.uniform(2.0, 5.0))
+            elif e.code == 429:  # rate limited: circuit-breaker pause across all threads
                 ra = e.headers.get("Retry-After", "") if e.headers else ""
                 wait = report_domain_429(url, ra)
                 time.sleep(wait)
@@ -1871,6 +1888,30 @@ def remember_sites(state, fps, errors, jobs, key):
     state["_sites"] = {n: e for n, e in sites.items() if now - e.get("t", 0) < 3 * 86400}
 
 
+CARRY_MAX_AGE = 48 * 3600   # a failed site shows the jobs of its last successful search if that is not older
+
+
+def carry_over_failed(errors, memory, key, max_age_days, now=None):
+    """The jobs of the sites that failed in this run, from their last successful search (`memory` = state["_sites"]),
+    so a Workday challenge or outage does not empty their rows of the report. Only a search made under the same scan
+    `key` and at most CARRY_MAX_AGE ago counts, and only jobs still within `max_age_days` are kept. The site stays in
+    `errors`, its message saying how old the jobs are. Returns the jobs."""
+    now, carried = now or time.time(), []
+    for name, err in sorted(errors.items()):
+        e = memory.get(name) or {}
+        if e.get("key") != key or now - e.get("t", 0) >= CARRY_MAX_AGE or not is_retryable_error(err):
+            continue
+        for j in e.get("jobs", []):
+            j = {**j, "matched": set(j["matched"]), "text": "", "detail": ""}
+            if ISO_DAY_RE.fullmatch(j.get("posted") or ""):
+                j["age_days"] = age_from_iso(j["posted"])   # it has aged since the search
+            if j["age_days"] is None or j["age_days"] <= max_age_days:
+                carried.append(j)
+        errors[name] = f"{err} (its {sum(1 for j in carried if j['company'] == name)} job(s) are from the last " \
+                       f"successful search, {round((now - e['t']) / 3600)} h ago)"
+    return carried
+
+
 def dump_jobs(path, jobs, n_sites, errors, rescued=None):
     """Shard result for --merge-jobs: jobs without their (large) description text. `rescued` (a --rescue run):
     the sites it scanned again, whose earlier failure is replaced by this file's result."""
@@ -2362,6 +2403,11 @@ def main(sector, config, output_dir):
                       sorted({c["name"] for _k, c in tasks}) if a.rescue else None)
             print(f"{n_sites} sites scanned, {len(errors)} failed, {len(jobs)} job(s) written to {a.dump_jobs}.")
             return
+
+    if errors:
+        have = {j["url"] for j in jobs}
+        jobs += [j for j in carry_over_failed(errors, state.get("_sites", {}), scan_key(a), a.max_age_days)
+                 if j["url"] not in have]
 
     # state: url -> first_seen / last_seen, used to report only new jobs on later runs
     today = date.today().isoformat()

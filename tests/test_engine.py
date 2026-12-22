@@ -523,6 +523,45 @@ class UnchangedSites(unittest.TestCase):
         with mock.patch.object(je, "http_json", lambda *a, **k: {"facets": none, "total": 50}):
             self.assertEqual(REAL_FINGERPRINT(c, args()), "0")
 
+    def test_a_failed_site_keeps_the_jobs_of_its_last_search(self):
+        a = args(skills=[], max_age_days=14, title_only=False, remote_only=False)
+        key, now = je.scan_key(a), time.time()
+        posted = (date.today() - timedelta(days=2)).isoformat()
+        old = (date.today() - timedelta(days=30)).isoformat()
+        jobs = [{"company": "Acme", "url": f"https://x/{i}", "matched": ["devops"], "posted": p, "age_days": 99}
+                for i, p in enumerate([posted, old])]
+        memory = {n: {"fp": "f", "key": key, "t": now - 5 * 3600, "jobs": jobs} for n in ("Acme", "Gone", "Other")}
+        memory["Stale"] = {"fp": "f", "key": key, "t": now - 49 * 3600, "jobs": jobs}
+        memory["Other"]["key"] = "another scan"
+        err = "HTTP Error 429: Too Many Requests"
+        errors = {"Acme": err, "Stale": err, "Other": err, "Gone": "HTTP Error 404: Not Found", "New": err}
+        carried = je.carry_over_failed(errors, memory, key, 14, now)
+        self.assertEqual([(j["url"], j["age_days"]) for j in carried], [("https://x/0", 2)])   # aged, 30-day-old job dropped
+        self.assertEqual(carried[0]["matched"], {"devops"})
+        self.assertIn("1 job(s) are from the last successful search, 5 h ago", errors["Acme"])
+        self.assertTrue(errors["Acme"].startswith(err))
+        self.assertEqual({n for n in errors if "last successful" in errors[n]}, {"Acme"})   # stale, other key, 404, no memory
+        self.assertEqual(set(errors), {"Acme", "Stale", "Other", "Gone", "New"})   # all still listed as failed
+
+    def test_failed_site_in_a_run_still_shows_its_jobs_and_is_listed(self):
+        searches = []
+        with tempfile.TemporaryDirectory() as d:
+            first = self.run_main(d, "1|1|/job/a", searches)
+            cfg = Path(d) / "c.json"
+            argv = ["prog", "--config", str(cfg), "--output-dir", str(Path(d) / "out"), "--show-all",
+                    "--max-age-days", "3650", "--keywords", "devops", "--skills", "Docker", "--retry-failed", "0"]
+
+            def broken(c, a):
+                raise urllib.error.HTTPError("https://x", 429, "Too Many Requests", {}, io.BytesIO(b""))
+            je.SITE_FPS.clear()
+            with mock.patch.object(sys, "argv", argv), mock.patch.dict(je.FETCHERS, {"workday": broken}), \
+                    redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                je.main("Test", str(cfg), str(Path(d) / "out"))
+            second = list(csv.DictReader(open(next((Path(d) / "out").glob("*/jobs.csv")))))
+            html = (Path(d) / "out" / "latest.html").read_text(encoding="utf-8")
+        self.assertEqual([r["url"] for r in second], [r["url"] for r in first])
+        self.assertIn("last successful search", html)
+
     def test_shards_carry_fingerprints_to_the_merge(self):
         with tempfile.TemporaryDirectory() as d:
             je.SITE_FPS["Acme"] = {"fp": "x", "reused": False}
@@ -978,8 +1017,8 @@ class PostingDates(unittest.TestCase):
 
 
 class HttpGet(unittest.TestCase):
-    def http_error(self, code):
-        e = urllib.error.HTTPError("https://x", code, "err", {}, io.BytesIO(b"body"))
+    def http_error(self, code, headers=None):
+        e = urllib.error.HTTPError("https://x", code, "err", headers or {}, io.BytesIO(b"body"))
         e.close = mock.Mock(wraps=e.close)
         return e
 
@@ -1031,6 +1070,47 @@ class HttpGet(unittest.TestCase):
             with self.assertRaises(urllib.error.HTTPError):
                 je.http_get("https://x", retries=3)
         self.assertEqual(m.call_count, 3)
+
+
+    def test_a_cloudflare_challenge_is_retried_alone_and_does_not_pause_the_host(self):
+        je._domain_gate_until.clear()
+        je._host_429s.clear()
+        url = "https://acme.wd5.myworkdayjobs.com/wday/cxs/acme/s/jobs"
+        challenge = lambda: self.http_error(429, {"cf-mitigated": "challenge"})
+        ok = mock.MagicMock()
+        ok.__enter__.return_value.read.return_value = b"fine"
+        ok.__enter__.return_value.geturl.return_value = url
+        sleeps = []
+        with mock.patch("urllib.request.urlopen", side_effect=[challenge() for _ in range(5)] + [ok]) as m, \
+                mock.patch.object(je.time, "sleep", sleeps.append):
+            self.assertEqual(je.http_get(url), b"fine")   # more than the 3 attempts of an ordinary error
+        self.assertEqual(m.call_count, 6)
+        self.assertTrue(all(2.0 <= x <= 5.0 for x in sleeps) and len(sleeps) == 5)   # short, random, per request
+        self.assertEqual(je._domain_gate_until, {})   # no pause of the other threads
+        self.assertEqual(je._host_429s, {})
+        with mock.patch("urllib.request.urlopen", side_effect=[challenge() for _ in range(9)]) as m, \
+                mock.patch.object(je.time, "sleep"):
+            with self.assertRaises(urllib.error.HTTPError):
+                je.http_get(url)
+        self.assertEqual(m.call_count, je.CHALLENGE_TRIES)
+        with mock.patch("urllib.request.urlopen", side_effect=[challenge()]) as m, mock.patch.object(je.time, "sleep"):
+            with self.assertRaises(urllib.error.HTTPError):
+                je.http_get(url, retries=1)   # a caller that handles the 429 itself keeps its single attempt
+        self.assertEqual(m.call_count, 1)
+
+    def test_a_plain_429_still_pauses_the_host(self):
+        je._domain_gate_until.clear()
+        je._host_429s.clear()
+        self.addCleanup(je._domain_gate_until.clear)
+        self.addCleanup(je._host_429s.clear)
+        e = lambda: self.http_error(429, {"Retry-After": "30"})
+        with mock.patch("urllib.request.urlopen", side_effect=[e(), e(), e()]) as m, \
+                mock.patch.object(je.time, "sleep") as sl:
+            with self.assertRaises(urllib.error.HTTPError):
+                je.http_get("https://rate.example.com/x")
+        self.assertEqual(m.call_count, 3)
+        sl.assert_any_call(30.0)
+        self.assertIn("rate.example.com", je._domain_gate_until)
 
 
 class RateLimitedEightfold(unittest.TestCase):
