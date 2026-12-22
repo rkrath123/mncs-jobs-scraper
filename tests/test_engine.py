@@ -1223,6 +1223,42 @@ class WpAjax(unittest.TestCase):
         self.assertEqual([j["title"] for j in jobs], ["SRE Manager"])
 
 
+class Algolia33(unittest.TestCase):
+    PAGE = ('<script>\nwindow.AG_ID    = "APP1";\nwindow.AG_KEY   = "KEY1";\n'
+            'window.AG_INDEX = {"default":"prod__idx"};\nwindow.PLACES_ID = "";\n</script>')
+
+    def run_fetcher(self, hits, keywords=("devops",)):
+        sent = []
+
+        def fake_json(url, body=None, headers=None, **k):
+            sent.append((url, json.loads(body), headers))
+            return {"hits": hits, "nbPages": 1}
+        with mock.patch.object(je, "http_text", lambda url, **k: self.PAGE), \
+                mock.patch.object(je, "http_json", fake_json):
+            jobs = je.fetch_algolia33({"name": "MSCI", "site": "https://c.example.com"}, args(keywords=list(keywords)))
+        return jobs, sent
+
+    def hit(self, **k):
+        return {"objectID": "o1", "ats_requisition_id": "2026-1", "title": "Engineer", "country": "India",
+                "town_city_country": "Pune | India", "jd_url": "/job/tech/pune/engineer/2026-1",
+                "description": "You run devops pipelines", "qualifications": "", "about_company": "", **k}
+
+    def test_keeps_india_jobs_with_the_keyword_and_reads_the_keys_from_the_page(self):
+        jobs, sent = self.run_fetcher([self.hit(),
+                                       self.hit(objectID="o2", ats_requisition_id="2026-2", country="Hungary",
+                                                town_city_country="Budapest | Hungary"),
+                                       self.hit(objectID="o3", ats_requisition_id="2026-3", description="Books")])
+        self.assertEqual([(j["title"], j["location"], j["url"], j["job_id"]) for j in jobs],
+                         [("Engineer", "Pune, India", "https://c.example.com/job/tech/pune/engineer/2026-1", "2026-1")])
+        self.assertEqual(sent[0][0], "https://APP1-dsn.algolia.net/1/indexes/prod__idx/query")
+        self.assertEqual(sent[0][2]["X-Algolia-API-Key"], "KEY1")
+
+    def test_a_page_without_the_search_keys_is_an_error(self):
+        with mock.patch.object(je, "http_text", lambda url, **k: "<html>holding page</html>"):
+            with self.assertRaises(RuntimeError):
+                je.fetch_algolia33({"name": "MSCI", "site": "https://c.example.com"}, args(keywords=["devops"]))
+
+
 class JibeGone(unittest.TestCase):
     def test_a_site_that_serves_a_web_page_instead_of_json_says_so(self):
         page = b"<html><head><title>Careers Update | Gallagher</title></head><body>unavailable</body></html>"

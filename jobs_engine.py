@@ -635,6 +635,39 @@ def fetch_wp_ajax(c, a):
     return list(jobs.values())
 
 
+def fetch_algolia33(c, a):
+    """MSCI: a "thirty_three" career site. Its job-search page carries the Algolia app id, search-only key and
+    index of its own search box (window.AG_ID / AG_KEY / AG_INDEX); the index holds every open job, with its
+    description, country and no posting date. Read them from the page (keys can change), list every job and
+    match the keywords here."""
+    site = c["site"].rstrip("/")
+    page = http_text(f"{site}{c.get('page', '/job-search')}")
+
+    def var(name):
+        m = re.search(rf"window\.{name}\s*=\s*(\"[^\"]*\"|\{{[^;]*\}})\s*;", page)
+        if not m:
+            raise RuntimeError(f"career site's search page has no window.{name} (the site changed)")
+        return json.loads(m.group(1))
+    app_id, key, index = var("AG_ID"), var("AG_KEY"), next(iter(var("AG_INDEX").values()))
+    jobs, n = {}, 0
+    while True:
+        r = http_json(f"https://{app_id}-dsn.algolia.net/1/indexes/{urllib.parse.quote(index)}/query",
+                      json.dumps({"query": "", "hitsPerPage": 1000, "page": n}).encode(),
+                      {"Content-Type": "application/json", "X-Algolia-Application-Id": app_id,
+                       "X-Algolia-API-Key": key})
+        for h in r.get("hits", []):
+            loc = (h.get("town_city_country") or "").replace(" | ", ", ") or h.get("location_full") or h.get("location") or ""
+            if (h.get("country") or "").lower() != a.country.lower() and not loc_ok(loc, a, c.get("location_hints", [])):
+                continue
+            text = strip_tags(" ".join(h.get(k) or "" for k in ("description", "qualifications", "about_company")))
+            for term in kw_hits((h.get("title") or "") + " " + text, a):
+                merge(jobs, make_job(c["name"], "algolia33", h.get("title"), loc, None, None,
+                                     site + h["jd_url"], h.get("ats_requisition_id") or h["objectID"], term, text=text))
+        n += 1
+        if n >= r.get("nbPages", 1):
+            return list(jobs.values())
+
+
 # --------------------------------------------------------------------------- SuccessFactors RSS
 SF_RSS_PAGE = 20  # the RSS feed returns at most 20 items (newest first) and has no way to read further
 SF_RSS_CITIES = ["Bangalore", "Bengaluru", "Hyderabad", "Pune", "Chennai", "Mumbai", "Gurgaon", "Gurugram",
@@ -1800,7 +1833,7 @@ def fetch_connectid(c, a):
 
 
 FETCHERS = {"workday": fetch_workday, "oracle": fetch_oracle, "greenhouse": fetch_greenhouse,
-            "jibe": fetch_jibe, "directapply": fetch_directapply, "wp_ajax": fetch_wp_ajax, "sf_rss": fetch_sf_rss, "eightfold": fetch_eightfold,
+            "jibe": fetch_jibe, "directapply": fetch_directapply, "wp_ajax": fetch_wp_ajax, "algolia33": fetch_algolia33, "sf_rss": fetch_sf_rss, "eightfold": fetch_eightfold,
             "phenom": fetch_phenom, "goldman": fetch_goldman, "radancy": fetch_radancy,
             "icims": fetch_icims, "brassring": fetch_brassring, "deshaw": fetch_deshaw,
             "smartrecruiters": fetch_smartrecruiters, "lever": fetch_lever, "ashby": fetch_ashby, "bofa": fetch_bofa,

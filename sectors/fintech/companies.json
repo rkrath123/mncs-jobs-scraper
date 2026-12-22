@@ -753,13 +753,6 @@
  ],
  "icims": [
   {
-   "name": "MSCI",
-   "hosts": [
-    "globalcareers-msci.icims.com",
-    "uscareers-msci.icims.com"
-   ]
-  },
-  {
    "name": "Paychex",
    "hosts": [
     "indiacareers-paychex.icims.com"
@@ -832,6 +825,12 @@
    "name": "Voya India",
    "site": "https://www.voyaindia.com",
    "action": "fetch_job_listings"
+  }
+ ],
+ "algolia33": [
+  {
+   "name": "MSCI",
+   "site": "https://careers.msci.com"
   }
  ]
 }
