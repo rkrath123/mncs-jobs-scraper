@@ -2,8 +2,8 @@ name: scrape_all_ats
 
 on:
   schedule:
-    # every hour at minute 37 (cron is UTC); 30 minutes after the other workflow, which runs at minute 7
-    - cron: "37 * * * *"
+    # every 6 hours at minute 37 (00:37, 06:37, 12:37, 18:37 UTC); 30 minutes after the other workflow's minute 7
+    - cron: "37 */6 * * *"
   workflow_dispatch:
     inputs:
       keywords:
