@@ -533,15 +533,17 @@ class UnchangedSites(unittest.TestCase):
         memory = {n: {"fp": "f", "key": key, "t": now - 5 * 3600, "jobs": jobs} for n in ("Acme", "Gone", "Other")}
         memory["Stale"] = {"fp": "f", "key": key, "t": now - 49 * 3600, "jobs": jobs}
         memory["Other"]["key"] = "another scan"
+        memory["Empty"] = {"fp": "f", "key": key, "t": now - 3600, "jobs": []}
         err = "HTTP Error 429: Too Many Requests"
-        errors = {"Acme": err, "Stale": err, "Other": err, "Gone": "HTTP Error 404: Not Found", "New": err}
+        errors = {"Acme": err, "Stale": err, "Other": err, "Gone": "HTTP Error 404: Not Found", "New": err, "Empty": err}
         carried = je.carry_over_failed(errors, memory, key, 14, now)
         self.assertEqual([(j["url"], j["age_days"]) for j in carried], [("https://x/0", 2)])   # aged, 30-day-old job dropped
         self.assertEqual(carried[0]["matched"], {"devops"})
         self.assertIn("1 job(s) are from the last successful search, 5 h ago", errors["Acme"])
         self.assertTrue(errors["Acme"].startswith(err))
         self.assertEqual({n for n in errors if "last successful" in errors[n]}, {"Acme"})   # stale, other key, 404, no memory
-        self.assertEqual(set(errors), {"Acme", "Stale", "Other", "Gone", "New"})   # all still listed as failed
+        self.assertEqual(errors["Empty"], err)   # nothing to carry: the message is not changed
+        self.assertEqual(set(errors), {"Acme", "Stale", "Other", "Gone", "New", "Empty"})   # all still listed as failed
 
     def test_failed_site_in_a_run_still_shows_its_jobs_and_is_listed(self):
         searches = []

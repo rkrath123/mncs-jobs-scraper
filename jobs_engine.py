@@ -1956,14 +1956,17 @@ def carry_over_failed(errors, memory, key, max_age_days, now=None):
         e = memory.get(name) or {}
         if e.get("key") != key or now - e.get("t", 0) >= CARRY_MAX_AGE or not is_retryable_error(err):
             continue
+        kept = []
         for j in e.get("jobs", []):
             j = {**j, "matched": set(j["matched"]), "text": "", "detail": ""}
             if ISO_DAY_RE.fullmatch(j.get("posted") or ""):
                 j["age_days"] = age_from_iso(j["posted"])   # it has aged since the search
             if j["age_days"] is None or j["age_days"] <= max_age_days:
-                carried.append(j)
-        errors[name] = f"{err} (its {sum(1 for j in carried if j['company'] == name)} job(s) are from the last " \
-                       f"successful search, {round((now - e['t']) / 3600)} h ago)"
+                kept.append(j)
+        if kept:
+            errors[name] = f"{err} (its {len(kept)} job(s) are from the last successful search, " \
+                           f"{round((now - e['t']) / 3600)} h ago)"
+        carried += kept
     return carried
 
 
