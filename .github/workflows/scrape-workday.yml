@@ -1,7 +1,12 @@
 name: scrape_workday
 
-# Manual only (no schedule): Actions tab -> scrape_workday -> Run workflow.
+# Once a day at 01:47 UTC (07:17 IST), plus manual: Actions tab -> scrape_workday -> Run workflow. Scheduled runs use the
+# default branch (Release) and the default keywords / time budget below. The slot sits between the runs of scrape.yml
+# (minute 7 of every 3rd hour) and ats-report.yml (minute 37 of every 6th hour), which share the concurrency group
+# `scrape`: a waiting run is dropped when another one queues behind it, so the three should not be due together.
 on:
+  schedule:
+    - cron: "47 1 * * *"
   workflow_dispatch:
     inputs:
       keywords:
@@ -19,7 +24,7 @@ permissions:
   actions: write   # the publish job deletes superseded caches
 
 env:
-  KEYWORDS: ${{ inputs.keywords }}
+  KEYWORDS: ${{ inputs.keywords || 'SRE,Site Reliability,DevOps,DevSecOps,Platform Engineer,Kubernetes,Cloud Engineer,Infrastructure Engineer,Reliability Manager,HPC,HPC Engineer,Cluster Engineer,GPU Infrastructure,Slurm,CUDA,MLOps,LLMOps,AI Infrastructure,Machine Learning Engineer,FDE' }}
   # Sites too large for one runner: Accenture alone has about 2,300 matching jobs, which takes one IP address (about
   # 6 requests/s) far more than the time budget, so it used to be cut off and then redone from scratch by the rescue
   # (29 min runs). The `scrape-heavy` runners scan it instead, 4 in parallel, each searching a quarter of the keywords.
@@ -107,7 +112,7 @@ jobs:
 
       - name: Scrape shard ${{ matrix.shard }}/16
         working-directory: ATS/workday-india-jobs
-        run: python3 workday_india_jobs.py -k "$KEYWORDS" --shard ${{ matrix.shard }}/16 --max-minutes ${{ inputs.minutes }} --heavy "$HEAVY" --retry-passes 0 --probe-days 0 --cache-days 7 --dump-jobs shards/${{ matrix.shard }}.json
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --shard ${{ matrix.shard }}/16 --max-minutes ${{ inputs.minutes || '12' }} --heavy "$HEAVY" --retry-passes 0 --probe-days 0 --cache-days 7 --dump-jobs shards/${{ matrix.shard }}.json
 
       - uses: actions/upload-artifact@v4
         with:
@@ -157,7 +162,7 @@ jobs:
 
       - name: Scrape heavy sites, keywords ${{ matrix.shard }}/4
         working-directory: ATS/workday-india-jobs
-        run: python3 workday_india_jobs.py -k "$KEYWORDS" --heavy "$HEAVY" --keyword-shard ${{ matrix.shard }}/4 --max-minutes ${{ inputs.minutes }} --retry-passes 0 --probe-days 0 --cache-days 7 --dump-jobs shards/heavy-${{ matrix.shard }}.json
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --heavy "$HEAVY" --keyword-shard ${{ matrix.shard }}/4 --max-minutes ${{ inputs.minutes || '12' }} --retry-passes 0 --probe-days 0 --cache-days 7 --dump-jobs shards/heavy-${{ matrix.shard }}.json
 
       - uses: actions/upload-artifact@v4
         with:
@@ -255,7 +260,7 @@ jobs:
 
       - name: Rescue shard ${{ matrix.shard }}/${{ strategy.job-total }}
         working-directory: ATS/workday-india-jobs
-        run: python3 workday_india_jobs.py -k "$KEYWORDS" --rescue shards-in --heavy "$HEAVY" --shard ${{ matrix.shard }}/${{ strategy.job-total }} --max-minutes ${{ inputs.minutes }} --dump-jobs shards/rescue-${{ matrix.shard }}.json
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --rescue shards-in --heavy "$HEAVY" --shard ${{ matrix.shard }}/${{ strategy.job-total }} --max-minutes ${{ inputs.minutes || '12' }} --dump-jobs shards/rescue-${{ matrix.shard }}.json
 
       - uses: actions/upload-artifact@v4
         with:
@@ -310,7 +315,7 @@ jobs:
 
       - name: Rescue heavy sites, keywords ${{ matrix.shard }}/4
         working-directory: ATS/workday-india-jobs
-        run: python3 workday_india_jobs.py -k "$KEYWORDS" --heavy "$HEAVY" --keyword-shard ${{ matrix.shard }}/4 --rescue shards-in --max-minutes ${{ inputs.minutes }} --cache-days 7 --dump-jobs shards/heavy-rescue-${{ matrix.shard }}.json
+        run: python3 workday_india_jobs.py -k "$KEYWORDS" --heavy "$HEAVY" --keyword-shard ${{ matrix.shard }}/4 --rescue shards-in --max-minutes ${{ inputs.minutes || '12' }} --cache-days 7 --dump-jobs shards/heavy-rescue-${{ matrix.shard }}.json
 
       - uses: actions/upload-artifact@v4
         with:
