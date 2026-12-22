@@ -7,7 +7,7 @@ on:
       keywords:
         description: "Keywords (comma separated; 'a|b' = alternative spellings of one keyword)"
         type: string
-        default: "Reliability Manager,Lead SRE,sre,site reliability,devops,devsecops,kubernetes,cloud native,terraform,platform engineer,cloud engineer,infrastructure engineer,mlops,llmops,aiops,ai platform,ai infrastructure,ai engineer,machine learning engineer,langchain,langgraph,RAG,FDE,Forward Deployed Engineer"
+        default: "SRE,Site Reliability,DevOps,DevSecOps,Platform Engineer,Kubernetes,Cloud Engineer,Infrastructure Engineer,Reliability Manager,HPC,HPC Engineer,Cluster Engineer,GPU Infrastructure,Slurm,CUDA,MLOps,LLMOps,AI Infrastructure,Machine Learning Engineer,FDE"
 
       minutes:
         description: "Time budget per runner in minutes. A runner that is still busy then stops and the rescue job scans its unfinished sites again on new runners (lower it only to test that)"
