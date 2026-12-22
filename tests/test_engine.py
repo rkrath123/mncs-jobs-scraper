@@ -1113,6 +1113,73 @@ class HttpGet(unittest.TestCase):
         self.assertIn("rate.example.com", je._domain_gate_until)
 
 
+class DirectApply(unittest.TestCase):
+    CARD = ('''<li class="list-item" ><a href="/jobs/view/{slug}/{place}/{jid}" title="{title}"><span>{title}</span></a>
+      <div class="companyLocation">{loc}</div><li id="desktop_desc">snippet</li>
+      <span class="date"><span id="posted_dt_span"></span> {posted}</span></li>''')
+
+    def cards(self, *jobs):
+        return {"jobs_html": "<ul>" + "".join(self.CARD.format(slug="s", place="p", **j) for j in jobs) + "</ul>",
+                "data": {"total_jobs": len(jobs)}}
+
+    def run_fetcher(self, results, details):
+        seen = []
+
+        def fake_json(url, headers=None, **k):
+            seen.append((url, headers))
+            return results[urllib.parse.unquote(url.split("/search/")[1].split("/")[0])[2:]]
+        with mock.patch.object(je, "http_json", fake_json), \
+                mock.patch.object(je, "http_text", lambda url, **k: details[url.rsplit("/", 1)[1]]):
+            jobs = je.fetch_directapply({"name": "Echo", "host": "echo.directapply.one"},
+                                        args(keywords=["devops", "site reliability"]))
+        return jobs, seen
+
+    def test_keeps_india_jobs_whose_page_has_the_keyword(self):
+        india = {"title": "DevOps Engineer", "loc": "Bengaluru, KA, IN", "posted": "2026-12-15", "jid": "a1"}
+        fuzzy = {"title": "Field Technician", "loc": "Pune, MH, IN", "posted": "2026-12-15", "jid": "b2"}
+        us = {"title": "DevOps Lead", "loc": "Denver, CO, US", "posted": "2026-12-15", "jid": "c3"}
+        results = {"devops": self.cards(india, us), "site reliability": self.cards(fuzzy, india)}
+        details = {"a1": "Full job description: you run kubernetes and site reliability",
+                   "b2": "Full job description: climb poles"}   # found by 'reliability' alone: not a match
+        jobs, seen = self.run_fetcher(results, details)
+        self.assertEqual([(j["title"], j["location"], sorted(j["matched"])) for j in jobs],
+                         [("DevOps Engineer", "Bengaluru, KA, IN", ["devops", "site reliability"])])
+        self.assertEqual(jobs[0]["posted"], "2026-12-15")
+        self.assertEqual(jobs[0]["url"], "https://echo.directapply.one/jobs/view/s/p/a1")
+        self.assertEqual(seen[1][0], "https://echo.directapply.one/jobs/search/q-site%20reliability/")
+        self.assertEqual(seen[0][1], {"X-Requested-With": "XMLHttpRequest"})
+
+    def test_reads_every_page_up_to_the_total(self):
+        pages = {1: self.cards(*[{"title": f"DevOps {i}", "loc": "Pune, IN", "posted": "2026-12-15", "jid": f"j{i}"}
+                                 for i in range(10)]),
+                 2: self.cards({"title": "DevOps 10", "loc": "Pune, IN", "posted": "2026-12-15", "jid": "j10"})}
+        pages[1]["data"]["total_jobs"] = 11
+        urls = []
+
+        def fake_json(url, headers=None, **k):
+            urls.append(url)
+            return pages[2 if "/page-2/" in url else 1]
+        with mock.patch.object(je, "http_json", fake_json), mock.patch.object(je, "http_text", lambda u, **k: ""):
+            jobs = je.fetch_directapply({"name": "Echo", "host": "h"}, args(keywords=["devops"]))
+        self.assertEqual(len(jobs), 11)
+        self.assertEqual(urls, ["https://h/jobs/search/q-devops/", "https://h/jobs/search/q-devops/page-2/"])
+
+
+class JibeGone(unittest.TestCase):
+    def test_a_site_that_serves_a_web_page_instead_of_json_says_so(self):
+        page = b"<html><head><title>Careers Update | Gallagher</title></head><body>unavailable</body></html>"
+        with mock.patch.object(je, "http_get", lambda *a, **k: page):
+            with self.assertRaises(RuntimeError) as cm:
+                je.fetch_jibe({"name": "Gallagher", "host": "jobs.ajg.com"}, args(keywords=["devops"]))
+        self.assertIn("does not serve its job list", str(cm.exception))
+        self.assertIn("Careers Update | Gallagher", str(cm.exception))
+        self.assertNotIn("Expecting value", str(cm.exception))
+        with mock.patch.object(je, "http_get", lambda *a, **k: b"\n\n  "):
+            with self.assertRaises(RuntimeError) as cm:
+                je.jibe_json("https://x/api/jobs")
+        self.assertIn("not JSON", str(cm.exception))
+
+
 class RateLimitedEightfold(unittest.TestCase):
     def test_one_combined_search_and_keywords_read_from_titles(self):
         calls = []

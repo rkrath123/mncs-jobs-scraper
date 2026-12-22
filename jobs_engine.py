@@ -519,6 +519,18 @@ def fetch_greenhouse(c, a):
 
 
 # --------------------------------------------------------------------------- iCIMS / Jibe
+def jibe_json(url):
+    """The /api/jobs answer of a Jibe site. A site that has left Jibe or is down for a rebuild answers with a web page
+    (or a redirect to one) instead of JSON: say so, instead of 'Expecting value: line 1 column 1'."""
+    try:
+        return http_json(url)
+    except json.JSONDecodeError as e:
+        title = re.search(r"<title[^>]*>\s*([^<]{1,80}?)\s*</title>", e.doc or "", re.I)
+        raise RuntimeError("career site does not serve its job list (the page says "
+                           f"'{title.group(1) if title else 'not JSON'}'); "
+                           "it may have moved to another platform or be down for a rebuild") from None
+
+
 def fetch_jibe(c, a):
     """Jibe career sites (Aon, Gallagher, ICE, AXA): public /api/jobs JSON search."""
     host, jobs = c["host"], {}
@@ -527,7 +539,7 @@ def fetch_jibe(c, a):
         while (page - 1) * 100 < a.max_per_term:
             q = urllib.parse.urlencode({"keywords": term, "location": a.country,
                                         "page": page, "limit": 100})
-            r = http_json(f"https://{host}/api/jobs?{q}")
+            r = jibe_json(f"https://{host}/api/jobs?{q}")
             rows = r.get("jobs", [])
             for row in rows:
                 d = row["data"]
@@ -546,6 +558,49 @@ def fetch_jibe(c, a):
             if len(rows) < 100 or page * 100 >= r.get("totalCount", 0):
                 break
             page += 1
+    return list(jobs.values())
+
+
+# --------------------------------------------------------------------------- DirectApply
+def fetch_directapply(c, a):
+    """DirectApply career sites (Echostar, formerly jobs.dish.com on Jibe): the search is the path
+    /jobs/search/q-<keyword>/page-N/, which answers JSON with the 10 results of the page as HTML when asked with
+    X-Requested-With. Its location filter takes a city, not a country, so the country is matched on every card.
+    The search matches ANY word of a keyword, so a job found for a keyword is kept only if its own page (read once
+    per job) has the keyword in the title or description."""
+    host, found = c["host"], {}   # url -> [title, location, posted, job id, {keywords that found it}]
+    for term in a.keywords:
+        page = 1
+        while (page - 1) * 10 < a.max_per_term:
+            path = f"q-{urllib.parse.quote(term, safe='')}/" + (f"page-{page}/" if page > 1 else "")
+            r = http_json(f"https://{host}/jobs/search/{path}", headers={"X-Requested-With": "XMLHttpRequest"})
+            total = (r.get("data") or {}).get("total_jobs", 0)
+            cards = r.get("jobs_html", "").split('class="list-item"')[1:]
+            for card in cards:
+                m = re.search(r'<a href="(/jobs/view/[^"]+)"[^>]*\btitle="([^"]*)"', card)
+                if not m:
+                    continue
+                loc = strip_tags(htmllib.unescape((re.search(r'class="companyLocation">(.*?)</div>', card, re.S)
+                                                   or [0, ""])[1]))
+                if not (loc_ok(loc, a, c.get("location_hints", []))
+                        or re.search(rf",\s*{a.country_code}$", loc, re.I)):
+                    continue
+                d = re.search(r"(\d{4}-\d{2}-\d{2})\s*</span>", card)
+                url = f"https://{host}{m.group(1)}"
+                f = found.setdefault(url, [htmllib.unescape(m.group(2)), loc, d.group(1) if d else None,
+                                           m.group(1).rsplit("/", 1)[1], set()])
+                f[4].add(term)
+            if not cards or page * 10 >= total:
+                break
+            page += 1
+    jobs = {}
+    for url, (title, loc, posted, jid, terms) in found.items():
+        page = http_text(url)
+        text = strip_tags(page.split("Full job description:", 1)[-1])
+        for term in sorted(terms):
+            if has_term(title + " " + text, term):
+                merge(jobs, make_job(c["name"], "directapply", title, loc, posted,
+                                     age_from_iso(posted) if posted else None, url, jid, term, text=text))
     return list(jobs.values())
 
 
@@ -1710,7 +1765,7 @@ def fetch_connectid(c, a):
 
 
 FETCHERS = {"workday": fetch_workday, "oracle": fetch_oracle, "greenhouse": fetch_greenhouse,
-            "jibe": fetch_jibe, "sf_rss": fetch_sf_rss, "eightfold": fetch_eightfold,
+            "jibe": fetch_jibe, "directapply": fetch_directapply, "sf_rss": fetch_sf_rss, "eightfold": fetch_eightfold,
             "phenom": fetch_phenom, "goldman": fetch_goldman, "radancy": fetch_radancy,
             "icims": fetch_icims, "brassring": fetch_brassring, "deshaw": fetch_deshaw,
             "smartrecruiters": fetch_smartrecruiters, "lever": fetch_lever, "ashby": fetch_ashby, "bofa": fetch_bofa,

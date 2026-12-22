@@ -20,6 +20,7 @@ URL = {
     "ashby": lambda c: f"https://jobs.ashbyhq.com/{c['board']}",
     "smartrecruiters": lambda c: f"https://jobs.smartrecruiters.com/{c['company_id']}",
     "jibe": lambda c: f"https://{c['host']}/jobs",
+    "directapply": lambda c: f"https://{c['host']}/jobs/",
     "sf_rss": lambda c: f"https://{c['host']}/search/",
     "eightfold": lambda c: f"https://{c['host']}/careers",
     "phenom": lambda c: f"https://{c['host']}/{c.get('region', 'global/en')}/search-results",
