@@ -67,6 +67,37 @@ class BlankSearch(unittest.TestCase):
         self.assertEqual(je.kw_hits("Accountant", a), [])
 
 
+class Hidden(unittest.TestCase):
+    def run_hidden(self, rows, details, exact=False):
+        def fake(url, body=None, headers=None, **kw):
+            if body is not None:
+                return {"total": len(rows), "jobPostings": rows if body["offset"] == 0 else []}
+            return {"jobPostingInfo": details[url.rsplit("/", 1)[-1]]}
+        with mock.patch.object(je, "workday_scope", lambda c, a: ("api", "https://w", {}, None, {}, 0, 9, exact)), \
+                mock.patch.object(je, "http_json", fake):
+            return A.audit_hidden({"name": "X", "host": "h", "tenant": "t", "site": "S"}, args())
+
+    @staticmethod
+    def row(title, loc, path):
+        return {"title": title, "locationsText": loc, "externalPath": "/job/" + path, "postedOn": "Posted 2 Days Ago"}
+
+    def test_codes_and_multi_location_jobs_that_are_in_india_are_found(self):
+        rows = [self.row("SRE", "PUN", "PUN/a"), self.row("Clerk", "PUN", "PUN/b"),
+                self.row("DevOps", "2 Locations", "London/c"), self.row("SRE", "2 Locations", "London/d"),
+                self.row("SRE", "Austin, TX", "Austin/e")]
+        details = {"a": {"location": "PUN", "country": {"descriptor": "India"}, "jobDescription": "x"},
+                   "c": {"location": "London", "additionalLocations": ["Bengaluru, Karnataka"], "jobDescription": ""},
+                   "d": {"location": "London", "additionalLocations": ["Paris"], "jobDescription": ""},
+                   "e": {"location": "Austin, TX", "country": {"descriptor": "United States of America"}}}
+        r = self.run_hidden(rows, details)
+        self.assertEqual(sorted(h["title"] for h in r["hidden"]), ["Clerk", "DevOps", "SRE"])  # PUN twice + job c
+        self.assertEqual(sorted(h["title"] for h in r["hidden_recent_keyword"]), ["DevOps", "SRE"])
+        self.assertEqual(r["pages_read"], 4)   # a PUN page, c, d and the Austin page: not every PUN job
+
+    def test_a_site_with_a_country_filter_is_skipped(self):
+        self.assertEqual(self.run_hidden([], {}, exact=True), {"skipped": "country filter"})
+
+
 class OracleLister(unittest.TestCase):
     def test_it_reads_the_whole_site_and_keeps_the_jobs_of_the_country(self):
         calls = []

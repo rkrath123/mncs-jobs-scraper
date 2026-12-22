@@ -8,6 +8,9 @@ It reads every job a company lists (no keyword search, no location filter), appl
   python3 tools/audit_india.py inventory [--names-file names.json] [--shard I/N] [--out audit_inventory.json]
       ("inventory": for every company, how many India jobs its configured source lists at all, how many are
        recent, how many match the keywords: tells "no India jobs" from "no matching job in the last 14 days")
+  python3 tools/audit_india.py hidden [--names-file names.json] [--shard I/N] [--out audit_hidden.json]
+      ("hidden": Workday sites without a country filter: India jobs whose location the engine's text test rejects,
+       found by reading the job page of every distinct location text and of every "N Locations" job)
   python3 tools/audit_india.py recall --kinds workday,oracle,smartrecruiters [--shard I/N] [--out audit_recall.json]
       ("recall": list ALL of a company's India jobs, match the keywords on the client side, and report the matches
        the scraper's own fetcher did not return)
@@ -225,6 +228,48 @@ def merge_inventory(x, y):
             "sample": (x["sample"] + y["sample"])[:4]}
 
 
+def audit_hidden(c, a, window=14):
+    """Workday sites searched by text (no country value): India jobs the engine's location test rejects."""
+    api, web, hdr, facet, _applied, _count, _total, exact = E.workday_scope(c, a)
+    if exact:
+        return {"skipped": "country filter"}
+    hints, rows, off, total = c.get("location_hints", []), [], 0, None
+    while off < 3000:
+        r = E.http_json(api, {"appliedFacets": {}, "limit": 20, "offset": off, "searchText": ""}, hdr)
+        page = [p for p in r.get("jobPostings", []) if "title" in p and "externalPath" in p]
+        total = r.get("total", 0) if total is None else total   # only the first page reports it
+        if not page:
+            break
+        rows += page
+        off += 20
+        if off >= total:
+            break
+    by_loc = {}
+    for p in rows:
+        loc = p.get("locationsText", "")
+        if not E.loc_ok(loc + " " + p["externalPath"], a, hints):
+            by_loc.setdefault(loc, []).append(p)
+    hidden, checked = [], 0
+    for loc, posts in by_loc.items():
+        many = re.fullmatch(r"\d+ Locations", loc)
+        for p in (posts if many else posts[:1]):   # one page tells what a location text means; "N Locations" varies
+            try:
+                d = E.http_json(f"https://{c['host']}/wday/cxs/{c['tenant']}/{c['site']}" + p["externalPath"],
+                                headers={"Origin": f"https://{c['host']}"})["jobPostingInfo"]
+            except Exception:
+                continue
+            checked += 1
+            places = " ".join([d.get("location") or ""] + list(d.get("additionalLocations") or []))
+            if "india" in ((d.get("country") or {}).get("descriptor") or "").lower() or WIDE_INDIA.search(places):
+                text = E.strip_tags(d.get("jobDescription", ""))
+                for q in (posts if not many else [p]):
+                    hidden.append({"title": q["title"], "location": loc, "places": places[:80], "url": web + q["externalPath"],
+                                   "age": E.age_from_text(q.get("postedOn", "")),
+                                   "kw": E.kw_hits(q["title"] + " " + (text if q is p else ""), a)})
+    return {"jobs": len(rows), "rejected_locations": len(by_loc), "pages_read": checked, "hidden": hidden,
+            "hidden_recent_keyword": [h for h in hidden if h["kw"] and (h["age"] is None or h["age"] <= window)]}
+
+
 def audit_locations(c, a):
     """Jobs whose location the engine rejects although it names an Indian place: [(location, title, keywords)]."""
     missed, seen = [], set()
@@ -258,7 +303,7 @@ def audit_recall(c, a):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", choices=["locations", "recall", "inventory"])
+    ap.add_argument("what", choices=["locations", "recall", "inventory", "hidden"])
     ap.add_argument("--kinds", default=None)
     ap.add_argument("--shard", default="", help="I/N: every N-th company, starting at I")
     ap.add_argument("--full-text-up-to", type=int, default=80,
@@ -270,7 +315,9 @@ def main():
     a = make_args()
     recall = args.what == "recall"
     inventory = args.what == "inventory"
-    kinds = (args.kinds or ",".join(INDIA_LISTERS if recall else E.FETCHERS if inventory else LISTERS)).split(",")
+    hidden = args.what == "hidden"
+    kinds = (args.kinds or ",".join(INDIA_LISTERS if recall else E.FETCHERS if inventory else
+                                    ["workday"] if hidden else LISTERS)).split(",")
     companies = load_companies(set(kinds))
     if args.names_file:
         wanted = set(json.loads(Path(args.names_file).read_text()))
@@ -281,12 +328,12 @@ def main():
     global FULL_TEXT_UP_TO
     FULL_TEXT_UP_TO = args.full_text_up_to
     args.out = args.out or f"audit_{args.what}.json"
-    if recall or inventory:
+    if recall or inventory or hidden:
         a.keywords = workflow_keywords()
 
     def one(c):
         try:
-            return c["name"], (audit_inventory if inventory else audit_recall if recall else audit_locations)(c, a)
+            return c["name"], (audit_inventory if inventory else audit_hidden if hidden else audit_recall if recall else audit_locations)(c, a)
         except Exception as e:
             return c["name"], {"error": str(e)[:100]}
     result = {}
@@ -295,7 +342,12 @@ def main():
             result[name] = merge_inventory(result[name], r) if inventory and name in result else r
     Path(args.out).write_text(json.dumps(result, indent=1, ensure_ascii=False))
     errors = sum(isinstance(r, dict) and "error" in r for r in result.values())
-    if inventory:
+    if hidden:
+        bad = {n: r for n, r in result.items() if r.get("hidden")}
+        print(f"{len(companies)} sites: {len(bad)} with India jobs the engine rejects "
+              f"({sum(len(r['hidden']) for r in bad.values())} jobs, "
+              f"{sum(len(r['hidden_recent_keyword']) for r in bad.values())} recent keyword jobs), {errors} errors")
+    elif inventory:
         counts = {}
         for r in result.values():
             key = r.get("status", "error")
