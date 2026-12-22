@@ -1160,6 +1160,10 @@ def fetch_bofa(c, a):
     q = urllib.parse.urlencode({"start": 0, "rows": 100, "search": "jobsByLocation",
                                 "searchstring": a.country})
     rows = http_json(f"https://{host}/services/jobssearchservlet?{q}").get("jobsList") or []
+    if not rows:   # no India jobs, or a search backend that answers nothing at all (seen in Dec 2026, even for all jobs)
+        if not http_json(f"https://{host}/services/jobssearchservlet?start=0&rows=1&search=getAllJobs").get("totalMatches"):
+            raise RuntimeError("job search answers with no jobs at all (even the unfiltered list is empty): "
+                               "the site's search backend is down")
     recent = []
     for r in rows:
         try:

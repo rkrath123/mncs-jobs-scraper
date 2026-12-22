@@ -1167,6 +1167,29 @@ class DirectApply(unittest.TestCase):
         self.assertEqual(urls, ["https://h/jobs/search/q-devops/", "https://h/jobs/search/q-devops/page-2/"])
 
 
+class BofaOutage(unittest.TestCase):
+    def run_fetcher(self, answers):
+        urls = []
+
+        def fake(url, **k):
+            urls.append(url)
+            return answers["all" if "getAllJobs" in url else "india"]
+        with mock.patch.object(je, "http_json", fake):
+            return je.fetch_bofa({"name": "Bank of America"}, args(keywords=["devops"])), urls
+
+    def test_empty_search_backend_is_an_error_not_no_jobs(self):
+        with mock.patch.object(je, "http_json", lambda url, **k: {"jobsList": [], "totalMatches": 0}):
+            with self.assertRaises(RuntimeError) as cm:
+                je.fetch_bofa({"name": "Bank of America"}, args(keywords=["devops"]))
+        self.assertIn("search backend is down", str(cm.exception))
+
+    def test_no_india_jobs_while_the_site_lists_others_is_a_normal_empty_result(self):
+        jobs, urls = self.run_fetcher({"india": {"jobsList": [], "totalMatches": 0},
+                                       "all": {"jobsList": [{}], "totalMatches": 5000}})
+        self.assertEqual(jobs, [])
+        self.assertEqual(len(urls), 2)   # the extra request is made only when the India search is empty
+
+
 class JibeGone(unittest.TestCase):
     def test_a_site_that_serves_a_web_page_instead_of_json_says_so(self):
         page = b"<html><head><title>Careers Update | Gallagher</title></head><body>unavailable</body></html>"
