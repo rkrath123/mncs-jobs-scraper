@@ -316,6 +316,8 @@ class Workday(unittest.TestCase):
         applied = []
 
         def fake(url, body=None, headers=None, **kw):
+            if body is None:   # the page of the "2 Locations" job
+                return {"jobPostingInfo": {"location": "Bangalore, IN", "additionalLocations": ["Austin, US"]}}
             if body["limit"] == 1:
                 return {"total": 90, "facets": [{"facetParameter": "locations", "values": [
                     {"descriptor": "Bangalore, IN", "id": "b1", "count": 7},
@@ -329,7 +331,34 @@ class Workday(unittest.TestCase):
             jobs = je.fetch_workday(c, args())
         # the location values can miss jobs, so the site is also searched without the filter (text match)
         self.assertEqual(applied, [{"locations": ["b1"]}, {}])
-        self.assertEqual([j["location"] for j in jobs], ["2 Locations"])
+        self.assertEqual([j["location"] for j in jobs], ["2 Locations"])   # the facet found it; the text match adds nothing
+
+    def test_text_match_reads_the_page_of_a_multi_location_job_and_keeps_it_when_one_place_is_india(self):
+        rows = [{"title": "SRE", "externalPath": "/job/London/a_1", "locationsText": "2 Locations"},
+                {"title": "SRE", "externalPath": "/job/London/b_2", "locationsText": "3 Locations"},
+                {"title": "SRE", "externalPath": "/job/Paris/c_3", "locationsText": "Paris"}]
+        pages = {"a_1": {"location": "London", "additionalLocations": ["Bengaluru, Karnataka"]},
+                 "b_2": {"location": "London", "additionalLocations": ["Paris"], "country": {"descriptor": "France"}}}
+        fetched = []
+
+        def fake(url, body=None, headers=None, **kw):
+            if body is None:
+                fetched.append(url.rsplit("/", 1)[-1])
+                return {"jobPostingInfo": pages[url.rsplit("/", 1)[-1]]}
+            if body["limit"] == 1:
+                return {"facets": []}
+            return {"total": 3, "jobPostings": rows}
+        c = {"name": "Acme", "host": "h.wd1.myworkdayjobs.com", "tenant": "t", "site": "S"}
+        with mock.patch.object(je, "http_json", fake):
+            jobs = je.fetch_workday(c, args(keywords=["sre", "devops"]))   # two keywords: one page read per job
+        self.assertEqual([(j["url"].rsplit("/", 1)[-1], j["location"]) for j in jobs], [("a_1", "London; Bengaluru, Karnataka")])
+        self.assertEqual(sorted(fetched), ["a_1", "b_2"])
+
+    def test_codes_and_states_name_india(self):
+        for text in ("IND HYDB 18-23 OB3", "IND-Gujarat-Surat", "Murthal, Haryana", "Faridabad"):
+            self.assertTrue(je.loc_ok(text, args()), text)
+        for text in ("Indianapolis, IN", "Indiana", "Delhi", "Industrial Park"):
+            self.assertEqual(je.loc_ok(text, args()), text == "Delhi", text)
 
     def test_workday_location_values_do_not_hide_jobs_located_elsewhere(self):
         # Veralto: "IND - Remote" names no Indian city (its URL does); Sandoz: "Telangana (Sandoz)" is only known from location_hints

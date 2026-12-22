@@ -5,7 +5,16 @@
    "host": "maersk.wd3.myworkdayjobs.com",
    "tenant": "maersk",
    "site": "Maersk_Careers",
-   "name": "Maersk"
+   "name": "Maersk",
+   "location_hints": [
+    "Airoli",
+    "Farukh Nagar",
+    "Jhajjar",
+    "Mehsana",
+    "Sikandrabad",
+    "Sonipat",
+    "Thane"
+   ]
   },
   {
    "host": "hellmann.wd103.myworkdayjobs.com",

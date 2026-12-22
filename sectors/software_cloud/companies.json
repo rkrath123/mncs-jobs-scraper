@@ -226,7 +226,11 @@
    "name": "Avalara",
    "host": "avalara.wd1.myworkdayjobs.com",
    "tenant": "avalara",
-   "site": "avalara_careers"
+   "site": "avalara_careers",
+   "location_hints": [
+    "PUN",
+    "REMOTEINDKA"
+   ]
   },
   {
    "name": "HP",

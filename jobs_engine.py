@@ -239,7 +239,11 @@ INDIA_CITIES = ["Bengaluru", "Bangalore", "Bangaluru", "Hyderabad", "Pune", "Che
                 "Gurugram", "Noida", "Delhi", "Kolkata", "Ahmedabad", "Kochi", "Trivandrum",
                 "Thiruvananthapuram", "Coimbatore", "Jaipur", "Indore", "Mohali", "Chandigarh",
                 "Vadodara", "Nagpur", "Bhubaneswar", "IND-"]
-COUNTRY_HINTS = {"india": INDIA_CITIES}
+# States and the country code some tenants write instead of the country ("IND HYDB 18-23", "Murthal, Haryana")
+INDIA_STATES = ["IND", "Karnataka", "Maharashtra", "Telangana", "Tamil Nadu", "Haryana", "Gujarat", "Uttar Pradesh",
+                "Kerala", "Rajasthan", "West Bengal", "Andhra Pradesh", "Madhya Pradesh", "Odisha", "Uttarakhand",
+                "Jharkhand", "Chhattisgarh", "Faridabad"]
+COUNTRY_HINTS = {"india": INDIA_CITIES + INDIA_STATES}
 
 
 def loc_ok(text, a, extra=()):
@@ -373,6 +377,17 @@ def workday_fingerprint(c, a):
     return f"{count}|{r.get('total')}|" + ",".join(p.get("externalPath", "") for p in r.get("jobPostings", []))
 
 
+MULTI_LOCATIONS_RE = re.compile(r"\d+ Locations", re.I)
+
+
+def workday_places(c, path):
+    """Every place of a Workday job: its location and the additional ones (a list shows only "3 Locations")."""
+    info = http_json(f"https://{c['host']}/wday/cxs/{c['tenant']}/{c['site']}" + path,
+                     headers={"Origin": f"https://{c['host']}"}).get("jobPostingInfo", {})
+    places = [info.get("location") or ""] + list(info.get("additionalLocations") or [])
+    return "; ".join(x for x in places if x), ((info.get("country") or {}).get("descriptor") or "")
+
+
 def fetch_workday(c, a):
     host, tenant, site = c["host"], c["tenant"], c["site"]
     api, web, hdr, facet, applied, count, global_total, exact = workday_scope(c, a)
@@ -381,7 +396,7 @@ def fetch_workday(c, a):
     if count == 0 or global_total == 0:
         log.debug("%s: '%s' location facet reports 0 jobs", c["name"], a.country)
         return []
-    jobs = {}
+    jobs, places = {}, {}
 
     def search(filters, text_match):
         for term in a.keywords:
@@ -397,7 +412,14 @@ def fetch_workday(c, a):
                         continue
                     loc = p.get("locationsText", "")
                     if text_match and not loc_ok(loc + " " + p["externalPath"], a, c.get("location_hints", [])):
-                        continue
+                        if not MULTI_LOCATIONS_RE.fullmatch(loc):
+                            continue
+                        if p["externalPath"] not in places:   # "3 Locations": India may be one of the others
+                            places[p["externalPath"]] = workday_places(c, p["externalPath"])
+                        text, country = places[p["externalPath"]]
+                        if not (loc_ok(text, a, c.get("location_hints", [])) or country.lower() == a.country.lower()):
+                            continue
+                        loc = text
                     posted = p.get("postedOn", "")
                     merge(jobs, make_job(c["name"], "workday", p["title"], loc,
                                          posted.replace("Posted ", ""), age_from_text(posted),

@@ -142,7 +142,10 @@
    "name": "Altera",
    "host": "altera.wd1.myworkdayjobs.com",
    "tenant": "altera",
-   "site": "altera"
+   "site": "altera",
+   "location_hints": [
+    "Madhapur"
+   ]
   },
   {
    "name": "BlackBerry QNX",
