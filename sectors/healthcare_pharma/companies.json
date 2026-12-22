@@ -433,5 +433,11 @@
    "host": "careers.unitedhealthgroup.com",
    "path": "search-jobs"
   }
+ ],
+ "pinpoint": [
+  {
+   "name": "Align Technology",
+   "host": "jobs.aligntech.com"
+  }
  ]
 }

@@ -640,6 +640,26 @@ def fetch_wp_ajax(c, a):
     return list(jobs.values())
 
 
+def fetch_pinpoint(c, a):
+    """Pinpoint career sites (Align Technology): /postings.json lists every open job, with its full description
+    and a location named "<region>-<country>-<city>"; there is no posting date. List them once, keep the
+    country's jobs and match the keywords here."""
+    host, jobs = c["host"], {}
+    for p in http_json(f"https://{host}/postings.json").get("data", []):
+        loc = p.get("location") or {}
+        country = re.match(r"[^-]+-([^-]+)-", loc.get("name") or "")   # "APAC-India-New Delhi" -> India
+        where = ", ".join(x for x in (loc.get("city") if loc.get("city") != "Remote" else "",
+                                      country.group(1) if country else loc.get("name")) if x)
+        if not loc_ok(where, a, c.get("location_hints", [])):
+            continue
+        text = strip_tags(" ".join(p.get(k) or "" for k in ("description", "key_responsibilities",
+                                                            "skills_knowledge_expertise")))
+        for term in kw_hits((p.get("title") or "") + " " + text, a):
+            merge(jobs, make_job(c["name"], "pinpoint", p.get("title"), where, None, None, p["url"],
+                                 (p.get("job") or {}).get("requisition_id") or p["id"], term, text=text))
+    return list(jobs.values())
+
+
 def fetch_algolia33(c, a):
     """MSCI: a "thirty_three" career site. Its job-search page carries the Algolia app id, search-only key and
     index of its own search box (window.AG_ID / AG_KEY / AG_INDEX); the index holds every open job, with its
@@ -1838,7 +1858,7 @@ def fetch_connectid(c, a):
 
 
 FETCHERS = {"workday": fetch_workday, "oracle": fetch_oracle, "greenhouse": fetch_greenhouse,
-            "jibe": fetch_jibe, "directapply": fetch_directapply, "wp_ajax": fetch_wp_ajax, "algolia33": fetch_algolia33, "sf_rss": fetch_sf_rss, "eightfold": fetch_eightfold,
+            "jibe": fetch_jibe, "directapply": fetch_directapply, "wp_ajax": fetch_wp_ajax, "algolia33": fetch_algolia33, "pinpoint": fetch_pinpoint, "sf_rss": fetch_sf_rss, "eightfold": fetch_eightfold,
             "phenom": fetch_phenom, "goldman": fetch_goldman, "radancy": fetch_radancy,
             "icims": fetch_icims, "brassring": fetch_brassring, "deshaw": fetch_deshaw,
             "smartrecruiters": fetch_smartrecruiters, "lever": fetch_lever, "ashby": fetch_ashby, "bofa": fetch_bofa,

@@ -22,6 +22,7 @@ URL = {
     "jibe": lambda c: f"https://{c['host']}/jobs",
     "directapply": lambda c: f"https://{c['host']}/jobs/",
     "wp_ajax": lambda c: c["site"],
+    "pinpoint": lambda c: f"https://{c['host']}/",
     "algolia33": lambda c: c["site"] + c.get("page", "/job-search"),
     "sf_rss": lambda c: f"https://{c['host']}/search/",
     "eightfold": lambda c: f"https://{c['host']}/careers",

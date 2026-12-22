@@ -1260,6 +1260,29 @@ class Algolia33(unittest.TestCase):
                 je.fetch_algolia33({"name": "MSCI", "site": "https://c.example.com"}, args(keywords=["devops"]))
 
 
+class Pinpoint(unittest.TestCase):
+    def post(self, title, name, city, text="", **k):
+        return {"id": title, "title": title, "url": f"https://j.example.com/en/postings/{title}",
+                "description": text, "key_responsibilities": "", "skills_knowledge_expertise": "",
+                "job": {"requisition_id": "R-" + title}, "location": {"name": name, "city": city, "province": None}, **k}
+
+    def run_fetcher(self, posts, keywords=("devops",)):
+        with mock.patch.object(je, "http_json", lambda url, *x, **k: {"data": posts}):
+            return je.fetch_pinpoint({"name": "Align", "host": "j.example.com"}, args(keywords=list(keywords)))
+
+    def test_keeps_india_jobs_with_the_keyword_and_not_indiana(self):
+        jobs = self.run_fetcher([
+            self.post("a", "APAC-India-Mumbai", "Mumbai", "<p>You run devops</p>"),
+            self.post("b", "US-Indiana-Field based", "Remote", "devops"),
+            self.post("c", "APAC-Japan-Tokyo", "Tokyo", "devops"),
+            self.post("d", "APAC-India-Field based", "Remote", "accounting only"),
+            self.post("e", "APAC-India-Field based", "Remote", "devops")])
+        self.assertEqual([(j["title"], j["location"], j["job_id"]) for j in jobs],
+                         [("a", "Mumbai, India", "R-a"), ("e", "India", "R-e")])
+        self.assertEqual(jobs[0]["url"], "https://j.example.com/en/postings/a")
+        self.assertFalse(jobs[0]["posted"])
+
+
 class JibeGone(unittest.TestCase):
     def test_a_site_that_serves_a_web_page_instead_of_json_says_so(self):
         page = b"<html><head><title>Careers Update | Gallagher</title></head><body>unavailable</body></html>"
