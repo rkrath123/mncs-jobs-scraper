@@ -145,6 +145,18 @@ def india_smartrecruiters(c, a):
             break
 
 
+_kw_hits = E.kw_hits
+
+
+def _kw_hits_blank(text, a):
+    """The engine's client-side keyword filter (D. E. Shaw, Apple, Meta, Lever, ...) matches every job when the
+    keyword list is the single blank term the inventory searches with."""
+    return [""] if list(a.keywords) == [""] else _kw_hits(text, a)
+
+
+E.kw_hits = _kw_hits_blank
+
+
 def india_by_blank_search(c, a):
     """Platforms whose fetcher passes the keyword to the site's search (Eightfold, Phenom, Jibe): the same fetcher
     with an empty keyword lists every India job, through the same location test."""

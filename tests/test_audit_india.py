@@ -57,6 +57,16 @@ class Recall(unittest.TestCase):
         self.assertEqual(r["missed"], [])
 
 
+class BlankSearch(unittest.TestCase):
+    def test_a_blank_keyword_matches_every_job_on_a_client_side_filter_only(self):
+        a = args()
+        a.keywords = [""]
+        self.assertEqual(je.kw_hits("any title at all", a), [""])
+        a.keywords = ["devops"]
+        self.assertEqual(je.kw_hits("Senior DevOps Engineer", a), ["devops"])
+        self.assertEqual(je.kw_hits("Accountant", a), [])
+
+
 class OracleLister(unittest.TestCase):
     def test_it_reads_the_whole_site_and_keeps_the_jobs_of_the_country(self):
         calls = []
