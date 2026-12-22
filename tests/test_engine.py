@@ -329,9 +329,8 @@ class Workday(unittest.TestCase):
         c = {"name": "Acme", "host": "h.wd1.myworkdayjobs.com", "tenant": "t", "site": "S"}
         with mock.patch.object(je, "http_json", fake):
             jobs = je.fetch_workday(c, args())
-        # the location values can miss jobs, so the site is also searched without the filter (text match)
-        self.assertEqual(applied, [{"locations": ["b1"]}, {}])
-        self.assertEqual([j["location"] for j in jobs], ["2 Locations"])   # the facet found it; the text match adds nothing
+        self.assertEqual(applied, [{"locations": ["b1"]}])   # the filter found the job: no text match as well
+        self.assertEqual([j["location"] for j in jobs], ["2 Locations"])
 
     def test_text_match_reads_the_page_of_a_multi_location_job_and_keeps_it_when_one_place_is_india(self):
         rows = [{"title": "SRE", "externalPath": "/job/London/a_1", "locationsText": "2 Locations"},
@@ -360,29 +359,39 @@ class Workday(unittest.TestCase):
         for text in ("Indianapolis, IN", "Indiana", "Delhi", "Industrial Park"):
             self.assertEqual(je.loc_ok(text, args()), text == "Delhi", text)
 
-    def test_workday_location_values_do_not_hide_jobs_located_elsewhere(self):
-        # Veralto: "IND - Remote" names no Indian city (its URL does); Sandoz: "Telangana (Sandoz)" is only known from location_hints
-        postings = [{"title": "ML Engineer", "externalPath": "/job/Bangalore-Karnataka-India/ML_R1", "locationsText": "IND - Remote"},
-                    {"title": "SRE", "externalPath": "/job/Telangana-Sandoz/SRE_R2", "locationsText": "Telangana (Sandoz)"},
-                    {"title": "SRE", "externalPath": "/job/Denver/SRE_R3", "locationsText": "Denver, US"}]
+    def test_location_values_name_codes_and_states_and_use_the_hints(self):
+        # Veralto "IND - Remote", Sandoz "Telangana (Sandoz)", Baker Hughes "IN-KAKINADA-VAKALAPUDI" (a location_hint)
+        groups = [{"facetParameter": "locations", "values": [
+            {"descriptor": "IND - Remote", "id": "r1", "count": 3}, {"descriptor": "Telangana (Sandoz)", "id": "t1", "count": 2},
+            {"descriptor": "IN-KAKINADA-VAKALAPUDI", "id": "k1", "count": 1}, {"descriptor": "Denver, US", "id": "d1", "count": 9}]}]
+        self.assertEqual(je.find_location_facets(groups, args()), ("locations", ["r1", "t1"], 5))
+        self.assertEqual(je.find_location_facets(groups, args(), ["Kakinada"]), ("locations", ["r1", "t1", "k1"], 6))
+
+    def test_a_top_level_location_group_is_preferred_to_a_nested_one(self):
+        nested = {"descriptor": "Country", "facetParameter": "locationHierarchy1", "values": [
+            {"descriptor": "Mumbai", "id": "n1", "count": 50}]}
+        groups = [{"facetParameter": "locationMainGroup", "values": [nested]},
+                  {"facetParameter": "locationHierarchy", "values": [{"descriptor": "Mumbai", "id": "t1", "count": 9}]}]
+        self.assertEqual(je.find_location_facets(groups, args()), ("locationHierarchy", ["t1"], 9))
+        self.assertEqual(je.find_location_facets(groups[:1], args()), ("locationHierarchy1", ["n1"], 50))
+
+    def test_a_location_filter_that_selects_nothing_falls_back_to_a_text_match(self):
+        postings = [{"title": "SRE", "externalPath": "/job/Pune/SRE_1", "locationsText": "Pune"},
+                    {"title": "SRE", "externalPath": "/job/Denver/SRE_2", "locationsText": "Denver, US"}]
+        calls = []
 
         def fake(url, body=None, headers=None, **kw):
             if body["limit"] == 1:
                 return {"total": 90, "facets": [{"facetParameter": "locations", "values": [
-                    {"descriptor": "Mumbai", "id": "m1", "count": 2}, {"descriptor": "Denver", "id": "d1", "count": 9}]}]}
-            if body["appliedFacets"]:   # the Mumbai filter finds none of them
-                return {"total": 0, "jobPostings": []}
-            return {"total": 3, "jobPostings": postings}
-
-        c = {"name": "Acme", "host": "h.wd1.myworkdayjobs.com", "tenant": "t", "site": "S",
-             "location_hints": ["Telangana"]}
+                    {"descriptor": "Mumbai", "id": "m1", "count": 2}]}]}
+            calls.append(body["appliedFacets"])
+            return {"total": 0, "jobPostings": []} if body["appliedFacets"] else {"total": 2, "jobPostings": postings}
+        c = {"name": "Acme", "host": "h.wd1.myworkdayjobs.com", "tenant": "t", "site": "S"}
         with mock.patch.object(je, "http_json", fake):
-            jobs = je.fetch_workday(c, args())
-            scope = je.workday_scope(c, args())
-        self.assertEqual(sorted(j["title"] for j in jobs), ["ML Engineer", "SRE"])
-        self.assertFalse(scope[-1])   # location values only, not a country value
-        with mock.patch.object(je, "http_json", fake):
-            self.assertIsNone(REAL_FINGERPRINT(c, args()))   # such a site is always searched in full
+            jobs = je.fetch_workday(c, args(keywords=["sre"]))
+            self.assertIsNotNone(REAL_FINGERPRINT(c, args()))   # a location filter is read like a country one
+        self.assertEqual([j["location"] for j in jobs], ["Pune"])
+        self.assertEqual(calls[:2], [{"locations": ["m1"]}, {}])
 
     def test_fetch_workday_skips_when_facet_count_is_zero(self):
         calls = []
