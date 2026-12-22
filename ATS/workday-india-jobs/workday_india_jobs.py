@@ -1202,8 +1202,8 @@ def main() -> None:
     ap.add_argument("--retry-wait", type=int, default=60, help="seconds to wait before a retry pass (default 60)")
     ap.add_argument("--no-details", action="store_true",
                     help="skip the per-job detail request (location may stay as '2 Locations', no description)")
-    ap.add_argument("-d", "--days", type=int, default=14,
-                    help="only jobs posted in the last N days (default 14, 0 = no limit)")
+    ap.add_argument("-d", "--days", type=int, default=15,
+                    help="only jobs posted in the last N days (default 15, 0 = no limit)")
     ap.add_argument("--open", action="store_true", help="open the HTML page in the browser when done")
     ap.add_argument("--from-json", metavar="FILE",
                     help="skip scraping: rebuild the HTML page from an earlier workday_india_jobs_*.json")

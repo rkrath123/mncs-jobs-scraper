@@ -14,7 +14,7 @@ pip install httpx
 
 ```bash
 cd workday-india-jobs
-python3 workday_india_jobs.py                       # default keywords, last 14 days
+python3 workday_india_jobs.py                       # default keywords, last 15 days
 ```
 
 A full run takes about 20 minutes. Progress is printed every 100 sites. When it finishes, open the
@@ -40,7 +40,7 @@ Default keywords: `sre|site reliability,devops|dev ops|devsecops,kubernetes|k8s`
 |---|---|---|
 | `-k, --keywords` | see above | keywords to search |
 | `-m, --match` | `description` | `title`: keyword must be in the job title. `description`: title **or** job description. `any`: everything Workday's own search returns (noisy) |
-| `-d, --days` | `14` | only jobs posted in the last N days (`0` = no limit) |
+| `-d, --days` | `15` | only jobs posted in the last N days (`0` = no limit) |
 | `-o, --out` | `output` | output folder |
 | `--company` | all | only sites whose name/tenant contains one of these words (comma separated), good for a quick test |
 | `--max-sites N` | all | only the first N sites (testing) |
@@ -118,7 +118,7 @@ For every site the script sends one request with no search text and reads the si
 location value naming India or an Indian city (Bangalore, Bengaluru, Hyderabad, Pune, Gurgaon,
 Gurugram, Noida, Chennai, Mumbai and more), else any value containing the word India (for example a
 hiring entity "... India Private Limited"). Sites with no India jobs stop there. For the others each
-keyword is searched with that filter, results are checked against the keywords and the 14-day window,
+keyword is searched with that filter, results are checked against the keywords and the 15-day window,
 and the posting detail is fetched for the matches (full location list, exact date, description).
 
 `IN` alone is **not** treated as India, because it is the code for Indiana ("IN - Indianapolis").
