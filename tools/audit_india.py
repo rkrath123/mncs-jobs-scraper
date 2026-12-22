@@ -5,6 +5,9 @@ It reads every job a company lists (no keyword search, no location filter), appl
 "looks like India" than the scraper uses, and reports the jobs the scraper's own location test rejects.
 
   python3 tools/audit_india.py locations [--kinds greenhouse,lever,ashby] [--out audit_locations.json]
+  python3 tools/audit_india.py inventory [--names-file names.json] [--shard I/N] [--out audit_inventory.json]
+      ("inventory": for every company, how many India jobs its configured source lists at all, how many are
+       recent, how many match the keywords: tells "no India jobs" from "no matching job in the last 14 days")
   python3 tools/audit_india.py recall --kinds workday,oracle,smartrecruiters [--shard I/N] [--out audit_recall.json]
       ("recall": list ALL of a company's India jobs, match the keywords on the client side, and report the matches
        the scraper's own fetcher did not return)
@@ -49,14 +52,16 @@ def make_args():
 def list_greenhouse(c):
     for j in E.http_json(f"https://boards-api.greenhouse.io/v1/boards/{c['board']}/jobs?content=true").get("jobs", []):
         yield {"title": j["title"], "location": (j.get("location") or {}).get("name", ""),
-               "text": E.strip_tags(E.htmllib.unescape(j.get("content") or "")), "country": ""}
+               "text": E.strip_tags(E.htmllib.unescape(j.get("content") or "")), "country": "",
+               "age": E.age_from_iso(j.get("first_published") or j.get("updated_at") or "")}
 
 
 def list_lever(c):
     for p in E.http_json(f"https://api.lever.co/v0/postings/{c['company_id']}?mode=json"):
         cat = p.get("categories") or {}
         yield {"title": p["text"], "location": "; ".join(cat.get("allLocations") or [cat.get("location") or ""]),
-               "text": p.get("descriptionPlain", ""), "country": ""}
+               "text": p.get("descriptionPlain", ""), "country": "",
+               "age": (E.date.today() - E.date.fromtimestamp(p["createdAt"] / 1000)).days if p.get("createdAt") else None}
 
 
 def list_ashby(c):
@@ -67,7 +72,8 @@ def list_ashby(c):
                                               for x in p.get("secondaryLocations") or []]
         yield {"title": p["title"], "location": "; ".join(x for x in places if x),
                "text": p.get("descriptionPlain") or "",
-               "country": ((p.get("address") or {}).get("postalAddress") or {}).get("addressCountry") or ""}
+               "country": ((p.get("address") or {}).get("postalAddress") or {}).get("addressCountry") or "",
+               "age": E.age_from_iso(p.get("publishedAt") or "")}
 
 
 LISTERS = {"greenhouse": list_greenhouse, "lever": list_lever, "ashby": list_ashby}
@@ -168,6 +174,31 @@ def load_companies(kinds):
     return out
 
 
+def india_jobs_of(c, a):
+    """Every India job the company's configured source lists: [{"title", "location", "text", "age"}]."""
+    kind = c["kind"]
+    if kind in LISTERS:   # a whole-board listing: keep what looks like India
+        return [j for j in LISTERS[kind](c)
+                if E.loc_ok(j["location"], a) or WIDE_INDIA.search(j["location"])
+                or (j["country"] or "").lower() == a.country.lower()]
+    lister = INDIA_LISTERS.get(kind) or india_by_blank_search
+    if kind == "workday" and not E.workday_scope(c, a)[-1]:   # no country value: the fetcher also reads the whole site
+        lister = india_by_blank_search
+    return list(lister(c, a))
+
+
+def audit_inventory(c, a, window=14):
+    """Counts of a company's India jobs: all, recent (age unknown counts as recent) and matching the keywords."""
+    jobs = india_jobs_of(c, a)
+    recent = [j for j in jobs if j.get("age") is None or j["age"] <= window]
+    hits = [j for j in recent if E.kw_hits(j["title"] + " " + j["text"], a)]
+    ages = [j["age"] for j in jobs if j.get("age") is not None]
+    status = ("keyword_jobs_in_window" if hits else "india_jobs_none_match_keywords" if recent
+              else "india_jobs_all_older_than_window" if jobs else "no_india_jobs_listed")
+    return {"status": status, "india_jobs": len(jobs), "recent": len(recent), "keyword_jobs": len(hits),
+            "newest_age": min(ages) if ages else None, "sample": [j["title"] for j in jobs[:4]]}
+
+
 def audit_locations(c, a):
     """Jobs whose location the engine rejects although it names an Indian place: [(location, title, keywords)]."""
     missed, seen = [], set()
@@ -201,7 +232,7 @@ def audit_recall(c, a):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", choices=["locations", "recall"])
+    ap.add_argument("what", choices=["locations", "recall", "inventory"])
     ap.add_argument("--kinds", default=None)
     ap.add_argument("--shard", default="", help="I/N: every N-th company, starting at I")
     ap.add_argument("--full-text-up-to", type=int, default=80,
@@ -212,7 +243,8 @@ def main():
     args = ap.parse_args()
     a = make_args()
     recall = args.what == "recall"
-    kinds = (args.kinds or ",".join(INDIA_LISTERS if recall else LISTERS)).split(",")
+    inventory = args.what == "inventory"
+    kinds = (args.kinds or ",".join(INDIA_LISTERS if recall else E.FETCHERS if inventory else LISTERS)).split(",")
     companies = load_companies(set(kinds))
     if args.names_file:
         wanted = set(json.loads(Path(args.names_file).read_text()))
@@ -223,12 +255,12 @@ def main():
     global FULL_TEXT_UP_TO
     FULL_TEXT_UP_TO = args.full_text_up_to
     args.out = args.out or f"audit_{args.what}.json"
-    if recall:
+    if recall or inventory:
         a.keywords = workflow_keywords()
 
     def one(c):
         try:
-            return c["name"], (audit_recall if recall else audit_locations)(c, a)
+            return c["name"], (audit_inventory if inventory else audit_recall if recall else audit_locations)(c, a)
         except Exception as e:
             return c["name"], {"error": str(e)[:100]}
     result = {}
@@ -237,7 +269,13 @@ def main():
             result[name] = r
     Path(args.out).write_text(json.dumps(result, indent=1, ensure_ascii=False))
     errors = sum(isinstance(r, dict) and "error" in r for r in result.values())
-    if recall:
+    if inventory:
+        counts = {}
+        for r in result.values():
+            key = r.get("status", "error")
+            counts[key] = counts.get(key, 0) + 1
+        print(f"{len(companies)} companies: {counts}")
+    elif recall:
         bad = {n: r for n, r in result.items() if "missed" in r and r["missed"]}
         print(f"{len(companies)} companies audited, {len(bad)} with keyword jobs the scraper missed "
               f"({sum(len(r['missed']) for r in bad.values())} jobs), {errors} errors")

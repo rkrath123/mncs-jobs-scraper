@@ -57,5 +57,47 @@ class Recall(unittest.TestCase):
         self.assertEqual(r["missed"], [])
 
 
+class Inventory(unittest.TestCase):
+    @staticmethod
+    def job(title, age, text=""):
+        return {"title": title, "location": "Pune", "text": text, "age": age}
+
+    def run_inventory(self, listed, kind="workday"):
+        with mock.patch.dict(A.INDIA_LISTERS, {kind: lambda c, a: iter(listed)}), \
+                mock.patch.object(je, "workday_scope", lambda c, a: (None,) * 7 + (True,)):
+            return A.audit_inventory({"name": "X", "kind": kind}, args())
+
+    def test_status_tells_no_india_jobs_from_no_matching_job(self):
+        r = self.run_inventory([self.job("DevOps Engineer", 3), self.job("Cook", 2)])
+        self.assertEqual((r["status"], r["india_jobs"], r["recent"], r["keyword_jobs"]), ("keyword_jobs_in_window", 2, 2, 1))
+        r = self.run_inventory([self.job("Cook", 2), self.job("DevOps Engineer", 40)])
+        self.assertEqual((r["status"], r["recent"], r["keyword_jobs"], r["newest_age"]), ("india_jobs_none_match_keywords", 1, 0, 2))
+        r = self.run_inventory([self.job("DevOps Engineer", 40), self.job("SRE", 90)])
+        self.assertEqual((r["status"], r["recent"]), ("india_jobs_all_older_than_window", 0))
+        self.assertEqual(self.run_inventory([])["status"], "no_india_jobs_listed")
+
+    def test_an_undated_job_counts_as_recent(self):
+        self.assertEqual(self.run_inventory([self.job("SRE", None)])["status"], "keyword_jobs_in_window")
+
+    def test_a_whole_board_is_filtered_to_india(self):
+        rows = [{"title": "SRE", "location": "Bengaluru", "text": "", "country": "", "age": 2},
+                {"title": "SRE", "location": "Mysuru", "text": "", "country": "", "age": 50},
+                {"title": "SRE", "location": "Austin", "text": "", "country": "", "age": 1},
+                {"title": "SRE", "location": "Remote", "text": "", "country": "India", "age": None}]
+        with mock.patch.dict(A.LISTERS, {"greenhouse": lambda c: iter(rows)}):
+            r = A.audit_inventory({"name": "X", "kind": "greenhouse"}, args())
+        self.assertEqual((r["india_jobs"], r["recent"]), (3, 2))   # the 50-day-old job is outside the window
+
+    def test_a_platform_without_its_own_lister_is_listed_with_a_blank_search(self):
+        seen = []
+
+        def fetcher(c, a):
+            seen.append(a.keywords)
+            return [{"url": "u", "title": "SRE", "location": "Pune", "text": "", "age_days": 1}]
+        with mock.patch.dict(je.FETCHERS, {"sf_rss": fetcher}):
+            r = A.audit_inventory({"name": "X", "kind": "sf_rss"}, args())
+        self.assertEqual((seen, r["india_jobs"]), ([[""]], 1))
+
+
 if __name__ == "__main__":
     unittest.main()
