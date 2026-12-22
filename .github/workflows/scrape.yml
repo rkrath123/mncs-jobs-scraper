@@ -2,8 +2,8 @@ name: scrape_all_sector
 
 on:
   schedule:
-    # every hour at minute 7 (cron is UTC); scheduled runs always use the default branch (Release)
-    - cron: "7 * * * *"
+    # every 3 hours at minute 7 (00:07, 03:07, ... 21:07 UTC); scheduled runs always use the default branch (Release)
+    - cron: "7 */3 * * *"
   workflow_dispatch:
     inputs:
       keywords:
