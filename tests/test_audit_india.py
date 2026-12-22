@@ -57,6 +57,25 @@ class Recall(unittest.TestCase):
         self.assertEqual(r["missed"], [])
 
 
+class OracleLister(unittest.TestCase):
+    def test_it_reads_the_whole_site_and_keeps_the_jobs_of_the_country(self):
+        calls = []
+        pages = {0: [{"Id": "1", "Title": "Auditor", "PrimaryLocation": "Pune, India", "PrimaryLocationCountry": "IN",
+                      "PostedDate": "2026-12-20"},
+                     {"Id": "2", "Title": "Clerk", "PrimaryLocation": "Austin, US", "PrimaryLocationCountry": "US"}],
+                 25: [{"Id": "3", "Title": "SRE", "PrimaryLocation": "London, UK", "PrimaryLocationCountry": "GB",
+                       "secondaryLocations": [{"Name": "Bengaluru, India"}], "PostedDate": "2026-12-01"}]}
+
+        def fake(url, *a, **k):
+            offset = int(je.re.search(r"offset%3D(\d+)", url).group(1))
+            calls.append((offset, "keyword" in url))
+            return {"items": [{"TotalJobsCount": 26, "requisitionList": pages[offset]}]}
+        with mock.patch.object(je, "http_json", fake):
+            rows = list(A.india_oracle({"host": "h", "site": "CX_1"}, args()))
+        self.assertEqual([r["title"] for r in rows], ["Auditor", "SRE"])
+        self.assertEqual(calls, [(0, False), (25, False)])   # no keyword: a keyword search does not match locations
+
+
 class Inventory(unittest.TestCase):
     @staticmethod
     def job(title, age, text=""):
@@ -75,6 +94,15 @@ class Inventory(unittest.TestCase):
         r = self.run_inventory([self.job("DevOps Engineer", 40), self.job("SRE", 90)])
         self.assertEqual((r["status"], r["recent"]), ("india_jobs_all_older_than_window", 0))
         self.assertEqual(self.run_inventory([])["status"], "no_india_jobs_listed")
+
+    def test_the_sites_of_one_company_are_added_up(self):
+        one = {"status": "no_india_jobs_listed", "india_jobs": 0, "recent": 0, "keyword_jobs": 0, "newest_age": None, "sample": []}
+        two = {"status": "india_jobs_none_match_keywords", "india_jobs": 31, "recent": 3, "keyword_jobs": 0,
+               "newest_age": 1, "sample": ["Auditor"]}
+        m = A.merge_inventory(one, two)
+        self.assertEqual((m["status"], m["india_jobs"], m["recent"], m["newest_age"]),
+                         ("india_jobs_none_match_keywords", 31, 3, 1))
+        self.assertEqual(A.merge_inventory(two, {"error": "boom"})["india_jobs"], 31)   # an unread site keeps the rest
 
     def test_an_undated_job_counts_as_recent(self):
         self.assertEqual(self.run_inventory([self.job("SRE", None)])["status"], "keyword_jobs_in_window")

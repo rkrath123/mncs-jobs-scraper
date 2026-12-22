@@ -109,26 +109,24 @@ def india_workday(c, a, full_text_up_to=None):
 
 
 def india_oracle(c, a):
-    """Oracle HCM has no keyword-free country filter we can rely on: search every Indian place name instead."""
-    seen = {}
-    for place in ["India"] + E.SF_RSS_CITIES:
-        offset = 0
-        while offset < 2000:
-            finder = (f'findReqs;siteNumber={c["site"]},keyword="{place}",limit=25,offset={offset},'
-                      f'sortBy=POSTING_DATES_DESC')
-            url = (f"https://{c['host']}/hcmRestApi/resources/latest/recruitingCEJobRequisitions"
-                   f"?onlyData=true&expand=requisitionList.secondaryLocations&finder={E.urllib.parse.quote(finder)}")
-            item = (E.http_json(url).get("items") or [{}])[0]
-            reqs = item.get("requisitionList", [])
-            for r in reqs:
-                if r.get("PrimaryLocationCountry") == a.country_code:
-                    seen[r["Id"]] = {"url": f"https://{c['host']}/hcmUI/CandidateExperience/en/sites/{c['site']}/job/{r['Id']}",
-                                     "title": r["Title"], "location": r.get("PrimaryLocation", ""),
-                                     "text": r.get("ShortDescriptionStr") or "", "age": E.age_from_iso(r.get("PostedDate", ""))}
-            offset += 25
-            if not reqs or offset >= item.get("TotalJobsCount", 0):
-                break
-    yield from seen.values()
+    """Every India job of an Oracle HCM site: read the whole site (no keyword: a keyword search does not match the
+    location), newest first, and keep the jobs of the country."""
+    offset = 0
+    while True:
+        finder = f'findReqs;siteNumber={c["site"]},limit=25,offset={offset},sortBy=POSTING_DATES_DESC'
+        url = (f"https://{c['host']}/hcmRestApi/resources/latest/recruitingCEJobRequisitions"
+               f"?onlyData=true&expand=requisitionList.secondaryLocations&finder={E.urllib.parse.quote(finder)}")
+        item = (E.http_json(url).get("items") or [{}])[0]
+        reqs = item.get("requisitionList", [])
+        for r in reqs:
+            places = [r.get("PrimaryLocation", "")] + [s.get("Name", "") for s in r.get("secondaryLocations", [])]
+            if r.get("PrimaryLocationCountry") == a.country_code or any(a.country.lower() in x.lower() for x in places):
+                yield {"url": f"https://{c['host']}/hcmUI/CandidateExperience/en/sites/{c['site']}/job/{r['Id']}",
+                       "title": r["Title"], "location": "; ".join(x for x in places if x),
+                       "text": r.get("ShortDescriptionStr") or "", "age": E.age_from_iso(r.get("PostedDate", ""))}
+        offset += 25
+        if not reqs or offset >= item.get("TotalJobsCount", 0):
+            break
 
 
 def india_smartrecruiters(c, a):
@@ -199,6 +197,22 @@ def audit_inventory(c, a, window=14):
             "newest_age": min(ages) if ages else None, "sample": [j["title"] for j in jobs[:4]]}
 
 
+RANK = ["keyword_jobs_in_window", "india_jobs_none_match_keywords", "india_jobs_all_older_than_window",
+        "no_india_jobs_listed"]
+
+
+def merge_inventory(x, y):
+    """A company with several sites (Intertek: CX_1 and CX_2001): the sum of their counts, the best status."""
+    if "error" in x or "error" in y:   # an unread site means the total is a lower bound: keep what was read
+        ok = y if "error" in x else x
+        return {**ok, "partial_error": (x if "error" in x else y)["error"]} if "error" not in ok else x
+    ages = [v for v in (x["newest_age"], y["newest_age"]) if v is not None]
+    return {"status": min(x["status"], y["status"], key=RANK.index),
+            "india_jobs": x["india_jobs"] + y["india_jobs"], "recent": x["recent"] + y["recent"],
+            "keyword_jobs": x["keyword_jobs"] + y["keyword_jobs"], "newest_age": min(ages) if ages else None,
+            "sample": (x["sample"] + y["sample"])[:4]}
+
+
 def audit_locations(c, a):
     """Jobs whose location the engine rejects although it names an Indian place: [(location, title, keywords)]."""
     missed, seen = [], set()
@@ -266,7 +280,7 @@ def main():
     result = {}
     with cf.ThreadPoolExecutor(args.workers) as ex:
         for name, r in ex.map(one, companies):
-            result[name] = r
+            result[name] = merge_inventory(result[name], r) if inventory and name in result else r
     Path(args.out).write_text(json.dumps(result, indent=1, ensure_ascii=False))
     errors = sum(isinstance(r, dict) and "error" in r for r in result.values())
     if inventory:

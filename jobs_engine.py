@@ -517,7 +517,9 @@ def fetch_sf_rss(c, a):
 
     def read(term, place):
         what = f'"{term}"' if " " in term else term
-        q = urllib.parse.quote(f"({what}) AND locationSearch:({place})", safe='():"')
+        # no keyword (the recall audit lists every job of the place): "() AND ..." matches nothing
+        q = urllib.parse.quote(f"({what}) AND locationSearch:({place})" if term else f"locationSearch:({place})",
+                               safe='():"')
         raw = http_get(f"https://{host}/services/rss/job/?locale=en_GB&keywords={q}").decode("utf-8", "replace")
         # some feeds contain a bare "&" (e.g. "Festo SE & Co. KG"), which is invalid XML
         root = ET.fromstring(re.sub(r"&(?!(?:[A-Za-z]+|#\d+|#x[0-9A-Fa-f]+);)", "&amp;", raw).encode("utf-8"))
@@ -1090,13 +1092,15 @@ def fetch_bofa(c, a):
 
 # --------------------------------------------------------------------------- D. E. Shaw
 def fetch_deshaw(c, a):
-    """D. E. Shaw: no search API, so the (~100) position pages are fetched and keyword-matched."""
-    index = http_text("https://www.deshaw.com/careers")
+    """D. E. Shaw: no search API, so the (~100) position pages are fetched and keyword-matched. The India office
+    posts its own positions on a second site (host: www.deshawindia.com)."""
+    base = "https://" + c.get("host", "www.deshaw.com")
+    index = http_text(base + "/careers")
     paths = sorted({p for p in re.findall(r'href="(/careers/[a-z0-9\-]+-\d{3,5})"', index)
                     if "all-positions" not in p})
 
     def one(path):
-        page = http_text("https://www.deshaw.com" + path)
+        page = http_text(base + path)
         t = re.search(r"<title>(.*?)</title>", page, re.S)
         title = strip_tags(t.group(1)).split(" | ")[0].split(" - ")[0] if t else path
         block = re.search(r'"jobLocations":\[(.*?)\]', page)
@@ -1111,7 +1115,7 @@ def fetch_deshaw(c, a):
                 continue
             for term in hits:
                 merge(jobs, make_job(c["name"], "deshaw", title, locs, "", None,
-                                     "https://www.deshaw.com" + path, path.rsplit("-", 1)[-1],
+                                     base + path, path.rsplit("-", 1)[-1],
                                      term, text=text))
     return list(jobs.values())
 

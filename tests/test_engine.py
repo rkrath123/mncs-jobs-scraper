@@ -567,6 +567,38 @@ class SuccessFactorsRss(unittest.TestCase):
         self.assertIn("(devops) AND locationSearch:(Hyderabad)", queries)
 
 
+    def test_without_a_keyword_the_feed_lists_every_job_of_the_place(self):
+        urls = []
+
+        def fake(url, *a, **k):
+            urls.append(urllib.parse.unquote(url).split("keywords=")[1])
+            return RSS.encode()
+        with mock.patch.object(je, "http_get", fake):
+            jobs = je.fetch_sf_rss({"name": "Acme", "host": "h"}, args(keywords=[""]))
+        self.assertEqual(urls[0], "locationSearch:(India)")   # "() AND locationSearch:(India)" matches nothing
+        self.assertTrue(jobs)
+
+
+class DEShaw(unittest.TestCase):
+    PAGE = ('<title>Lead, Tech (Python Infra) | D. E. Shaw India</title>"jobLocations":[{"name":"Hyderabad"},'
+            '{"name":"Gurugram"}] python infra')
+
+    def test_the_india_site_is_read_from_its_own_host(self):
+        urls = []
+
+        def fake(url, *a, **k):
+            urls.append(url)
+            return '<a href="/careers/lead-tech-python-infra-7337">x</a>' if url.endswith("/careers") else self.PAGE
+        with mock.patch.object(je, "http_text", fake):
+            jobs = je.fetch_deshaw({"name": "D. E. Shaw", "host": "www.deshawindia.com"}, args(keywords=["python infra"]))
+        self.assertEqual([j["url"] for j in jobs], ["https://www.deshawindia.com/careers/lead-tech-python-infra-7337"])
+        self.assertTrue(all(u.startswith("https://www.deshawindia.com/") for u in urls))
+        urls.clear()
+        with mock.patch.object(je, "http_text", fake):   # without a host: the US site
+            je.fetch_deshaw({"name": "D. E. Shaw"}, args(keywords=["python infra"]))
+        self.assertTrue(all(u.startswith("https://www.deshaw.com/") for u in urls))
+
+
 class NewPlatforms(unittest.TestCase):
     def test_atlassian_reads_the_all_jobs_table_and_keeps_india(self):
         page = """<table><tr><th>Position</th><th>Location</th></tr>
