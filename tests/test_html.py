@@ -292,7 +292,7 @@ def option_values(jobs):
         "platform": [""] + sorted({j["platform"] for j in jobs}),
         "mode": ["", "remote", "hybrid", "onsite"],
         "match": ["", "title", "description"],
-        "age": ["", "today", "1", "3", "7", "14"],
+        "age": ["", "today", "1", "3", "7", "15"],
     }
 
 

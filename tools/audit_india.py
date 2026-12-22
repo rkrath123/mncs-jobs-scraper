@@ -7,7 +7,7 @@ It reads every job a company lists (no keyword search, no location filter), appl
   python3 tools/audit_india.py locations [--kinds greenhouse,lever,ashby] [--out audit_locations.json]
   python3 tools/audit_india.py inventory [--names-file names.json] [--shard I/N] [--out audit_inventory.json]
       ("inventory": for every company, how many India jobs its configured source lists at all, how many are
-       recent, how many match the keywords: tells "no India jobs" from "no matching job in the last 14 days")
+       recent, how many match the keywords: tells "no India jobs" from "no matching job in the last 15 days")
   python3 tools/audit_india.py hidden [--names-file names.json] [--shard I/N] [--out audit_hidden.json]
       ("hidden": Workday sites without a country filter: India jobs whose location the engine's text test rejects,
        found by reading the job page of every distinct location text and of every "N Locations" job)
@@ -200,7 +200,7 @@ def india_jobs_of(c, a):
     return list(lister(c, a))
 
 
-def audit_inventory(c, a, window=14):
+def audit_inventory(c, a, window=15):
     """Counts of a company's India jobs: all, recent (age unknown counts as recent) and matching the keywords."""
     jobs = india_jobs_of(c, a)
     recent = [j for j in jobs if j.get("age") is None or j["age"] <= window]
@@ -228,7 +228,7 @@ def merge_inventory(x, y):
             "sample": (x["sample"] + y["sample"])[:4]}
 
 
-def audit_hidden(c, a, window=14):
+def audit_hidden(c, a, window=15):
     """Workday sites searched by text (no country value): India jobs the engine's location test rejects."""
     api, web, hdr, facet, _applied, _count, _total, exact = E.workday_scope(c, a)
     if exact:

@@ -2205,7 +2205,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
  <select id="match"><option value="">All matches</option>
   <option value="title">Keyword in title</option><option value="description">Keyword in description only</option></select>
  <select id="age"><option value="">Any age</option><option value="today" id="todayopt" title="Jobs whose posting date is today (jobs without a posting date are hidden)">Today</option><option value="1">Last 1 day</option>
-  <option value="3">Last 3 days</option><option value="7">Last 7 days</option><option value="14">Last 14 days</option></select>
+  <option value="3">Last 3 days</option><option value="7">Last 7 days</option><option value="15">Last 15 days</option></select>
  <button type="button" id="reset" title="Clear the search box and every filter">Reset filters</button>
  <span class="count" id="count"></span>
 </div>
@@ -2340,7 +2340,7 @@ def main(sector, config, output_dir):
                     help="optional comma separated words that make a job a 'title' match when they "
                          "appear in its title (whole word; 'reliab*' = starts with). A job whose "
                          "title contains one of the keywords is always a title match")
-    ap.add_argument("--max-age-days", type=int, default=14,
+    ap.add_argument("--max-age-days", type=int, default=15,
                     help="drop jobs older than this (Workday ages are approximate)")
     ap.add_argument("--title-only", action="store_true",
                     help="keep only jobs whose title contains a keyword, skill or title word")

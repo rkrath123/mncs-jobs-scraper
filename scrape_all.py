@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run every verified sector in one go and get ONE html report with a Sector filter.
 
-  python3 scrape_all.py --keywords "sre,devops,kubernetes,mlops" --open   # all sectors, India, last 14 days, everything that matches, new ones marked NEW
+  python3 scrape_all.py --keywords "sre,devops,kubernetes,mlops" --open   # all sectors, India, last 15 days, everything that matches, new ones marked NEW
   python3 scrape_all.py --keywords "java,testing" --only-new --open       # only jobs not seen in earlier runs
   python3 scrape_all.py --keywords sre --sectors cybersecurity,fintech,software_cloud --show-all
   python3 scrape_all.py --keywords sre --skip-sectors energy,fintech

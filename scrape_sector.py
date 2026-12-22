@@ -2,7 +2,7 @@
 """Run the job scraper for any sector that has sectors/<sector>/companies.json.
 
   python3 scrape_sector.py --list                         # sectors, verified companies, candidates left
-  python3 scrape_sector.py cybersecurity --keywords "sre,devops"   # India, last 14 days, only new jobs
+  python3 scrape_sector.py cybersecurity --keywords "sre,devops"   # India, last 15 days, only new jobs
   python3 scrape_sector.py software_cloud --keywords "java,testing" --show-all --open
   python3 scrape_sector.py semiconductors_hardware --keywords mlops --companies nvidia,amd
 (without --keywords you are asked for them)
