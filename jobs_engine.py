@@ -367,13 +367,18 @@ def workday_scope(c, a):
 
 def workday_fingerprint(c, a):
     """A short text that changes when the site's India jobs change: their count and the newest 20 (two requests,
-    where a full scan takes about 25). None when the site has no India filter to read it from."""
+    where a full scan takes about 25). None when the site has no India filter to read it from, or lists its jobs
+    in no date order (the newest 20 would then not show a new job)."""
     api, _web, hdr, facet, applied, count, total, exact = workday_scope(c, a)
     if count == 0 or total == 0:
         return "0"
     if not facet:
         return None
     r = http_json(api, {"appliedFacets": applied, "limit": 20, "offset": 0, "searchText": ""}, hdr)
+    ages = [age_from_text(p.get("postedOn", "")) for p in r.get("jobPostings", [])]
+    ages = [x for x in ages if x is not None]
+    if any(x > y for x, y in zip(ages, ages[1:])):   # not newest first (Maersk): a new job may not be among the 20
+        return None
     return f"{count}|{r.get('total')}|" + ",".join(p.get("externalPath", "") for p in r.get("jobPostings", []))
 
 

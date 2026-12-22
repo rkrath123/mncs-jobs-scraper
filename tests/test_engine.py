@@ -493,6 +493,22 @@ class UnchangedSites(unittest.TestCase):
         self.assertEqual(merged["https://x/1"]["matched"], {"devops"})
         self.assertEqual(merged["https://x/1"]["age_days"], je.age_from_iso("2026-12-01"))
 
+    def test_a_site_that_does_not_list_its_newest_jobs_first_is_never_reused(self):
+        groups = [{"facetParameter": "locations", "values": [{"descriptor": "India", "id": "i", "count": 3}]}]
+
+        def listing(days):
+            def fake(url, body=None, headers=None, **k):
+                if body["limit"] == 1:
+                    return {"facets": groups, "total": 50}
+                return {"total": 3, "jobPostings": [{"externalPath": f"/job/{d}", "postedOn": f"Posted {d} Days Ago"}
+                                                    for d in days]}
+            return fake
+        c = {"name": "Acme", "host": "h", "tenant": "t", "site": "s"}
+        with mock.patch.object(je, "http_json", listing([0, 3, 30])):
+            self.assertEqual(REAL_FINGERPRINT(c, args()), "3|3|/job/0,/job/3,/job/30")
+        with mock.patch.object(je, "http_json", listing([6, 21, 0])):   # a "Today" job after older ones
+            self.assertIsNone(REAL_FINGERPRINT(c, args()))
+
     def test_fingerprint_changes_with_the_newest_jobs_and_is_zero_without_india_jobs(self):
         groups = [{"facetParameter": "locations", "values": [{"descriptor": "India", "id": "i", "count": 3}]}]
 
