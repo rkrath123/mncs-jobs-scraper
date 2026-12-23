@@ -110,12 +110,6 @@
   }
  ],
  "manual": [],
- "jibe": [
-  {
-   "name": "Echostar",
-   "host": "jobs.dish.com"
-  }
- ],
  "oracle": [
   {
    "name": "Nokia",
@@ -132,6 +126,12 @@
    "region": "gb/en",
    "country_value": "INDIA",
    "date_field": "dateCreated"
+  }
+ ],
+ "directapply": [
+  {
+   "name": "Echostar",
+   "host": "echostar.directapply.one"
   }
  ]
 }

@@ -2,21 +2,21 @@ name: scrape_all_sector
 
 on:
   schedule:
-    # every hour at minute 7 (cron is UTC); scheduled runs always use the default branch (Release)
-    - cron: "7 * * * *"
+    # every 3 hours at minute 7 (00:07, 03:07, ... 21:07 UTC); scheduled runs always use the default branch (Release)
+    - cron: "7 */3 * * *"
   workflow_dispatch:
     inputs:
       keywords:
         description: "Keywords (comma separated)"
         type: string
-        default: "Reliability Manager,Lead SRE,sre,site reliability,devops,devsecops,kubernetes,cloud native,terraform,platform engineer,cloud engineer,infrastructure engineer,mlops,llmops,aiops,ai platform,ai infrastructure,ai engineer,machine learning engineer,langchain,langgraph,RAG,FDE,Forward Deployed Engineer"
+        default: "SRE,Site Reliability,DevOps,DevSecOps,Platform Engineer,Kubernetes,Cloud Engineer,Infrastructure Engineer,Reliability Manager,HPC,HPC Engineer,Cluster Engineer,GPU Infrastructure,Slurm,CUDA,MLOps,LLMOps,AI Infrastructure,Machine Learning Engineer,FDE"
 
 permissions:
   contents: write
 
 env:
   # Scheduled runs have no inputs, so they fall back to the same list as the input's default.
-  KEYWORDS: ${{ inputs.keywords || 'Reliability Manager,Lead SRE,sre,site reliability,devops,devsecops,kubernetes,cloud native,terraform,platform engineer,cloud engineer,infrastructure engineer,mlops,llmops,aiops,ai platform,ai infrastructure,ai engineer,machine learning engineer,langchain,langgraph,RAG,FDE,Forward Deployed Engineer' }}
+  KEYWORDS: ${{ inputs.keywords || 'SRE,Site Reliability,DevOps,DevSecOps,Platform Engineer,Kubernetes,Cloud Engineer,Infrastructure Engineer,Reliability Manager,HPC,HPC Engineer,Cluster Engineer,GPU Infrastructure,Slurm,CUDA,MLOps,LLMOps,AI Infrastructure,Machine Learning Engineer,FDE' }}
 
   # Minutes a scrape or rescue runner may spend starting new sites (a slow or rate-limited site can take many
   # minutes). The sites not scanned in time are left to the rescue job; those the rescue cannot finish are listed as failed.

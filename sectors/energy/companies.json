@@ -22,7 +22,10 @@
    "name": "Baker Hughes",
    "host": "bakerhughes.wd5.myworkdayjobs.com",
    "tenant": "bakerhughes",
-   "site": "BakerHughes"
+   "site": "BakerHughes",
+   "location_hints": [
+    "Kakinada"
+   ]
   },
   {
    "name": "KBR",
@@ -52,7 +55,13 @@
    "name": "GE Vernova",
    "host": "gevernova.wd5.myworkdayjobs.com",
    "tenant": "gevernova",
-   "site": "Vernova_ExternalSite"
+   "site": "Vernova_ExternalSite",
+   "location_hints": [
+    "Hosur",
+    "Kanchipuram",
+    "Padappai",
+    "Pallavaram"
+   ]
   },
   {
    "name": "ABB",

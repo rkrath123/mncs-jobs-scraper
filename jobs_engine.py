@@ -15,9 +15,11 @@ import argparse
 import concurrent.futures as cf
 import copy
 import csv
+import hashlib
 import html as htmllib
 import json
 import logging
+import random
 import re
 import socket
 import sys
@@ -27,6 +29,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import webbrowser
+import zlib
 try:  # macOS allows only 256 open files by default; a full run opens many sockets
     import resource
     _soft, _hard = resource.getrlimit(resource.RLIMIT_NOFILE)
@@ -85,6 +88,17 @@ _dead_hosts = set()
 _dead_hosts_lock = threading.Lock()
 
 
+CHALLENGE_TRIES = 6   # attempts for a request that Cloudflare answered with a challenge (see is_challenge)
+
+
+def is_challenge(e):
+    """True for a 429 that is Cloudflare's bot challenge (`cf-mitigated: challenge`, no Retry-After), not a rate limit.
+    Workday answers so from GitHub's runner addresses at some hours, for any request rate and any HTTP client (measured:
+    urllib, curl, 0.3 to 15 requests/s), and the same request often passes a few seconds later. Pausing the whole host,
+    as for a rate limit, only wastes the time budget: the request is retried alone, after a short random pause."""
+    return e.code == 429 and "challenge" in ((e.headers.get("cf-mitigated") or "") if e.headers else "").lower()
+
+
 def http_get(url, body=None, headers=None, retries=3, timeout=10):
     """GET (or POST when body is given) with retries; returns the raw response bytes."""
     host = urllib.parse.urlsplit(url).netloc
@@ -96,8 +110,9 @@ def http_get(url, body=None, headers=None, retries=3, timeout=10):
     if data is not None:
         h["Content-Type"] = "application/json"
     h.update(headers or {})
-    err = None
-    for attempt in range(retries):
+    err, attempt, tries = None, -1, retries
+    while attempt + 1 < tries:
+        attempt += 1
         pace_domain(url)
         try:
             req = urllib.request.Request(url, data=data, headers=h)
@@ -105,7 +120,9 @@ def http_get(url, body=None, headers=None, retries=3, timeout=10):
                 final = r.geturl()
                 if final != url and OUTAGE_URL_RE.search(final) and not OUTAGE_URL_RE.search(url):
                     raise SiteDown(f"site is down for maintenance (redirected to {final})")
-                return r.read()
+                body_bytes = r.read()
+            report_domain_success(url)
+            return body_bytes
         except SiteDown:
             raise
         except urllib.error.HTTPError as e:
@@ -113,7 +130,11 @@ def http_get(url, body=None, headers=None, retries=3, timeout=10):
             if e.code in (400, 401, 403, 404, 422):  # retrying will not help
                 raise
             err = e
-            if e.code == 429:  # rate limited: circuit-breaker pause across all threads
+            if is_challenge(e):
+                if retries > 1:   # a caller that passes retries=1 handles the 429 itself
+                    tries = max(tries, CHALLENGE_TRIES)
+                time.sleep(random.uniform(2.0, 5.0))
+            elif e.code == 429:  # rate limited: circuit-breaker pause across all threads
                 ra = e.headers.get("Retry-After", "") if e.headers else ""
                 wait = report_domain_429(url, ra)
                 time.sleep(wait)
@@ -235,7 +256,11 @@ INDIA_CITIES = ["Bengaluru", "Bangalore", "Bangaluru", "Hyderabad", "Pune", "Che
                 "Gurugram", "Noida", "Delhi", "Kolkata", "Ahmedabad", "Kochi", "Trivandrum",
                 "Thiruvananthapuram", "Coimbatore", "Jaipur", "Indore", "Mohali", "Chandigarh",
                 "Vadodara", "Nagpur", "Bhubaneswar", "IND-"]
-COUNTRY_HINTS = {"india": INDIA_CITIES}
+# States and the country code some tenants write instead of the country ("IND HYDB 18-23", "Murthal, Haryana")
+INDIA_STATES = ["IND", "Karnataka", "Maharashtra", "Telangana", "Tamil Nadu", "Haryana", "Gujarat", "Uttar Pradesh",
+                "Kerala", "Rajasthan", "West Bengal", "Andhra Pradesh", "Madhya Pradesh", "Odisha", "Uttarakhand",
+                "Jharkhand", "Chhattisgarh", "Faridabad"]
+COUNTRY_HINTS = {"india": INDIA_CITIES + INDIA_STATES}
 
 
 def loc_ok(text, a, extra=()):
@@ -314,7 +339,31 @@ def find_country_facet(groups, country):
     return (info[0], info[1]) if info else None
 
 
-def fetch_workday(c, a):
+def find_location_facets(groups, a, hints=()):
+    """A site without a country facet value, but with location values such as 'Bangalore, IN': the
+    (facetParameter, [ids], job count) of the location facet group that has the most jobs in the country."""
+    top, nested = {}, {}
+
+    def walk(gs, found):
+        for g in gs or []:
+            param = g.get("facetParameter", "")
+            for v in g.get("values", []):
+                if "values" in v:
+                    walk([v], nested)
+                elif "id" in v and "location" in param.lower() and loc_ok(v.get("descriptor", ""), a, hints):
+                    found.setdefault(param, []).append((v["id"], v.get("count") or 0))
+    walk(groups, top)
+    found = top or nested   # a top level group is what the site's own filter uses; nested ones (Baker Hughes) may select nothing
+    if not found:
+        return None
+    param = max(found, key=lambda k: sum(n for _, n in found[k]))
+    return param, [i for i, _ in found[param]], sum(n for _, n in found[param])
+
+
+def workday_scope(c, a):
+    """What a search of one Workday site needs: (api, web, headers, facet, applied filter, India job count,
+    total jobs, exact). The facet is None for a site that names no country or Indian city (a text match is then
+    used). `exact` is True for a country value and False for location values."""
     host, tenant, site = c["host"], c["tenant"], c["site"]
     api = f"https://{host}/wday/cxs/{tenant}/{site}/jobs"
     web = (f"https://{host}/recruiting/{tenant}/{site}" if "myworkdaysite" in host
@@ -325,38 +374,90 @@ def fetch_workday(c, a):
     facet = (facet_info[0], facet_info[1]) if facet_info else None
     count = facet_info[2] if facet_info else None
     applied = {facet[0]: [facet[1]]} if facet else {}
-    global_total = probe.get("total")
+    exact = bool(facet)
+    if not facet:  # no country value (FICO, Moog, ...): filter on the location values that name India's cities
+        places = find_location_facets(probe.get("facets"), a, c.get("location_hints", []))
+        if places:
+            facet, applied, count = places[0], {places[0]: places[1]}, places[2]
+    return api, web, hdr, facet, applied, count, probe.get("total"), exact
+
+
+def workday_fingerprint(c, a):
+    """A short text that changes when the site's India jobs change: their count and the newest 20 (two requests,
+    where a full scan takes about 25). None when the site has no India filter to read it from, or lists its jobs
+    in no date order (the newest 20 would then not show a new job)."""
+    api, _web, hdr, facet, applied, count, total, exact = workday_scope(c, a)
+    if count == 0 or total == 0:
+        return "0"
+    if not facet:
+        return None
+    r = http_json(api, {"appliedFacets": applied, "limit": 20, "offset": 0, "searchText": ""}, hdr)
+    ages = [age_from_text(p.get("postedOn", "")) for p in r.get("jobPostings", [])]
+    ages = [x for x in ages if x is not None]
+    if any(x > y for x, y in zip(ages, ages[1:])):   # not newest first (Maersk): a new job may not be among the 20
+        return None
+    return f"{count}|{r.get('total')}|" + ",".join(p.get("externalPath", "") for p in r.get("jobPostings", []))
+
+
+MULTI_LOCATIONS_RE = re.compile(r"\d+ Locations", re.I)
+
+
+def workday_places(c, path):
+    """Every place of a Workday job: its location and the additional ones (a list shows only "3 Locations")."""
+    info = http_json(f"https://{c['host']}/wday/cxs/{c['tenant']}/{c['site']}" + path,
+                     headers={"Origin": f"https://{c['host']}"}).get("jobPostingInfo", {})
+    places = [info.get("location") or ""] + list(info.get("additionalLocations") or [])
+    return "; ".join(x for x in places if x), ((info.get("country") or {}).get("descriptor") or "")
+
+
+def fetch_workday(c, a):
+    host, tenant, site = c["host"], c["tenant"], c["site"]
+    api, web, hdr, facet, applied, count, global_total, exact = workday_scope(c, a)
     if not facet:
         log.debug("%s: no '%s' location facet, falling back to text match", c["name"], a.country)
     if count == 0 or global_total == 0:
         log.debug("%s: '%s' location facet reports 0 jobs", c["name"], a.country)
         return []
-    jobs = {}
-    for term in a.keywords:
-        offset, total = 0, None
-        while offset < a.max_per_term:
-            r = http_json(api, {"appliedFacets": applied, "limit": 20, "offset": offset,
-                                "searchText": term}, hdr)
-            if total is None:  # Workday only reports 'total' on the first page
-                total = r.get("total", 0)
-            postings = r.get("jobPostings", [])
-            for p in postings:
-                if "title" not in p or "externalPath" not in p:  # Workday placeholder entry
-                    continue
-                loc = p.get("locationsText", "")
-                if not facet and not loc_ok(loc + " " + p["externalPath"], a,
-                                            c.get("location_hints", [])):
-                    continue
-                posted = p.get("postedOn", "")
-                merge(jobs, make_job(c["name"], "workday", p["title"], loc,
-                                     posted.replace("Posted ", ""), age_from_text(posted),
-                                     web + p["externalPath"],
-                                     (p.get("bulletFields") or [""])[0], term,
-                                     detail=f"https://{host}/wday/cxs/{tenant}/{site}"
-                                            + p["externalPath"]))
-            offset += 20
-            if not postings or offset >= total:
-                break
+    jobs, places, seen = {}, {}, [0]
+
+    def search(filters, text_match):
+        for term in a.keywords:
+            offset, total = 0, None
+            while offset < a.max_per_term:
+                r = http_json(api, {"appliedFacets": filters, "limit": 20, "offset": offset,
+                                    "searchText": term}, hdr)
+                if total is None:  # Workday only reports 'total' on the first page
+                    total = r.get("total", 0)
+                postings = r.get("jobPostings", [])
+                for p in postings:
+                    if "title" not in p or "externalPath" not in p:  # Workday placeholder entry
+                        continue
+                    seen[0] += 1
+                    loc = p.get("locationsText", "")
+                    if text_match and not loc_ok(loc + " " + p["externalPath"], a, c.get("location_hints", [])):
+                        if not MULTI_LOCATIONS_RE.fullmatch(loc):
+                            continue
+                        if p["externalPath"] not in places:   # "3 Locations": India may be one of the others
+                            places[p["externalPath"]] = workday_places(c, p["externalPath"])
+                        text, country = places[p["externalPath"]]
+                        if not (loc_ok(text, a, c.get("location_hints", [])) or country.lower() == a.country.lower()):
+                            continue
+                        loc = text
+                    posted = p.get("postedOn", "")
+                    merge(jobs, make_job(c["name"], "workday", p["title"], loc,
+                                         posted.replace("Posted ", ""), age_from_text(posted),
+                                         web + p["externalPath"],
+                                         (p.get("bulletFields") or [""])[0], term,
+                                         detail=f"https://{host}/wday/cxs/{tenant}/{site}"
+                                                + p["externalPath"]))
+                offset += 20
+                if not postings or offset >= total:
+                    break
+
+    search(applied, text_match=not facet)
+    if facet and not seen[0]:   # location values that name India select nothing (Baker Hughes): read the site by text
+        log.debug("%s: the '%s' filter finds no job, falling back to text match", c["name"], facet)
+        search({}, text_match=True)
     return list(jobs.values())
 
 
@@ -418,6 +519,23 @@ def fetch_greenhouse(c, a):
 
 
 # --------------------------------------------------------------------------- iCIMS / Jibe
+def jibe_json(url):
+    """The /api/jobs answer of a Jibe site. A site that has left Jibe or is down for a rebuild answers with a web page
+    (or a redirect to one) instead of JSON: say so, instead of 'Expecting value: line 1 column 1'."""
+    try:
+        return http_json(url)
+    except (urllib.error.URLError, socket.timeout) as e:
+        if isinstance(e, urllib.error.HTTPError):
+            raise
+        raise RuntimeError(f"Jibe career site unreachable ({getattr(e, 'reason', e)}): the site's server does not "
+                           "answer (a Jibe/iCIMS outage or maintenance, not a missing job list)") from None
+    except json.JSONDecodeError as e:
+        title = re.search(r"<title[^>]*>\s*([^<]{1,80}?)\s*</title>", e.doc or "", re.I)
+        raise RuntimeError("career site does not serve its job list (the page says "
+                           f"'{title.group(1) if title else 'not JSON'}'); "
+                           "it may have moved to another platform or be down for a rebuild") from None
+
+
 def fetch_jibe(c, a):
     """Jibe career sites (Aon, Gallagher, ICE, AXA): public /api/jobs JSON search."""
     host, jobs = c["host"], {}
@@ -426,7 +544,7 @@ def fetch_jibe(c, a):
         while (page - 1) * 100 < a.max_per_term:
             q = urllib.parse.urlencode({"keywords": term, "location": a.country,
                                         "page": page, "limit": 100})
-            r = http_json(f"https://{host}/api/jobs?{q}")
+            r = jibe_json(f"https://{host}/api/jobs?{q}")
             rows = r.get("jobs", [])
             for row in rows:
                 d = row["data"]
@@ -448,6 +566,133 @@ def fetch_jibe(c, a):
     return list(jobs.values())
 
 
+# --------------------------------------------------------------------------- DirectApply
+def fetch_directapply(c, a):
+    """DirectApply career sites (Echostar, formerly jobs.dish.com on Jibe): the search is the path
+    /jobs/search/q-<keyword>/page-N/, which answers JSON with the 10 results of the page as HTML when asked with
+    X-Requested-With. Its location filter takes a city, not a country, so the country is matched on every card.
+    The search matches ANY word of a keyword, so a job found for a keyword is kept only if its own page (read once
+    per job) has the keyword in the title or description."""
+    host, found = c["host"], {}   # url -> [title, location, posted, job id, {keywords that found it}]
+    for term in a.keywords:
+        page = 1
+        while (page - 1) * 10 < a.max_per_term:
+            path = f"q-{urllib.parse.quote(term, safe='')}/" + (f"page-{page}/" if page > 1 else "")
+            r = http_json(f"https://{host}/jobs/search/{path}", headers={"X-Requested-With": "XMLHttpRequest"})
+            total = (r.get("data") or {}).get("total_jobs", 0)
+            cards = r.get("jobs_html", "").split('class="list-item"')[1:]
+            for card in cards:
+                m = re.search(r'<a href="(/jobs/view/[^"]+)"[^>]*\btitle="([^"]*)"', card)
+                if not m:
+                    continue
+                loc = strip_tags(htmllib.unescape((re.search(r'class="companyLocation">(.*?)</div>', card, re.S)
+                                                   or [0, ""])[1]))
+                if not (loc_ok(loc, a, c.get("location_hints", []))
+                        or re.search(rf",\s*{a.country_code}$", loc, re.I)):
+                    continue
+                d = re.search(r"(\d{4}-\d{2}-\d{2})\s*</span>", card)
+                url = f"https://{host}{m.group(1)}"
+                f = found.setdefault(url, [htmllib.unescape(m.group(2)), loc, d.group(1) if d else None,
+                                           m.group(1).rsplit("/", 1)[1], set()])
+                f[4].add(term)
+            if not cards or page * 10 >= total:
+                break
+            page += 1
+    jobs = {}
+    for url, (title, loc, posted, jid, terms) in found.items():
+        page = http_text(url)
+        text = strip_tags(page.split("Full job description:", 1)[-1])
+        for term in sorted(terms):
+            if has_term(title + " " + text, term):
+                merge(jobs, make_job(c["name"], "directapply", title, loc, posted,
+                                     age_from_iso(posted) if posted else None, url, jid, term, text=text))
+    return list(jobs.values())
+
+
+# --------------------------------------------------------------------------- WordPress job table
+def fetch_wp_ajax(c, a):
+    """Voya India: a WordPress site whose admin-ajax action (config `action`) answers with a table of every open job
+    (Req ID, Title, Location). Its search matches titles only and the table has no date, so the whole list is read
+    and each job page is keyword-matched (title and description)."""
+    site = c["site"].rstrip("/")
+    table = http_get(f"{site}/wp-admin/admin-ajax.php",
+                     urllib.parse.urlencode({"action": c["action"], "search": "", "location": ""}).encode(),
+                     {"Content-Type": "application/x-www-form-urlencoded",
+                      "X-Requested-With": "XMLHttpRequest"}, timeout=40).decode("utf-8", "replace")
+    rows = [(url, rid, htmllib.unescape(strip_tags(title)), htmllib.unescape(strip_tags(loc)))
+            for url, rid, title, loc in re.findall(
+                r"<tr><td><a href='([^']+)'>([^<]*)</a></td><td><a[^>]*>(.*?)</a></td><td>(.*?)</td></tr>", table, re.S)]
+    rows = [r for r in rows if loc_ok(r[3], a, c.get("location_hints", []))]
+
+    def read(row):
+        try:
+            return strip_tags(re.sub(r"<(script|style)\b.*?</\1>", " ", http_text(row[0]), flags=re.S))[:20000]
+        except Exception as e:
+            log.debug("%s: job page %s failed: %s", c["name"], row[0], e)
+            return ""
+    with cf.ThreadPoolExecutor(4) as ex:
+        texts = list(ex.map(read, rows))
+    jobs = {}
+    for (url, rid, title, loc), text in zip(rows, texts):
+        for term in a.keywords:
+            if has_term(title + " " + text, term):
+                merge(jobs, make_job(c["name"], "wp_ajax", title, loc, None, None, url, rid, term, text=text))
+    return list(jobs.values())
+
+
+def fetch_pinpoint(c, a):
+    """Pinpoint career sites (Align Technology): /postings.json lists every open job, with its full description
+    and a location named "<region>-<country>-<city>"; there is no posting date. List them once, keep the
+    country's jobs and match the keywords here."""
+    host, jobs = c["host"], {}
+    for p in http_json(f"https://{host}/postings.json").get("data", []):
+        loc = p.get("location") or {}
+        country = re.match(r"[^-]+-([^-]+)-", loc.get("name") or "")   # "APAC-India-New Delhi" -> India
+        where = ", ".join(x for x in (loc.get("city") if loc.get("city") != "Remote" else "",
+                                      country.group(1) if country else loc.get("name")) if x)
+        if not loc_ok(where, a, c.get("location_hints", [])):
+            continue
+        text = strip_tags(" ".join(p.get(k) or "" for k in ("description", "key_responsibilities",
+                                                            "skills_knowledge_expertise")))
+        for term in kw_hits((p.get("title") or "") + " " + text, a):
+            merge(jobs, make_job(c["name"], "pinpoint", p.get("title"), where, None, None, p["url"],
+                                 (p.get("job") or {}).get("requisition_id") or p["id"], term, text=text))
+    return list(jobs.values())
+
+
+def fetch_algolia33(c, a):
+    """MSCI: a "thirty_three" career site. Its job-search page carries the Algolia app id, search-only key and
+    index of its own search box (window.AG_ID / AG_KEY / AG_INDEX); the index holds every open job, with its
+    description, country and no posting date. Read them from the page (keys can change), list every job and
+    match the keywords here."""
+    site = c["site"].rstrip("/")
+    page = http_text(f"{site}{c.get('page', '/job-search')}")
+
+    def var(name):
+        m = re.search(rf"window\.{name}\s*=\s*(\"[^\"]*\"|\{{[^;]*\}})\s*;", page)
+        if not m:
+            raise RuntimeError(f"career site's search page has no window.{name} (the site changed)")
+        return json.loads(m.group(1))
+    app_id, key, index = var("AG_ID"), var("AG_KEY"), next(iter(var("AG_INDEX").values()))
+    jobs, n = {}, 0
+    while True:
+        r = http_json(f"https://{app_id}-dsn.algolia.net/1/indexes/{urllib.parse.quote(index)}/query",
+                      json.dumps({"query": "", "hitsPerPage": 1000, "page": n}).encode(),
+                      {"Content-Type": "application/json", "X-Algolia-Application-Id": app_id,
+                       "X-Algolia-API-Key": key})
+        for h in r.get("hits", []):
+            loc = (h.get("town_city_country") or "").replace(" | ", ", ") or h.get("location_full") or h.get("location") or ""
+            if (h.get("country") or "").lower() != a.country.lower() and not loc_ok(loc, a, c.get("location_hints", [])):
+                continue
+            text = strip_tags(" ".join(h.get(k) or "" for k in ("description", "qualifications", "about_company")))
+            for term in kw_hits((h.get("title") or "") + " " + text, a):
+                merge(jobs, make_job(c["name"], "algolia33", h.get("title"), loc, None, None,
+                                     site + h["jd_url"], h.get("ats_requisition_id") or h["objectID"], term, text=text))
+        n += 1
+        if n >= r.get("nbPages", 1):
+            return list(jobs.values())
+
+
 # --------------------------------------------------------------------------- SuccessFactors RSS
 SF_RSS_PAGE = 20  # the RSS feed returns at most 20 items (newest first) and has no way to read further
 SF_RSS_CITIES = ["Bangalore", "Bengaluru", "Hyderabad", "Pune", "Chennai", "Mumbai", "Gurgaon", "Gurugram",
@@ -462,7 +707,9 @@ def fetch_sf_rss(c, a):
 
     def read(term, place):
         what = f'"{term}"' if " " in term else term
-        q = urllib.parse.quote(f"({what}) AND locationSearch:({place})", safe='():"')
+        # no keyword (the recall audit lists every job of the place): "() AND ..." matches nothing
+        q = urllib.parse.quote(f"({what}) AND locationSearch:({place})" if term else f"locationSearch:({place})",
+                               safe='():"')
         raw = http_get(f"https://{host}/services/rss/job/?locale=en_GB&keywords={q}").decode("utf-8", "replace")
         # some feeds contain a bare "&" (e.g. "Festo SE & Co. KG"), which is invalid XML
         root = ET.fromstring(re.sub(r"&(?!(?:[A-Za-z]+|#\d+|#x[0-9A-Fa-f]+);)", "&amp;", raw).encode("utf-8"))
@@ -495,49 +742,47 @@ def fetch_sf_rss(c, a):
 # --------------------------------------------------------------------------- Eightfold & Rate Pacing
 _domain_pacer_lock = _pace_lock = threading.Lock()
 _domain_next_slot = _pace_next = {}  # domain/host -> earliest time next request may start
-_domain_gate_until = {}              # domain -> circuit breaker pause time from 429 backoff
+_domain_gate_until = {}              # host -> time its 429 pause ends
+_host_429s = {}                      # host -> 429s in a row
 _domain_penalty = {}                 # domain -> current backoff penalty in seconds
 _domain_buckets = {}                 # domain -> DomainTokenBucket
 
 
 class DomainTokenBucket:
-    """High-throughput Token Bucket rate limiter with circuit-breaker pause on 429."""
+    """Token bucket for a domain whose rate adapts: a 429 cuts it (x0.7, down to MIN_RATE), every success
+    raises it again (up to the domain's own rate), so the scan settles on what the sites accept."""
+    MIN_RATE = 3.0
+
     def __init__(self, rate=15.0, capacity=5.0):
+        self.max_rate = rate
         self.rate = rate          # tokens per second
         self.capacity = capacity  # burst capacity
         self.tokens = capacity
         self.last_time = time.monotonic()
-        self.gate_until = 0.0
         self.lock = threading.Lock()
 
     def acquire(self):
         with self.lock:
             now = time.monotonic()
-            if self.gate_until > now:
-                wait = self.gate_until - now
-                self.tokens = 0.0
-                self.last_time = self.gate_until
+            elapsed = max(0.0, now - self.last_time)
+            self.last_time = now
+            self.tokens = min(self.capacity, self.tokens + elapsed * self.rate)
+            if self.tokens >= 1.0:
+                self.tokens -= 1.0
+                wait = 0.0
             else:
-                elapsed = max(0.0, now - self.last_time)
-                self.last_time = now
-                self.tokens = min(self.capacity, self.tokens + elapsed * self.rate)
-                if self.tokens >= 1.0:
-                    self.tokens -= 1.0
-                    wait = 0.0
-                else:
-                    wait = (1.0 - self.tokens) / self.rate
-                    self.tokens = 0.0
+                wait = (1.0 - self.tokens) / self.rate
+                self.tokens = 0.0
         if wait > 0:
             time.sleep(wait)
 
-    def on_429(self, retry_after=12.0):
+    def on_429(self):
         with self.lock:
-            now = time.monotonic()
-            wait = float(retry_after) if str(retry_after).isdigit() and int(retry_after) >= 5 else 12.0
-            self.gate_until = max(self.gate_until, now + wait)
-            self.tokens = 0.0
-            self.last_time = now + wait
-            return wait
+            self.rate = max(min(self.MIN_RATE, self.max_rate), self.rate * 0.7)
+
+    def on_success(self):
+        with self.lock:
+            self.rate = min(self.max_rate, self.rate + 0.05)
 
 
 DOMAIN_RATES = {
@@ -564,6 +809,10 @@ def pace_domain(domain_or_host, custom_gap=None):
     if custom_gap == 0:
         return
     d = domain_or_host if custom_gap is not None else root_domain(domain_or_host)
+    if custom_gap is None:   # a host that answered 429 waits out its own pause; the other hosts go on
+        gate = _domain_gate_until.get(url_host(domain_or_host), 0.0)
+        if gate > time.monotonic():
+            time.sleep(gate - time.monotonic())
     if custom_gap is not None:
         with _domain_pacer_lock:
             now = time.monotonic()
@@ -589,19 +838,34 @@ def pace(host, gap):
     pace_domain(host, custom_gap=gap)
 
 
-def report_domain_success(domain_or_host):
-    pass
+def url_host(url_or_host):
+    host = urllib.parse.urlsplit(url_or_host).netloc if "://" in str(url_or_host) else str(url_or_host)
+    return host.split(":")[0].lower()
 
 
-def report_domain_429(domain_or_host, retry_after=""):
+def _bucket(domain_or_host):
     d = root_domain(domain_or_host)
     bucket = _domain_buckets.get(d)
     if bucket is None:
         with _domain_pacer_lock:
             bucket = _domain_buckets.setdefault(d, DomainTokenBucket(rate=DOMAIN_RATES.get(d, 25.0), capacity=6.0))
-    wait = bucket.on_429(retry_after)
+    return bucket
+
+
+def report_domain_success(domain_or_host):
+    _bucket(domain_or_host).on_success()
+    _host_429s.pop(url_host(domain_or_host), None)
+
+
+def report_domain_429(domain_or_host, retry_after=""):
+    """A 429 pauses only the host that sent it (12 s, doubling with each 429 in a row, at most 60 s, or
+    its Retry-After) and slows the domain's request rate; the other hosts of the domain go on."""
+    host = url_host(domain_or_host)
+    _bucket(domain_or_host).on_429()
     with _domain_pacer_lock:
-        _domain_gate_until[d] = max(_domain_gate_until.get(d, 0.0), time.monotonic() + wait)
+        n = _host_429s[host] = _host_429s.get(host, 0) + 1
+        wait = float(retry_after) if str(retry_after).isdigit() and int(retry_after) >= 5 else min(12.0 * 2 ** (n - 1), 60.0)
+        _domain_gate_until[host] = max(_domain_gate_until.get(host, 0.0), time.monotonic() + wait)
     return wait
 
 
@@ -651,7 +915,8 @@ def fetch_eightfold(c, a):
                 locs = "; ".join(p.get("locations") or [p.get("location", "")])
                 if not loc_ok(locs, a):
                     continue
-                ts = p.get(c.get("date_field", "postedTs")) or p.get("postedTs") or p.get("t_create")
+                ts = (p.get(c.get("date_field", "postedTs")) or p.get("postedTs") or p.get("t_create")
+                      or p.get("creationTs"))  # Infineon: postedTs is 0 for some jobs
                 created = date.fromtimestamp(ts) if ts else None
                 if c.get("detail_date"):
                     if p["id"] not in detail_dates:
@@ -984,6 +1249,10 @@ def fetch_bofa(c, a):
     q = urllib.parse.urlencode({"start": 0, "rows": 100, "search": "jobsByLocation",
                                 "searchstring": a.country})
     rows = http_json(f"https://{host}/services/jobssearchservlet?{q}").get("jobsList") or []
+    if not rows:   # no India jobs, or a search backend that answers nothing at all (seen in Dec 2026, even for all jobs)
+        if not http_json(f"https://{host}/services/jobssearchservlet?start=0&rows=1&search=getAllJobs").get("totalMatches"):
+            raise RuntimeError("job search answers with no jobs at all (even the unfiltered list is empty): "
+                               "the site's search backend is down")
     recent = []
     for r in rows:
         try:
@@ -1017,13 +1286,15 @@ def fetch_bofa(c, a):
 
 # --------------------------------------------------------------------------- D. E. Shaw
 def fetch_deshaw(c, a):
-    """D. E. Shaw: no search API, so the (~100) position pages are fetched and keyword-matched."""
-    index = http_text("https://www.deshaw.com/careers")
+    """D. E. Shaw: no search API, so the (~100) position pages are fetched and keyword-matched. The India office
+    posts its own positions on a second site (host: www.deshawindia.com)."""
+    base = "https://" + c.get("host", "www.deshaw.com")
+    index = http_text(base + "/careers")
     paths = sorted({p for p in re.findall(r'href="(/careers/[a-z0-9\-]+-\d{3,5})"', index)
                     if "all-positions" not in p})
 
     def one(path):
-        page = http_text("https://www.deshaw.com" + path)
+        page = http_text(base + path)
         t = re.search(r"<title>(.*?)</title>", page, re.S)
         title = strip_tags(t.group(1)).split(" | ")[0].split(" - ")[0] if t else path
         block = re.search(r'"jobLocations":\[(.*?)\]', page)
@@ -1038,7 +1309,7 @@ def fetch_deshaw(c, a):
                 continue
             for term in hits:
                 merge(jobs, make_job(c["name"], "deshaw", title, locs, "", None,
-                                     "https://www.deshaw.com" + path, path.rsplit("-", 1)[-1],
+                                     base + path, path.rsplit("-", 1)[-1],
                                      term, text=text))
     return list(jobs.values())
 
@@ -1076,19 +1347,45 @@ def fetch_amazon(c, a):
 
 
 # --------------------------------------------------------------------------- Atlassian
+ATLASSIAN_ICIMS_RE = re.compile(r'https://careers-[a-z-]+-atlassian\.icims\.com/jobs/\d+/[^"&?\\]*/job')
+
+
 def fetch_atlassian(c, a):
-    """Atlassian: one public JSON listing of all jobs (with descriptions), filtered locally."""
+    """Atlassian: the all-jobs page lists every job in a table (title link, location). The old JSON listing is
+    empty now. A job's description is on its detail page, read only for the jobs in the country."""
     jobs = {}
-    for p in http_json("https://www.atlassian.com/endpoint/careers/listings"):
-        locs = "; ".join(p.get("locations") or [])
+    page = http_text("https://www.atlassian.com/company/careers/all-jobs")
+    for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", page, re.S):
+        link = re.search(r'<a\b[^>]*href="(/company/careers/details/(\d+))[^"]*"[^>]*>(.*?)</a>', row, re.S)
+        cells = re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.S)
+        if not link or not cells:
+            continue
+        title, locs = strip_tags(link.group(3)), strip_tags(cells[-1])
         if not loc_ok(locs, a):
             continue
-        text = strip_tags(" ".join(p.get(k) or "" for k in ("overview", "responsibilities", "qualifications")))
-        url = (p.get("portalJobPost") or {}).get("portalUrl") or p["applyUrl"]
-        for term in kw_hits(p["title"] + " " + text, a):
-            merge(jobs, make_job(c["name"], "atlassian", p["title"], locs, "", None, url, p["id"], term,
-                                 text=text))
-    return fill_posted(list(jobs.values()), "in_iframe=1")  # the listing has no date; the iCIMS page has
+        url = "https://www.atlassian.com" + link.group(1)
+        text, portal = "", ""
+        try:  # the detail page has the description and the link to the iCIMS posting, which has the date
+            detail = http_text(url)
+            text = strip_tags(detail)
+            m = ATLASSIAN_ICIMS_RE.search(detail)
+            portal = m.group(0) if m else ""
+        except Exception as e:
+            log.debug("atlassian detail fetch failed for %s: %s", url, e)
+        for term in kw_hits(title + " " + text, a):
+            merge(jobs, make_job(c["name"], "atlassian", title, locs, "", None, url, link.group(2), term,
+                                 text=text, detail=portal))
+    for j in jobs.values():
+        portal, j["detail"] = j["detail"], ""   # the link was only for the date
+        if portal:
+            try:
+                d = page_posted(http_text(portal + "?in_iframe=1", retries=2, timeout=20))
+            except Exception as e:
+                log.debug("posting date fetch failed for %s: %s", portal, e)
+                continue
+            if d:
+                j["posted"], j["age_days"] = d.isoformat(), (date.today() - d).days
+    return list(jobs.values())
 
 
 # --------------------------------------------------------------------------- Avature
@@ -1561,7 +1858,7 @@ def fetch_connectid(c, a):
 
 
 FETCHERS = {"workday": fetch_workday, "oracle": fetch_oracle, "greenhouse": fetch_greenhouse,
-            "jibe": fetch_jibe, "sf_rss": fetch_sf_rss, "eightfold": fetch_eightfold,
+            "jibe": fetch_jibe, "directapply": fetch_directapply, "wp_ajax": fetch_wp_ajax, "algolia33": fetch_algolia33, "pinpoint": fetch_pinpoint, "sf_rss": fetch_sf_rss, "eightfold": fetch_eightfold,
             "phenom": fetch_phenom, "goldman": fetch_goldman, "radancy": fetch_radancy,
             "icims": fetch_icims, "brassring": fetch_brassring, "deshaw": fetch_deshaw,
             "smartrecruiters": fetch_smartrecruiters, "lever": fetch_lever, "ashby": fetch_ashby, "bofa": fetch_bofa,
@@ -1613,7 +1910,10 @@ def add_skills(jobs, a, state=None):
     cache = {}
     for j in jobs:
         e = (state or {}).get(j["url"])
-        if j["detail"] and not j["text"] and e and e.get("kw") == key and "wm" in e:
+        # an undated job is read again unless the state has its date: a tenant that hides the date in the
+        # list (Nationwide, Apollo) would otherwise stay undated for as long as the state remembers the job
+        if (j["detail"] and not j["text"] and e and e.get("kw") == key and "wm" in e
+                and (j["posted"] or ISO_DAY_RE.fullmatch(e.get("posted", "")))):
             cache[j["url"]] = e
     todo = [j for j in jobs if j["detail"] and not j["text"] and j["url"] not in cache]
     if todo:
@@ -1645,6 +1945,13 @@ def add_skills(jobs, a, state=None):
                 print(f"  descriptions: {done[0]}/{len(todo)}", file=sys.stderr, flush=True)
     with cf.ThreadPoolExecutor(a.workers) as ex:
         list(ex.map(load, jobs))
+    # A page that failed under the load of the first pass (rate limit, timeout) leaves a job without text and,
+    # for tenants that hide the date in the list, without a posting date: read those again, slower.
+    again = [j for j in jobs if j["detail"] and not j["text"] and not j["posted"] and j["url"] not in cache]
+    if again:
+        time.sleep(10)
+        with cf.ThreadPoolExecutor(min(2, a.workers)) as ex:
+            list(ex.map(load, again))
     for j in jobs:
         e = cache.get(j["url"])
         if e:
@@ -1664,12 +1971,104 @@ def add_skills(jobs, a, state=None):
             j["relevance"] = "title"
 
 
+# --------------------------------------------------------------------------- unchanged sites
+# A Workday site costs about 25 requests (one search per keyword) and Workday throttles hard when every run
+# repeats them for all ~385 sites. So the state remembers each site's jobs with a fingerprint (the India job count
+# and the newest 20 jobs, two requests): a site whose fingerprint is unchanged is not searched again.
+SITE_FPS = {}   # company name -> {"fp": fingerprint, "reused": True when its jobs came from the state}
+
+
+def scan_key(a):
+    """What the remembered jobs of a site depend on: another keyword list or filter means a new search."""
+    parts = [sorted(x.lower() for x in a.keywords), sorted(x.lower() for x in a.skills), a.country,
+             a.max_age_days, a.max_per_term, bool(a.title_only), bool(a.remote_only)]
+    return hashlib.md5(json.dumps(parts).encode()).hexdigest()[:12]
+
+
+def refresh_seconds(name):
+    """A site is searched in full at least every 20-31 hours (spread by name, so they do not all fall due
+    together), whatever its fingerprint says."""
+    return (20 + zlib.crc32(name.encode()) % 12) * 3600
+
+
+def reuse_unchanged_sites(tasks, a, memory, merged):
+    """Fingerprint the Workday sites of `tasks`; put the remembered jobs of the unchanged ones into `merged`
+    and return their names. A site whose fingerprint cannot be read is simply searched in full."""
+    key, now, reused = scan_key(a), time.time(), set()
+    sites = [c for k, c in tasks if k == "workday"]
+
+    def probe(c):
+        try:
+            return c["name"], workday_fingerprint(c, a)
+        except Exception as e:   # the full search reports the error
+            log.debug("%s: fingerprint failed: %s", c["name"], e)
+            return c["name"], None
+    with cf.ThreadPoolExecutor(a.workers) as ex:
+        for name, fp in ex.map(probe, sites):
+            if fp is None:
+                continue
+            e = memory.get(name) or {}
+            same = (e.get("fp") == fp and e.get("key") == key
+                    and now - e.get("t", 0) < refresh_seconds(name))
+            SITE_FPS[name] = {"fp": fp, "reused": same}
+            if not same:
+                continue
+            reused.add(name)
+            for j in e.get("jobs", []):
+                j = {**j, "matched": set(j["matched"]), "text": "", "detail": ""}
+                if ISO_DAY_RE.fullmatch(j.get("posted") or ""):
+                    j["age_days"] = age_from_iso(j["posted"])   # it has aged since the search
+                merge(merged, j)
+    return reused
+
+
+def remember_sites(state, fps, errors, jobs, key):
+    """Put the jobs of the sites searched in full into the state, with the fingerprint they were found under."""
+    sites, now = state.setdefault("_sites", {}), time.time()
+    by_company = {}
+    for j in jobs:
+        by_company.setdefault(j["company"], []).append(
+            {**{k: v for k, v in j.items() if k not in ("text", "detail", "_sk", "first_seen")},
+             "matched": sorted(j["matched"])})
+    for name, f in fps.items():
+        if name not in errors and not f["reused"]:
+            sites[name] = {"fp": f["fp"], "key": key, "t": now, "jobs": by_company.get(name, [])}
+    state["_sites"] = {n: e for n, e in sites.items() if now - e.get("t", 0) < 3 * 86400}
+
+
+CARRY_MAX_AGE = 48 * 3600   # a failed site shows the jobs of its last successful search if that is not older
+
+
+def carry_over_failed(errors, memory, key, max_age_days, now=None):
+    """The jobs of the sites that failed in this run, from their last successful search (`memory` = state["_sites"]),
+    so a Workday challenge or outage does not empty their rows of the report. Only a search made under the same scan
+    `key` and at most CARRY_MAX_AGE ago counts, and only jobs still within `max_age_days` are kept. The site stays in
+    `errors`, its message saying how old the jobs are. Returns the jobs."""
+    now, carried = now or time.time(), []
+    for name, err in sorted(errors.items()):
+        e = memory.get(name) or {}
+        if e.get("key") != key or now - e.get("t", 0) >= CARRY_MAX_AGE or not is_retryable_error(err):
+            continue
+        kept = []
+        for j in e.get("jobs", []):
+            j = {**j, "matched": set(j["matched"]), "text": "", "detail": ""}
+            if ISO_DAY_RE.fullmatch(j.get("posted") or ""):
+                j["age_days"] = age_from_iso(j["posted"])   # it has aged since the search
+            if j["age_days"] is None or j["age_days"] <= max_age_days:
+                kept.append(j)
+        if kept:
+            errors[name] = f"{err} (its {len(kept)} job(s) are from the last successful search, " \
+                           f"{round((now - e['t']) / 3600)} h ago)"
+        carried += kept
+    return carried
+
+
 def dump_jobs(path, jobs, n_sites, errors, rescued=None):
     """Shard result for --merge-jobs: jobs without their (large) description text. `rescued` (a --rescue run):
     the sites it scanned again, whose earlier failure is replaced by this file's result."""
     out = [{**{k: v for k, v in j.items() if k not in ("text", "detail")},
             "matched": sorted(j["matched"]), **({"_sk": sorted(j["_sk"])} if "_sk" in j else {})} for j in jobs]
-    data = {"sites": n_sites, "errors": errors, "jobs": out}
+    data = {"sites": n_sites, "errors": errors, "jobs": out, "fps": SITE_FPS}
     if rescued is not None:
         data["rescued"] = rescued
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -1714,11 +2113,12 @@ def rescue_names(folder, tasks, expect=0):
     return {n for n, err in failed.items() if is_retryable_error(err)}
 
 
-def load_shards(folder, tasks=(), expect=0):
+def load_shards(folder, tasks=(), expect=0, fps=None):
     """Read what dump_jobs wrote; the same job found by two shards is merged.
 
     A site that a --rescue run scanned again takes that run's result, not its first error. With `expect` = N, a
-    missing `I.json` (its runner crashed) does not stop the report: its sites are listed as failed (`tasks`: all)."""
+    missing `I.json` (its runner crashed) does not stop the report: its sites are listed as failed (`tasks`: all).
+    `fps` (a dict) collects the sites' fingerprints (see reuse_unchanged_sites)."""
     merged, n_sites, errors, first_errors, rescued = {}, 0, {}, {}, set()
     files = sorted(folder.glob("*.json"))
     if not files and not expect:
@@ -1731,6 +2131,8 @@ def load_shards(folder, tasks=(), expect=0):
         else:
             n_sites += d["sites"]
             first_errors.update(d["errors"])
+        if fps is not None:
+            fps.update(d.get("fps", {}))
         for j in d["jobs"]:
             j["matched"] = set(j["matched"])
             if "_sk" in j:
@@ -1745,16 +2147,52 @@ def load_shards(folder, tasks=(), expect=0):
     return list(merged.values()), n_sites, errors
 
 
+# Platforms whose keyword search is fuzzy and can leave out a job that has the keyword in its title (the audit found
+# Allianz's "AI Engineer" job missing from Phenom's results for "ai engineer"): besides the keyword searches they get
+# one more task that lists the country's jobs with an empty search and matches the keywords here.
+LISTING_KINDS = {"phenom", "eightfold", "jibe"}
+LISTING_CAP = 1500   # most jobs read by that listing
+
+
+def listing_task(a):
+    """Arguments of the listing task: an empty search over all of the country's jobs; `listing_keywords` are
+    the keywords the jobs are matched against."""
+    b = copy.copy(a)
+    b.keywords, b.max_per_term, b.listing_keywords = [""], LISTING_CAP, list(a.keywords)
+    return b
+
+
+def run_fetcher(kind, c, b):
+    """FETCHERS[kind](c, b); for a listing task only the jobs that contain one of its keywords, tagged with them."""
+    jobs = FETCHERS[kind](c, b)
+    wanted = getattr(b, "listing_keywords", None)
+    if not wanted:
+        return jobs
+    kept = []
+    for j in jobs:
+        hits = [k for k in wanted if has_term(j["title"] + " " + j["text"], k)]
+        if hits:
+            j["matched"] = set(hits)
+            j["relevance"] = ("title" if (TITLE_RE and TITLE_RE.search(j["title"]))
+                              or any(has_term(j["title"], k) for k in hits) else "description")
+            kept.append(j)
+    return kept
+
+
 def split_terms(a, kind, c, parts=4):
-    """Per-term search sites run the keyword list in parallel chunks; others run once."""
+    """Per-term search sites run the keyword list in parallel chunks; others run once. A site of LISTING_KINDS
+    gets the listing task as well."""
     if (kind in ("greenhouse", "deshaw", "brassring", "lever", "ashby", "bofa", "atlassian") or c.get("delay")
             or len(a.keywords) < 2 * parts):
-        return [a]
-    chunks = []
-    for i in range(parts):
-        b = copy.copy(a)
-        b.keywords = a.keywords[i::parts]
-        chunks.append(b)
+        chunks = [a]
+    else:
+        chunks = []
+        for i in range(parts):
+            b = copy.copy(a)
+            b.keywords = a.keywords[i::parts]
+            chunks.append(b)
+    if kind in LISTING_KINDS and not c.get("delay"):
+        chunks.append(listing_task(a))
     return chunks
 
 
@@ -1825,7 +2263,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
  <select id="match"><option value="">All matches</option>
   <option value="title">Keyword in title</option><option value="description">Keyword in description only</option></select>
  <select id="age"><option value="">Any age</option><option value="today" id="todayopt" title="Jobs whose posting date is today (jobs without a posting date are hidden)">Today</option><option value="1">Last 1 day</option>
-  <option value="3">Last 3 days</option><option value="7">Last 7 days</option><option value="14">Last 14 days</option></select>
+  <option value="3">Last 3 days</option><option value="7">Last 7 days</option><option value="15">Last 15 days</option></select>
  <button type="button" id="reset" title="Clear the search box and every filter">Reset filters</button>
  <span class="count" id="count"></span>
 </div>
@@ -1960,7 +2398,7 @@ def main(sector, config, output_dir):
                     help="optional comma separated words that make a job a 'title' match when they "
                          "appear in its title (whole word; 'reliab*' = starts with). A job whose "
                          "title contains one of the keywords is always a title match")
-    ap.add_argument("--max-age-days", type=int, default=14,
+    ap.add_argument("--max-age-days", type=int, default=15,
                     help="drop jobs older than this (Workday ages are approximate)")
     ap.add_argument("--title-only", action="store_true",
                     help="keep only jobs whose title contains a keyword, skill or title word")
@@ -2040,8 +2478,10 @@ def main(sector, config, output_dir):
     state = load_state(state_path)
     skills_key = ",".join(sorted(x.lower() for x in a.skills))
     sector_of = {c["name"]: c["sector"] for k in FETCHERS for c in cfg.get(k, []) if c.get("sector")}
+    fps = SITE_FPS
     if a.merge_jobs:
-        jobs, n_sites, errors = load_shards(Path(a.merge_jobs), tasks, a.expect_shards)
+        fps = {}
+        jobs, n_sites, errors = load_shards(Path(a.merge_jobs), tasks, a.expect_shards, fps)
         failed = sorted(errors)
     else:
         merged = {}
@@ -2050,7 +2490,7 @@ def main(sector, config, output_dir):
         def fetch(k, c, b):
             if deadline and time.monotonic() > deadline:   # the site is left to the rescue run
                 raise RuntimeError(BUDGET_EXCEEDED)
-            return FETCHERS[k](c, b)
+            return run_fetcher(k, c, b)
 
         def run(batch):
             """Fetch every task of `batch` in parallel; return {company name: first error}."""
@@ -2069,7 +2509,11 @@ def main(sector, config, output_dir):
                         errors.setdefault(name, str(e))
             return errors
 
-        errors = run(tasks)
+        reused = reuse_unchanged_sites(tasks, a, state.get("_sites", {}), merged)
+        if reused:
+            print(f"{len(reused)} Workday site(s) unchanged since their last search: their jobs are taken from "
+                  f"the state.", file=sys.stderr)
+        errors = run([t for t in tasks if t[1]["name"] not in reused])
         for attempt in range(a.retry_failed):
             if deadline and time.monotonic() > deadline:
                 break
@@ -2111,18 +2555,28 @@ def main(sector, config, output_dir):
             print(f"{n_sites} sites scanned, {len(errors)} failed, {len(jobs)} job(s) written to {a.dump_jobs}.")
             return
 
+    if errors:
+        have = {j["url"] for j in jobs}
+        jobs += [j for j in carry_over_failed(errors, state.get("_sites", {}), scan_key(a), a.max_age_days)
+                 if j["url"] not in have]
+
     # state: url -> first_seen / last_seen, used to report only new jobs on later runs
     today = date.today().isoformat()
     for j in jobs:
         entry = state.setdefault(j["url"], {"first_seen": today})
         entry["last_seen"] = today
         j["first_seen"] = entry["first_seen"]
+        site_date = j["posted"]
+        if not j["posted"]:   # no date from the site (Atlassian while iCIMS is down): the day it was first seen
+            j["posted"] = entry["first_seen"]
+            j["age_days"] = (date.today() - date.fromisoformat(entry["first_seen"])).days
         if "_sk" in j:  # what the description gave: later runs reuse it instead of fetching the page again
             entry.update(kw=skills_key, wm=j["work_mode"], sk=sorted(j["_sk"]))
-            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", j["posted"] or ""):
-                entry["posted"] = j["posted"]
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", site_date or ""):
+                entry["posted"] = site_date
             if j["location"]:
                 entry["loc"] = j["location"]
+    remember_sites(state, fps, errors, jobs, scan_key(a))
     cutoff = (date.today() - timedelta(days=90)).isoformat()
     state = {u: e for u, e in state.items() if e.get("last_seen", today) >= cutoff}
     out_root.mkdir(parents=True, exist_ok=True)

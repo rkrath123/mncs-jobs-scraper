@@ -177,6 +177,12 @@
    "name": "Lloyds Technology Centre",
    "host": "lbg.wd3.myworkdayjobs.com",
    "tenant": "lbg",
+   "site": "Lloyds_Technology_Centre"
+  },
+  {
+   "name": "Lloyds Technology Centre",
+   "host": "lbg.wd3.myworkdayjobs.com",
+   "tenant": "lbg",
    "site": "Lloyds_Technology_Centre",
    "location_hints": [
     "Hyderabad"
@@ -445,6 +451,12 @@
    "tenant": "lplfinancial",
    "site": "India_Ext",
    "name": "LPL Financial"
+  },
+  {
+   "host": "aresmgmt.wd1.myworkdayjobs.com",
+   "tenant": "aresmgmt",
+   "site": "external",
+   "name": "Ares Management"
   }
  ],
  "oracle": [
@@ -534,7 +546,7 @@
   },
   {
    "name": "Optiver",
-   "board": "optiverprivate"
+   "board": "optiverus"
   },
   {
    "name": "Qube Research & Technologies",
@@ -711,6 +723,10 @@
  "deshaw": [
   {
    "name": "D. E. Shaw"
+  },
+  {
+   "name": "D. E. Shaw",
+   "host": "www.deshawindia.com"
   }
  ],
  "manual": [
@@ -736,13 +752,6 @@
   }
  ],
  "icims": [
-  {
-   "name": "MSCI",
-   "hosts": [
-    "globalcareers-msci.icims.com",
-    "uscareers-msci.icims.com"
-   ]
-  },
   {
    "name": "Paychex",
    "hosts": [
@@ -809,6 +818,19 @@
   {
    "name": "Macquarie Group",
    "base": "https://recruitment.macquarie.com/en_US/careers"
+  }
+ ],
+ "wp_ajax": [
+  {
+   "name": "Voya India",
+   "site": "https://www.voyaindia.com",
+   "action": "fetch_job_listings"
+  }
+ ],
+ "algolia33": [
+  {
+   "name": "MSCI",
+   "site": "https://careers.msci.com"
   }
  ]
 }

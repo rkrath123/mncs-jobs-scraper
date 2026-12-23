@@ -142,7 +142,10 @@
    "name": "Altera",
    "host": "altera.wd1.myworkdayjobs.com",
    "tenant": "altera",
-   "site": "altera"
+   "site": "altera",
+   "location_hints": [
+    "Madhapur"
+   ]
   },
   {
    "name": "BlackBerry QNX",
@@ -216,7 +219,8 @@
   {
    "name": "STMicroelectronics",
    "host": "stmicroelectronics.eightfold.ai",
-   "domain": "stmicroelectronics.com"
+   "domain": "stmicroelectronics.com",
+   "api": "pcsx"
   }
  ],
  "phenom": [
@@ -271,6 +275,10 @@
   {
    "name": "Dolby",
    "host": "careers.dolby.com"
+  },
+  {
+   "name": "Skyworks",
+   "host": "careers.skyworksinc.com"
   }
  ],
  "greenhouse": [

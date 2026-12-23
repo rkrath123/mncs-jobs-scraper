@@ -6,6 +6,7 @@ import csv
 import io
 import json
 import re
+import socket
 import sys
 import tempfile
 import time
@@ -22,6 +23,14 @@ BASE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE))
 
 import jobs_engine as je  # noqa: E402
+
+REAL_FINGERPRINT = je.workday_fingerprint
+
+
+def setUpModule():   # the fake Workday sites of the main() tests must not be fingerprinted over the network
+    patcher = mock.patch.object(je, "workday_fingerprint", lambda c, a: None)
+    patcher.start()
+    unittest.addModuleCleanup(patcher.stop)
 
 
 def args(**kw):
@@ -303,6 +312,88 @@ class Workday(unittest.TestCase):
             jobs = je.fetch_workday(c, args())
         self.assertEqual([j["location"] for j in jobs], ["Pune"])
 
+    def test_fetch_workday_filters_on_india_location_values_when_there_is_no_country_value(self):
+        # FICO, Moog: the 'locations' facet has 'Bangalore, IN' but no 'India'; 'Indianapolis, IN' is not India
+        applied = []
+
+        def fake(url, body=None, headers=None, **kw):
+            if body is None:   # the page of the "2 Locations" job
+                return {"jobPostingInfo": {"location": "Bangalore, IN", "additionalLocations": ["Austin, US"]}}
+            if body["limit"] == 1:
+                return {"total": 90, "facets": [{"facetParameter": "locations", "values": [
+                    {"descriptor": "Bangalore, IN", "id": "b1", "count": 7},
+                    {"descriptor": "Indianapolis, IN", "id": "i1", "count": 3},
+                    {"descriptor": "Denver, US", "id": "d1", "count": 9}]}]}
+            applied.append(body["appliedFacets"])
+            return {"total": 1, "jobPostings": [{"title": "SRE", "externalPath": "/job/a_1", "locationsText": "2 Locations"}]}
+
+        c = {"name": "Acme", "host": "h.wd1.myworkdayjobs.com", "tenant": "t", "site": "S"}
+        with mock.patch.object(je, "http_json", fake):
+            jobs = je.fetch_workday(c, args())
+        self.assertEqual(applied, [{"locations": ["b1"]}])   # the filter found the job: no text match as well
+        self.assertEqual([j["location"] for j in jobs], ["2 Locations"])
+
+    def test_text_match_reads_the_page_of_a_multi_location_job_and_keeps_it_when_one_place_is_india(self):
+        rows = [{"title": "SRE", "externalPath": "/job/London/a_1", "locationsText": "2 Locations"},
+                {"title": "SRE", "externalPath": "/job/London/b_2", "locationsText": "3 Locations"},
+                {"title": "SRE", "externalPath": "/job/Paris/c_3", "locationsText": "Paris"}]
+        pages = {"a_1": {"location": "London", "additionalLocations": ["Bengaluru, Karnataka"]},
+                 "b_2": {"location": "London", "additionalLocations": ["Paris"], "country": {"descriptor": "France"}}}
+        fetched = []
+
+        def fake(url, body=None, headers=None, **kw):
+            if body is None:
+                fetched.append(url.rsplit("/", 1)[-1])
+                return {"jobPostingInfo": pages[url.rsplit("/", 1)[-1]]}
+            if body["limit"] == 1:
+                return {"facets": []}
+            return {"total": 3, "jobPostings": rows}
+        c = {"name": "Acme", "host": "h.wd1.myworkdayjobs.com", "tenant": "t", "site": "S"}
+        with mock.patch.object(je, "http_json", fake):
+            jobs = je.fetch_workday(c, args(keywords=["sre", "devops"]))   # two keywords: one page read per job
+        self.assertEqual([(j["url"].rsplit("/", 1)[-1], j["location"]) for j in jobs], [("a_1", "London; Bengaluru, Karnataka")])
+        self.assertEqual(sorted(fetched), ["a_1", "b_2"])
+
+    def test_codes_and_states_name_india(self):
+        for text in ("IND HYDB 18-23 OB3", "IND-Gujarat-Surat", "Murthal, Haryana", "Faridabad"):
+            self.assertTrue(je.loc_ok(text, args()), text)
+        for text in ("Indianapolis, IN", "Indiana", "Delhi", "Industrial Park"):
+            self.assertEqual(je.loc_ok(text, args()), text == "Delhi", text)
+
+    def test_location_values_name_codes_and_states_and_use_the_hints(self):
+        # Veralto "IND - Remote", Sandoz "Telangana (Sandoz)", Baker Hughes "IN-KAKINADA-VAKALAPUDI" (a location_hint)
+        groups = [{"facetParameter": "locations", "values": [
+            {"descriptor": "IND - Remote", "id": "r1", "count": 3}, {"descriptor": "Telangana (Sandoz)", "id": "t1", "count": 2},
+            {"descriptor": "IN-KAKINADA-VAKALAPUDI", "id": "k1", "count": 1}, {"descriptor": "Denver, US", "id": "d1", "count": 9}]}]
+        self.assertEqual(je.find_location_facets(groups, args()), ("locations", ["r1", "t1"], 5))
+        self.assertEqual(je.find_location_facets(groups, args(), ["Kakinada"]), ("locations", ["r1", "t1", "k1"], 6))
+
+    def test_a_top_level_location_group_is_preferred_to_a_nested_one(self):
+        nested = {"descriptor": "Country", "facetParameter": "locationHierarchy1", "values": [
+            {"descriptor": "Mumbai", "id": "n1", "count": 50}]}
+        groups = [{"facetParameter": "locationMainGroup", "values": [nested]},
+                  {"facetParameter": "locationHierarchy", "values": [{"descriptor": "Mumbai", "id": "t1", "count": 9}]}]
+        self.assertEqual(je.find_location_facets(groups, args()), ("locationHierarchy", ["t1"], 9))
+        self.assertEqual(je.find_location_facets(groups[:1], args()), ("locationHierarchy1", ["n1"], 50))
+
+    def test_a_location_filter_that_selects_nothing_falls_back_to_a_text_match(self):
+        postings = [{"title": "SRE", "externalPath": "/job/Pune/SRE_1", "locationsText": "Pune"},
+                    {"title": "SRE", "externalPath": "/job/Denver/SRE_2", "locationsText": "Denver, US"}]
+        calls = []
+
+        def fake(url, body=None, headers=None, **kw):
+            if body["limit"] == 1:
+                return {"total": 90, "facets": [{"facetParameter": "locations", "values": [
+                    {"descriptor": "Mumbai", "id": "m1", "count": 2}]}]}
+            calls.append(body["appliedFacets"])
+            return {"total": 0, "jobPostings": []} if body["appliedFacets"] else {"total": 2, "jobPostings": postings}
+        c = {"name": "Acme", "host": "h.wd1.myworkdayjobs.com", "tenant": "t", "site": "S"}
+        with mock.patch.object(je, "http_json", fake):
+            jobs = je.fetch_workday(c, args(keywords=["sre"]))
+            self.assertIsNotNone(REAL_FINGERPRINT(c, args()))   # a location filter is read like a country one
+        self.assertEqual([j["location"] for j in jobs], ["Pune"])
+        self.assertEqual(calls[:2], [{"locations": ["m1"]}, {}])
+
     def test_fetch_workday_skips_when_facet_count_is_zero(self):
         calls = []
         def fake(url, body=None, headers=None, **kw):
@@ -342,6 +433,208 @@ RSS = """<?xml version="1.0"?><rss><channel>
 </channel></rss>"""
 
 
+class UnchangedSites(unittest.TestCase):
+    """A Workday site whose India jobs did not change is not searched again: the state remembers its jobs."""
+
+    CFG = {"workday": [{"name": "Acme", "host": "h", "tenant": "t", "site": "s"}]}
+
+    def setUp(self):
+        je.SITE_FPS.clear()
+        self.addCleanup(je.SITE_FPS.clear)
+
+    def run_main(self, d, fp, searches):
+        def fetcher(c, a):
+            searches.append(c["name"])
+            return [je.make_job("Acme", "workday", "DevOps Engineer", "Pune", "2026-12-18", 2,
+                                "https://x/acme/1", 1, "devops")]
+        cfg = Path(d) / "c.json"
+        cfg.write_text(json.dumps(self.CFG))
+        argv = ["prog", "--config", str(cfg), "--output-dir", str(Path(d) / "out"), "--show-all",
+                "--max-age-days", "3650", "--keywords", "devops", "--skills", "Docker"]
+        je.SITE_FPS.clear()
+        with mock.patch.object(sys, "argv", argv), mock.patch.dict(je.FETCHERS, {"workday": fetcher}), \
+                mock.patch.object(je, "workday_fingerprint", lambda c, a: fp), \
+                redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            je.main("Test", str(cfg), str(Path(d) / "out"))
+        with open(next((Path(d) / "out").glob("*/jobs.csv"))) as f:
+            return list(csv.DictReader(f))
+
+    def test_unchanged_site_is_not_searched_again_but_keeps_its_jobs(self):
+        searches = []
+        with tempfile.TemporaryDirectory() as d:
+            first = self.run_main(d, "1|1|/job/a", searches)
+            second = self.run_main(d, "1|1|/job/a", searches)
+            third = self.run_main(d, "2|2|/job/b,/job/a", searches)
+        self.assertEqual(searches, ["Acme", "Acme"])   # runs 1 and 3 only
+        self.assertEqual([r["url"] for r in second], [r["url"] for r in first])
+        self.assertEqual(second[0]["matched"], first[0]["matched"])
+        self.assertEqual(len(third), 1)
+
+    def test_changed_keywords_or_unreadable_fingerprint_search_again(self):
+        searches = []
+        with tempfile.TemporaryDirectory() as d:
+            self.run_main(d, None, searches)
+            self.run_main(d, None, searches)
+        self.assertEqual(searches, ["Acme", "Acme"])
+        a, b = args(keywords=["devops"], skills=[], max_age_days=14, title_only=False, remote_only=False), \
+            args(keywords=["sre"], skills=[], max_age_days=14, title_only=False, remote_only=False)
+        self.assertNotEqual(je.scan_key(a), je.scan_key(b))
+
+    def test_old_memory_is_searched_in_full(self):
+        a = args(skills=[], max_age_days=14, title_only=False, remote_only=False)
+        key = je.scan_key(a)
+        c = {"name": "Acme", "host": "h", "tenant": "t", "site": "s"}
+        job = {"company": "Acme", "url": "https://x/1", "matched": ["devops"], "posted": "2026-12-01"}
+        stale = {"Acme": {"fp": "f", "key": key, "t": time.time() - 40 * 3600, "jobs": [job]}}
+        fresh = {"Acme": {"fp": "f", "key": key, "t": time.time() - 3600, "jobs": [job]}}
+        with mock.patch.object(je, "workday_fingerprint", lambda c, a: "f"):
+            merged = {}
+            self.assertEqual(je.reuse_unchanged_sites([("workday", c)], a, stale, merged), set())
+            self.assertEqual(je.reuse_unchanged_sites([("workday", c)], a, fresh, merged), {"Acme"})
+        self.assertEqual(merged["https://x/1"]["matched"], {"devops"})
+        self.assertEqual(merged["https://x/1"]["age_days"], je.age_from_iso("2026-12-01"))
+
+    def test_a_site_that_does_not_list_its_newest_jobs_first_is_never_reused(self):
+        groups = [{"facetParameter": "locations", "values": [{"descriptor": "India", "id": "i", "count": 3}]}]
+
+        def listing(days):
+            def fake(url, body=None, headers=None, **k):
+                if body["limit"] == 1:
+                    return {"facets": groups, "total": 50}
+                return {"total": 3, "jobPostings": [{"externalPath": f"/job/{d}", "postedOn": f"Posted {d} Days Ago"}
+                                                    for d in days]}
+            return fake
+        c = {"name": "Acme", "host": "h", "tenant": "t", "site": "s"}
+        with mock.patch.object(je, "http_json", listing([0, 3, 30])):
+            self.assertEqual(REAL_FINGERPRINT(c, args()), "3|3|/job/0,/job/3,/job/30")
+        with mock.patch.object(je, "http_json", listing([6, 21, 0])):   # a "Today" job after older ones
+            self.assertIsNone(REAL_FINGERPRINT(c, args()))
+
+    def test_fingerprint_changes_with_the_newest_jobs_and_is_zero_without_india_jobs(self):
+        groups = [{"facetParameter": "locations", "values": [{"descriptor": "India", "id": "i", "count": 3}]}]
+
+        def fake(url, body=None, headers=None, **k):
+            if body["limit"] == 1:
+                return {"facets": groups, "total": 50}
+            return {"total": 3, "jobPostings": [{"externalPath": "/job/a"}, {"externalPath": "/job/b"}]}
+        c = {"name": "Acme", "host": "h", "tenant": "t", "site": "s"}
+        with mock.patch.object(je, "http_json", fake):
+            self.assertEqual(REAL_FINGERPRINT(c, args()), "3|3|/job/a,/job/b")
+        none = [{"facetParameter": "locations", "values": [{"descriptor": "India", "id": "i", "count": 0}]}]
+        with mock.patch.object(je, "http_json", lambda *a, **k: {"facets": none, "total": 50}):
+            self.assertEqual(REAL_FINGERPRINT(c, args()), "0")
+
+    def test_a_failed_site_keeps_the_jobs_of_its_last_search(self):
+        a = args(skills=[], max_age_days=14, title_only=False, remote_only=False)
+        key, now = je.scan_key(a), time.time()
+        posted = (date.today() - timedelta(days=2)).isoformat()
+        old = (date.today() - timedelta(days=30)).isoformat()
+        jobs = [{"company": "Acme", "url": f"https://x/{i}", "matched": ["devops"], "posted": p, "age_days": 99}
+                for i, p in enumerate([posted, old])]
+        memory = {n: {"fp": "f", "key": key, "t": now - 5 * 3600, "jobs": jobs} for n in ("Acme", "Gone", "Other")}
+        memory["Stale"] = {"fp": "f", "key": key, "t": now - 49 * 3600, "jobs": jobs}
+        memory["Other"]["key"] = "another scan"
+        memory["Empty"] = {"fp": "f", "key": key, "t": now - 3600, "jobs": []}
+        err = "HTTP Error 429: Too Many Requests"
+        errors = {"Acme": err, "Stale": err, "Other": err, "Gone": "HTTP Error 404: Not Found", "New": err, "Empty": err}
+        carried = je.carry_over_failed(errors, memory, key, 14, now)
+        self.assertEqual([(j["url"], j["age_days"]) for j in carried], [("https://x/0", 2)])   # aged, 30-day-old job dropped
+        self.assertEqual(carried[0]["matched"], {"devops"})
+        self.assertIn("1 job(s) are from the last successful search, 5 h ago", errors["Acme"])
+        self.assertTrue(errors["Acme"].startswith(err))
+        self.assertEqual({n for n in errors if "last successful" in errors[n]}, {"Acme"})   # stale, other key, 404, no memory
+        self.assertEqual(errors["Empty"], err)   # nothing to carry: the message is not changed
+        self.assertEqual(set(errors), {"Acme", "Stale", "Other", "Gone", "New", "Empty"})   # all still listed as failed
+
+    def test_failed_site_in_a_run_still_shows_its_jobs_and_is_listed(self):
+        searches = []
+        with tempfile.TemporaryDirectory() as d:
+            first = self.run_main(d, "1|1|/job/a", searches)
+            cfg = Path(d) / "c.json"
+            argv = ["prog", "--config", str(cfg), "--output-dir", str(Path(d) / "out"), "--show-all",
+                    "--max-age-days", "3650", "--keywords", "devops", "--skills", "Docker", "--retry-failed", "0"]
+
+            def broken(c, a):
+                raise urllib.error.HTTPError("https://x", 429, "Too Many Requests", {}, io.BytesIO(b""))
+            je.SITE_FPS.clear()
+            with mock.patch.object(sys, "argv", argv), mock.patch.dict(je.FETCHERS, {"workday": broken}), \
+                    redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                je.main("Test", str(cfg), str(Path(d) / "out"))
+            second = list(csv.DictReader(open(next((Path(d) / "out").glob("*/jobs.csv")))))
+            html = (Path(d) / "out" / "latest.html").read_text(encoding="utf-8")
+        self.assertEqual([r["url"] for r in second], [r["url"] for r in first])
+        self.assertIn("last successful search", html)
+
+    def test_shards_carry_fingerprints_to_the_merge(self):
+        with tempfile.TemporaryDirectory() as d:
+            je.SITE_FPS["Acme"] = {"fp": "x", "reused": False}
+            je.dump_jobs(Path(d) / "0.json", [], 1, {})
+            fps = {}
+            je.load_shards(Path(d), fps=fps)
+        self.assertEqual(fps, {"Acme": {"fp": "x", "reused": False}})
+
+
+class ListingTask(unittest.TestCase):
+    """Phenom / Eightfold / Jibe: a fuzzy keyword search must not hide a job whose title has the keyword."""
+    KW = ["devops", "sre", "kubernetes", "terraform", "mlops", "ai engineer", "cloud engineer", "platform engineer"]
+
+    def test_listing_sites_get_one_more_task_with_an_empty_search(self):
+        chunks = je.split_terms(args(keywords=self.KW), "phenom", {"name": "X"})
+        self.assertEqual([x.keywords for x in chunks][-1], [""])
+        self.assertEqual(sorted(k for x in chunks[:-1] for k in x.keywords), sorted(self.KW))
+        self.assertEqual(chunks[-1].listing_keywords, self.KW)
+        self.assertFalse(any(hasattr(x, "listing_keywords") for x in chunks[:-1]))
+
+    def test_other_sites_and_rate_limited_sites_get_no_listing_task(self):
+        for kind, c in (("workday", {}), ("greenhouse", {}), ("eightfold", {"delay": 2})):
+            chunks = je.split_terms(args(keywords=self.KW), kind, {"name": "X", **c})
+            self.assertFalse(any(hasattr(x, "listing_keywords") for x in chunks), kind)
+        self.assertEqual(len(je.split_terms(args(keywords=["devops"]), "phenom", {"name": "X"})), 2)  # search + listing
+
+    def test_listing_keeps_only_jobs_with_a_keyword_and_tags_them(self):
+        def fetcher(c, a):
+            self.assertEqual(a.keywords, [""])
+            return [je.make_job("X", "phenom", "Senior Manager-Infrastructure Operations-AI Engineer", "Pune", "", 4,
+                                "https://x/1", 1, "", text="Runs the platform."),
+                    je.make_job("X", "phenom", "Accountant", "Pune", "", 4, "https://x/2", 2, "",
+                                text="We use Kubernetes for payroll."),
+                    je.make_job("X", "phenom", "Receptionist", "Pune", "", 4, "https://x/3", 3, "", text="Welcome guests.")]
+        with mock.patch.dict(je.FETCHERS, {"phenom": fetcher}):
+            jobs = je.run_fetcher("phenom", {"name": "X"}, je.listing_task(args(keywords=self.KW)))
+        by_url = {j["url"]: j for j in jobs}
+        self.assertEqual(sorted(by_url), ["https://x/1", "https://x/2"])
+        self.assertEqual(by_url["https://x/1"]["matched"], {"ai engineer"})
+        self.assertEqual(by_url["https://x/1"]["relevance"], "title")
+        self.assertEqual((by_url["https://x/2"]["matched"], by_url["https://x/2"]["relevance"]),
+                         ({"kubernetes"}, "description"))
+
+    def test_search_task_is_passed_through_unchanged(self):
+        job = je.make_job("X", "phenom", "Receptionist", "Pune", "", 4, "https://x/3", 3, "devops")
+        with mock.patch.dict(je.FETCHERS, {"phenom": lambda c, a: [job]}):
+            self.assertEqual(je.run_fetcher("phenom", {"name": "X"}, args(keywords=["devops"])), [job])
+
+    def test_main_reports_the_job_only_the_listing_finds(self):
+        """The keyword search finds nothing, the listing finds the title match: it is in the report once."""
+        def fetcher(c, a):
+            if a.keywords == [""]:
+                return [je.make_job("Allianz", "phenom", "AI Engineer (Agentic AI)", "Pune, India", "2026-12-17", 4,
+                                    "https://x/ai", 1, "", text="")]
+            return []
+        with tempfile.TemporaryDirectory() as d:
+            cfg = Path(d) / "c.json"
+            cfg.write_text(json.dumps({"phenom": [{"name": "Allianz", "host": "h", "sector": "fintech"}]}))
+            argv = ["prog", "--config", str(cfg), "--output-dir", str(Path(d) / "out"), "--show-all",
+                    "--max-age-days", "3650", "--keywords", ",".join(self.KW)]
+            out = io.StringIO()
+            with mock.patch.object(sys, "argv", argv), mock.patch.dict(je.FETCHERS, {"phenom": fetcher}), \
+                    redirect_stdout(out), redirect_stderr(io.StringIO()):
+                je.main("Test", str(cfg), str(Path(d) / "out"))
+            with open(next((Path(d) / "out").glob("*/jobs.csv"))) as f:
+                rows = list(csv.DictReader(f))
+        self.assertEqual([(r["company"], r["title"], r["matched"]) for r in rows],
+                         [("Allianz", "AI Engineer (Agentic AI)", "ai engineer")])
+
+
 class SuccessFactorsRss(unittest.TestCase):
     def test_parses_filters_and_tolerates_bare_ampersand(self):
         with mock.patch.object(je, "http_get", lambda *a, **k: RSS.encode()):
@@ -370,7 +663,51 @@ class SuccessFactorsRss(unittest.TestCase):
         self.assertIn("(devops) AND locationSearch:(Hyderabad)", queries)
 
 
+    def test_without_a_keyword_the_feed_lists_every_job_of_the_place(self):
+        urls = []
+
+        def fake(url, *a, **k):
+            urls.append(urllib.parse.unquote(url).split("keywords=")[1])
+            return RSS.encode()
+        with mock.patch.object(je, "http_get", fake):
+            jobs = je.fetch_sf_rss({"name": "Acme", "host": "h"}, args(keywords=[""]))
+        self.assertEqual(urls[0], "locationSearch:(India)")   # "() AND locationSearch:(India)" matches nothing
+        self.assertTrue(jobs)
+
+
+class DEShaw(unittest.TestCase):
+    PAGE = ('<title>Lead, Tech (Python Infra) | D. E. Shaw India</title>"jobLocations":[{"name":"Hyderabad"},'
+            '{"name":"Gurugram"}] python infra')
+
+    def test_the_india_site_is_read_from_its_own_host(self):
+        urls = []
+
+        def fake(url, *a, **k):
+            urls.append(url)
+            return '<a href="/careers/lead-tech-python-infra-7337">x</a>' if url.endswith("/careers") else self.PAGE
+        with mock.patch.object(je, "http_text", fake):
+            jobs = je.fetch_deshaw({"name": "D. E. Shaw", "host": "www.deshawindia.com"}, args(keywords=["python infra"]))
+        self.assertEqual([j["url"] for j in jobs], ["https://www.deshawindia.com/careers/lead-tech-python-infra-7337"])
+        self.assertTrue(all(u.startswith("https://www.deshawindia.com/") for u in urls))
+        urls.clear()
+        with mock.patch.object(je, "http_text", fake):   # without a host: the US site
+            je.fetch_deshaw({"name": "D. E. Shaw"}, args(keywords=["python infra"]))
+        self.assertTrue(all(u.startswith("https://www.deshaw.com/") for u in urls))
+
+
 class NewPlatforms(unittest.TestCase):
+    def test_atlassian_reads_the_all_jobs_table_and_keeps_india(self):
+        page = """<table><tr><th>Position</th><th>Location</th></tr>
+            <tr><td><a href="/company/careers/details/26530">Senior SRE</a></td><td>Bengaluru or Remote</td></tr>
+            <tr><td><a href="/company/careers/details/1">Senior SRE</a></td><td>Sydney or Remote</td></tr>
+            <tr><td><a href="/company/careers/details/2">Account Executive</a></td><td>Bengaluru or Remote</td></tr></table>"""
+
+        def fake(url, *a, **k):
+            return page if url.endswith("all-jobs") else "<p>We run kubernetes</p>"
+        with mock.patch.object(je, "http_text", fake):
+            jobs = je.fetch_atlassian({"name": "Atlassian"}, args(keywords=["sre", "kubernetes"]))
+        self.assertEqual([(j["job_id"], j["location"]) for j in jobs], [("26530", "Bengaluru or Remote"), ("2", "Bengaluru or Remote")])  # 2: found in its description
+
     def test_avature_keeps_india_and_reads_location_from_posting_when_list_has_none(self):
         listing = """<article class="article"><div class="article__header__text">
             <a href="https://x.avature.net/careers/JobDetail/SRE-1/1?b=SRE">SRE</a>
@@ -468,6 +805,53 @@ class NewPlatforms(unittest.TestCase):
             je.add_skills([job], args())
         self.assertEqual((job["posted"], job["location"]), ("2026-11-23", "Pune, IN"))
         self.assertEqual(job["age_days"], (date.today() - date(2026, 11, 23)).days)
+
+    def test_workday_detail_is_read_again_when_the_first_attempt_failed(self):
+        # Nationwide, Rackspace: the list has no date; a detail page that failed under load is retried
+        job = je.make_job("X", "workday", "SRE", "", "", None, "u", "1", "sre", detail="https://d")
+        detail = {"jobPostingInfo": {"jobDescription": "k8s", "startDate": "2026-11-23"}}
+        calls = []
+
+        def fake(*a, **k):
+            calls.append(1)
+            if len(calls) == 1:
+                raise OSError("timed out")
+            return detail
+        with mock.patch.object(je, "http_json", fake), mock.patch.object(je.time, "sleep", lambda s: None):
+            je.add_skills([job], args())
+        self.assertEqual((len(calls), job["posted"]), (2, "2026-11-23"))
+
+    def test_workday_undated_job_is_read_again_although_the_state_remembers_it(self):
+        job = je.make_job("X", "workday", "SRE", "", "", None, "u", "1", "sre", detail="https://d")
+        detail = {"jobPostingInfo": {"jobDescription": "k8s", "startDate": "2026-11-23"}}
+        state = {"u": {"kw": "", "wm": "onsite", "sk": []}}   # an earlier run saw it undated
+        with mock.patch.object(je, "http_json", lambda *a, **k: detail):
+            je.add_skills([job], args(skills=[]), state)
+        self.assertEqual(job["posted"], "2026-11-23")
+
+    def test_eightfold_uses_creation_date_when_posted_date_is_zero(self):
+        # Infineon: postedTs is 0 for some jobs, creationTs is set
+        pos = [{"id": 1, "name": "Staff SRE", "locations": ["Bangalore"], "postedTs": 0,
+                "creationTs": 1778576443, "positionUrl": "/careers/job/1"}]
+        with mock.patch.object(je, "eightfold_pcsx", lambda url, delay: {"data": {"count": 1, "positions": pos}}):
+            jobs = je.fetch_eightfold({"name": "I", "host": "h", "domain": "d", "api": "pcsx"}, args(keywords=["sre"]))
+        self.assertEqual(jobs[0]["posted"], date.fromtimestamp(1778576443).isoformat())
+
+    def test_atlassian_date_comes_from_the_icims_posting(self):
+        page = """<table><tr><td><a href="/company/careers/details/7">Senior SRE</a></td><td>Bengaluru or Remote</td></tr></table>"""
+        icims = "https://careers-apac-atlassian.icims.com/jobs/7/senior-sre/job"
+        ld = '<script type="application/ld+json">{"datePosted": "2026-12-01T00:00:00+00:00"}</script>'
+
+        def fake(url, *a, **k):
+            if url.endswith("all-jobs"):
+                return page
+            if "icims.com" in url:
+                return ld if url.endswith("in_iframe=1") else ""
+            return f'<a href="https://docs.google.com/forms?x={icims}?mode=apply">apply</a>'
+        with mock.patch.object(je, "http_text", fake):
+            jobs = je.fetch_atlassian({"name": "Atlassian"}, args(keywords=["sre"]))
+        self.assertEqual((jobs[0]["posted"], jobs[0]["detail"], jobs[0]["url"]),
+                         ("2026-12-01", "", "https://www.atlassian.com/company/careers/details/7"))
 
     def test_cornerstone_filters_on_country_code_and_builds_urls(self):
         page = '{"cloud":"https://eu.api.csod.com/","token":"tok"}'
@@ -636,8 +1020,8 @@ class PostingDates(unittest.TestCase):
 
 
 class HttpGet(unittest.TestCase):
-    def http_error(self, code):
-        e = urllib.error.HTTPError("https://x", code, "err", {}, io.BytesIO(b"body"))
+    def http_error(self, code, headers=None):
+        e = urllib.error.HTTPError("https://x", code, "err", headers or {}, io.BytesIO(b"body"))
         e.close = mock.Mock(wraps=e.close)
         return e
 
@@ -689,6 +1073,243 @@ class HttpGet(unittest.TestCase):
             with self.assertRaises(urllib.error.HTTPError):
                 je.http_get("https://x", retries=3)
         self.assertEqual(m.call_count, 3)
+
+
+    def test_a_cloudflare_challenge_is_retried_alone_and_does_not_pause_the_host(self):
+        je._domain_gate_until.clear()
+        je._host_429s.clear()
+        url = "https://acme.wd5.myworkdayjobs.com/wday/cxs/acme/s/jobs"
+        challenge = lambda: self.http_error(429, {"cf-mitigated": "challenge"})
+        ok = mock.MagicMock()
+        ok.__enter__.return_value.read.return_value = b"fine"
+        ok.__enter__.return_value.geturl.return_value = url
+        sleeps = []
+        with mock.patch("urllib.request.urlopen", side_effect=[challenge() for _ in range(5)] + [ok]) as m, \
+                mock.patch.object(je.time, "sleep", sleeps.append):
+            self.assertEqual(je.http_get(url), b"fine")   # more than the 3 attempts of an ordinary error
+        self.assertEqual(m.call_count, 6)
+        self.assertTrue(all(2.0 <= x <= 5.0 for x in sleeps) and len(sleeps) == 5)   # short, random, per request
+        self.assertEqual(je._domain_gate_until, {})   # no pause of the other threads
+        self.assertEqual(je._host_429s, {})
+        with mock.patch("urllib.request.urlopen", side_effect=[challenge() for _ in range(9)]) as m, \
+                mock.patch.object(je.time, "sleep"):
+            with self.assertRaises(urllib.error.HTTPError):
+                je.http_get(url)
+        self.assertEqual(m.call_count, je.CHALLENGE_TRIES)
+        with mock.patch("urllib.request.urlopen", side_effect=[challenge()]) as m, mock.patch.object(je.time, "sleep"):
+            with self.assertRaises(urllib.error.HTTPError):
+                je.http_get(url, retries=1)   # a caller that handles the 429 itself keeps its single attempt
+        self.assertEqual(m.call_count, 1)
+
+    def test_a_plain_429_still_pauses_the_host(self):
+        je._domain_gate_until.clear()
+        je._host_429s.clear()
+        self.addCleanup(je._domain_gate_until.clear)
+        self.addCleanup(je._host_429s.clear)
+        e = lambda: self.http_error(429, {"Retry-After": "30"})
+        with mock.patch("urllib.request.urlopen", side_effect=[e(), e(), e()]) as m, \
+                mock.patch.object(je.time, "sleep") as sl:
+            with self.assertRaises(urllib.error.HTTPError):
+                je.http_get("https://rate.example.com/x")
+        self.assertEqual(m.call_count, 3)
+        sl.assert_any_call(30.0)
+        self.assertIn("rate.example.com", je._domain_gate_until)
+
+
+class DirectApply(unittest.TestCase):
+    CARD = ('''<li class="list-item" ><a href="/jobs/view/{slug}/{place}/{jid}" title="{title}"><span>{title}</span></a>
+      <div class="companyLocation">{loc}</div><li id="desktop_desc">snippet</li>
+      <span class="date"><span id="posted_dt_span"></span> {posted}</span></li>''')
+
+    def cards(self, *jobs):
+        return {"jobs_html": "<ul>" + "".join(self.CARD.format(slug="s", place="p", **j) for j in jobs) + "</ul>",
+                "data": {"total_jobs": len(jobs)}}
+
+    def run_fetcher(self, results, details):
+        seen = []
+
+        def fake_json(url, headers=None, **k):
+            seen.append((url, headers))
+            return results[urllib.parse.unquote(url.split("/search/")[1].split("/")[0])[2:]]
+        with mock.patch.object(je, "http_json", fake_json), \
+                mock.patch.object(je, "http_text", lambda url, **k: details[url.rsplit("/", 1)[1]]):
+            jobs = je.fetch_directapply({"name": "Echo", "host": "echo.directapply.one"},
+                                        args(keywords=["devops", "site reliability"]))
+        return jobs, seen
+
+    def test_keeps_india_jobs_whose_page_has_the_keyword(self):
+        india = {"title": "DevOps Engineer", "loc": "Bengaluru, KA, IN", "posted": "2026-12-15", "jid": "a1"}
+        fuzzy = {"title": "Field Technician", "loc": "Pune, MH, IN", "posted": "2026-12-15", "jid": "b2"}
+        us = {"title": "DevOps Lead", "loc": "Denver, CO, US", "posted": "2026-12-15", "jid": "c3"}
+        results = {"devops": self.cards(india, us), "site reliability": self.cards(fuzzy, india)}
+        details = {"a1": "Full job description: you run kubernetes and site reliability",
+                   "b2": "Full job description: climb poles"}   # found by 'reliability' alone: not a match
+        jobs, seen = self.run_fetcher(results, details)
+        self.assertEqual([(j["title"], j["location"], sorted(j["matched"])) for j in jobs],
+                         [("DevOps Engineer", "Bengaluru, KA, IN", ["devops", "site reliability"])])
+        self.assertEqual(jobs[0]["posted"], "2026-12-15")
+        self.assertEqual(jobs[0]["url"], "https://echo.directapply.one/jobs/view/s/p/a1")
+        self.assertEqual(seen[1][0], "https://echo.directapply.one/jobs/search/q-site%20reliability/")
+        self.assertEqual(seen[0][1], {"X-Requested-With": "XMLHttpRequest"})
+
+    def test_reads_every_page_up_to_the_total(self):
+        pages = {1: self.cards(*[{"title": f"DevOps {i}", "loc": "Pune, IN", "posted": "2026-12-15", "jid": f"j{i}"}
+                                 for i in range(10)]),
+                 2: self.cards({"title": "DevOps 10", "loc": "Pune, IN", "posted": "2026-12-15", "jid": "j10"})}
+        pages[1]["data"]["total_jobs"] = 11
+        urls = []
+
+        def fake_json(url, headers=None, **k):
+            urls.append(url)
+            return pages[2 if "/page-2/" in url else 1]
+        with mock.patch.object(je, "http_json", fake_json), mock.patch.object(je, "http_text", lambda u, **k: ""):
+            jobs = je.fetch_directapply({"name": "Echo", "host": "h"}, args(keywords=["devops"]))
+        self.assertEqual(len(jobs), 11)
+        self.assertEqual(urls, ["https://h/jobs/search/q-devops/", "https://h/jobs/search/q-devops/page-2/"])
+
+
+class BofaOutage(unittest.TestCase):
+    def run_fetcher(self, answers):
+        urls = []
+
+        def fake(url, **k):
+            urls.append(url)
+            return answers["all" if "getAllJobs" in url else "india"]
+        with mock.patch.object(je, "http_json", fake):
+            return je.fetch_bofa({"name": "Bank of America"}, args(keywords=["devops"])), urls
+
+    def test_empty_search_backend_is_an_error_not_no_jobs(self):
+        with mock.patch.object(je, "http_json", lambda url, **k: {"jobsList": [], "totalMatches": 0}):
+            with self.assertRaises(RuntimeError) as cm:
+                je.fetch_bofa({"name": "Bank of America"}, args(keywords=["devops"]))
+        self.assertIn("search backend is down", str(cm.exception))
+
+    def test_no_india_jobs_while_the_site_lists_others_is_a_normal_empty_result(self):
+        jobs, urls = self.run_fetcher({"india": {"jobsList": [], "totalMatches": 0},
+                                       "all": {"jobsList": [{}], "totalMatches": 5000}})
+        self.assertEqual(jobs, [])
+        self.assertEqual(len(urls), 2)   # the extra request is made only when the India search is empty
+
+
+class WpAjax(unittest.TestCase):
+    ROW = "<tr><td><a href='https://v.in/career-inner-page/{id}/'>{id}</a></td><td><a href='#'>{title}</a></td><td>{loc}</td></tr>"
+
+    def run_fetcher(self, rows, pages, keywords=("sre", "kubernetes")):
+        table = "<table>" + "".join(self.ROW.format(**r) for r in rows) + "</table>"
+        sent = []
+
+        def fake_get(url, data=None, *x, **k):
+            sent.append((url, data))
+            return table.encode()
+        with mock.patch.object(je, "http_get", fake_get), \
+                mock.patch.object(je, "http_text", lambda url, **k: pages[url.rstrip("/").rsplit("/", 1)[1]]):
+            jobs = je.fetch_wp_ajax({"name": "Voya India", "site": "https://v.in/", "action": "fetch_job_listings"},
+                                    args(keywords=list(keywords)))
+        return jobs, sent
+
+    def test_keeps_india_jobs_whose_page_has_the_keyword(self):
+        rows = [{"id": "1", "title": "Platform Engineer", "loc": "India"},
+                {"id": "2", "title": "Accountant", "loc": "India"},
+                {"id": "3", "title": "SRE Lead", "loc": "Denver, USA"}]
+        pages = {"1": "<script>x</script>You run Kubernetes clusters", "2": "Books and ledgers", "3": "SRE"}
+        jobs, sent = self.run_fetcher(rows, pages)
+        self.assertEqual([(j["title"], j["location"], j["url"], sorted(j["matched"])) for j in jobs],
+                         [("Platform Engineer", "India", "https://v.in/career-inner-page/1/", ["kubernetes"])])
+        self.assertFalse(jobs[0]["posted"])
+        self.assertEqual(sent[0][0], "https://v.in/wp-admin/admin-ajax.php")
+        self.assertIn(b"action=fetch_job_listings", sent[0][1])
+
+    def test_keyword_in_title_alone_is_enough(self):
+        jobs, _ = self.run_fetcher([{"id": "9", "title": "SRE Manager", "loc": "India"}], {"9": "nothing relevant"})
+        self.assertEqual([j["title"] for j in jobs], ["SRE Manager"])
+
+
+class Algolia33(unittest.TestCase):
+    PAGE = ('<script>\nwindow.AG_ID    = "APP1";\nwindow.AG_KEY   = "KEY1";\n'
+            'window.AG_INDEX = {"default":"prod__idx"};\nwindow.PLACES_ID = "";\n</script>')
+
+    def run_fetcher(self, hits, keywords=("devops",)):
+        sent = []
+
+        def fake_json(url, body=None, headers=None, **k):
+            sent.append((url, json.loads(body), headers))
+            return {"hits": hits, "nbPages": 1}
+        with mock.patch.object(je, "http_text", lambda url, **k: self.PAGE), \
+                mock.patch.object(je, "http_json", fake_json):
+            jobs = je.fetch_algolia33({"name": "MSCI", "site": "https://c.example.com"}, args(keywords=list(keywords)))
+        return jobs, sent
+
+    def hit(self, **k):
+        return {"objectID": "o1", "ats_requisition_id": "2026-1", "title": "Engineer", "country": "India",
+                "town_city_country": "Pune | India", "jd_url": "/job/tech/pune/engineer/2026-1",
+                "description": "You run devops pipelines", "qualifications": "", "about_company": "", **k}
+
+    def test_keeps_india_jobs_with_the_keyword_and_reads_the_keys_from_the_page(self):
+        jobs, sent = self.run_fetcher([self.hit(),
+                                       self.hit(objectID="o2", ats_requisition_id="2026-2", country="Hungary",
+                                                town_city_country="Budapest | Hungary"),
+                                       self.hit(objectID="o3", ats_requisition_id="2026-3", description="Books")])
+        self.assertEqual([(j["title"], j["location"], j["url"], j["job_id"]) for j in jobs],
+                         [("Engineer", "Pune, India", "https://c.example.com/job/tech/pune/engineer/2026-1", "2026-1")])
+        self.assertEqual(sent[0][0], "https://APP1-dsn.algolia.net/1/indexes/prod__idx/query")
+        self.assertEqual(sent[0][2]["X-Algolia-API-Key"], "KEY1")
+
+    def test_a_page_without_the_search_keys_is_an_error(self):
+        with mock.patch.object(je, "http_text", lambda url, **k: "<html>holding page</html>"):
+            with self.assertRaises(RuntimeError):
+                je.fetch_algolia33({"name": "MSCI", "site": "https://c.example.com"}, args(keywords=["devops"]))
+
+
+class Pinpoint(unittest.TestCase):
+    def post(self, title, name, city, text="", **k):
+        return {"id": title, "title": title, "url": f"https://j.example.com/en/postings/{title}",
+                "description": text, "key_responsibilities": "", "skills_knowledge_expertise": "",
+                "job": {"requisition_id": "R-" + title}, "location": {"name": name, "city": city, "province": None}, **k}
+
+    def run_fetcher(self, posts, keywords=("devops",)):
+        with mock.patch.object(je, "http_json", lambda url, *x, **k: {"data": posts}):
+            return je.fetch_pinpoint({"name": "Align", "host": "j.example.com"}, args(keywords=list(keywords)))
+
+    def test_keeps_india_jobs_with_the_keyword_and_not_indiana(self):
+        jobs = self.run_fetcher([
+            self.post("a", "APAC-India-Mumbai", "Mumbai", "<p>You run devops</p>"),
+            self.post("b", "US-Indiana-Field based", "Remote", "devops"),
+            self.post("c", "APAC-Japan-Tokyo", "Tokyo", "devops"),
+            self.post("d", "APAC-India-Field based", "Remote", "accounting only"),
+            self.post("e", "APAC-India-Field based", "Remote", "devops")])
+        self.assertEqual([(j["title"], j["location"], j["job_id"]) for j in jobs],
+                         [("a", "Mumbai, India", "R-a"), ("e", "India", "R-e")])
+        self.assertEqual(jobs[0]["url"], "https://j.example.com/en/postings/a")
+        self.assertFalse(jobs[0]["posted"])
+
+
+class JibeGone(unittest.TestCase):
+    def test_a_site_that_serves_a_web_page_instead_of_json_says_so(self):
+        page = b"<html><head><title>Careers Update | Gallagher</title></head><body>unavailable</body></html>"
+        with mock.patch.object(je, "http_get", lambda *a, **k: page):
+            with self.assertRaises(RuntimeError) as cm:
+                je.fetch_jibe({"name": "Gallagher", "host": "jobs.ajg.com"}, args(keywords=["devops"]))
+        self.assertIn("does not serve its job list", str(cm.exception))
+        self.assertIn("Careers Update | Gallagher", str(cm.exception))
+        self.assertNotIn("Expecting value", str(cm.exception))
+        with mock.patch.object(je, "http_get", lambda *a, **k: b"\n\n  "):
+            with self.assertRaises(RuntimeError) as cm:
+                je.jibe_json("https://x/api/jobs")
+        self.assertIn("not JSON", str(cm.exception))
+
+    def test_a_server_that_does_not_answer_is_called_unreachable_and_an_http_error_is_not(self):
+        def timeout(*a, **k):
+            raise urllib.error.URLError(socket.timeout("timed out"))
+
+        def forbidden(*a, **k):
+            raise urllib.error.HTTPError("https://x", 403, "Forbidden", {}, None)
+        with mock.patch.object(je, "http_get", timeout):
+            with self.assertRaises(RuntimeError) as cm:
+                je.jibe_json("https://x/api/jobs")
+        self.assertIn("Jibe career site unreachable", str(cm.exception))
+        with mock.patch.object(je, "http_get", forbidden):
+            with self.assertRaises(urllib.error.HTTPError):
+                je.jibe_json("https://x/api/jobs")
 
 
 class RateLimitedEightfold(unittest.TestCase):
@@ -768,12 +1389,28 @@ class Pacing(unittest.TestCase):
         self.assertEqual(je.root_domain("https://cisco.wd5.myworkdayjobs.com/path"), "myworkdayjobs.com")
         self.assertEqual(je.root_domain("eightfold.ai"), "eightfold.ai")
 
-    def test_circuit_breaker_on_429(self):
+    def test_429_pauses_only_the_host_and_slows_the_domain(self):
         je._domain_gate_until.clear()
-        je._domain_penalty.clear()
-        wait = je.report_domain_429("https://adobe.wd5.myworkdayjobs.com/jobs", retry_after="15")
-        self.assertEqual(wait, 15.0)
-        self.assertGreaterEqual(je._domain_gate_until["myworkdayjobs.com"], 15.0)
+        je._host_429s.clear()
+        je._domain_buckets.clear()
+        url = "https://adobe.wd5.myworkdayjobs.com/jobs"
+        self.assertEqual(je.report_domain_429(url, retry_after="15"), 15.0)
+        self.assertGreater(je._domain_gate_until["adobe.wd5.myworkdayjobs.com"], 0)
+        self.assertNotIn("nvidia.wd5.myworkdayjobs.com", je._domain_gate_until)   # other tenants go on
+        self.assertNotIn("myworkdayjobs.com", je._domain_gate_until)
+        bucket = je._domain_buckets["myworkdayjobs.com"]
+        self.assertLess(bucket.rate, bucket.max_rate)
+        # no Retry-After: 12 s, doubling with every 429 in a row, at most 60 s; a success starts over
+        je._host_429s.clear()
+        self.assertEqual([je.report_domain_429(url) for _ in range(5)], [12.0, 24.0, 48.0, 60.0, 60.0])
+        je.report_domain_success(url)
+        self.assertEqual(je.report_domain_429(url), 12.0)
+        for _ in range(30):
+            je.report_domain_429(url)
+        self.assertGreaterEqual(bucket.rate, bucket.MIN_RATE)
+        je._domain_gate_until.clear()
+        je._host_429s.clear()
+        je._domain_buckets.clear()
 
 
 class Outputs(unittest.TestCase):
@@ -1041,7 +1678,8 @@ class MainRun(unittest.TestCase):
                     je.main("Test", str(cfg), str(Path(d) / "out"))
                 with open(next((Path(d) / "out").glob("*/jobs.csv"))) as f:
                     results.append(list(csv.DictReader(f))[0])
-        self.assertEqual(len(calls), 1)  # second run reads skills, work mode and date from the state
+        # second run reads skills, work mode and date from the state (the other calls fingerprint the site)
+        self.assertEqual([u for u in calls if "/d/" in u], ["https://x/d/Good"])
         self.assertEqual({k: results[0][k] for k in ("matched", "work_mode", "posted")},
                          {k: results[1][k] for k in ("matched", "work_mode", "posted")})
         self.assertEqual((results[1]["work_mode"], results[1]["posted"]), ("remote", "2026-11-20"))

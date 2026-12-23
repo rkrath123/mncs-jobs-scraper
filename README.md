@@ -89,7 +89,7 @@ column.
 
 ```bash
 python3 scrape_sector.py software_cloud --keywords "java,testing" --show-all   # any sector with a companies.json
-python3 fintech_scrape_jobs.py --keywords "sre,devops"             # new jobs from the last 14 days, India
+python3 fintech_scrape_jobs.py --keywords "sre,devops"             # new jobs from the last 15 days, India
 python3 fintech_scrape_jobs.py --keywords sre --title-only         # only titles that contain a keyword (less noise)
 python3 fintech_scrape_jobs.py --keywords sre --show-all           # everything that matches, not only new jobs
 python3 fintech_scrape_jobs.py --keywords sre --companies citi,visa,lseg
@@ -222,7 +222,7 @@ and Lever (Extreme Networks).
 | Manual links | Revolut, BNP Paribas (block bots), Societe Generale (search service unreachable) | SLB, TotalEnergies and Jacobs (Avature, not supported yet), Siemens Energy, Siemens, Weatherford, AtkinsRealis | listed as links under `manual` in the company file and in the report |
 
 Only companies whose career site returned India jobs were kept. Some of them had no keyword match in the last
-14 days and show no jobs (fintech: D. E. Shaw, Citizens, Block, Nium, ...; energy: Air Products, Flowserve,
+15 days and show no jobs (fintech: D. E. Shaw, Citizens, Block, Nium, ...; energy: Air Products, Flowserve,
 Prysmian, WEG). Companies tried and dropped because their career sites list no India jobs: Truist, PNC, BMO,
 Circle, Travelers (fintech); Equinor, Canadian Solar, RWE, Eni, Subsea7, EDF Renewables, Element Materials
 (energy). Energy companies with an India office but no scrapable career site found are not covered yet

@@ -85,8 +85,8 @@ class AtsScopeFilter(unittest.TestCase):
         india = ["Bengaluru, India", "Pune, India", "India (Remote)", "Hyderabad"]
         self.assertEqual(len(out["default"]), 10)
         self.assertEqual(out["scope_no"], ["Pune (named in the description)"])
-        self.assertEqual(out["defaults"], [True, "", "14"])  # include undated ticked, title + description, all 14 days
-        self.assertEqual(out["defaults_after_reset"], [True, "", "14"])
+        self.assertEqual(out["defaults"], [True, "", "15"])  # include undated ticked, title + description, all 15 days
+        self.assertEqual(out["defaults_after_reset"], [True, "", "15"])
         self.assertEqual(out["scope_in"], india)
         self.assertEqual(out["scope_ww"], ["Worldwide", "Remote - Global"])
         self.assertEqual(out["scope_un"], ["Remote"] * 3)

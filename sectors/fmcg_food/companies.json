@@ -108,6 +108,12 @@
    "host": "mdlz.wd3.myworkdayjobs.com",
    "tenant": "mdlz",
    "site": "External"
+  },
+  {
+   "host": "bf.wd5.myworkdayjobs.com",
+   "tenant": "bf",
+   "site": "International",
+   "name": "Brown-Forman"
   }
  ],
  "smartrecruiters": [
@@ -154,6 +160,10 @@
   {
    "name": "Olam Group",
    "host": "careers.ofi.com"
+  },
+  {
+   "name": "Olam Agri",
+   "host": "careers.olamagri.com"
   },
   {
    "name": "Nestlé",
