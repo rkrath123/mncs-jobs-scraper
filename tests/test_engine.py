@@ -704,6 +704,23 @@ class DEShaw(unittest.TestCase):
         self.assertEqual([j["title"] for j in jobs], ["Senior Software Engineer"])
 
 
+class PhenomJobUrl(unittest.TestCase):
+    def test_the_locale_comes_from_the_id_tail(self):
+        url = je.phenom_job_url
+        self.assertEqual(url("careers.tdsynnex.com", "global/en", "TSQTSBUSR54192EXTERNALENUS"),
+                         "https://careers.tdsynnex.com/us/en/job/TSQTSBUSR54192EXTERNALENUS")
+        self.assertEqual(url("careers.breadfinancial.com", "global/en", "BFBBFDUSR1013592EXTERNALENIN"),
+                         "https://careers.breadfinancial.com/in/en/job/BFBBFDUSR1013592EXTERNALENIN")
+        self.assertEqual(url("careers.steris.com", "global/en", "SCZSCCUS57386EXTERNALFRFR"),
+                         "https://careers.steris.com/fr/fr/job/SCZSCCUS57386EXTERNALFRFR")
+
+    def test_ids_without_such_a_tail_use_the_configured_region(self):
+        self.assertEqual(je.phenom_job_url("careers.allianz.com", "global/en", "AISAIPGB111000EXTERNALENGLOBAL"),
+                         "https://careers.allianz.com/global/en/job/AISAIPGB111000EXTERNALENGLOBAL")
+        self.assertEqual(je.phenom_job_url("careers.snowflake.com", "us/en", "SNCOUS5815EXTERNALENUS7297BAB6D5"),
+                         "https://careers.snowflake.com/us/en/job/SNCOUS5815EXTERNALENUS7297BAB6D5")
+
+
 class NewPlatforms(unittest.TestCase):
     def test_atlassian_reads_the_all_jobs_table_and_keeps_india(self):
         page = """<table><tr><th>Position</th><th>Location</th></tr>
