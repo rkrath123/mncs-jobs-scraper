@@ -946,6 +946,15 @@ def fetch_eightfold(c, a):
 
 
 # --------------------------------------------------------------------------- Phenom
+def phenom_job_url(host, region, seq):
+    """A Phenom job page lives under the locale the job was published in, which the id's tail names
+    (...EXTERNALENUS -> us/en, ...EXTERNALENIN -> in/en, ...EXTERNALFRFR -> fr/fr). Under any other locale the site
+    redirects to its home page, so the configured region is only the fallback for ids without such a tail
+    (...EXTERNALENGLOBAL)."""
+    m = re.search(r"EXTERNAL([A-Z]{2})([A-Z]{2})$", seq)
+    return f"https://{host}/{f'{m.group(2)}/{m.group(1)}'.lower() if m else region}/job/{seq}"
+
+
 def fetch_phenom(c, a):
     """Allianz: Phenom People 'widgets' search API."""
     host, jobs = c["host"], {}
@@ -973,7 +982,7 @@ def fetch_phenom(c, a):
                 merge(jobs, make_job(
                     c["name"], "phenom", j["title"], j.get("location", ""), posted[:10],
                     age_from_iso(posted),
-                    f"https://{host}/{c.get('region', 'global/en')}/job/{j['jobSeqNo']}",
+                    phenom_job_url(host, c.get("region", "global/en"), j["jobSeqNo"]),
                     j.get("reqId") or j.get("jobId"), term,
                     text=strip_tags(j.get("descriptionTeaser") or "")))
             start += size
