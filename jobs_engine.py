@@ -1299,7 +1299,9 @@ def fetch_deshaw(c, a):
         title = strip_tags(t.group(1)).split(" | ")[0].split(" - ")[0] if t else path
         block = re.search(r'"jobLocations":\[(.*?)\]', page)
         locs = "; ".join(re.findall(r'"name":"([^"]+)"', block.group(1))) if block else ""
-        text = strip_tags(page)[:20000]
+        # The page holds ~75 KB of inline CSS / JS before the description: without dropping it, the 20,000-character
+        # cap cut the text off before the description, and only keywords in the title matched.
+        text = strip_tags(re.sub(r"(?is)<(style|script)\b.*?</\1>", " ", page))[:20000]
         return path, title, locs, kw_hits(title + " " + text, a), text
 
     jobs = {}

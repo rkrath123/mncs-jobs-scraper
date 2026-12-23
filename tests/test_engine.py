@@ -694,6 +694,15 @@ class DEShaw(unittest.TestCase):
             je.fetch_deshaw({"name": "D. E. Shaw"}, args(keywords=["python infra"]))
         self.assertTrue(all(u.startswith("https://www.deshaw.com/") for u in urls))
 
+    def test_keywords_in_the_description_match_after_a_long_style_block(self):
+        page = ('<title>Senior Software Engineer | D. E. Shaw India</title><style>' + "a{color:red}" * 3000 + '</style>'
+                '<script>var x = "kubernetes";</script>"jobLocations":[{"name":"Hyderabad"}] runs Kubernetes clusters')
+        fake = lambda url, *a, **k: ('<a href="/careers/senior-software-engineer-7378">x</a>'
+                                     if url.endswith("/careers") else page)
+        with mock.patch.object(je, "http_text", fake):
+            jobs = je.fetch_deshaw({"name": "D. E. Shaw", "host": "www.deshawindia.com"}, args(keywords=["kubernetes"]))
+        self.assertEqual([j["title"] for j in jobs], ["Senior Software Engineer"])
+
 
 class NewPlatforms(unittest.TestCase):
     def test_atlassian_reads_the_all_jobs_table_and_keeps_india(self):
