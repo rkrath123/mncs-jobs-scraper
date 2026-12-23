@@ -105,7 +105,9 @@ Each run writes into a folder for the day (for example `output/2026-11-16/`), wi
 ### Filters on the HTML page
 
 - Text box: title, company, location, requisition id, keyword (several words = all must match)
-- Company, City (Bangalore/Bengaluru, Gurgaon/Gurugram etc. are merged), Time type (full/part time)
+- Company, City (Bangalore/Bengaluru, Gurgaon/Gurugram etc. are merged), Time type (full/part time),
+  Work mode (Remote / WFH, Hybrid, On-site / not stated; same rules as the main report: title, location, Workday's
+  remoteType, and explicit phrases in the description)
 - **At any time**: Today, Last 1 / 2 / 3 / 7 / 15 days (counted from the day you open the page)
 - Keyword chips (click one or more: jobs matching any of them)
 - "keyword in title only" checkbox

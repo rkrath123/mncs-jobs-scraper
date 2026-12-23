@@ -923,6 +923,8 @@ tr:hover td{background:#f8faff}a{color:#2457d6;font-weight:650;text-decoration:n
  <select id="company"><option value="">All companies</option></select>
  <select id="city"><option value="">All cities</option></select>
  <select id="type"><option value="">Any time type</option></select>
+ <select id="mode"><option value="">Any work mode</option><option value="remote">Remote / WFH</option>
+  <option value="hybrid">Hybrid</option><option value="onsite">On-site / not stated</option></select>
  <select id="age"><option value="">At any time</option><option value="0">Today</option><option value="1">Last 1 day</option>
   <option value="2">Last 2 days</option><option value="3">Last 3 days</option><option value="7">Last 7 days</option>
   <option value="15">Last 15 days</option></select>
@@ -936,7 +938,7 @@ tr:hover td{background:#f8faff}a{color:#2457d6;font-weight:650;text-decoration:n
 <script>
 const JOBS = __DATA__;
 const FAILED = __FAILED__;
-const COLS = [["company","Company"],["title","Title"],["location","Location"],["date","Posted"],["keywords","Keywords"],["time_type","Type"],["req_id","Req id"]];
+const COLS = [["company","Company"],["title","Title"],["location","Location"],["date","Posted"],["keywords","Keywords"],["time_type","Type"],["work_mode","Mode"],["req_id","Req id"]];
 const $ = id => document.getElementById(id);
 const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let sortKey = "company", sortDir = 1, activeKw = new Set();
@@ -950,21 +952,21 @@ $("kwchips").onclick = e => { const k = e.target.dataset.k; if(!k) return;
 $("head").innerHTML = COLS.map(([k,l])=>`<th data-k="${k}">${l}</th>`).join("");
 $("head").onclick = e => { const k = e.target.dataset.k; if(!k) return;
   sortDir = sortKey===k ? -sortDir : 1; sortKey = k; render(); };
-["q","company","city","type","age","intitle"].forEach(id => $(id).addEventListener(id==="q"?"input":"change", render));
-$("reset").onclick = () => { $("q").value=""; ["company","city","type","age"].forEach(i=>$(i).value="");
+["q","company","city","type","mode","age","intitle"].forEach(id => $(id).addEventListener(id==="q"?"input":"change", render));
+$("reset").onclick = () => { $("q").value=""; ["company","city","type","mode","age"].forEach(i=>$(i).value="");
   $("intitle").checked=false; activeKw.clear(); document.querySelectorAll(".chip.on").forEach(c=>c.classList.remove("on")); render(); };
 function render(){
   const terms = $("q").value.toLowerCase().split(/\\s+/).filter(Boolean);
-  const co=$("company").value, ci=$("city").value, ty=$("type").value, ag=$("age").value;
+  const co=$("company").value, ci=$("city").value, ty=$("type").value, mo=$("mode").value, ag=$("age").value;
   const rows = JOBS.filter(j =>
-    (!co || j.company===co) && (!ci || j.cities.includes(ci)) && (!ty || j.time_type===ty) && (!$("intitle").checked || j.in_title) && (ag==="" || (j._age!==null && j._age<=+ag)) &&
+    (!co || j.company===co) && (!ci || j.cities.includes(ci)) && (!ty || j.time_type===ty) && (!mo || (mo==="onsite" ? !j.work_mode : j.work_mode===mo)) && (!$("intitle").checked || j.in_title) && (ag==="" || (j._age!==null && j._age<=+ag)) &&
     (!activeKw.size || j.keywords.some(k=>activeKw.has(k))) &&
     terms.every(t => j._h.includes(t)));
   const val = j => Array.isArray(j[sortKey]) ? j[sortKey].join(",") : String(j[sortKey] ?? "");
   rows.sort((a,b)=>val(a).localeCompare(val(b), undefined, {numeric:true, sensitivity:"base"})*sortDir);
   $("rows").innerHTML = rows.map(j=>`<tr><td>${esc(j.company)}</td><td><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></td>`+
     `<td>${esc(j.location)}</td><td>${esc(j.date)}${j._age===null?"":` <span style="color:#647084">(${j._age===0?"today":j._age+"d ago"})</span>`}</td><td>${j.keywords.map(k=>`<span class="kw">${esc(k)}</span>`).join("")}</td>`+
-    `<td>${esc(j.time_type)}</td><td>${esc(j.req_id)}</td></tr>`).join("");
+    `<td>${esc(j.time_type)}</td><td>${j.work_mode?`<span class="kw">${j.work_mode==="remote"?"Remote / WFH":"Hybrid"}</span>`:""}</td><td>${esc(j.req_id)}</td></tr>`).join("");
   $("count").textContent = `${rows.length} of ${JOBS.length} jobs`;
   document.querySelectorAll("#head th").forEach(th => th.className = th.dataset.k===sortKey ? (sortDir>0?"s-asc":"s-desc") : "");
 }
@@ -1017,11 +1019,39 @@ def failed_rows(failed: list[tuple[Site, str]]) -> list[dict]:
     return sorted(rows.values(), key=lambda r: (r["name"].lower(), r["url"]))
 
 
+# Work mode, same rules as jobs_engine.work_mode (the scrape.yml report): the title, location and Workday's own
+# remoteType are trusted ("Remote - India"); the description only counts for explicit phrases, because "remote
+# servers" or "remote teams" would otherwise flag ordinary on-site jobs.
+REMOTE_HEAD_RE = re.compile(r"\bremote(ly)?\b|work(ing)? from home|\bwfh\b|home[- ]?based|telecommut", re.I)
+REMOTE_TEXT_RE = re.compile(r"\bfully remote\b|\bremote[- ](first|role|position|job|opportunity|work)\b|"
+                            r"\b(this|is a|position is|role is) remote\b|\bremote within\b|telecommut", re.I)
+REMOTE_WEAK_RE = re.compile(r"work(ing)? from home|\bwfh\b", re.I)
+HYBRID_RE = re.compile(r"\bhybrid\b|\bflex(ible)?\b", re.I)
+PARTIAL_OFFICE_RE = re.compile(
+    r"\b(?:in|at) the office\b.{0,40}\bdays?\b|\bdays?\b.{0,40}\b(?:in|at) the office\b|"
+    r"\bdays? (?:a|per|each) week\b.{0,40}\b(?:home|office|on-?site)\b|"
+    r"\b(?:home|office|on-?site)\b.{0,40}\bdays? (?:a|per|each) week\b", re.I)
+
+
+def work_mode(job: dict) -> str:
+    """'remote', 'hybrid' or '' (on-site / not stated), from the job's title, location, remoteType and description."""
+    head = f"{job.get('title', '')} {job.get('location', '')} {job.get('remote_type', '')}"
+    text = job.get("description", "") or ""
+    if REMOTE_HEAD_RE.search(head) or REMOTE_TEXT_RE.search(text):
+        return "remote"
+    hybrid = HYBRID_RE.search(job.get("remote_type", "") or "") or re.search(r"\bhybrid\b", head, re.I) \
+        or re.search(r"\bhybrid\b", text, re.I) or PARTIAL_OFFICE_RE.search(text)
+    if REMOTE_WEAK_RE.search(text) and not hybrid:
+        return "remote"
+    return "hybrid" if hybrid else ""
+
+
 def render_html(jobs: list[dict], keywords: list[str], failed: list[tuple[Site, str]] | None = None) -> str:
     """Self-contained HTML page (data embedded) with text, company, city, type and keyword filters, and a banner
     with the sites that could not be scanned."""
     rows = [{**{c: j.get(c, "") for c in ("company", "title", "location", "posted", "req_id", "time_type", "url")},
              "in_title": bool(j.get("in_title")),
+             "work_mode": work_mode(j),
              "keywords": sorted(j.get("keywords") or []),
              "cities": cities_of(j.get("location", "")),
              "date": str(posted_date(j.get("posted", "")) or "")} for j in jobs]

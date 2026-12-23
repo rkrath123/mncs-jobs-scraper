@@ -1152,6 +1152,23 @@ class Outputs(unittest.TestCase):
                                "time_type": "", "url": "", "keywords": ["k"], "in_title": True}], ["k"])
         self.assertNotIn("</script><b>", page)
 
+    def test_work_mode(self):
+        wm = w.work_mode
+        self.assertEqual(wm({"title": "SRE", "location": "Remote - India"}), "remote")
+        self.assertEqual(wm({"title": "SRE", "location": "Pune", "remote_type": "Remote"}), "remote")
+        self.assertEqual(wm({"title": "SRE", "location": "Pune", "remote_type": "Hybrid"}), "hybrid")
+        self.assertEqual(wm({"title": "SRE", "location": "Pune", "description": "This role is remote."}), "remote")
+        self.assertEqual(wm({"title": "SRE", "location": "Pune", "description": "We run remote servers."}), "")
+        self.assertEqual(wm({"title": "SRE", "location": "Pune", "description": "Work from home 1 day a week"}), "hybrid")
+        self.assertEqual(wm({"title": "SRE", "location": "Pune", "description": "Work from home"}), "remote")
+        self.assertEqual(wm({"title": "SRE", "location": "Pune"}), "")
+
+    def test_html_has_work_mode_filter(self):
+        page = w.render_html([{"company": "A", "title": "SRE", "location": "Remote, India", "posted": "", "req_id": "",
+                               "time_type": "", "url": "", "keywords": ["k"], "in_title": True}], ["k"])
+        self.assertIn('id="mode"', page)
+        self.assertIn('"work_mode": "remote"', page)
+
 
 class MainCli(unittest.TestCase):
     def run_main(self, *argv):
